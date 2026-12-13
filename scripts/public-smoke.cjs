@@ -1,0 +1,53 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+const { chromium } = require('playwright-core');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const base = process.env.GAME_URL || 'https://hublotcheung.github.io/cinderwake/';
+const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script[^>]+src="([^"]+)"/)[1];
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--mute-audio'] });
+  const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
+  try {
+    for (const lang of ['en', 'zh-CN', 'zh-TW']) {
+      const response = await page.goto(`${base}?lang=${lang}&release=2.0`);
+      assert.equal(response.status(), 200);
+      await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
+      await page.locator('.screen-title.is-active').waitFor();
+      assert.equal(await page.locator('script[type="module"]').getAttribute('src'), expectedScript);
+      assert.equal(await page.locator('html').getAttribute('lang'), lang);
+      assert((await page.locator('.title-rail').innerText()).includes('2.0'));
+      await page.click('[data-action="newGame"]');
+      await page.click('[data-action="storySkip"]');
+      await page.locator('.screen-briefing.is-active').waitFor();
+      assert((await page.locator('.briefing-panel').innerText()).includes(lang === 'en' ? 'WARMTH' : lang === 'zh-CN' ? '温暖' : '溫暖'));
+      await page.click('[data-action="enterChapter"]');
+      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').player?.onGround);
+      const before = await page.evaluate(() => { const p = window.__CINDERWAKE__.game.scene.getScene('Game').player; return { x: p.x, y: p.y }; });
+      await page.keyboard.down('ArrowRight'); await page.keyboard.down('Space');
+      await page.waitForTimeout(160);
+      const after = await page.evaluate(() => { const p = window.__CINDERWAKE__.game.scene.getScene('Game').player; return { x: p.x, y: p.y }; });
+      await page.keyboard.up('Space'); await page.keyboard.up('ArrowRight');
+      assert(after.x > before.x + 5 && after.y < before.y - 15);
+      await page.keyboard.press('Escape');
+      await page.locator('.screen-pause.is-active').waitFor();
+      await page.click('[data-action="journal"]');
+      await page.click('[data-tab="codex"]');
+      await page.locator('.screen-journal.is-active').waitFor();
+      assert.equal(await page.locator('.journal-card').count(), 14);
+      assert(await page.locator('.codex-portrait').count() >= 1);
+      await page.click('.close-btn'); await page.click('[data-action="settings"]');
+      const nextLang = lang === 'en' ? 'zh-CN' : 'en';
+      await page.click(`[data-lang="${nextLang}"]`);
+      assert.equal(await page.locator('html').getAttribute('lang'), nextLang);
+      assert(new URL(page.url()).searchParams.get('lang') === nextLang);
+      await page.click('.close-btn'); await page.click('[data-action="resume"]');
+      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isActive());
+      console.log(`PASS public ${lang}: HTTPS, exact build, story, directional jump, pause/journal, illustrated codex, language switch, resume`);
+    }
+    assert.deepEqual(errors, []);
+    console.log(JSON.stringify({ base, expectedScript, runtimeErrors: errors, copyright: 'Hublot_Cheung' }, null, 2));
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

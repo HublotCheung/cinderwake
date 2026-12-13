@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import { bakeAll } from '../../art/bake';
 import { bus } from '../bus';

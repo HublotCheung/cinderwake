@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 export interface Settings {
   music: number;
   sfx: number;
@@ -18,6 +19,15 @@ export interface SaveData {
   unlocked: number;
   levels: LevelRecord[];
   settings: Settings;
+  journal: {
+    collected: string[];
+    discovered: string[];
+    achievements: string[];
+    kills: number;
+    shots: number;
+    bosses: number[];
+    flawless: boolean;
+  };
 }
 
 const KEY = 'cinderwake.save.v1';
@@ -35,6 +45,7 @@ function defaults(): SaveData {
   return {
     unlocked: 1,
     levels: DEFAULT_LEVELS.map((l) => ({ ...l })),
+    journal: { collected: [], discovered: ['rook'], achievements: [], kills: 0, shots: 0, bosses: [], flawless: false },
     settings: {
       music: 0.62,
       sfx: 0.75,
@@ -64,6 +75,17 @@ export function loadState(): void {
       state.settings = { ...state.settings, ...parsed.settings };
       state.settings.music = clamp01(state.settings.music);
       state.settings.sfx = clamp01(state.settings.sfx);
+    }
+    if (parsed.journal) {
+      const j = parsed.journal;
+      const strings = (v: unknown): string[] => Array.isArray(v) ? [...new Set(v.filter((s): s is string => typeof s === 'string'))].slice(0, 10000) : [];
+      state.journal.collected = strings(j.collected);
+      state.journal.discovered = [...new Set(['rook', ...strings(j.discovered)])];
+      state.journal.achievements = strings(j.achievements);
+      state.journal.kills = Math.max(0, Math.floor(Number(j.kills) || 0));
+      state.journal.shots = Math.max(0, Math.floor(Number(j.shots) || 0));
+      state.journal.bosses = Array.isArray(j.bosses) ? [...new Set(j.bosses.filter(n => Number.isInteger(n) && n >= 0 && n < 4))] : [];
+      state.journal.flawless = j.flawless === true;
     }
   } catch {
     // corrupted save: keep defaults
@@ -103,6 +125,7 @@ export function resetProgress(): void {
   const fresh = defaults();
   state.unlocked = fresh.unlocked;
   state.levels = fresh.levels;
+  state.journal = fresh.journal;
   state.settings = s;
   saveState();
 }

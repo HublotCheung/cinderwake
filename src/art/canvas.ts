@@ -1,4 +1,5 @@
-/* Crisp pixel drawing helpers — every primitive lands on integer pixels. */
+/* © 2026 Hublot_Cheung · Non-commercial study and collaboration only.
+   Crisp pixel drawing helpers — every primitive lands on integer pixels. */
 
 export type Ctx = CanvasRenderingContext2D;
 

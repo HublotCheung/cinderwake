@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import { drawRook, ROOK_ANIMS, ROOK_H, ROOK_POSES, ROOK_W } from './rook';
 import {
@@ -43,6 +44,8 @@ import {
   buildSparkTexture,
 } from './fx';
 import { Ctx, dot, ellipse, px, seeded, span } from './canvas';
+import { makeRelicTexture } from './relics';
+import { drawWarden } from './wardens';
 
 const THEME_IDS: LevelThemeId[] = ['rust', 'rail', 'marsh', 'spire'];
 
@@ -188,6 +191,14 @@ export async function bakeAll(
         drawBoss(c.getContext('2d')!, opts);
         addCanvas(scene, key, c);
       }
+      for (let chapter = 0; chapter < 4; chapter++) {
+        for (const frame of [0, 1, 2]) {
+          const c = document.createElement('canvas'); c.width = BOSS_W; c.height = BOSS_H;
+          drawWarden(c.getContext('2d')!, chapter, frame % 2, frame === 2);
+          addCanvas(scene, `warden-${chapter}-${frame}`, c);
+        }
+        scene.anims.create({ key: `warden-${chapter}`, frames: [{ key: `warden-${chapter}-0` }, { key: `warden-${chapter}-1` }], frameRate: 3, repeat: -1 });
+      }
     },
   });
 
@@ -195,6 +206,9 @@ export async function bakeAll(
   steps.push({
     label: 'RELICS',
     run: () => {
+      for (const kind of ['relic', 'attack', 'invincible', 'bolt'] as const) {
+        addCanvas(scene, `power-${kind}`, makeRelicTexture(kind));
+      }
       for (let f = 0; f < 4; f++) {
         const c = document.createElement('canvas');
         c.width = 12;

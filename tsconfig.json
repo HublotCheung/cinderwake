@@ -1,4 +1,5 @@
 {
+  // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
   "compilerOptions": {
     "target": "ES2020",
     "module": "ESNext",

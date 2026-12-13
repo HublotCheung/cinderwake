@@ -1,0 +1,63 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const ts = require('typescript');
+const cache = new Map();
+const storage = new Map();
+const localStorage = { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) };
+function load(file) {
+  file = path.resolve(file);
+  if (cache.has(file)) return cache.get(file);
+  const module = { exports: {} };
+  cache.set(file, module.exports);
+  const code = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
+  const context = vm.createContext({ module, exports: module.exports, console, localStorage, require: name => load(path.resolve(path.dirname(file), `${name}.ts`)) });
+  vm.runInContext(code, context, { filename: file });
+  return module.exports;
+}
+const saves = load('src/game/state.ts');
+localStorage.setItem('cinderwake.save.v1', JSON.stringify({
+  unlocked: 3, levels: [{ cleared: true, bestTime: 120, shards: 32, fragments: 2, deaths: 1 }],
+  settings: { music: 0.4, shake: false },
+}));
+saves.loadState();
+assert.equal(saves.state.unlocked, 3);
+assert.equal(saves.state.levels[0].bestTime, 120);
+assert.equal(saves.state.journal.discovered[0], 'rook');
+assert.equal(saves.state.settings.music, 0.4);
+console.log('PASS v1 progress/settings migrate without losing records');
+
+const progress = load('src/game/progression.ts');
+const counts = { attack: 0, invincible: 0, none: 0 };
+for (let i = 0; i < 10000; i++) counts[progress.rollDrop(() => (i + 0.5) / 10000) || 'none']++;
+assert.deepEqual(counts, { attack: 2400, invincible: 1200, none: 6400 });
+console.log('PASS drop boundaries: 24% attack, 12% aegis, 64% none');
+saves.resetProgress();
+for (let i = 0; i < 12; i++) {
+  progress.collect('memory', `memory:${i}`);
+  progress.collect('memory', `memory:${i}`);
+}
+assert.equal(progress.countCollected('memory'), 12);
+assert(saves.state.journal.achievements.includes('archivist'));
+assert.equal(saves.state.journal.achievements.filter(id => id === 'archivist').length, 1);
+for (let i = 0; i < 8; i++) progress.collect('relic', `relic:${i}`);
+assert(saves.state.journal.achievements.includes('collector'));
+for (let i = 0; i < 4; i++) {
+  progress.recordBoss(i);
+  saves.markCleared(i, { time: 90, shards: 1, fragments: 3, deaths: 0 });
+}
+progress.checkAchievements();
+assert.equal(progress.countCollected('seal'), 4);
+assert(saves.state.journal.achievements.includes('dawn'));
+console.log('PASS distinct collection, achievement deduplication, four seals and finale');
+
+const { dicts } = load('src/i18n/index.ts');
+for (const lang of ['en', 'zh-CN', 'zh-TW']) {
+  for (const key of Object.keys(dicts.en)) assert(dicts[lang][key]?.length, `${lang} missing ${key}`);
+  assert(dicts[lang]['about.ownership'].includes('Hublot_Cheung'));
+  for (const id of progress.CODEX_IDS) assert(dicts[lang][`codex.${id}.body`]);
+  for (const id of progress.ACHIEVEMENTS) assert(dicts[lang][`achievement.${id}.body`]);
+}
+console.log('PASS complete localization keys and ownership in all three languages');

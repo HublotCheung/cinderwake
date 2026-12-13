@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import {
   AIR_ACCEL,
@@ -26,6 +27,7 @@ export interface InputState {
   jumpPressed: boolean;
   jumpReleased: boolean;
   run: boolean;
+  attack?: boolean;
 }
 
 export class Player {
@@ -47,6 +49,7 @@ export class Player {
   fallSpeed = 0;
   private dustTimer = 0;
   private runTime = 0;
+  private jumpLock = 0;
 
   constructor(scene: GameScene, x: number, y: number) {
     this.scene = scene;
@@ -81,6 +84,11 @@ export class Player {
     this.jumpBuffer = 0;
     this.pounding = false;
     this.landTimer = 0;
+    this.jumpLock = 0;
+    this.onGround = false;
+    this.wasOnGround = false;
+    this.jumpHeld = false;
+    this.scene.poundTrail(false);
     this.sprite.setAlpha(1);
     this.sprite.setActive(true).setVisible(true);
     this.body.enable = true;
@@ -90,6 +98,8 @@ export class Player {
   bounce(strength = 290): void {
     this.body.setVelocityY(-strength);
     this.pounding = false;
+    this.coyote = 0;
+    this.jumpLock = 0.1;
     this.jumpCutApplied = false;
     this.jumpHeld = false;
     this.scene.squash(this.sprite, 1.18, 0.82);
@@ -99,10 +109,11 @@ export class Player {
     if (!this.active) return;
     const body = this.body;
     this.invuln = Math.max(0, this.invuln - dt);
+    this.jumpLock = Math.max(0, this.jumpLock - dt);
 
     if (!frozen) {
-      const onGroundNow = body.blocked.down || body.touching.down;
-      if (onGroundNow && body.velocity.y >= 0) {
+      const onGroundNow = this.jumpLock <= 0 && (body.blocked.down || body.touching.down);
+      if (onGroundNow) {
         this.coyote = COYOTE_TIME;
       } else {
         this.coyote = Math.max(0, this.coyote - dt);
@@ -123,6 +134,7 @@ export class Player {
         this.jumpBuffer = 0;
         this.coyote = 0;
         body.setVelocityY(JUMP_VELOCITY);
+        this.jumpLock = 0.1;
         this.scene.sfx('jump');
         this.scene.dust(this.sprite.x, this.sprite.y, 4, 0.7);
         this.scene.squash(this.sprite, 0.84, 1.14);
@@ -170,7 +182,7 @@ export class Player {
     }
 
     // landing
-    const onGround = body.blocked.down || body.touching.down;
+    const onGround = this.jumpLock <= 0 && (body.blocked.down || body.touching.down);
     if (onGround && !this.wasOnGround && this.fallSpeed > 220) {
       this.scene.dust(this.sprite.x, this.sprite.y, this.fallSpeed > 380 ? 9 : 5, 1);
       this.scene.sfx('land');

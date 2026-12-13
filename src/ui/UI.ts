@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { audio } from '../game/audio';
 import {
   pauseGame,
@@ -11,6 +12,8 @@ import { resetProgress, saveState, state, totalCleared } from '../game/state';
 import { formatTime, getLang, onLangChange, setLang, t } from '../i18n/runtime';
 import { LANGS, Lang } from '../i18n';
 import { LEVELS } from '../game/levels';
+import { ACHIEVEMENTS, CODEX_IDS, countCollected } from '../game/progression';
+import { padState } from '../game/controller';
 
 type ScreenName =
   | 'title'
@@ -21,9 +24,13 @@ type ScreenName =
   | 'story'
   | 'pause'
   | 'results'
+  | 'briefing'
+  | 'journal'
   | 'ending';
 
 interface HudData {
+  attackAmmo: number;
+  shieldTime: number;
   hp: number;
   maxHp: number;
   shards: number;
@@ -72,6 +79,7 @@ export class UI {
   private muted = false;
   private actTimer: number | null = null;
   private pauseAt = 0;
+  private powers: HTMLElement;
 
   constructor() {
     this.screens = document.getElementById('screens')!;
@@ -88,6 +96,14 @@ export class UI {
     this.hudFill = document.getElementById('hud-progress-fill')!;
     this.hudMute = document.getElementById('btn-hud-mute') as HTMLButtonElement;
     this.toastLayer = document.getElementById('toast-layer')!;
+    this.powers = document.createElement('div');
+    this.powers.className = 'hud-powers';
+    this.hud.querySelector('.hud-bottom')!.prepend(this.powers);
+    const journalButton = document.createElement('button');
+    journalButton.className = 'icon-btn journal-trigger';
+    journalButton.textContent = '▤';
+    journalButton.addEventListener('click', () => this.openJournal());
+    this.hud.querySelector('.hud-actions')!.prepend(journalButton);
 
     this.bossBar = document.createElement('div');
     this.bossBar.className = 'boss-bar';
@@ -125,6 +141,16 @@ export class UI {
   }
 
   private bindBus(): void {
+    bus.on('achievement', payload => this.toast(t('journal.earned', { name: t(`achievement.${(payload as { id: string }).id}.name`) }), true, 3800));
+    bus.on('controller:action', payload => this.controllerAction((payload as { action: string }).action));
+    bus.on('controller:change', payload => {
+      const change = payload as { disconnected: boolean };
+      if (change.disconnected && !this.current) {
+        pauseGame();
+        this.toast(t('pad.lost'), false, 3600);
+      }
+      this.screens.querySelectorAll('[data-pad-status]').forEach(el => el.textContent = this.padLabel());
+    });
     bus.on('boot:progress', (payload) => {
       const { p } = payload as { p: number; label: string };
       this.bootProgress.style.width = `${Math.round(p * 100)}%`;
@@ -168,8 +194,8 @@ export class UI {
       const d = payload as BossData;
       this.bossData = d;
       this.bossBar.classList.add('is-visible');
-      this.bossName.textContent = t('level.4.boss');
-      this.bossBar.querySelector('.boss-cn')!.textContent = t('level.4.bossCn');
+      this.bossName.textContent = t(`chapter.${this.lastHud?.index ?? 0}.boss`);
+      this.bossBar.querySelector('.boss-cn')!.textContent = t(`chapter.${this.lastHud?.index ?? 0}.title`);
       this.updateBossBar();
       this.toast(t('toast.boss'), false, 2200);
     });
@@ -223,6 +249,11 @@ export class UI {
     });
 
     window.addEventListener('keydown', (event) => {
+      if (event.code === 'Tab' && !this.current) {
+        event.preventDefault();
+        this.openJournal();
+        return;
+      }
       if (event.code === 'KeyM') {
         this.toggleMute();
         return;
@@ -246,7 +277,7 @@ export class UI {
           this.handleAction('resume', target);
         } else if (name === 'settings') {
           this.handleAction('back', target);
-        } else if (name === 'levels' || name === 'about' || name === 'credits') {
+        } else if (name === 'levels' || name === 'about' || name === 'credits' || name === 'journal' || name === 'briefing') {
           this.handleAction('back', target);
         } else if (name === 'story') {
           this.handleAction('storySkip', target);
@@ -260,7 +291,7 @@ export class UI {
         this.handleAction('storyNext', target);
         return;
       }
-      if (name === 'pause' && (event.code === 'KeyP' || event.code === 'Enter')) {
+      if (name === 'pause' && (event.code === 'KeyP' || (event.code === 'Enter' && !onButton))) {
         if (performance.now() - this.pauseAt < 180) return;
         this.handleAction('resume', target);
       }
@@ -271,6 +302,15 @@ export class UI {
 
   private handleAction(action: string, el: HTMLElement): void {
     switch (action) {
+      case 'journal':
+        this.openJournal();
+        break;
+      case 'journalTab':
+        this.showScreen('journal', { ...this.current?.data, tab: el.dataset.tab });
+        break;
+      case 'enterChapter':
+        this.beginLevel(Number(this.current?.data.index ?? 0), true);
+        break;
       case 'newGame':
       case 'startJourney':
         this.showStory('intro', 0);
@@ -398,7 +438,12 @@ export class UI {
     }
   }
 
-  private beginLevel(index: number): void {
+  private beginLevel(index: number, enter = false): void {
+    if (!enter) {
+      this.hud.classList.remove('is-visible');
+      this.showScreen('briefing', { index, back: 'title' });
+      return;
+    }
     this.screens.innerHTML = '';
     this.current = null;
     this.screens.classList.remove('is-dim');
@@ -445,6 +490,7 @@ export class UI {
     document.body.classList.toggle('reduced-motion', state.settings.reducedMotion);
     audio.setMusicVolume(state.settings.music);
     audio.setSfxVolume(state.settings.sfx);
+    bus.emit('settings:changed');
   }
 
   // ---------------- language ----------------
@@ -455,8 +501,8 @@ export class UI {
     this.toast(t('lang.changed'), false, 1600);
     this.rerender();
     if (this.bossData) {
-      this.bossName.textContent = t('level.4.boss');
-      this.bossBar.querySelector('.boss-cn')!.textContent = t('level.4.bossCn');
+      this.bossName.textContent = t(`chapter.${this.lastHud?.index ?? 0}.boss`);
+      this.bossBar.querySelector('.boss-cn')!.textContent = t(`chapter.${this.lastHud?.index ?? 0}.title`);
     }
   }
 
@@ -466,12 +512,15 @@ export class UI {
   }
 
   private updateStaticTexts(): void {
+    this.hud.querySelector('.journal-trigger')?.setAttribute('aria-label', t('journal.title'));
+    document.getElementById('btn-hud-pause')!.setAttribute('aria-label', t('hud.pause'));
+    this.hudMute.setAttribute('aria-label', t('hud.mute'));
     this.bootStatus.textContent = t('boot.tip');
     const cn = this.boot.querySelector('.boot-cn');
     if (cn) cn.textContent = t('title.cn');
     const foot = this.boot.querySelector('.boot-foot');
     if (foot) {
-      foot.innerHTML = `<span>© 2026 HUBLOTCHEUNG</span><span>${t('footer.notice')}</span>`;
+      foot.innerHTML = `<span>© 2026 Hublot_Cheung</span><span>${t('footer.notice')}</span>`;
     }
   }
 
@@ -497,6 +546,8 @@ export class UI {
     this.hudLevelCn.textContent = t(`level.${d.index + 1}.cn`);
     this.hudFill.style.width = `${Math.round(d.progress * 100)}%`;
     this.hudMute.classList.toggle('is-muted', this.muted);
+    this.powers.innerHTML = `<span class="${d.attackAmmo ? 'power-ready' : ''}">${d.attackAmmo ? t('power.ammo', { n: d.attackAmmo }) : t('power.empty')}</span>
+      ${d.shieldTime > 0 ? `<span class="power-shield ${d.shieldTime < 3 ? 'is-expiring' : ''}">${t('power.shield', { n: d.shieldTime.toFixed(1) })}</span>` : ''}`;
   }
 
   // ---------------- screens ----------------
@@ -509,11 +560,29 @@ export class UI {
     el.innerHTML = html;
     this.screens.innerHTML = '';
     this.screens.appendChild(el);
-    requestAnimationFrame(() => el.classList.add('is-active'));
+    el.querySelectorAll<HTMLCanvasElement>('canvas[data-texture]').forEach(canvas => {
+      const textures = window.__CINDERWAKE__?.game?.textures;
+      const key = canvas.dataset.texture!;
+      if (!textures?.exists(key)) return;
+      const source = textures.get(key).getSourceImage() as HTMLCanvasElement;
+      const ctx = canvas.getContext('2d')!;
+      ctx.imageSmoothingEnabled = false;
+      const scale = Math.min(2, 72 / source.width, 64 / source.height);
+      const width = Math.round(source.width * scale), height = Math.round(source.height * scale);
+      ctx.drawImage(source, Math.round((78 - width) / 2), Math.round((66 - height) / 2), width, height);
+    });
+    requestAnimationFrame(() => {
+      el.classList.add('is-active');
+      if (padState.connected) el.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
+    });
   }
 
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
+      case 'journal':
+        return this.renderJournal(data);
+      case 'briefing':
+        return this.renderBriefing(Number(data.index ?? 0));
       case 'title':
         return this.renderTitle();
       case 'settings':
@@ -579,6 +648,7 @@ export class UI {
           ${canContinue ? this.menuItem('continue', 'menu.continue', 'menu.subContinue', idx++) : ''}
           ${this.menuItem('newGame', 'menu.newGame', 'menu.subNew', idx++)}
           ${this.menuItem('levels', 'menu.levelSelect', 'menu.subLevels', idx++)}
+          ${this.menuItem('journal', 'journal.title', 'journal.sub', idx++)}
           ${this.menuItem('settings', 'menu.settings', 'menu.subSettings', idx++)}
           ${this.menuItem('about', 'menu.about', 'menu.subAbout', idx++)}
           ${this.menuItem('credits', 'menu.credits', 'menu.subCredits', idx++)}
@@ -588,10 +658,11 @@ export class UI {
         <div class="top-row">
           ${this.langSwitch()}
           <div class="title-rail">
-            <span class="author">HUBLOTCHEUNG</span>
+            <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
-            <span>PHASER 3 · TYPESCRIPT</span>
-            <span>${t('common.version')} 1.0</span>
+            <span>${t('hero.name')} · ${t('accord.title')}</span>
+            <span>${t('common.version')} 2.0</span>
+            <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>
       </div>
@@ -602,10 +673,11 @@ export class UI {
           <span><span class="key-cap">SHIFT</span>${t('controls.run')}</span>
           <span><span class="key-cap">↓</span>${t('controls.pound')}</span>
           <span><span class="key-cap">ESC</span>${t('controls.pause')}</span>
+          <span><span class="key-cap">J / C</span>${t('controls.attack')}</span>
         </div>
         <div class="copyright">${t('title.footNotice')}<br>${t('title.footLegal')}</div>
       </div>
-      <div class="vertical-mark">A HUBLOTCHEUNG ORIGINAL · CINDERWAKE</div>
+      <div class="vertical-mark">© Hublot_Cheung · CINDERWAKE</div>
     </div>`;
   }
 
@@ -690,7 +762,7 @@ export class UI {
           <div class="panel-section-title">${t('controls.title')}</div>
           <div class="about-body" style="font-size:11px; line-height:2.1">${t('controls.hint')}<br>${t(
             'controls.gamepad',
-          )}</div>
+          )}<br><strong data-pad-status>${this.padLabel()}</strong></div>
         </div>
         <div class="panel-actions">
           <button class="btn is-primary" data-action="back">${t('common.back')}</button>
@@ -730,7 +802,7 @@ export class UI {
         </div>
         <div class="panel-section">
           <div class="panel-section-title">CINDERWAKE</div>
-          <div class="credit-row"><span class="role">${t('about.role')}</span><span class="who">HublotCheung</span></div>
+          <div class="credit-row"><span class="role">${t('about.role')}</span><span class="who">Hublot_Cheung</span></div>
           <div class="credit-row"><span class="role">${t('about.engine')}</span><span class="who">${t(
             'about.engineValue',
           )}</span></div>
@@ -770,11 +842,11 @@ export class UI {
           </div>
           <button class="close-btn" data-action="back">×</button>
         </div>
-        <div class="credit-row"><span class="role">${t('credits.design')}</span><span class="who">HublotCheung</span></div>
-        <div class="credit-row"><span class="role">${t('credits.code')}</span><span class="who">HublotCheung</span></div>
-        <div class="credit-row"><span class="role">${t('credits.art')}</span><span class="who">HublotCheung</span></div>
-        <div class="credit-row"><span class="role">${t('credits.music')}</span><span class="who">HublotCheung</span></div>
-        <div class="credit-row"><span class="role">${t('credits.qa')}</span><span class="who">HublotCheung</span></div>
+        <div class="credit-row"><span class="role">${t('credits.design')}</span><span class="who">Hublot_Cheung</span></div>
+        <div class="credit-row"><span class="role">${t('credits.code')}</span><span class="who">Hublot_Cheung</span></div>
+        <div class="credit-row"><span class="role">${t('credits.art')}</span><span class="who">Hublot_Cheung</span></div>
+        <div class="credit-row"><span class="role">${t('credits.music')}</span><span class="who">Hublot_Cheung</span></div>
+        <div class="credit-row"><span class="role">${t('credits.qa')}</span><span class="who">Hublot_Cheung</span></div>
         <div class="credit-row"><span class="role">${t('credits.special')}</span><span class="who">${t(
           'credits.specialValue',
         )}</span></div>
@@ -782,7 +854,7 @@ export class UI {
           <div class="about-body" style="text-align:center; padding-top:18px">
             <p class="strong">${t('credits.authorLine')}</p>
             <p>${t('credits.madeWith')}</p>
-            <p style="color:#6d685e; font-family:var(--font-mono); font-size:9px; letter-spacing:.16em">© 2026 HUBLOTCHEUNG · ALL RIGHTS RESERVED</p>
+            <p style="color:#6d685e; font-family:var(--font-mono); font-size:9px; letter-spacing:.16em">© 2026 Hublot_Cheung · ALL RIGHTS RESERVED</p>
           </div>
         </div>
         <div class="panel-actions">
@@ -860,6 +932,7 @@ export class UI {
           <button class="btn is-primary" data-action="resume">${t('pause.resume')}</button>
           <button class="btn" data-action="restart">${t('pause.restart')}</button>
           <button class="btn" data-action="settings">${t('pause.settings')}</button>
+          <button class="btn" data-action="journal">${t('journal.title')}</button>
           <button class="btn" data-action="levels">${t('pause.levelSelect')}</button>
           <button class="btn is-danger" data-action="quit">${t('pause.quit')}</button>
         </div>
@@ -884,6 +957,7 @@ export class UI {
         )}</div>
         <div class="result-title">${t(`level.${index + 1}.name`)}</div>
         <div class="result-sub">${t(`level.${index + 1}.cn`)}</div>
+        <p class="chapter-resolution">${t(`chapter.${index}.resolved`)}</p>
         <div class="stats-grid">
           <div class="stat"><div class="k">${t('results.time')}</div><div class="v">${formatTime(
             Number(data.time ?? 0),
@@ -929,7 +1003,7 @@ export class UI {
         <button class="btn" data-action="replay">${t('ending.replay')}</button>
         <button class="btn" data-action="menu">${t('ending.menu')}</button>
       </div>
-      <div class="ending-sign" style="margin-top:26px; color:#4f4b44">© 2026 HUBLOTCHEUNG · ${t(
+      <div class="ending-sign" style="margin-top:26px; color:#4f4b44">© 2026 Hublot_Cheung · ${t(
         'footer.notice',
       )}</div>
     </div>`;
@@ -964,6 +1038,103 @@ export class UI {
   }
 
   // ---------------- act card + toast ----------------
+
+  private padLabel(): string {
+    return t(padState.connected ? `pad.${padState.family}` : 'pad.off');
+  }
+
+  private controllerAction(action: string): void {
+    if (!this.current) {
+      if (action === 'pause') pauseGame();
+      if (action === 'journal') this.openJournal();
+      return;
+    }
+    if (action === 'pause' && this.current.name === 'pause') {
+      this.handleAction('resume', this.screens);
+      return;
+    }
+    if (action === 'back') {
+      const button = this.screens.querySelector<HTMLButtonElement>('[data-action="back"], [data-action="resume"], [data-action="storySkip"], [data-action="menu"]');
+      button?.click();
+      return;
+    }
+    const controls = Array.from(this.screens.querySelectorAll<HTMLElement>('button:not(:disabled):not(.is-locked), input[type="range"], a[href]'));
+    if (!controls.length) return;
+    const focused = document.activeElement as HTMLElement;
+    const index = controls.indexOf(focused);
+    if (action === 'confirm') { (index < 0 ? controls[0] : focused).click(); return; }
+    if (!['up', 'down', 'left', 'right'].includes(action)) return;
+    if (focused instanceof HTMLInputElement && (action === 'left' || action === 'right')) {
+      focused.value = String(Math.max(0, Math.min(100, Number(focused.value) + (action === 'right' ? 5 : -5))));
+      focused.dispatchEvent(new Event('input', { bubbles: true }));
+      return;
+    }
+    const direction = action === 'up' || action === 'left' ? -1 : 1;
+    const next = controls[(index + direction + controls.length) % controls.length];
+    next.focus();
+    next.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }
+
+  private openJournal(): void {
+    let back = this.current?.name === 'pause' ? 'pause' : 'title';
+    if (!this.current) { pauseGame(); back = 'pause'; }
+    this.showScreen('journal', { back, tab: 'collection' });
+  }
+
+  private renderBriefing(index: number): string {
+    return `<div class="panel-screen chapter-${index}"><div class="panel briefing-panel">
+      <div class="kicker">${t('accord.title')} · ${t('hero.name')}</div>
+      <div class="briefing-number">${ROMAN[index]}</div>
+      <h2>${t(`chapter.${index}.title`)}</h2>
+      <div class="cn-sub">${t(`level.${index + 1}.name`)}</div>
+      <p class="story-body">${t(`chapter.${index}.body`)}</p>
+      <div class="warden-dossier"><span class="kicker">${t(`chapter.${index}.boss`)}</span><p>${t(`chapter.${index}.strategy`)}</p></div>
+      <div class="panel-actions"><button class="btn is-primary" data-action="enterChapter">${t('common.start')} →</button>
+      <button class="btn" data-action="back">${t('common.back')}</button></div>
+    </div></div>`;
+  }
+
+  private renderJournal(data: Record<string, unknown>): string {
+    const tab = String(data.tab ?? 'collection');
+    const entry = (name: string, body: string, unlocked: boolean, mark: string, texture = '') => `<article class="journal-card ${unlocked ? 'is-found' : 'is-undiscovered'}">
+      ${unlocked && texture ? `<canvas class="codex-portrait" width="78" height="66" data-texture="${texture}" aria-hidden="true"></canvas>` : `<span class="journal-glyph">${unlocked ? mark : '◇'}</span>`}
+      <div><h3>${name}</h3><p>${unlocked ? body : t('journal.locked')}</p></div></article>`;
+    let body = '';
+    let summary = '';
+    if (tab === 'collection') {
+      summary = t('journal.count', { n: countCollected('memory') + countCollected('relic') + countCollected('seal'), total: 24 });
+      body = LEVELS.map((level, chapter) => {
+        let memory = 0, relic = 0;
+        const items = level.entities.filter(e => e.type === 'memory' || e.type === 'relic').map(e => {
+          const ordinal = e.type === 'memory' ? memory++ : relic++;
+          const lore = `${e.type}.${chapter * (e.type === 'memory' ? 3 : 2) + ordinal}`;
+          const found = state.journal.collected.includes(`${e.type}:${chapter}:${e.x}:${e.y}`);
+          return entry(`${t(`journal.${e.type}`)} ${ordinal + 1}`, t(lore), found, e.type === 'memory' ? '✧' : '⬡');
+        }).join('');
+        return `<section class="journal-chapter"><h3>${t(`chapter.${chapter}.title`)}</h3><div class="journal-grid">${items}
+          ${entry(t('journal.seal'), t(`chapter.${chapter}.resolved`), state.journal.collected.includes(`seal:${chapter}`), '◈')}</div></section>`;
+      }).join('');
+    } else if (tab === 'achievements') {
+      summary = t('journal.count', { n: state.journal.achievements.length, total: ACHIEVEMENTS.length });
+      body = `<div class="journal-grid">${ACHIEVEMENTS.map(id => {
+        const earned = state.journal.achievements.includes(id);
+        return `<article class="journal-card ${earned ? 'is-found' : ''}"><span class="journal-glyph">${earned ? '✦' : '◇'}</span><div><h3>${t(`achievement.${id}.name`)}</h3><p>${t(`achievement.${id}.body`)}</p></div></article>`;
+      }).join('')}</div>`;
+    } else {
+      summary = t('journal.count', { n: CODEX_IDS.filter(id => state.journal.discovered.includes(id)).length, total: CODEX_IDS.length });
+      body = `<div class="journal-grid">${CODEX_IDS.map(id => {
+        const found = state.journal.discovered.includes(id);
+        const texture = id.startsWith('boss') ? `warden-${id.slice(4)}-0` : id === 'rook' ? 'rook-idle0' : ['relic', 'attack', 'invincible'].includes(id) ? `power-${id}` : `${id}-0`;
+        return entry(found ? t(`codex.${id}.name`) : '???', t(`codex.${id}.body`), found, id.startsWith('boss') ? '♜' : '✧', texture);
+      }).join('')}</div>`;
+    }
+    return `<div class="panel-screen"><div class="panel journal-panel"><div class="panel-head"><div>
+      <div class="kicker">${t('hero.name')} · ${t('journal.sub')}</div><h2>${t('journal.title')}</h2></div><button class="close-btn" data-action="back">×</button></div>
+      <nav class="journal-tabs">${['collection', 'achievements', 'codex'].map(id => `<button class="btn ${tab === id ? 'is-primary' : ''}" data-action="journalTab" data-tab="${id}">${t(`journal.${id}`)}</button>`).join('')}</nav>
+      <div class="journal-summary">${summary}</div>${body}
+      <div class="journal-footer">© 2026 Hublot_Cheung · ${t('footer.notice')}</div>
+      <button class="btn" data-action="back">${t('common.back')}</button></div></div>`;
+  }
 
   private showActCard(index: number): void {
     if (this.actTimer) window.clearTimeout(this.actTimer);

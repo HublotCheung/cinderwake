@@ -1,159 +1,165 @@
+<!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 <div align="center">
-
-<img src="docs/screenshots/title-en.png" alt="CINDERWAKE title screen" width="100%" />
 
 # CINDERWAKE · 烬醒
+**2.0 — The Lantern Accord / 灯网协议**
 
-**An original pixel-art wasteland platformer**
-**原创废土像素横版平台跳跃游戏**
+An original pixel-art wasteland platformer by **Hublot_Cheung**
 
-[**▶ Play in your browser**](https://hublotcheung.github.io/cinderwake/) · [简体中文](#简体中文) · [繁體中文](#繁體中文)
+[**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-`Phaser 3` · `TypeScript` · `Vite` · desktop keyboard
+![CINDERWAKE 2.0 English title — © Hublot_Cheung](docs/screenshots/title-en.png)
+
+`Phaser 3` · `TypeScript` · `Vite` · keyboard & standard-mapped controllers
 
 </div>
 
----
+## One ember. Four promises.
 
-## Play now / 开始游玩
+Meet **Auren / 余晖 / 餘暉**, an ember courier who repairs lamps for the scattered settlements. Four wardens sealed the Lantern Accord to protect their reserves. Auren must reconnect warmth, voices and clean water, then decide what to do with the last flame.
 
-### ▶ https://hublotcheung.github.io/cinderwake/
+| Chapter | World & story | Warden |
+| --- | --- | --- |
+| I · Warmth | Rust-red foundries; return stolen heat to workers’ homes | **Kilnback** — furnace beetle, leaps and ground shockwaves |
+| II · Voices | Cold teal elevated rails; reconnect separated families | **Switchblade** — signal sentinel, aimed volleys and telegraphed charges |
+| III · Water | Jade spores and poisoned marshland; restore the shared filter | **Mire Choir** — fungal root colony, summons and spore fans |
+| IV · Trust | Violet dawn at the Vigil Spire; open the network to everyone | **Ash Warden** — three phases combining the previous threats |
 
-No download, no installer. The game runs entirely in the browser; all pixel art, animation, music and sound are generated procedurally at runtime. Best played on a desktop with a keyboard. Progress is saved locally in your browser.
+The finale completes the same story: Auren shares the last ember, and the settlements send a thousand back. Every chapter includes a briefing, a distinct backdrop, a warden, a seal and a story resolution.
 
-> After the Long Ash, the sky is only rust. Carry the last ember across a dead world and wake the Vigil Spire.
->
-> 长灰之后，天空只剩锈色。背负最后一点余烬，穿过死去的世界，唤醒守望灯塔。
+## Collection, achievements & codex
 
-Language can be switched in-game or with a URL parameter:
+- **24 permanent collectibles:** 12 memories, 8 hidden relics and 4 warden seals. Each memory and relic has its own lore; replaying a chapter never duplicates an entry.
+- **10 achievements:** chapter completion, unique shard collection, complete memories/relics, combat, dropped powers, a deathless chapter and the completed Accord.
+- **14 codex entries:** Auren, creatures, four wardens, collectibles and powers. Discover them in the world to reveal their descriptions.
+- Open the **Field Journal** from the title, pause menu, HUD, `Tab`, or a controller’s View / − / Share button. Progress persists in the browser, including upgraded v1 saves.
 
-```
-?lang=zh-CN   简体中文
-?lang=zh-TW   繁體中文
-?lang=en      English
-```
+## Combat with earned powers
 
----
+Auren begins **without a ranged weapon**. Stomps and ground pounds can defeat creatures; only creature defeats roll for powers:
 
-## Screenshots / 游戏截图
+| Drop | Chance per creature defeat | Effect |
+| --- | --- | --- |
+| Ember cartridge | 24% | 12 shots; ammunition stacks up to 24 |
+| Lantern aegis | 12% | 10 seconds of invincibility; another pickup refreshes it |
+| No power | 64% | Continue with movement and stomps |
 
-### English
+Drops are mutually exclusive and disappear after a short time if uncollected. Shots can hit creatures and wardens. The aegis blocks contact, projectiles and damaging pools; bottomless falls still respawn you. Pausing freezes its countdown. Death and chapter changes clear temporary powers. The HUD shows ammunition and remaining invincibility time.
 
-| Title screen | Gameplay — Act I, The Rust Belt |
+## English screenshots
+
+Captured from the actual game; combat and collection views use staged QA save states.
+
+| Warmth — Kilnback | Voices — Switchblade |
 | --- | --- |
-| ![CINDERWAKE title](docs/screenshots/title-en.png) | ![Gameplay](docs/screenshots/gameplay-en.png) |
+| ![Kilnback encounter — © Hublot_Cheung](docs/screenshots/warden-1-en.png) | ![Switchblade encounter — © Hublot_Cheung](docs/screenshots/warden-2-en.png) |
 
-| The Ash Warden | Settings |
+| Water — Mire Choir | Trust — Ash Warden |
 | --- | --- |
-| ![Boss fight](docs/screenshots/boss-en.png) | ![Settings (Chinese)](docs/screenshots/settings-zh-CN.png) |
+| ![Mire Choir encounter — © Hublot_Cheung](docs/screenshots/warden-3-en.png) | ![Ash Warden encounter — © Hublot_Cheung](docs/screenshots/boss-en.png) |
 
-### 简体中文
-
-| 标题界面 | 游戏画面 — 第二幕「空骸轨道」 |
+| Field journal | Creature & power codex |
 | --- | --- |
-| ![烬醒 标题](docs/screenshots/title-zh-CN.png) | ![游戏画面](docs/screenshots/gameplay-zh-CN.png) |
+| ![Collection journal — © Hublot_Cheung](docs/screenshots/journal-en.png) | ![Codex — © Hublot_Cheung](docs/screenshots/codex-en.png) |
 
----
-
-## Features / 特色
-
-- **Four handcrafted acts** — The Rust Belt, Hollow Rail, Cinder Marsh and Vigil Spire, ending in a three-phase boss fight against the Ash Warden.
-- **Original art, 100% procedural** — Every character, enemy, tile, prop, parallax skyline, particle and animation is drawn from code at runtime. No external sprites, no Nintendo assets, no stock art.
-- **Rich pixel atmosphere** — multi-layer parallax ruins, drifting ash, embers, dust, hit sparks, screen shake, hit-stop, squash & stretch, and a subtle film-grain / scanline treatment.
-- **Game feel from the classics** — Mario-style momentum plus coyote time, jump buffering, variable jump height and apex hang; stomp bounces, ground pound, crumbling platforms, moving girders and a checkpoint system.
-- **Complete trilingual UI** — Simplified Chinese, Traditional Chinese and English across menus, HUD, story, tips, settings, results and the trilingual copyright notice.
-- **Original procedural score** — seven Web Audio themes and dozens of synthesised sound effects, all composed and generated in code.
-- **Full front-end shell** — title, prologue, act cards, level select, pause, settings, results, epilogue, credits, progress saving and a boss health bar.
-
----
-
-## Controls / 操作
-
-| Action | Keys |
+| Exploration & power HUD | Achievements |
 | --- | --- |
-| Move | `←` `→` / `A` `D` |
-| Jump | `Space` / `Z` / `K` / `W` / `↑` |
-| Run | `Shift` / `X` |
-| Ground pound (in air) | `↓` / `S` |
-| Pause | `Esc` / `P` |
-| Mute | `M` |
+| ![Gameplay — © Hublot_Cheung](docs/screenshots/gameplay-en.png) | ![Achievements — © Hublot_Cheung](docs/screenshots/achievements-en.png) |
 
-Gamepad D-pad and A / B mappings are included; physical-controller testing is still pending. Touch controls are not included.
+## Controls
 
-**Tips:** stomp enemies to bounce; a ground pound breaks crates and stuns nearby enemies; vigil lanterns refill your ember and become your respawn point; ember hearts permanently raise your maximum health for the rest of the act.
+| Action | Keyboard | Xbox | Nintendo standard mapping | PlayStation |
+| --- | --- | --- | --- | --- |
+| Move | `← →` / `A D` | Stick / D-pad | Stick / D-pad | Stick / D-pad |
+| Jump | `Space` / `Z K W ↑` | A | B | × |
+| Run | `Shift` / `X` | B / RB | A / R | ○ / R1 |
+| Fire acquired shots | `J` / `C` | X / LB | Y / L | □ / L1 |
+| Ground pound | `↓` / `S` in air | Stick down / D-pad down | Same | Same |
+| Pause | `Esc` / `P` | Menu | + | Options |
+| Journal | `Tab` during play | View | − | Share / Create |
+| Menu confirm / back | `Enter` / `Esc` | A / B | A / B | × / ○ |
 
----
+Controller menu navigation, sliders and disconnect-to-pause are included. Press a controller button after connecting. Browser Gamepad API support and standard mapping are required; adapter/OS mappings can differ. **Synthetic Xbox, Nintendo and PlayStation mappings are tested; physical USB/Bluetooth devices are not hardware-certified.** Audio may need one keyboard press or pointer click due to browser autoplay rules. Touch controls are not included.
 
-## Three languages / 三语支持
+## Responsiveness & original art
 
-The interface, story, level objectives, tips, pause/settings, results, credits and legal notices are fully translated into **简体中文 / 繁體中文 / English**. Use the switcher on the title screen or in Settings, or pass `?lang=zh-CN`, `?lang=zh-TW` or `?lang=en`. The choice is remembered and reflected in the URL.
+Input is sampled before a fixed 60 Hz simulation, with short-tap event buffering, 120 ms coyote time, 160 ms jump buffering, variable jump height and stronger acceleration/braking. One-way moving-platform collision and redundant platform carry were corrected. Player hitboxes no longer change with squash effects; impacts use rings, dust, sparks and debris without pausing movement.
 
----
+All game art and audio are generated locally from original drawing and synthesis code: four distinct warden silhouettes, multi-layer parallax scenery, drifting ash, spores, ember projectiles, pickup glows and an aegis halo. Reduced-motion and camera-shake controls are available. There are no downloaded Nintendo sprites, music or game assets.
 
-## Tech / 技术
-
-- **Engine:** Phaser 3.90 (Arcade Physics, fixed 60 Hz step)
-- **Language/build:** TypeScript + Vite
-- **Art:** runtime Canvas2D pixel painting (all original)
-- **Audio:** runtime Web Audio synthesis, no sample files
-- **UI:** DOM overlay with a minimal, low-chroma “wasteland vigil” design system
-- **Deploy:** GitHub Pages (static build, relative asset paths)
-
-Run locally:
+## Run, verify & publish
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
+npm ci
+npm run dev           # http://localhost:5173
+npm run build         # dist/
+npm run preview       # default port 4173
+npm run test:browser  # Chrome; controlled mechanics and UI scenarios
+npm run test:core     # drop thresholds, save migration, localization
+npm run screenshots  # staged bilingual documentation captures
+npm run watermark    # PNG metadata, provenance manifests, build attribution
+npm run deploy        # GitHub Pages branch, requires repository authorization
 ```
 
----
+`CHROME_PATH` can specify another Chrome executable. `GAME_URL` changes the test target. `SHOT_DIR` changes the QA screenshot output directory. Browser tests use an isolated temporary profile and do not alter your normal save.
 
-## Design notes / 设计参考
+Language URLs: `?lang=en`, `?lang=zh-CN`, `?lang=zh-TW`. Story, journal, objectives, tips, HUD, menus and legal notices support all three. Saves remain on the current browser/origin; clearing site data or using Reset Progress removes them.
 
-The movement is tuned around Mario-like momentum with modern forgiveness:
+The browser suite covers directional jumps on ground, fixed platforms, horizontal and vertical moving platforms; kill-triggered powers; firing and shield expiry/pause; controller mappings and menus; four warden attack loops, damage, defeat and chapter completion; ending navigation; collection persistence; and trilingual journal/codex UI. Boss and collection scenarios use controlled positioning and deterministic random rolls. **This is not a claim of an unassisted full-game clear or physical-gamepad testing.**
 
-- coyote time 0.10 s, jump buffer 0.13 s, variable jump cut 0.44, apex hang at half gravity;
-- jump impulse −337 px/s, rise gravity 980 px/s², fall gravity 1680 px/s², with reduced gravity near the apex;
-- wider gaps use moving girders and intermediate platforms; later acts add vertical routes and hazardous pools.
+See [the 2.0 implementation and verification notes](docs/UPGRADE-2.0.md) for details.
 
-References and inspiration (no code, art or audio copied):
+## Design references
 
-- [Phaser](https://phaser.io/) — MIT licensed game framework.
-- [Celeste](https://github.com/NoelFB/Celeste) movement constants (Maddy Thorson / Noel Berry) — used only as a public reference for jump-feel tuning.
-- [The Shaggy Dev — 5 tips for better platformer controls](https://shaggydev.com/2022/06/29/platformer-tips/).
-- Classic Mario-style level pacing and the “teach, test, twist” structure of side-scrolling platformers.
+Movement and level pacing draw on public platformer design references, without copying game code or assets:
 
-`CINDERWAKE` is an independent homage to the genre. It is **not affiliated with Nintendo**, and contains **no Nintendo characters, artwork, music or trademarks**.
+- [Phaser](https://phaser.io/) — MIT-licensed runtime.
+- [Celeste public source](https://github.com/NoelFB/Celeste) — reference for forgiving jump behavior.
+- [The Shaggy Dev: better platformer controls](https://shaggydev.com/2022/06/29/platformer-tips/) — coyote time, buffering and variable jumps.
 
----
+The project uses original procedural assets and the game-art, Phaser and impact-feedback workflows. It is independent and not affiliated with Nintendo.
 
-## Verification / 验证范围
+## 简体中文
 
-GitHub Pages deployment verified on 2026-12-13: HTTPS page and assets load successfully; English, Simplified Chinese and Traditional Chinese URLs, language switches, movement, jumping and pause/resume pass on the public site with no browser errors. Remote source, six screenshots and the `gh-pages` build were compared against local Git blob hashes.
+**《烬醒 2.0：灯网协议》**的主角是送火人「**余晖**」。四位看守为保护储备封闭了灯网，余晖踏上旅程，依次找回温暖、回声、清水与信任。终章通过“分享最后一枚余烬”完成主题：把光传下去，光才会留下来。
 
-Verified in desktop Chrome: production build and TypeScript checks; all three language URLs and in-game switches; movement, jumping, pause/resume and settings; grounded enemies and moving projectiles; all four level scenes; first-act completion using continuous keyboard input with zero deaths.
+- 四章独立场景与故事：锈带铸造厂、空骸轨道、烬沼、守望尖塔；每章有不同造型、攻击规律和剧情意义的 Boss。
+- 12 份记忆、8 件隐藏遗物、4 枚协议印记；10 项成就、14 项图鉴；支持跨周目收藏和旧存档迁移。
+- 初始只能依靠踩踏与下砸战斗。击败怪物有 **24% 概率掉落 12 发射击技能**，**12% 概率掉落 10 秒无敌**，其余不掉技能。无敌暂停时不计时，重复拾取刷新；死亡清空临时技能，深渊仍需重生。
+- 修正固定/移动平台的方向起跳、重复平台位移及碰撞体缩放问题；增加短按缓存，改善起步、转向与落地衔接。
+- 支持标准映射的 Xbox、任天堂、PlayStation 手柄，包括菜单、设置与断线暂停；实体硬件尚待实测。
+- 英文、简体中文、繁体中文完整界面；新增原创 Boss 像素美术、技能图标、护盾光环与战斗反馈。
 
-Boss phase progression, five stomp collisions, defeat, beacon activation, results and ending navigation were verified in an isolated scenario with controlled positioning and recovery windows. This is not a claim of an unassisted full-game clear. The automated route runner did not complete Act II; complete keyboard-only clears of Acts II–IV and physical-gamepad testing remain pending.
+### 中文游戏细节截图
 
-已验证三语入口与切换、键盘移动和跳跃、暂停与设置、敌人及弹丸物理、四关加载，以及第一关连续键盘操作零死亡通关。Boss 与结局采用受控场景验证；第二至第四关完整连续通关及实体手柄尚未完成验收。
+| 中文标题 | 空骸轨道与技能状态 |
+| --- | --- |
+| ![中文标题 — © Hublot_Cheung](docs/screenshots/title-zh-CN.png) | ![中文游戏 — © Hublot_Cheung](docs/screenshots/gameplay-zh-CN.png) |
 
----
+| 炉背兽 | 断轨裁决者 |
+| --- | --- |
+| ![炉背兽 — © Hublot_Cheung](docs/screenshots/warden-1-zh-CN.png) | ![断轨裁决者 — © Hublot_Cheung](docs/screenshots/warden-2-zh-CN.png) |
 
-## Copyright / 版权声明
+| 沼泽合唱 | 灰烬看守 |
+| --- | --- |
+| ![沼泽合唱 — © Hublot_Cheung](docs/screenshots/warden-3-zh-CN.png) | ![灰烬看守 — © Hublot_Cheung](docs/screenshots/warden-4-zh-CN.png) |
 
-**© 2026 HublotCheung. All rights reserved. / 保留所有权利。**
+| 荒原手记 | 设置与手柄说明 |
+| --- | --- |
+| ![收藏手记 — © Hublot_Cheung](docs/screenshots/journal-zh-CN.png) | ![设置 — © Hublot_Cheung](docs/screenshots/settings-zh-CN.png) |
 
-- **简体中文：** 本作品仅供交流学习，禁止商用，侵权必究。未经作者书面许可，不得复制、分发、改编或用于任何商业用途。
-- **繁體中文：** 本作品僅供交流學習，禁止商用，侵權必究。未經作者書面許可，不得複製、分發、改編或用於任何商業用途。
-- **English:** This work is provided for study and exchange only. Commercial use is prohibited and infringement will be pursued. No copying, distribution, adaptation, or commercial exploitation without the author's written permission.
+### 繁體中文
 
-All characters, enemies, environments, animations, music, sound effects and interface elements in this repository were created by **HublotCheung**. Third-party open-source dependencies remain under their respective licenses (Phaser: MIT).
+主角「**餘暉**」將重連燈網的溫暖、回聲、清水與信任。四章各有故事、背景與看守；新增收藏、成就、圖鑑、怪物機率掉落的射擊與限時無敵。支援鍵盤與標準映射手把。遊戲中可切換語言，或以 `?lang=zh-TW` 開啟。歡迎非商業學習交流與共同開發。
 
-<div align="center">
+## Copyright & collaboration / 版权与共同开发
 
-**CINDERWAKE** — a wasteland vigil by **HUBLOTCHEUNG**
+**© 2026 Hublot_Cheung.** Original game content belongs to **Hublot_Cheung**.
 
-`灰烬之下，仍有一盏灯。`
+- **English:** Non-commercial study, exchange, modification and collaborative development are welcome with attribution, watermarks and license preserved. Commercial use requires prior written permission. Infringement will be pursued.
+- **简体中文：** 欢迎保留署名、水印及许可证的非商业学习、交流、修改与共同开发。禁止未经书面许可的商业使用，侵权必究。
+- **繁體中文：** 歡迎保留署名、浮水印及授權條款的非商業學習、交流、修改與共同開發。禁止未經書面許可的商業使用，侵權必究。
 
-</div>
+See [LICENSE](LICENSE). Source files carry attribution; screenshots include a visible watermark and PNG copyright metadata; `OWNERSHIP.json` records file hashes. The build has its own attribution and manifest. These marks document provenance; they are not DRM. Third-party dependencies keep their own copyrights and licenses.
+
+Please include reproduction steps, browser/OS and controller model when reporting bugs. Contributions should preserve attribution, trilingual copy, original assets and the non-commercial license.

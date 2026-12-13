@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { LevelThemeId } from '../art/palette';
 
 export type TileKind = 0 | 1 | 2 | 3 | 4; // empty, solid, one-way, hazard, spikes
@@ -11,6 +12,7 @@ export type EntityType =
   | 'shard'
   | 'memory'
   | 'heart'
+  | 'relic'
   | 'checkpoint'
   | 'movingH'
   | 'movingV'
@@ -249,6 +251,10 @@ function level1(): LevelData {
   b.e('shard', 182, 12);
   b.e('shard', 184, 11);
   b.e('goal', 192, 13);
+  b.arena(178, 199, 14);
+  b.e('boss', 185, 13);
+  b.e('relic', 16, 12);
+  b.e('relic', 110, 10);
 
   // set dressing
   b.d('tree', 8, 14, 0);
@@ -398,6 +404,11 @@ function level2(): LevelData {
   b.e('drone', 188, 9);
   b.e('spitter', 190, 16);
   b.e('goal', 210, 16);
+  b.arena(193, 219, 17);
+  b.e('boss', 201, 16);
+  b.e('checkpoint', 191, 16);
+  b.e('relic', 40, 13);
+  b.e('relic', 151, 13);
 
   b.d('tree', 10, 17, 0);
   b.d('fence', 20, 17, 0);
@@ -530,6 +541,11 @@ function level3(): LevelData {
   b.e('drone', 190, 9);
   b.e('spitter', 194, 16);
   b.e('goal', 203, 16);
+  b.arena(182, 209, 17);
+  b.e('boss', 198, 16);
+  b.e('checkpoint', 183, 16);
+  b.e('relic', 28, 15);
+  b.e('relic', 128, 15);
 
   b.d('tree', 7, 17, 0);
   b.d('tree', 20, 17, 1);
@@ -607,6 +623,8 @@ function level4(): LevelData {
   b.e('heart', 104, 11);
   b.e('boss', 124, 19);
   b.e('goal', 146, 19);
+  b.e('relic', 18, 21);
+  b.e('relic', 115, 16);
 
   // decor on the climb
   b.d('banner', 6, 27, 0);

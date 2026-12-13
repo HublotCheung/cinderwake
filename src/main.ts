@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import { BootScene } from './game/scenes/BootScene';
 import { TitleScene } from './game/scenes/TitleScene';
@@ -8,6 +9,7 @@ import { loadState, state } from './game/state';
 import { initI18n, setLang } from './i18n/runtime';
 import { setGame, startLevel } from './game/app';
 import { audio } from './game/audio';
+import { initControllers } from './game/controller';
 
 loadState();
 initI18n();
@@ -15,6 +17,7 @@ document.body.classList.toggle('no-scanlines', !state.settings.scanlines);
 document.body.classList.toggle('reduced-motion', state.settings.reducedMotion);
 
 const ui = new UI();
+initControllers();
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,

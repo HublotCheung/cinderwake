@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import type { GameScene } from './scenes/GameScene';
 import { bus } from './bus';
@@ -26,21 +27,29 @@ export function startLevel(index: number): void {
   const title = game.scene.getScene('Title');
   if (title?.scene.isActive()) game.scene.stop('Title');
   const gameScene = game.scene.getScene('Game');
-  if (gameScene?.scene.isActive()) game.scene.stop('Game');
+  if (gameScene?.scene.isActive() || gameScene?.scene.isPaused()) game.scene.stop('Game');
   game.scene.start('Game', { levelIndex: index });
 }
 
 export function showTitle(): void {
   if (!game) return;
   const gs = game.scene.getScene('Game');
-  if (gs?.scene.isActive()) game.scene.stop('Game');
+  if (gs?.scene.isActive() || gs?.scene.isPaused()) game.scene.stop('Game');
   const title = game.scene.getScene('Title');
   if (!title?.scene.isActive()) game.scene.start('Title');
 }
 
 export function pauseGame(): void {
   const s = getGameScene();
-  if (s && s.scene.isActive()) s.pauseGame();
+  if (!s) return;
+  if (s.scene.isActive()) s.pauseGame();
+  else if (s.scene.isPaused()) {
+    // A DOM resume and a controller disconnect can occur before Phaser flushes
+    // its scene queue. Preserve the pause request until that transition finishes.
+    game?.events.once(Phaser.Core.Events.POST_STEP, () => {
+      if (s.scene.isActive()) s.pauseGame();
+    });
+  }
 }
 
 export function resumeGame(): void {

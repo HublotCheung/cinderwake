@@ -1,14 +1,22 @@
 {
   "name": "cinderwake",
   "private": true,
-  "version": "1.0.0",
-  "description": "CINDERWAKE / 烬醒 — an original pixel-art wasteland platformer by HublotCheung",
+  "version": "2.0.0",
+  "author": "Hublot_Cheung",
+  "license": "SEE LICENSE IN LICENSE",
+  "copyright": "© 2026 Hublot_Cheung · Non-commercial study and collaborative development only",
+  "description": "CINDERWAKE: The Lantern Accord / 烬醒：灯网协议 — by Hublot_Cheung",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
+    "postbuild": "node scripts/watermark.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "deploy": "npm run build && gh-pages -d dist --nojekyll"
+    "deploy": "npm run build && gh-pages -d dist --nojekyll",
+    "test:browser": "node scripts/verify.cjs",
+    "test:core": "node scripts/core-tests.cjs",
+    "screenshots": "node scripts/capture.cjs",
+    "watermark": "node scripts/watermark.mjs"
   },
   "dependencies": {
     "phaser": "3.90.0"

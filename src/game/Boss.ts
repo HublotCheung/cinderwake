@@ -1,7 +1,8 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import type { GameScene } from './scenes/GameScene';
 
-type BossState = 'sleep' | 'intro' | 'idle' | 'walk' | 'windup' | 'slam' | 'recover' | 'volley' | 'charge' | 'summon' | 'hurt' | 'dead';
+type BossState = 'sleep' | 'intro' | 'idle' | 'walk' | 'windup' | 'slam' | 'recover' | 'volley' | 'dashwindup' | 'charge' | 'summon' | 'hurt' | 'dead';
 
 export class Boss {
   scene: GameScene;
@@ -25,13 +26,15 @@ export class Boss {
 
   constructor(scene: GameScene, x: number, feetY: number, arenaX1: number, arenaX2: number) {
     this.scene = scene;
+    this.maxHp = [4, 5, 5, 7][scene.levelIndex];
+    this.hp = this.maxHp;
     this.floorY = feetY;
     this.arenaX1 = arenaX1;
     this.arenaX2 = arenaX2;
-    this.sprite = scene.physics.add.sprite(x, feetY, 'boss-idle-0');
+    this.sprite = scene.physics.add.sprite(x, feetY, `warden-${scene.levelIndex}-0`);
     this.sprite.setOrigin(0.5, 1);
     this.sprite.setDepth(9);
-    this.sprite.play('boss-idle');
+    this.sprite.play(`warden-${scene.levelIndex}`);
     this.body = this.sprite.body as Phaser.Physics.Arcade.Body;
     this.body.setSize(46, 50);
     this.body.setOffset(16, 16);
@@ -126,6 +129,10 @@ export class Boss {
           this.setState('recover', 0.9);
         }
         break;
+      case 'dashwindup':
+        this.body.setVelocityX(0);
+        if (this.timer <= 0) this.setState('charge', 0.6);
+        break;
       case 'charge':
         this.body.setVelocityX(this.chargeDir * (this.phase === 3 ? 230 : 180));
         if (this.timer <= 0) {
@@ -136,6 +143,7 @@ export class Boss {
       case 'summon':
         if (this.timer <= 0) {
           this.scene.bossSummon();
+          if (this.scene.levelIndex === 2) this.scene.bossVolley(this.sprite.x, this.sprite.y - 32, 3);
           this.setState('recover', 1);
         }
         break;
@@ -166,6 +174,20 @@ export class Boss {
     const close = Math.abs(playerX - this.sprite.x) < 120;
     this.attackCount++;
     const roll = Math.random();
+    const chapter = this.scene.levelIndex;
+    if (chapter < 3) {
+      this.body.setVelocityX(0);
+      if (chapter === 0) this.setState('windup', 0.65);
+      if (chapter === 1) {
+        if (this.attackCount % 2 === 0) {
+          this.chargeDir = playerX < this.sprite.x ? -1 : 1;
+          this.setState('dashwindup', 0.7);
+        } else this.setState('volley', 0.7);
+      }
+      if (chapter === 2) this.setState(this.attackCount % 2 ? 'summon' : 'volley', 0.8);
+      this.scene.ringFx(this.sprite.x, this.sprite.y - 34, chapter === 2 ? 0xa1d9ac : 0xffb775, 0.55);
+      return;
+    }
     if (this.phase === 1) {
       this.body.setVelocityX(0);
       this.setState('windup', 0.36);
@@ -179,7 +201,7 @@ export class Boss {
         this.chargeDir = playerX < this.sprite.x ? -1 : 1;
         this.sprite.setFlipX(this.chargeDir < 0);
         this.scene.sparks(this.sprite.x, this.sprite.y - 40, 6, 0xffb066);
-        this.setState('charge', 0.65);
+        this.setState('dashwindup', 0.55);
       } else {
         this.setState('summon', 0.5);
       }
@@ -190,6 +212,12 @@ export class Boss {
   }
 
   /** Returns true if the hit connected. */
+  tryShot(): boolean {
+    if (this.dead || !this.awake || this.invuln > 0) return false;
+    this.damage();
+    return true;
+  }
+
   tryStomp(player: Phaser.Physics.Arcade.Sprite, playerBottom: number, vy: number): boolean {
     if (this.dead || !this.awake || this.invuln > 0) return false;
     if (vy <= 0) return false;
@@ -215,7 +243,7 @@ export class Boss {
       this.die();
       return;
     }
-    const nextPhase = this.hp <= 1 ? 3 : this.hp <= 3 ? 2 : 1;
+    const nextPhase = this.hp <= Math.ceil(this.maxHp / 3) ? 3 : this.hp <= Math.ceil(this.maxHp * 2 / 3) ? 2 : 1;
     if (nextPhase !== this.phase) {
       this.phase = nextPhase;
       this.scene.emitBossPhase(this.phase);
@@ -233,7 +261,7 @@ export class Boss {
     this.body.setVelocity(0, 0);
     this.body.enable = false;
     this.sprite.stop();
-    this.sprite.setTexture('boss-dead');
+    this.sprite.setTexture(`warden-${this.scene.levelIndex}-2`);
     this.sprite.setFlipX(false);
     this.scene.emitBossHp(0, this.maxHp);
     this.scene.onBossDefeated(this.sprite.x, this.sprite.y);

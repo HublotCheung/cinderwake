@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 type Handler = (payload?: unknown) => void;
 
 class Bus {

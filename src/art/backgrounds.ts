@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { THEMES, LevelThemeId, Theme, mix, rgba, shade } from './palette';
 import { Ctx, dot, ellipse, line, px, seeded, span, wrapDraw } from './canvas';
 

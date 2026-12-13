@@ -1,8 +1,9 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { C } from './palette';
 import { Ctx, dot, line, px, seeded, span } from './canvas';
 
 /**
- * Rook — the cinderwalker.
+ * Auren — the ember courier (legacy texture identifiers retained).
  * 32x40 hand-built pixel figure, drawn parametrically so every pose shares
  * the same silhouette language: patched cloak, respirator mask, ember lamp.
  */

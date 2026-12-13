@@ -1,4 +1,4 @@
-/* Palette + visual themes. Original art direction © 2026 HublotCheung. */
+/* Palette + visual themes. Original art direction © 2026 Hublot_Cheung. Non-commercial use only. */
 
 export const C = {
   ink: '#090b0d',

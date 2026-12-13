@@ -1,6 +1,6 @@
 /**
  * All music and sound in CINDERWAKE is composed and synthesised at runtime.
- * No samples, no external audio files. © 2026 HublotCheung.
+ * No samples, no external audio files. © 2026 Hublot_Cheung. Non-commercial use only.
  */
 
 type TrackName = 'title' | 'rust' | 'rail' | 'marsh' | 'spire' | 'boss' | 'ending' | 'none';

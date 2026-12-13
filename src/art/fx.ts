@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { Ctx, dot, ellipse, px, seeded } from './canvas';
 
 export function buildGlowTexture(size = 64): HTMLCanvasElement {

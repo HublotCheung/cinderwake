@@ -1,3 +1,4 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { detectLang, Dict, Lang, dicts } from './index';
 import { getStoredLang, saveLang } from '../game/state';
 

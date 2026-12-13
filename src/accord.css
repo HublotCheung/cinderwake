@@ -1,0 +1,34 @@
+/* © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. */
+:root { --accord-gold: #d5b88a; }
+.ownership-mark { position:fixed; right:20px; bottom:10px; z-index:100; pointer-events:none; color:#b6a38b; font:10px var(--font-mono); letter-spacing:.08em; text-shadow:0 1px 3px #000; }
+.hud-powers { display:flex; gap:18px; font:10px var(--font-mono); letter-spacing:.08em; color:#9a9388; align-items:center; }
+.power-ready { color:#ffd092; }
+.power-shield { color:#a1ead3; border-bottom:2px solid currentColor; padding:5px; }
+.power-shield.is-expiring { color:#ffb489; }
+.journal-panel { width:min(880px,92vw); }
+.journal-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; }
+.journal-summary { color:var(--accord-gold); font:12px var(--font-mono); margin-bottom:24px; }
+.journal-chapter { margin:24px 0; }
+.journal-chapter > h3 { color:#bdb4a3; font-size:13px; letter-spacing:.12em; margin-bottom:14px; }
+.journal-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.journal-card { display:flex; gap:16px; border:1px solid #35342f; background:#131615; padding:18px; min-width:0; }
+.journal-card.is-found { border-color:#5a6155; background:linear-gradient(120deg,#1c2522,#151817); }
+.journal-card h3 { font-size:13px; font-weight:500; margin:0 0 8px; color:#d8cbb6; line-height:1.5; }
+.journal-card p { font-size:12px; line-height:1.8; color:#a8afa3; margin:0; }
+.journal-glyph { font-size:24px; color:#acbd9e; flex-shrink:0; }
+.codex-portrait { width:78px; height:66px; flex-shrink:0; image-rendering:pixelated; background:radial-gradient(ellipse,#82998024,transparent); }
+.journal-card.is-undiscovered { opacity:.5; }
+.journal-footer { font:10px var(--font-mono); color:#a3957e; margin:30px 0 20px; }
+.briefing-panel { position:relative; overflow:hidden; }
+.briefing-number { position:absolute; right:30px; top:50px; font:140px Georgia,serif; color:#a2754720; pointer-events:none; }
+.briefing-panel h2 { margin-top:26px; font-size:32px; color:#dcc8a9; }
+.briefing-panel .story-body { font-size:16px; line-height:2; margin:28px 0; position:relative; }
+.warden-dossier { padding:18px 20px; background:#b9976310; border-left:2px solid #a8875c; }
+.warden-dossier p { font-size:13px; line-height:1.8; color:#b2ad9f; margin-bottom:0; }
+.chapter-1 .warden-dossier { border-color:#86babd; }
+.chapter-2 .warden-dossier { border-color:#98c391; }
+.chapter-3 .warden-dossier { border-color:#b29acb; }
+.chapter-resolution { color:#b9c9b8; font-size:13px; line-height:1.8; margin:22px 0; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid #efd5a3; outline-offset:3px; }
+.title-rail [data-pad-status] { max-width:260px; line-height:1.8; }
+@media(max-width:650px) { .journal-grid { grid-template-columns:1fr; } .hud-powers { font-size:8px; gap:8px; } .briefing-panel .story-body { font-size:13px; } }

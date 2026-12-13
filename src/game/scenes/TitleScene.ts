@@ -1,7 +1,9 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import { DEPTH, VIEW_H, VIEW_W } from '../config';
 import { audio } from '../audio';
 import { bus } from '../bus';
+import { state } from '../state';
 
 export class TitleScene extends Phaser.Scene {
   constructor() {
@@ -103,6 +105,19 @@ export class TitleScene extends Phaser.Scene {
       .setDepth(31);
 
     audio.playMusic('title');
+    const applyMotion = () => {
+      if (state.settings.reducedMotion) this.tweens.pauseAll();
+      else this.tweens.resumeAll();
+      for (const child of this.children.list) {
+        if (child instanceof Phaser.GameObjects.Particles.ParticleEmitter) {
+          child.setVisible(!state.settings.reducedMotion);
+          if (state.settings.reducedMotion) child.stop(); else child.start();
+        }
+      }
+    };
+    applyMotion();
+    const unbind = bus.on('settings:changed', applyMotion);
+    this.events.once('shutdown', unbind);
     bus.emit('title:ready');
   }
 }
