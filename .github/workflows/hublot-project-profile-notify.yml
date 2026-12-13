@@ -1,0 +1,30 @@
+name: Refresh GitHub profile
+
+on:
+  push:
+    branches: [main]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-notification-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Trigger profile refresh
+        env:
+          GH_TOKEN: ${{ secrets.PROFILE_UPDATE_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::error::PROFILE_UPDATE_TOKEN is not configured."
+            exit 1
+          fi
+          gh workflow run update-profile.yml \
+            --repo HublotCheung/HublotCheung --ref main
