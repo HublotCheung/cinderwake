@@ -10,6 +10,7 @@ const notice = 'Copyright 2026 Hublot_Cheung. Non-commercial study and collabora
 fs.copyFileSync('LICENSE', 'public/LICENSE.txt');
 if (fs.existsSync('dist')) {
   fs.copyFileSync('LICENSE', 'dist/LICENSE.txt');
+  fs.copyFileSync('.gitignore', 'dist/.gitignore');
   fs.writeFileSync('dist/.nojekyll', `${notice}\n`);
 }
 function crc32(data) {
