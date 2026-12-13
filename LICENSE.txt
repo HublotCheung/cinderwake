@@ -1,30 +1,36 @@
-CINDERWAKE · 烬醒
-Copyright © 2026 HublotCheung. All rights reserved.
+CINDERWAKE: THE LANTERN ACCORD · 烬醒：灯网协议
+Copyright © 2026 Hublot_Cheung. All rights reserved except the permissions below.
 
-This repository and the game it contains are proprietary work.
+English — Non-commercial study and collaboration license
+The original game source, characters, environments, animation, procedural art,
+music, sound, narrative, UI, screenshots and documentation belong to Hublot_Cheung.
+You may study, copy, modify and share this original work for non-commercial
+learning, exchange and collaborative development, provided that you retain the
+Hublot_Cheung attribution, watermarks and this license, identify your changes,
+and distribute derivative original game content under these same conditions.
+Commercial use, sale, paid distribution, advertising monetization, or inclusion
+in a commercial product requires the author's prior written permission.
+No trademark rights or endorsement are granted. Infringement will be pursued.
+The work is provided as-is, without warranty, to the extent permitted by law.
 
 简体中文
-本作品仅供交流学习，禁止商用，侵权必究。
-未经作者书面许可，不得复制、分发、改编或用于任何商业用途。
-所有角色、敌人、场景、动画、音乐、音效与界面元素均由 HublotCheung 原创制作，
-未使用任何任天堂或其他商业作品的素材、音乐或商标。
+本项目的原创代码、角色、场景、动画、程序化美术、音乐、音效、故事、界面、
+截图及文档版权归 Hublot_Cheung 所有。
+欢迎非商业学习、交流与共同开发。允许为上述目的复制、修改与分享，但须保留
+Hublot_Cheung 署名、专属水印及本许可证，标明修改，并以相同条件分享衍生原创内容。
+严禁未经作者事先书面许可的商业使用、销售、付费分发、广告变现或商业产品集成。
+不授予商标权或背书，侵权必究。在法律允许的范围内，本作品按原样提供，不作担保。
 
 繁體中文
-本作品僅供交流學習，禁止商用，侵權必究。
-未經作者書面許可，不得複製、分發、改編或用於任何商業用途。
-所有角色、敵人、場景、動畫、音樂、音效與介面元素均由 HublotCheung 原創製作，
-未使用任何任天堂或其他商業作品的素材、音樂或商標。
+本專案的原創程式、角色、場景、動畫、程序化美術、音樂、音效、故事、介面、
+截圖及文件版權歸 Hublot_Cheung 所有。
+歡迎非商業學習、交流與共同開發。允許為上述目的複製、修改與分享，但須保留
+Hublot_Cheung 署名、專屬浮水印及本授權條款，標明修改，並以相同條件分享衍生原創內容。
+嚴禁未經作者事先書面許可的商業使用、銷售、付費散布、廣告營利或商業產品整合。
+不授予商標權或背書，侵權必究。在法律允許的範圍內，本作品依現況提供，不作擔保。
 
-English
-This work is provided for study and exchange only. Commercial use is prohibited
-and infringement will be pursued. No copying, distribution, adaptation, or
-commercial exploitation is permitted without the author's prior written
-permission. All characters, enemies, environments, animations, music, sound
-effects and interface elements were created by HublotCheung. No assets, music or
-trademarks from Nintendo or any other commercial work are used.
-
-Third-party dependencies (for example Phaser 3) remain under their respective
-open-source licenses. This license applies to the original game content in this
-repository, not to those dependencies.
-
-For permission requests, contact the author via GitHub: https://github.com/HublotCheung
+Third-party dependencies retain their respective licenses and owners; the
+non-commercial restriction applies only to the original CINDERWAKE material,
+not to Phaser, TypeScript, Vite or other dependencies. See THIRD_PARTY_NOTICES.txt.
+No Nintendo characters, artwork, music or game assets are included.
+Contact: https://github.com/HublotCheung/cinderwake

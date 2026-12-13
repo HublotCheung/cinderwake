@@ -1,3 +1,6 @@
+CINDERWAKE packaging © 2026 Hublot_Cheung. Original game: non-commercial use only.
+The dependency below retains its original copyright and MIT license in full.
+
 Phaser 3.90.0
 https://phaser.io/
 

@@ -1,0 +1,36 @@
+{
+  "owner": "Hublot_Cheung",
+  "copyright": "Copyright 2026 Hublot_Cheung. Non-commercial study and collaborative development only. Third-party dependencies retain their licenses.",
+  "license": "LICENSE",
+  "thirdParty": "Dependency copyrights and licenses are unchanged.",
+  "files": {
+    "dist/.nojekyll": {
+      "sha256": "8a550c44f814e23027760ab3a8ebda94da8f2e6a62cbe275ef3db49733a8f530",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/LICENSE.txt": {
+      "sha256": "2d3267b1a43fef9428fc1ef2a182f38190fd4370561d4f00c6d7182b9e1698c1",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/THIRD_PARTY_NOTICES.txt": {
+      "sha256": "4fe9ed5a01a365e12771b7134d0efbc2a1a8de577f1e99d340de73ca4514d50f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/assets/favicon-9M03iAVM.svg": {
+      "sha256": "d817b225b666e18ebc8cc63f8be4078f2acdf898ec5c8cafc00b5ec775693b0c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/assets/index-BFuh0KAg.css": {
+      "sha256": "79b571a149c70e3f5be2815577c0320edd4c9752476f99aa2bd3eafdec4f3d97",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/assets/index-f5W6TnNV.js": {
+      "sha256": "cb5ca1424aa16c9ffe6d7d40ae608f0b6930bea445e3e7e037837cf20715c4fe",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/index.html": {
+      "sha256": "3fadc65e56a3d5e78f453aa7f80295d8ca4a049e39db0f6ad53ff3613725f347",
+      "attribution": "Hublot_Cheung"
+    }
+  }
+}
