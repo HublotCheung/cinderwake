@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="theme-color" content="#07080a" />
+    <meta name="author" content="HublotCheung" />
+    <meta name="copyright" content="© 2026 HublotCheung. All rights reserved. 仅供交流学习，禁止商用，侵权必究。" />
+    <meta
+      name="description"
+      content="CINDERWAKE / 烬醒 — an original pixel-art wasteland platformer. 原创废土横版平台跳跃游戏。仅供交流学习，禁止商用，侵权必究。"
+    />
+    <title>CINDERWAKE · 烬醒</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <div id="game-root" aria-hidden="true"></div>
+
+      <div id="fx-overlay" aria-hidden="true">
+        <div class="fx-vignette"></div>
+        <div class="fx-grain"></div>
+        <div class="fx-scanlines"></div>
+        <div class="fx-grade"></div>
+      </div>
+
+      <div id="ui-root">
+        <div id="hud" class="hud" aria-hidden="true">
+          <div class="hud-top">
+            <div class="hud-vitals">
+              <div class="hud-pips" id="hud-pips" aria-label="health"></div>
+              <div class="hud-shards">
+                <span class="shard-glyph" aria-hidden="true"></span>
+                <span id="hud-shard-count">0</span>
+              </div>
+            </div>
+            <div class="hud-center">
+              <div class="hud-act" id="hud-act">ACT I</div>
+              <div class="hud-level" id="hud-level">THE RUST BELT</div>
+              <div class="hud-level-cn" id="hud-level-cn">锈 带</div>
+              <div class="hud-progress"><i id="hud-progress-fill"></i></div>
+            </div>
+            <div class="hud-actions">
+              <button class="icon-btn" id="btn-hud-mute" title="mute" aria-label="mute">
+                <span class="icon-sound"></span>
+              </button>
+              <button class="icon-btn" id="btn-hud-pause" title="pause" aria-label="pause">
+                <span class="icon-pause"></span>
+              </button>
+            </div>
+          </div>
+          <div class="hud-bottom">
+            <div class="hud-fragments" id="hud-fragments">
+              <span class="frag-glyph" aria-hidden="true"></span>
+              <span id="hud-frag-count">0 / 3</span>
+            </div>
+            <div class="hud-mark">© 2026 HUBLOTCHEUNG</div>
+          </div>
+        </div>
+
+        <div id="screens"></div>
+
+        <div id="boot" class="boot">
+          <div class="boot-inner">
+            <div class="boot-mark">
+              <span class="sigil" aria-hidden="true"></span>
+              <span class="boot-word">CINDERWAKE</span>
+            </div>
+            <div class="boot-cn">烬 醒</div>
+            <div class="boot-line"><i id="boot-progress"></i></div>
+            <div class="boot-status" id="boot-status">KINDLING THE LAST EMBER…</div>
+          </div>
+          <div class="boot-foot">
+            <span>© 2026 HUBLOTCHEUNG</span>
+            <span>仅供交流学习 · 禁止商用 · 侵权必究</span>
+          </div>
+        </div>
+
+        <div id="toast-layer" class="toast-layer" aria-live="polite"></div>
+      </div>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
