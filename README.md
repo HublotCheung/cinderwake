@@ -114,7 +114,7 @@ npm run build    # production build in dist/
 The movement is tuned around Mario-like momentum with modern forgiveness:
 
 - coyote time 0.10 s, jump buffer 0.13 s, variable jump cut 0.44, apex hang at half gravity;
-- jump height ≈ 3.6 tiles, time to apex ≈ 0.34 s, fall gravity 1.7× rise;
+- jump impulse −337 px/s, rise gravity 980 px/s², fall gravity 1680 px/s², with reduced gravity near the apex;
 - wider gaps use moving girders and intermediate platforms; later acts add vertical routes and hazardous pools.
 
 References and inspiration (no code, art or audio copied):
@@ -129,6 +129,8 @@ References and inspiration (no code, art or audio copied):
 ---
 
 ## Verification / 验证范围
+
+GitHub Pages deployment verified on 2026-12-13: HTTPS page and assets load successfully; English, Simplified Chinese and Traditional Chinese URLs, language switches, movement, jumping and pause/resume pass on the public site with no browser errors. Remote source, six screenshots and the `gh-pages` build were compared against local Git blob hashes.
 
 Verified in desktop Chrome: production build and TypeScript checks; all three language URLs and in-game switches; movement, jumping, pause/resume and settings; grounded enemies and moving projectiles; all four level scenes; first-act completion using continuous keyboard input with zero deaths.
 
