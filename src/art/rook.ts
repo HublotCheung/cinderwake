@@ -44,6 +44,7 @@ function basePose(): RookPose {
 }
 
 export const ROOK_POSES: Record<string, RookPose> = {
+  crouch: { ...basePose(), bob: 7, crouch: 4, lean: 3, frontFoot: [24, GROUND], backFoot: [9, GROUND], frontHand: [26, 33], backHand: [12, 33], scarfPhase: 3.2 },
   idle0: { ...basePose(), bob: 0, scarfPhase: 0.2 },
   idle1: { ...basePose(), bob: -1, scarfPhase: 0.9, scarfLift: 1 },
   idle2: { ...basePose(), bob: -1, scarfPhase: 1.6 },
@@ -397,6 +398,7 @@ export function drawRook(ctx: Ctx, pose: RookPose): void {
 }
 
 export const ROOK_ANIMS: { key: string; frames: string[]; frameRate: number; repeat: number }[] = [
+  { key: 'crouch', frames: ['crouch'], frameRate: 1, repeat: -1 },
   { key: 'idle', frames: ['idle0', 'idle1', 'idle2', 'idle3'], frameRate: 5, repeat: -1 },
   { key: 'run', frames: ['run0', 'run1', 'run2', 'run3', 'run4', 'run5', 'run6', 'run7'], frameRate: 15, repeat: -1 },
   { key: 'jump', frames: ['jump0', 'jump1'], frameRate: 8, repeat: -1 },

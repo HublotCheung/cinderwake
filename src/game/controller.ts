@@ -11,10 +11,11 @@ export interface PadState {
   jump: boolean;
   run: boolean;
   attack: boolean;
+  interact: boolean;
 }
 export const padState: PadState = {
   connected: false, family: 'xbox', left: false, right: false,
-  down: false, jump: false, run: false, attack: false,
+  down: false, jump: false, run: false, attack: false, interact: false,
 };
 export function controllerFamily(id: string): ControllerFamily {
   if (/nintendo|switch|joy.con|057e/i.test(id)) return 'nintendo';
@@ -30,6 +31,7 @@ export function samplePad(pad: Gamepad | null): PadState {
     left: x < -0.2 || pressed(14), right: x > 0.2 || pressed(15),
     down: y > 0.55 || pressed(13), jump: pressed(0),
     run: pressed(1) || pressed(5), attack: pressed(2) || pressed(4),
+    interact: pressed(3),
   };
 }
 

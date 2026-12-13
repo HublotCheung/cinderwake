@@ -21,6 +21,7 @@ export type EntityType =
   | 'boss';
 
 export interface EntitySpawn {
+  id?: string;
   type: EntityType;
   x: number;
   y: number;
@@ -36,6 +37,7 @@ export interface DecorSpawn {
 }
 
 export interface LevelData {
+  vaults: { id: string; x: number; y: number; switches: { x: number; y: number }[] }[];
   index: number;
   theme: LevelThemeId;
   width: number;
@@ -136,7 +138,34 @@ export class LevelBuilder {
   }
 
   finish(index: number, actKey: string): LevelData {
+    // Stable journal IDs survive the v2 -> v3 relocation of collectibles.
+    for (const e of this.entities) e.id = `${e.type}:${index}:${e.x}:${e.y}`;
+    const sites = [[12, 108], [40, 149], [27, 128], [18, 113]][index];
+    const vaults = this.entities.filter(e => e.type === 'relic').map((e, n) => {
+      const x = sites[n];
+      const floor = index === 0 ? 14 : index === 3 ? (n ? 20 : 27) : 17;
+      // A climb branches off the main route, then loops back below.
+      this.platform(x - 4, floor - 3, 3);
+      this.platform(x, floor - 6, 3);
+      this.platform(x + 5, floor - 9, 5);
+      this.platform(x + 11, floor - 6, 3);
+      e.x = x + 8; e.y = floor - 10;
+      this.d('chain', x + 7, floor - 9);
+      this.d('banner', x + 10, floor - 9);
+      this.e('shard', x - 3, floor - 5);
+      this.e('shard', x + 1, floor - 8);
+      return { id: e.id!, x: e.x, y: e.y, switches: [
+        { x: x - 3, y: floor - 4 }, { x: x + 1, y: floor - 7 }, { x: x + 6, y: floor - 10 },
+      ] };
+    });
+    for (const e of this.entities.filter(e => e.type === 'memory')) {
+      // Small resting ledges make sustained resonance possible; route access
+      // still depends on the authored moving platforms / ascent.
+      this.platform(e.x - 1, e.y + 2, 3);
+      this.d('chain', e.x + 1, e.y + 2);
+    }
     return {
+      vaults,
       index,
       theme: this.theme,
       width: this.width,

@@ -12,13 +12,17 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   try {
     for (const lang of ['en', 'zh-CN', 'zh-TW']) {
-      const response = await page.goto(`${base}?lang=${lang}&release=2.0`);
+      const response = await page.goto(`${base}?lang=${lang}&release=3.0`);
       assert.equal(response.status(), 200);
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await page.locator('.screen-title.is-active').waitFor();
       assert.equal(await page.locator('script[type="module"]').getAttribute('src'), expectedScript);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
-      assert((await page.locator('.title-rail').innerText()).includes('2.0'));
+      assert((await page.locator('.title-rail').innerText()).includes('3.0'));
+      await page.click('[data-action="about"]');
+      await page.locator('.screen-about.is-active').waitFor();
+      assert(!/Nintendo|任天堂|homage|致敬/.test(await page.locator('.screen-about').innerText()));
+      await page.click('.close-btn');
       await page.click('[data-action="newGame"]');
       await page.click('[data-action="storySkip"]');
       await page.locator('.screen-briefing.is-active').waitFor();
@@ -33,6 +37,11 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
       assert(after.x > before.x + 5 && after.y < before.y - 15);
       await page.keyboard.press('Escape');
       await page.locator('.screen-pause.is-active').waitFor();
+      await page.click('[data-action="atlas"]');
+      await page.locator('.screen-atlas.is-active').waitFor();
+      assert(!/map\./.test(await page.locator('.atlas-panel').innerText()));
+      assert.equal(await page.locator('.atlas-chapters button').count(), 4);
+      await page.click('.close-btn');
       await page.click('[data-action="journal"]');
       await page.click('[data-tab="codex"]');
       await page.locator('.screen-journal.is-active').waitFor();
@@ -45,7 +54,7 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
       assert(new URL(page.url()).searchParams.get('lang') === nextLang);
       await page.click('.close-btn'); await page.click('[data-action="resume"]');
       await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isActive());
-      console.log(`PASS public ${lang}: HTTPS, exact build, story, directional jump, pause/journal, illustrated codex, language switch, resume`);
+      console.log(`PASS public ${lang}: HTTPS, exact 3.0 build, original-work About, story, directional jump, atlas, pause/journal, illustrated codex, language switch, resume`);
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ base, expectedScript, runtimeErrors: errors, copyright: 'Hublot_Cheung' }, null, 2));

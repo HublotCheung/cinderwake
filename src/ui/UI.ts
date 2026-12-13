@@ -14,6 +14,8 @@ import { LANGS, Lang } from '../i18n';
 import { LEVELS } from '../game/levels';
 import { ACHIEVEMENTS, CODEX_IDS, countCollected } from '../game/progression';
 import { padState } from '../game/controller';
+import { renderAtlas } from './Atlas';
+import { getGameScene } from '../game/app';
 
 type ScreenName =
   | 'title'
@@ -26,6 +28,7 @@ type ScreenName =
   | 'results'
   | 'briefing'
   | 'journal'
+  | 'atlas'
   | 'ending';
 
 interface HudData {
@@ -104,6 +107,11 @@ export class UI {
     journalButton.textContent = '▤';
     journalButton.addEventListener('click', () => this.openJournal());
     this.hud.querySelector('.hud-actions')!.prepend(journalButton);
+    const atlasButton = document.createElement('button');
+    atlasButton.className = 'icon-btn atlas-trigger';
+    atlasButton.textContent = '⌘';
+    atlasButton.addEventListener('click', () => this.openAtlas());
+    this.hud.querySelector('.hud-actions')!.prepend(atlasButton);
 
     this.bossBar = document.createElement('div');
     this.bossBar.className = 'boss-bar';
@@ -184,7 +192,9 @@ export class UI {
     bus.on('level:complete', (payload) => {
       this.showResults(payload as Record<string, unknown>);
     });
-    bus.on('game:pause', () => this.showPause());
+    bus.on('game:pause', () => {
+      if (this.current?.name !== 'atlas' && this.current?.name !== 'journal') this.showPause();
+    });
     bus.on('toast', (payload) => {
       const p = payload as { key: string; vars?: Record<string, string | number>; teal?: boolean; duration?: number };
       this.toast(t(p.key, p.vars), p.teal, p.duration);
@@ -249,6 +259,10 @@ export class UI {
     });
 
     window.addEventListener('keydown', (event) => {
+      if (event.code === 'KeyQ' && !event.repeat) {
+        if (!this.current || this.current.name === 'pause') { event.preventDefault(); this.openAtlas(); return; }
+        if (this.current.name === 'atlas') { this.handleAction('back', this.screens); return; }
+      }
       if (event.code === 'Tab' && !this.current) {
         event.preventDefault();
         this.openJournal();
@@ -277,7 +291,7 @@ export class UI {
           this.handleAction('resume', target);
         } else if (name === 'settings') {
           this.handleAction('back', target);
-        } else if (name === 'levels' || name === 'about' || name === 'credits' || name === 'journal' || name === 'briefing') {
+        } else if (name === 'levels' || name === 'about' || name === 'credits' || name === 'journal' || name === 'atlas' || name === 'briefing') {
           this.handleAction('back', target);
         } else if (name === 'story') {
           this.handleAction('storySkip', target);
@@ -304,6 +318,15 @@ export class UI {
     switch (action) {
       case 'journal':
         this.openJournal();
+        break;
+      case 'atlas':
+        this.openAtlas();
+        break;
+      case 'atlasChapter':
+        this.showScreen('atlas', { ...this.current?.data, chapter: Number(el.dataset.index) });
+        break;
+      case 'atlasZoom':
+        this.showScreen('atlas', { ...this.current?.data, zoom: Number(el.dataset.zoom) });
         break;
       case 'journalTab':
         this.showScreen('journal', { ...this.current?.data, tab: el.dataset.tab });
@@ -513,6 +536,7 @@ export class UI {
 
   private updateStaticTexts(): void {
     this.hud.querySelector('.journal-trigger')?.setAttribute('aria-label', t('journal.title'));
+    this.hud.querySelector('.atlas-trigger')?.setAttribute('aria-label', t('map.title'));
     document.getElementById('btn-hud-pause')!.setAttribute('aria-label', t('hud.pause'));
     this.hudMute.setAttribute('aria-label', t('hud.mute'));
     this.bootStatus.textContent = t('boot.tip');
@@ -579,6 +603,8 @@ export class UI {
 
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
+      case 'atlas':
+        return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1));
       case 'journal':
         return this.renderJournal(data);
       case 'briefing':
@@ -661,7 +687,7 @@ export class UI {
             <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
             <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 2.0</span>
+            <span>${t('common.version')} 3.0</span>
             <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>
@@ -819,9 +845,7 @@ export class UI {
           <div class="legal-line">${t('about.copyrightZhCN')}</div>
           <div class="legal-line">${t('about.copyrightZhTW')}</div>
           <div class="legal-line">${t('about.copyrightEn')}</div>
-          <div class="legal-line" style="color:#8f8677; margin-top:14px">${t('about.ownership')}<br>${t(
-            'about.noNintendo',
-          )}</div>
+          <div class="legal-line" style="color:#8f8677; margin-top:14px">${t('about.ownership')}</div>
         </div>
         <div class="panel-actions">
           <button class="btn is-primary" data-action="back">${t('common.back')}</button>
@@ -933,6 +957,7 @@ export class UI {
           <button class="btn" data-action="restart">${t('pause.restart')}</button>
           <button class="btn" data-action="settings">${t('pause.settings')}</button>
           <button class="btn" data-action="journal">${t('journal.title')}</button>
+          <button class="btn" data-action="atlas">${t('map.title')}</button>
           <button class="btn" data-action="levels">${t('pause.levelSelect')}</button>
           <button class="btn is-danger" data-action="quit">${t('pause.quit')}</button>
         </div>
@@ -1012,7 +1037,7 @@ export class UI {
   private showEnding(): void {
     this.hud.classList.remove('is-visible');
     navigateTitle();
-    window.setTimeout(() => audio.playMusic('ending'), 260);
+    audio.playMusic('ending');
     this.showScreen('ending', {});
   }
 
@@ -1081,6 +1106,12 @@ export class UI {
     this.showScreen('journal', { back, tab: 'collection' });
   }
 
+  private openAtlas(): void {
+    let back = this.current?.name === 'pause' ? 'pause' : 'title';
+    if (!this.current) { pauseGame(); back = 'pause'; }
+    this.showScreen('atlas', { back, chapter: getGameScene()?.levelIndex ?? 0, zoom: 1 });
+  }
+
   private renderBriefing(index: number): string {
     return `<div class="panel-screen chapter-${index}"><div class="panel briefing-panel">
       <div class="kicker">${t('accord.title')} · ${t('hero.name')}</div>
@@ -1108,7 +1139,7 @@ export class UI {
         const items = level.entities.filter(e => e.type === 'memory' || e.type === 'relic').map(e => {
           const ordinal = e.type === 'memory' ? memory++ : relic++;
           const lore = `${e.type}.${chapter * (e.type === 'memory' ? 3 : 2) + ordinal}`;
-          const found = state.journal.collected.includes(`${e.type}:${chapter}:${e.x}:${e.y}`);
+          const found = state.journal.collected.includes(e.id ?? `${e.type}:${chapter}:${e.x}:${e.y}`);
           return entry(`${t(`journal.${e.type}`)} ${ordinal + 1}`, t(lore), found, e.type === 'memory' ? '✧' : '⬡');
         }).join('');
         return `<section class="journal-chapter"><h3>${t(`chapter.${chapter}.title`)}</h3><div class="journal-grid">${items}

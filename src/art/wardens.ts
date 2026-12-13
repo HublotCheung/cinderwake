@@ -1,70 +1,148 @@
-// © 2026 Hublot_Cheung · Original wardens, non-commercial collaborative use only.
-import { px, line, ellipse, dot, Ctx } from './canvas';
-import { drawBoss } from './enemies';
+// © 2026 Hublot_Cheung · Original pixel wardens. Non-commercial collaboration only.
+import { px, line, ellipse, dot, type Ctx } from './canvas';
 
-/** Shared 78×66 grid, distinct silhouette, materials and animated mechanisms. */
-export function drawWarden(ctx: Ctx, chapter: number, frame: number, dead = false): void {
-  if (chapter === 3) { drawBoss(ctx, { crouch: 0, armRaise: frame, phase: 0, hurt: false, dead }); return; }
-  ctx.clearRect(0, 0, 78, 66);
-  const ink = '#10171c';
+export const WARDEN_W = 112, WARDEN_H = 96;
+export const WARDEN_MOODS = ['idle', 'walk', 'windup', 'attack', 'recover', 'dead'] as const;
+export type WardenMood = typeof WARDEN_MOODS[number];
+const palettes = [
+  ['#694537', '#b87c4e', '#efd097', '#ff8b41'],
+  ['#344959', '#708e9b', '#d1e8e5', '#84e3eb'],
+  ['#354f44', '#779376', '#d2d8a0', '#99f2cc'],
+  ['#483e50', '#927d85', '#e4c8b0', '#ffc98a'],
+];
+/** Articulated original silhouettes; every state has four authored mechanism poses. */
+export function drawWarden(ctx: Ctx, chapter: number, frame: number, mood: WardenMood = 'idle'): void {
+  ctx.clearRect(0, 0, WARDEN_W, WARDEN_H);
+  const [dark, metal, light, glow] = palettes[chapter];
+  const ink = '#101820';
+  const dead = mood === 'dead';
+  const wave = Math.sin(frame / 4 * Math.PI * 2);
+  const wind = mood === 'windup';
+  const attack = mood === 'attack';
+  const bob = dead ? 19 : mood === 'recover' ? 6 : Math.round(wave * 2);
+  const joint = (x: number, y: number, r = 5) => {
+    ellipse(ctx, x, y, r + 2, r + 2, ink); ellipse(ctx, x, y, r, r, dark);
+    ellipse(ctx, x, y, Math.max(1, r - 2), Math.max(1, r - 2), metal); dot(ctx, x - 1, y - 1, light);
+  };
+  const plate = (x: number, y: number, w: number, h: number) => {
+    px(ctx, x - 1, y - 1, w + 2, h + 2, ink); px(ctx, x, y, w, h, dark);
+    px(ctx, x + 1, y + 1, w - 2, h - 3, metal); line(ctx, x + 2, y + 1, x + w - 3, y + 1, light);
+    for (const dx of [2, w - 3]) for (const dy of [3, h - 4]) dot(ctx, x + dx, y + dy, light);
+    line(ctx, x + 4, y + h - 4, x + w - 5, y + h - 4, dark);
+  };
+  const core = (x: number, y: number, rx: number, ry: number) => {
+    ellipse(ctx, x, y, rx + 3, ry + 3, ink); ellipse(ctx, x, y, rx, ry, dead ? dark : glow);
+    ellipse(ctx, x - 1, y - 1, Math.max(1, rx - 3), Math.max(1, ry - 3), dead ? metal : '#fff7d8');
+  };
+  ctx.save();
+  if (dead) { ctx.translate(0, 5 + frame * 9); ctx.scale(1, 0.91 - frame * 0.1); }
   if (chapter === 0) {
-    // Kilnback: squat furnace beetle, riveted shell and exhaust chimneys.
-    for (const x of [10, 24, 49, 62]) {
-      px(ctx, x, 50, 8, 14, ink); px(ctx, x + 1, 53, 6, 9, '#697172');
-      px(ctx, x - 2, 62, 13, 4, '#242f34');
+    // Kilnback: six piston legs, layered boiler, open furnace and vent stacks.
+    for (let side = -1; side <= 1; side += 2) for (let n = 0; n < 3; n++) {
+      const x = 56 + side * (19 + n * 10), k = mood === 'walk' ? Math.round(wave * (n % 2 ? 5 : -5)) : 0;
+      line(ctx, x, 54 + bob, x + side * 8, 73 + k, ink, 9);
+      line(ctx, x, 54 + bob, x + side * 8, 73 + k, metal, 5);
+      joint(x + side * 8, 73 + k, 4);
+      line(ctx, x + side * 8, 74 + k, x + side * 5, 89, light, 3);
+      plate(x + side * 5 - 6, 89, 13, 5);
     }
-    ellipse(ctx, 39, 37 + (dead ? 9 : 0), 32, 22, ink);
-    ellipse(ctx, 39, 36 + (dead ? 9 : 0), 29, 19, '#80523c');
-    ellipse(ctx, 37, 32 + (dead ? 9 : 0), 25, 13, '#bd8251');
-    for (const x of [16, 29, 42, 55]) {
-      line(ctx, x, 25, x + 4, 49, '#573c30', 2); dot(ctx, x + 2, 29, '#e6b17a');
+    for (const x of [31, 67]) {
+      plate(x, 10 + bob - (wind ? 5 : 0), 12, 31);
+      for (let y = 13; y < 33; y += 6) line(ctx, x + 2, y + bob, x + 9, y + bob, ink, 2);
+      for (let i = 0; i < 4; i++) px(ctx, x + 3 + (i % 2) * 3, 4 + i * 3 + bob - (wind ? 6 : 0), 3, 4, dead ? dark : glow);
     }
-    for (const x of [21, 48]) {
-      px(ctx, x, 7 + frame * 2, 9, 20, ink); px(ctx, x + 2, 8 + frame * 2, 5, 18, '#68736f');
-      px(ctx, x + 2, 5 + frame * 2, 5, 3, dead ? '#313c3c' : '#ffce80');
+    ellipse(ctx, 56, 54 + bob, 43, 29, ink);
+    ellipse(ctx, 56, 51 + bob, 40, 25, dark);
+    for (let i = 0; i < 5; i++) {
+      const x = 19 + i * 15, yy = 35 + Math.abs(i - 2) * 4 + bob;
+      plate(x, yy, 13, 30 - Math.abs(i - 2) * 3);
+      for (let n = 0; n < 3; n++) line(ctx, x + 3, yy + 8 + n * 5, x + 10, yy + 8 + n * 5, dark);
     }
-    px(ctx, 26, 34, 28, 20, ink); px(ctx, 29, 37, 22, 14, dead ? '#283535' : '#ffbc69');
-    for (const x of [32, 38, 44]) px(ctx, x, 36, 2, 17, '#583725');
-    px(ctx, 15, 43, 5, 3, '#e8e1c4'); px(ctx, 60, 43, 5, 3, '#e8e1c4');
+    plate(39, 48 + bob, 34, 32);
+    px(ctx, 43, 52 + bob, 26, 23, ink);
+    core(56, 64 + bob, wind || attack ? 12 : 9, 9);
+    for (let x = 46; x <= 66; x += 5) line(ctx, x, 53 + bob, x, 76 + bob, dark, 2);
+    for (const x of [27, 80]) core(x, 56 + bob, 4, 3);
+    if (attack) for (let i = 0; i < 5; i++) line(ctx, 40 + i * 8, 77 + bob, 36 + i * 10, 90, glow, 2);
   } else if (chapter === 1) {
-    // Switchblade: narrow railway sentinel, signal crown and jointed outriggers.
+    // Switchblade: locomotive breastplate, signal mast and folding rail cutters.
     for (const side of [-1, 1]) {
-      const x = 39 + side * 16;
-      line(ctx, x, 37, 39 + side * 30, 48 - frame * 3, ink, 7);
-      line(ctx, 39 + side * 30, 48 - frame * 3, 39 + side * 33, 61, '#88a6b3', 4);
-      px(ctx, 39 + side * 33 - 6, 61, 13, 4, ink);
-      px(ctx, 39 + side * 25 - 5, 25, 11, 6, ink);
-      px(ctx, 39 + side * 25 - 3, 26, 7, 3, '#c4dedc');
+      const stride = mood === 'walk' ? wave * side * 8 : 0;
+      joint(56 + side * 13, 64 + bob);
+      line(ctx, 56 + side * 13, 65 + bob, 56 + side * 23 + stride, 78, metal, 7);
+      joint(56 + side * 23 + stride, 78, 4);
+      plate(48 + side * 26 + stride, 86, 17, 8);
+      const armY = wind ? 28 - frame * 3 : attack ? 48 : 55 + wave * side * 3;
+      line(ctx, 56 + side * 15, 37 + bob, 56 + side * 37, armY, metal, 6);
+      joint(56 + side * 37, armY, 5);
+      line(ctx, 56 + side * 37, armY, 56 + side * 49, armY + (attack ? 0 : 19), ink, 9);
+      line(ctx, 56 + side * 37, armY, 56 + side * 49, armY + (attack ? 0 : 19), light, 4);
+      for (let i = 0; i < 4; i++) px(ctx, 56 + side * (38 + i * 3), armY + i * (attack ? 0 : 4), 4, 3, glow);
     }
-    px(ctx, 25, dead ? 32 : 13, 28, dead ? 28 : 46, ink);
-    px(ctx, 28, dead ? 35 : 16, 22, dead ? 20 : 40, '#637d8b');
-    px(ctx, 31, 31, 16, 17, '#17252f');
-    px(ctx, 34, 33, 10, 13, dead ? '#2f4649' : '#b8efe1');
-    px(ctx, 36, 34, 3, 11, '#efffe6');
-    px(ctx, 33, 3, 12, 13, ink);
-    ellipse(ctx, 39, 7, 3, 3, dead ? '#394a4e' : '#f4ae71');
-    line(ctx, 18, 18, 59, 18, '#ceddd5', 2);
-    for (const y of [23, 51, 55]) line(ctx, 29, y, 48, y, '#263843');
-  } else {
-    // Mire Choir: luminous seed core, broad fungal crown and twisting root legs.
+    plate(37, 26 + bob, 38, 44);
+    plate(43, 19 + bob, 26, 14);
+    px(ctx, 43, 36 + bob, 26, 23, ink);
+    core(56, 47 + bob, 7, 10);
+    for (let i = 0; i < 4; i++) line(ctx, 40, 62 + i * 2 + bob, 72, 62 + i * 2 + bob, dark);
+    line(ctx, 56, 5 + bob, 56, 22 + bob, metal, 4);
+    plate(48, 3 + bob, 16, 13);
+    core(56, 9 + bob, 4, 4);
+    for (let i = 0; i < 3; i++) plate(30 + i * 22, 22 + bob, 15, 6);
+  } else if (chapter === 2) {
+    // Mire Choir: antlered fungus, hanging seed bells and articulated roots.
+    for (let i = 0; i < 9; i++) {
+      const x = 13 + i * 11, sway = Math.round(wave * (i % 2 ? 4 : -4));
+      line(ctx, 56, 58 + bob, x + sway, 76, ink, 7);
+      line(ctx, 56, 58 + bob, x + sway, 76, dark, 5);
+      line(ctx, x + sway, 76, x + (i % 2 ? -6 : 6), 94, metal, 3);
+      line(ctx, x + sway, 76, x + (i % 2 ? 5 : -5), 88, light);
+    }
+    for (const side of [-1, 1]) {
+      line(ctx, 56 + side * 18, 36 + bob, 56 + side * 31, 13 + bob, dark, 5);
+      line(ctx, 56 + side * 31, 13 + bob, 56 + side * 25, 2 + bob, metal, 3);
+      line(ctx, 56 + side * 29, 17 + bob, 56 + side * 42, 7 + bob, metal, 3);
+    }
+    ellipse(ctx, 56, 57 + bob, 22, 24, ink); ellipse(ctx, 56, 55 + bob, 19, 22, dark);
+    core(56, 58 + bob, wind ? 12 : 9, 15);
+    for (let i = 0; i < 5; i++) line(ctx, 40 + i * 8, 39 + bob, 45 + i * 5, 77 + bob, metal, 2);
+    ellipse(ctx, 56, 34 + bob, 47, 16, ink); ellipse(ctx, 56, 31 + bob, 43, 14, metal);
+    ellipse(ctx, 54, 25 + bob, 34, 10, dark); ellipse(ctx, 53, 23 + bob, 29, 8, light);
+    for (let i = 0; i < 23; i++) {
+      const x = 22 + i * 17 % 66, y = 25 + i * 7 % 15 + bob;
+      px(ctx, x, y, 2 + i % 3, 2, i % 2 ? light : dark);
+    }
     for (let i = 0; i < 7; i++) {
-      const x = 15 + i * 8;
-      line(ctx, 39, 39, x, 52, '#243b39', 5);
-      line(ctx, x, 52, x + (i % 2 ? -5 : 5), 65 - frame, '#667e62', 3);
-      dot(ctx, x + 1, 54, '#b8bd7d');
+      const x = 24 + i * 11, y = 45 + (i % 3) * 4 + bob + Math.round(wave * 2);
+      line(ctx, x, 38 + bob, x, y, light);
+      core(x, y, 2, attack ? 5 : 3);
     }
-    ellipse(ctx, 39, 35, 20, 23, ink);
-    ellipse(ctx, 39, 34, 16, 19, '#5b7c64');
-    ellipse(ctx, 39, 33, 10, 12, dead ? '#233d36' : '#e1eab0');
-    ellipse(ctx, 39, 34, 5, 9, dead ? '#233d36' : '#8bd6b4');
-    ellipse(ctx, 39, dead ? 34 : 23, 33, 14, ink);
-    ellipse(ctx, 39, dead ? 32 : 21, 30, 12, '#668177');
-    ellipse(ctx, 36, dead ? 30 : 18, 25, 8, '#9caa81');
-    for (let i = 0; i < 10; i++) {
-      const x = 15 + (i * 13) % 47; const y = 15 + (i * 7) % 12;
-      px(ctx, x, y, 2 + i % 3, 2, '#d8d5a7');
+  } else {
+    // Ash Warden: fractured ceremonial halo, segmented cloak, gauntlets.
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * Math.PI * 2 + wave * 0.035;
+      const x = 56 + Math.cos(a) * 32, y = 35 + Math.sin(a) * 30 + bob;
+      line(ctx, x, y, x + Math.cos(a) * 6, y + Math.sin(a) * 6, dead ? dark : light, 3);
     }
-    line(ctx, 13, 26, 65, 26, '#273e3b');
-    for (const x of [23, 31, 47, 55]) line(ctx, x, 27, x + frame, 33, '#bddbb1');
+    for (let i = 0; i < 7; i++) {
+      const x = 29 + i * 8;
+      line(ctx, 56, 33 + bob, x + wave * (i - 3), 88 - Math.abs(i - 3) * 3, ink, 10);
+      line(ctx, 56, 38 + bob, x + wave * (i - 3), 86 - Math.abs(i - 3) * 3, dark, 6);
+      line(ctx, 56, 40 + bob, x + wave * (i - 3), 83 - Math.abs(i - 3) * 3, metal);
+    }
+    for (const side of [-1, 1]) {
+      plate(49 + side * 14, 72 + bob / 4, 13, 18);
+      plate(45 + side * 16, 89, 19, 6);
+      const armY = wind ? 20 - frame * 2 : attack ? 73 : 56 + bob;
+      line(ctx, 56 + side * 19, 40 + bob, 56 + side * 34, armY, metal, 7);
+      joint(56 + side * 34, armY);
+      plate(48 + side * 38, armY - 3, 17, 21);
+      for (let i = 0; i < 3; i++) px(ctx, 50 + side * 38 + i * 4, armY + 15, 2, 6, light);
+      plate(46 + side * 22, 31 + bob, 21, 15);
+    }
+    plate(40, 36 + bob, 32, 33); core(56, 52 + bob, 7, 10);
+    plate(44, 19 + bob, 24, 17);
+    px(ctx, 47, 23 + bob, 18, 5, ink); px(ctx, 49, 24 + bob, 14, 2, dead ? dark : glow);
+    for (let i = 0; i < 3; i++) plate(44 + i * 9, 10 + Math.abs(i - 1) * 4 + bob, 6, 12);
   }
+  ctx.restore();
 }

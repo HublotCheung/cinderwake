@@ -341,6 +341,14 @@ export function drawMemory(ctx: Ctx, frame: number): void {
   // broken halo
   dot(ctx, 2, 3 + lift, C.teal1);
   dot(ctx, 14, 12 - lift, C.teal1);
+  // A suspended glass echo, three orbiting fragments and etched signal lines.
+  line(ctx, 5, 7 + lift, 8, 3 + lift, '#d8f5dc');
+  line(ctx, 8, 3 + lift, 11, 7 + lift, '#7ec6bb');
+  line(ctx, 5, 7 + lift, 8, 13 + lift, '#477d83');
+  line(ctx, 11, 7 + lift, 8, 13 + lift, '#a6e5d2');
+  px(ctx, 6, 7 + lift, 5, 1, '#e5f9e3');
+  px(ctx, frame ? 1 : 12, 5, 3, 2, '#8dc5b8');
+  px(ctx, frame ? 12 : 1, 10, 2, 2, '#d1edd8');
 }
 
 function ring(ctx: Ctx, cx: number, cy: number, rx: number, ry: number, color: string): void {

@@ -16,6 +16,7 @@ export interface LevelRecord {
 }
 
 export interface SaveData {
+  exploration: string[];
   unlocked: number;
   levels: LevelRecord[];
   settings: Settings;
@@ -43,6 +44,7 @@ const DEFAULT_LEVELS: LevelRecord[] = Array.from({ length: 4 }, () => ({
 
 function defaults(): SaveData {
   return {
+    exploration: [],
     unlocked: 1,
     levels: DEFAULT_LEVELS.map((l) => ({ ...l })),
     journal: { collected: [], discovered: ['rook'], achievements: [], kills: 0, shots: 0, bosses: [], flawless: false },
@@ -63,6 +65,7 @@ export function loadState(): void {
     const raw = localStorage.getItem(KEY);
     if (!raw) return;
     const parsed = JSON.parse(raw) as Partial<SaveData>;
+    if (Array.isArray(parsed.exploration)) state.exploration = [...new Set(parsed.exploration.filter(s => typeof s === 'string'))].slice(0, 10000);
     if (typeof parsed.unlocked === 'number') {
       state.unlocked = Math.max(1, Math.min(4, parsed.unlocked));
     }
@@ -126,6 +129,7 @@ export function resetProgress(): void {
   state.unlocked = fresh.unlocked;
   state.levels = fresh.levels;
   state.journal = fresh.journal;
+  state.exploration = [];
   state.settings = s;
   saveState();
 }

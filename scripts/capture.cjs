@@ -33,7 +33,7 @@ fs.mkdirSync(directory, { recursive: true });
           const b = g.boss;
           g.player.setPosition(b.sprite.x - 100, b.sprite.y);
           g.player.facing = 1;
-          g.player.invuln = 0; g.shieldTime = 8.6; g.attackAmmo = 9;
+          g.player.invuln = 0; g.shieldTime = 8.6; g.attackAmmo = 1;
           b.startFight();
           g.cameras.main.stopFollow().centerOn(b.sprite.x - 25, b.sprite.y - 100);
           g.cameras.main.resetFX();
@@ -54,7 +54,7 @@ fs.mkdirSync(directory, { recursive: true });
       await page.locator('.act-card-layer.is-active').waitFor({ state: 'detached' });
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game');
-        g.player.setPosition(285, 176); g.attackAmmo = 12; g.shieldTime = 9.3;
+        g.player.setPosition(285, 176); g.attackAmmo = 1; g.shieldTime = 9.3;
         g.cameras.main.stopFollow().centerOn(300, 135);
         g.emitHud();
       });
@@ -63,6 +63,35 @@ fs.mkdirSync(directory, { recursive: true });
       await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.pause());
       await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
       await capture(`gameplay-${lang}`);
+      await page.evaluate(() => {
+        const api = window.__CINDERWAKE__, g = api.game.scene.getScene('Game');
+        const v = g.level.vaults[0];
+        g.scene.resume();
+        g.player.setPosition((v.x - 2) * 16 + 8, (v.y + 1) * 16);
+        g.player.invuln = 99; g.vaultProgress.set(v.id, 2);
+        g.cameras.main.stopFollow().centerOn((v.x - 1) * 16, v.y * 16 + 30);
+        g.cameras.main.resetFX();
+        g.collectionFx('relic', v.x * 16 + 8, v.y * 16 + 8);
+        g.emitHud();
+      });
+      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').interactionHint.text.length > 0);
+      await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.pause());
+      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
+      await capture(`collection-${lang}`);
+      await page.evaluate(() => {
+        const api = window.__CINDERWAKE__, g = api.game.scene.getScene('Game'), level = g.level;
+        api.state.unlocked = 4;
+        // Staged explored regions demonstrate upper routes and fog together.
+        for (let x = 0; x < level.width * 0.62; x += 1) for (let y = 0; y < level.height; y++) {
+          const tile = level.tiles[y * level.width + x];
+          if ((tile === 1 || tile === 2) && y > 0 && !level.tiles[(y - 1) * level.width + x])
+            api.state.exploration.push(`${g.levelIndex}:${Math.floor(x / 8)}:${Math.floor((y - 1) / 4)}`);
+        }
+        api.state.exploration = [...new Set(api.state.exploration)];
+        api.ui.openAtlas();
+      });
+      await page.locator('.screen-atlas.is-active').waitFor();
+      await capture(`atlas-${lang}`);
       await page.evaluate(() => {
         const api = window.__CINDERWAKE__;
         api.ui.navigateToTitle();

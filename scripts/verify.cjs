@@ -4,7 +4,7 @@ const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.env.GAME_URL || 'http://localhost:4173/';
-const shotDir = process.env.SHOT_DIR || '/tmp/cinderwake-v2-qa';
+const shotDir = process.env.SHOT_DIR || '/tmp/cinderwake-v3-qa';
 fs.mkdirSync(shotDir, { recursive: true });
 const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
 (async () => {
@@ -87,20 +87,35 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
         g.player.setPosition(p.sprite.x, p.sprite.y + 10);
         g.updatePickups();
         g.player.setPosition(100, 224);
-        return kind === 'attack' ? g.attackAmmo === 12 : g.shieldTime === 10;
+        return kind === 'attack' ? g.attackAmmo === 1 : g.shieldTime === 10;
       }, { roll, kind });
       check(`${kind} drops only after kill and grants reward`, result);
     }
-    const ammoBefore = await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo);
-    await page.keyboard.press('j');
-    await page.waitForFunction(ammo => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo < ammo, ammoBefore);
-    check('keyboard shooting consumes acquired ammo', true);
+    const shotsBefore = await page.evaluate(() => window.__CINDERWAKE__.state.journal.shots);
+    await page.keyboard.down('j');
+    await page.waitForFunction(n => window.__CINDERWAKE__.state.journal.shots >= n + 14, shotsBefore);
+    await page.keyboard.up('j');
+    check('more than twelve shots keep unlimited capability', await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo === 1));
+    await page.keyboard.down('ArrowDown');
+    await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').player.crouching);
+    check('crouching uses low collision body and low muzzle', await page.evaluate(() => {
+      const g = window.__CINDERWAKE__.game.scene.getScene('Game');
+      g.attackCooldown = 0; g.updatePowers(0, true);
+      const s = g.playerShots.getChildren().at(-1);
+      return g.player.body.height === 12 && Math.abs(s.y - (g.player.y - 7)) < 1 && g.player.sprite.anims.currentAnim.key === 'rook-crouch';
+    }));
+    await page.keyboard.up('ArrowDown');
+    await page.waitForFunction(() => !window.__CINDERWAKE__.game.scene.getScene('Game').player.crouching);
+    await page.keyboard.down('Space'); await page.waitForTimeout(150);
+    await page.keyboard.down('ArrowDown'); await page.waitForTimeout(80);
+    check('down in air never ground-pounds', await page.evaluate(() => !window.__CINDERWAKE__.game.scene.getScene('Game').player.pounding));
+    await page.keyboard.up('Space'); await page.keyboard.up('ArrowDown');
     const immune = await page.evaluate(() => {
       const g = window.__CINDERWAKE__.game.scene.getScene('Game');
       g.player.invuln = 0; const hp = g.hp; g.hurt(1, 0); return hp === g.hp;
     });
     check('shield blocks damage', immune);
-    check('ammunition caps at 24 and another aegis refreshes duration', await page.evaluate(() => {
+    check('another core keeps unlimited fire and aegis refreshes duration', await page.evaluate(() => {
       const g = window.__CINDERWAKE__.game.scene.getScene('Game');
       g.player.setPosition(100, 224);
       g.attackAmmo = 20;
@@ -110,7 +125,7 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
       g.shieldTime = 2;
       g.spawnPickup('invincible', (g.player.x - 8) / 16, (g.player.y - 18) / 16);
       g.updatePickups();
-      return g.attackAmmo === 24 && g.shieldTime === 10;
+      return g.attackAmmo === 1 && g.shieldTime === 10;
     }));
     await page.keyboard.press('Escape');
     const pausedTime = await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').shieldTime);
@@ -159,6 +174,14 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     await page.locator('.screen-pause').waitFor();
     check('controller disconnect pauses gameplay', true);
     await page.click('[data-action="resume"]');
+    await page.keyboard.press('q');
+    await page.locator('.screen-atlas').waitFor();
+    await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
+    check('atlas pauses game and shows persisted exploration', await page.evaluate(() => window.__CINDERWAKE__.state.exploration.length > 0 && window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused()));
+    await screenshot('atlas-en');
+    await page.click('[data-action="atlasZoom"][aria-label="Zoom in"]');
+    check('atlas zoom works', await page.locator('.atlas-scroll svg').evaluate(e => e.style.width === '150%'));
+    await page.click('.close-btn'); await page.click('[data-action="resume"]');
 
     // Exercise all chapter boss state machines, actual shot collisions, collection and ending.
     for (let index = 0; index < 4; index++) {
@@ -174,10 +197,38 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game');
         g.player.invuln = 99;
-        // Collect the authored memory/relic objects, not synthetic IDs.
+        // Touch alone cannot collect either guarded type.
         for (const p of g.pickups.filter(p => ['memory', 'relic'].includes(p.kind))) {
           g.player.setPosition(p.sprite.x, p.sprite.y + 10);
           g.updatePickups();
+          if (p.collected) throw Error('Guarded pickup collected by touch');
+        }
+        // Exercise each numbered sequence, including a wrong-order reset.
+        for (const vault of g.level.vaults) {
+          const switches = g.switchSprites.filter(s => s.id === vault.id);
+          const activate = sw => {
+            g.player.setPosition(sw.sprite.x, sw.sprite.y + 12);
+            g.keys.e.isDown = false; g.updatePickups();
+            g.keys.e.isDown = true; g.updatePickups();
+            g.keys.e.isDown = false; g.updatePickups();
+          };
+          activate(switches[1]);
+          if (g.vaultProgress.get(vault.id) !== 0) throw Error('Wrong sequence accepted');
+          switches.forEach(activate);
+          const p = g.pickups.find(p => p.id === vault.id);
+          g.player.setPosition(p.sprite.x, p.sprite.y + 10); g.updatePickups();
+          if (!p.collected) throw Error('Unlocked relic was not collected');
+        }
+        for (const p of g.pickups.filter(p => p.kind === 'memory')) {
+          g.player.setPosition(p.sprite.x, p.sprite.y + 10);
+          g.player.onGround = true; g.keys.e.isDown = true;
+          for (let n = 0; n < 40; n++) g.updatePickups();
+          g.keys.e.isDown = false; g.updatePickups();
+          if (p.resonance !== 0) throw Error('Interrupted resonance was not reset');
+          g.keys.e.isDown = true;
+          for (let n = 0; n < 90; n++) g.updatePickups();
+          g.keys.e.isDown = false;
+          if (!p.collected) throw Error('Resonance did not recover memory');
         }
         g.player.setPosition(g.boss.sprite.x - 130, g.boss.sprite.y);
         g.boss.startFight();
@@ -190,9 +241,9 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
       // A physically overlapping falling player must damage every warden.
       check(`chapter ${index + 1}: stomp vulnerability`, await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game'), b = g.boss;
-        g.player.setPosition(b.sprite.x, b.sprite.y - 40);
+        g.player.setPosition(b.sprite.x, b.sprite.y - 55);
         const hp = b.hp;
-        return b.tryStomp(g.player.sprite, b.sprite.y - 40, 180) && b.hp === hp - 1;
+        return b.tryStomp(g.player.sprite, b.sprite.y - 55, 180) && b.hp === hp - 3;
       }));
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game'), b = g.boss;
@@ -202,9 +253,9 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
         window.qaBossHp = b.hp;
       });
       await page.keyboard.down('j');
-      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').boss.hp < window.qaBossHp);
+      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').boss.hp <= window.qaBossHp - 3);
       await page.keyboard.up('j');
-      check(`chapter ${index + 1}: projectile collision hurts boss`, true);
+      check(`chapter ${index + 1}: three consecutive projectiles each hurt boss`, true);
       check(`chapter ${index + 1}: boss survives a non-lethal projectile`, await page.evaluate(() => !!window.__CINDERWAKE__.game.scene.getScene('Game').boss.sprite.anims));
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game');
@@ -213,6 +264,17 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
       check(`chapter ${index + 1}: defeat opens seal`, await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game'); return g.bossDefeated;
       }));
+      check(`chapter ${index + 1}: seal requires physical recovery`, await page.evaluate(() => {
+        const g = window.__CINDERWAKE__.game.scene.getScene('Game');
+        return !window.__CINDERWAKE__.state.journal.collected.includes(`seal:${g.levelIndex}`);
+      }));
+      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').pickups.some(p => p.kind === 'seal'));
+      await page.evaluate(() => {
+        const g = window.__CINDERWAKE__.game.scene.getScene('Game'), p = g.pickups.find(p => p.kind === 'seal');
+        g.player.setPosition(p.sprite.x, p.sprite.y + 10);
+        g.keys.e.isDown = false; g.updatePickups();
+        g.keys.e.isDown = true; g.updatePickups(); g.keys.e.isDown = false;
+      });
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game');
         g.player.setPosition(g.goalSprite.x, g.goalSprite.y);

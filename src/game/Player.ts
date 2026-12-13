@@ -13,7 +13,6 @@ import {
   JUMP_CUT,
   JUMP_VELOCITY,
   MAX_FALL,
-  POUND_SPEED,
   RUN_SPEED,
   WALK_SPEED,
 } from './config';
@@ -42,6 +41,7 @@ export class Player {
   jumpHeld = false;
   jumpCutApplied = false;
   pounding = false;
+  crouching = false;
   landTimer = 0;
   active = true;
   invuln = 0;
@@ -78,6 +78,8 @@ export class Player {
   }
 
   setPosition(x: number, y: number): void {
+    this.crouching = false;
+    this.body.setSize(12, 22, false).setOffset(10, 18);
     this.sprite.setPosition(x, y);
     this.body.reset(x, y);
     this.coyote = 0;
@@ -129,7 +131,12 @@ export class Player {
       }
       this.jumpBuffer = Math.max(0, this.jumpBuffer - dt);
 
-      const canJump = this.jumpBuffer > 0 && this.coyote > 0 && !this.pounding;
+      const wantsCrouch = input.down && onGroundNow;
+      const headBlocked = this.crouching && !this.scene.canStand(this.x, this.y);
+      this.crouching = wantsCrouch || headBlocked;
+      body.setSize(12, this.crouching ? 12 : 22, false);
+      body.setOffset(10, this.crouching ? 28 : 18);
+      const canJump = this.jumpBuffer > 0 && this.coyote > 0 && !headBlocked;
       if (canJump) {
         this.jumpBuffer = 0;
         this.coyote = 0;
@@ -147,17 +154,9 @@ export class Player {
         this.jumpCutApplied = true;
       }
 
-      // ground pound
-      if (input.down && !onGroundNow && !this.pounding) {
-        this.pounding = true;
-        body.setVelocityY(POUND_SPEED);
-        this.scene.sfx('pound');
-        this.scene.poundTrail(true);
-      }
-
       const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
       if (dir !== 0) this.facing = dir;
-      const target = dir * (input.run ? RUN_SPEED : WALK_SPEED);
+      const target = dir * (this.crouching ? 58 : input.run ? RUN_SPEED : WALK_SPEED);
       const current = body.velocity.x;
       let accel: number;
       if (dir === 0) {
@@ -229,6 +228,7 @@ export class Player {
     this.landTimer = Math.max(0, this.landTimer - dt);
     const speed = Math.abs(this.body.velocity.x);
     this.runTime += dt * (0.4 + speed / 120);
+    if (this.crouching) { this.play('rook-crouch'); return; }
 
     if (this.pounding) {
       this.play('rook-pound');

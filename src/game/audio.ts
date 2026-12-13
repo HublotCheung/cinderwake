@@ -204,6 +204,7 @@ class AudioEngine {
   private reverbSend!: GainNode;
   private noiseBuffer: AudioBuffer | null = null;
   private trackGain: GainNode | null = null;
+  private musicReverb: ConvolverNode | null = null;
   private timer: number | null = null;
   private step = 0;
   private nextNoteTime = 0;
@@ -246,7 +247,7 @@ class AudioEngine {
     this.reverbSend = this.ctx.createGain();
     this.reverbSend.gain.value = 0.3;
     this.reverbSend.connect(this.reverb);
-    this.reverb.connect(this.master);
+    this.reverb.connect(this.sfxBus);
 
     this.noiseBuffer = this.makeNoise(2);
     this.unlocked = true;
@@ -308,7 +309,7 @@ class AudioEngine {
       return;
     }
     if (this.currentTrack === name) return;
-    this.stopMusic(0.8);
+    this.stopMusic(0);
     if (name === 'none') {
       this.currentTrack = name;
       return;
@@ -320,18 +321,27 @@ class AudioEngine {
     this.trackGain.gain.value = 0;
     this.trackGain.gain.setTargetAtTime(1, ctx.currentTime, 0.4);
     this.trackGain.connect(this.musicBus);
+    this.musicReverb = ctx.createConvolver();
+    this.musicReverb.buffer = this.makeImpulse(name === 'marsh' ? 1.8 : 0.65, 3);
+    const wet = ctx.createGain();
+    wet.gain.value = name === 'marsh' ? 0.22 : 0.09;
+    this.musicReverb.connect(wet);
+    wet.connect(this.trackGain);
     this.nextNoteTime = ctx.currentTime + 0.08;
     this.timer = window.setInterval(() => this.schedule(), 25);
   }
 
   stopMusic(fade = 0.4): void {
+    this.pendingTrack = null;
     if (this.timer !== null) {
       window.clearInterval(this.timer);
       this.timer = null;
     }
     if (this.trackGain && this.ctx) {
       const g = this.trackGain;
-      g.gain.setTargetAtTime(0, this.ctx.currentTime, Math.max(0.02, fade / 3));
+      g.gain.cancelScheduledValues(this.ctx.currentTime);
+      g.gain.setValueAtTime(0, this.ctx.currentTime);
+      g.disconnect();
       window.setTimeout(() => {
         try {
           g.disconnect();
@@ -341,6 +351,8 @@ class AudioEngine {
       }, fade * 1000 + 400);
     }
     this.trackGain = null;
+    this.musicReverb?.disconnect();
+    this.musicReverb = null;
     this.currentTrack = 'none';
   }
 
@@ -359,7 +371,7 @@ class AudioEngine {
 
   private playStep(def: TrackDef, step: number, time: number): void {
     const barLen = 16;
-    const total = def.chords.length * barLen;
+    const total = Math.max(def.chords.length * barLen, Math.ceil(Math.max(...def.melody.map(n => n[0] + n[2])) / barLen) * barLen);
     const s = step % total;
     const bar = Math.floor(s / barLen);
     const local = s % barLen;
@@ -374,7 +386,7 @@ class AudioEngine {
     if (ch === 'H') this.hat(time + swing, 0.28);
 
     // bass on eighths and key accents
-    if (local % 2 === 0 || local === 14) {
+    if (local % (this.currentTrack === 'marsh' ? 8 : this.currentTrack === 'rust' ? 4 : 2) === 0) {
       const rootMidi = chord.root + def.bassOct * 12 + 12;
       const note = local === 14 && bar % 2 === 1 ? rootMidi + 7 : rootMidi;
       if (def.bassGain > 0) this.bass(note, time, 60 / def.bpm / 2, def.bassGain);
@@ -387,11 +399,12 @@ class AudioEngine {
     }
 
     // arpeggio
-    if (def.arpGain > 0 && local % 2 === 0) {
+    if (def.arpGain > 0 && local % (this.currentTrack === 'marsh' ? 8 : 2) === 0) {
       const idx = (local / 2 + bar) % chord.tones.length;
       const octave = local % 8 === 0 ? 24 : 12;
       const midi = chord.root + octave + chord.tones[idx];
-      this.pluck(midi, time + swing, def.arpGain, def.leadType);
+      if (this.currentTrack === 'rail') this.bell(midi, time + swing, def.arpGain);
+      else this.pluck(midi, time + swing, def.arpGain, def.leadType);
     }
 
     // melody
@@ -475,7 +488,7 @@ class AudioEngine {
     const send = ctx.createGain();
     send.gain.value = 0.25;
     g.connect(send);
-    send.connect(this.reverbSend);
+    send.connect(this.musicReverb!);
     osc.start(time);
     osc.stop(time + dur + 0.3);
     // gentle octave shimmer
@@ -515,7 +528,7 @@ class AudioEngine {
     const send = ctx.createGain();
     send.gain.value = 0.5;
     g.connect(send);
-    send.connect(this.reverbSend);
+    send.connect(this.musicReverb!);
   }
 
   private bass(midi: number, time: number, dur: number, gain: number): void {
@@ -556,7 +569,7 @@ class AudioEngine {
     osc.connect(filter);
     filter.connect(g);
     g.connect(this.trackGain);
-    g.connect(this.reverbSend);
+    g.connect(this.musicReverb!);
     osc.start(time);
     osc.stop(time + 0.35);
   }
@@ -571,7 +584,7 @@ class AudioEngine {
     this.env(g, time, 0.004, 0.5, gain, 1.2);
     osc.connect(g);
     g.connect(this.trackGain);
-    g.connect(this.reverbSend);
+    g.connect(this.musicReverb!);
     osc.start(time);
     osc.stop(time + 1.8);
   }
@@ -793,6 +806,10 @@ class AudioEngine {
         this.sweep(320, 80, 0.22, 'square', 0.18);
         this.noiseBurst(0.25, 2200, 0.16, 'bandpass');
         this.sweep(1200, 300, 0.3, 'triangle', 0.06, 0.02);
+        break;
+      case 'boltHit':
+        this.sweep(620, 180, 0.075, 'triangle', 0.1);
+        this.noiseBurst(0.045, 2400, 0.075, 'bandpass');
         break;
       case 'bossRoar':
         this.sweep(90, 55, 0.7, 'sawtooth', 0.2);

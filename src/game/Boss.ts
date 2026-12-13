@@ -26,7 +26,7 @@ export class Boss {
 
   constructor(scene: GameScene, x: number, feetY: number, arenaX1: number, arenaX2: number) {
     this.scene = scene;
-    this.maxHp = [4, 5, 5, 7][scene.levelIndex];
+    this.maxHp = [12, 16, 18, 24][scene.levelIndex];
     this.hp = this.maxHp;
     this.floorY = feetY;
     this.arenaX1 = arenaX1;
@@ -34,10 +34,10 @@ export class Boss {
     this.sprite = scene.physics.add.sprite(x, feetY, `warden-${scene.levelIndex}-0`);
     this.sprite.setOrigin(0.5, 1);
     this.sprite.setDepth(9);
-    this.sprite.play(`warden-${scene.levelIndex}`);
+    this.sprite.play(`warden-${scene.levelIndex}-idle`);
     this.body = this.sprite.body as Phaser.Physics.Arcade.Body;
-    this.body.setSize(46, 50);
-    this.body.setOffset(16, 16);
+    this.body.setSize(62, 66);
+    this.body.setOffset(25, 30);
     this.body.setAllowGravity(false);
     this.body.setImmovable(true);
     this.body.setCollideWorldBounds(true);
@@ -65,8 +65,17 @@ export class Boss {
   }
 
   private setState(state: BossState, timer: number): void {
+    const releasedVolley = state === 'recover' && (this.state === 'volley' || this.state === 'summon');
     this.state = state;
     this.timer = timer;
+    const mood = state === 'walk' ? 'walk' : ['windup', 'dashwindup', 'volley', 'summon'].includes(state) ? 'windup' : ['slam', 'charge'].includes(state) ? 'attack' : ['recover', 'hurt'].includes(state) ? 'recover' : 'idle';
+    this.sprite.play(`warden-${this.scene.levelIndex}-${mood}`, true);
+    if (releasedVolley) {
+      this.sprite.play(`warden-${this.scene.levelIndex}-attack`);
+      this.scene.time.delayedCall(220, () => {
+        if (!this.dead && this.state === 'recover') this.sprite.play(`warden-${this.scene.levelIndex}-recover`);
+      });
+    }
   }
 
   update(dt: number): void {
@@ -213,28 +222,28 @@ export class Boss {
 
   /** Returns true if the hit connected. */
   tryShot(): boolean {
-    if (this.dead || !this.awake || this.invuln > 0) return false;
-    this.damage();
+    if (this.dead || !this.awake) return false;
+    this.damage(1);
     return true;
   }
 
   tryStomp(player: Phaser.Physics.Arcade.Sprite, playerBottom: number, vy: number): boolean {
     if (this.dead || !this.awake || this.invuln > 0) return false;
     if (vy <= 0) return false;
-    if (playerBottom > this.sprite.y - 34) return false;
+    if (playerBottom > this.sprite.y - 48) return false;
     const horiz = Math.abs(player.x - this.sprite.x) < 44;
     if (!horiz) return false;
-    this.damage();
+    this.invuln = 0.18;
+    this.damage(3);
     return true;
   }
 
-  private damage(): void {
-    this.hp--;
-    this.invuln = 1.25;
+  private damage(amount: number): void {
+    this.hp = Math.max(0, this.hp - amount);
     this.scene.emitBossHp(this.hp, this.maxHp);
-    this.scene.shake(0.012, 240);
-    this.scene.sfx('bossHit');
-    this.scene.sparks(this.sprite.x, this.sprite.y - 44, 18, 0xffd9a3);
+    this.scene.shake(amount > 1 ? 0.01 : 0.0035, amount > 1 ? 160 : 65);
+    this.scene.sfx(amount > 1 ? 'bossHit' : 'boltHit');
+    this.scene.sparks(this.sprite.x, this.sprite.y - 44, amount > 1 ? 18 : 8, 0xffd9a3);
     this.sprite.setTintFill(0xffe1b0);
     this.scene.time.delayedCall(90, () => {
       if (!this.dead) this.sprite.clearTint();
@@ -250,8 +259,6 @@ export class Boss {
       this.scene.sfx('bossRoar');
       this.scene.shake(0.01, 600);
     }
-    this.body.setVelocityX(0);
-    this.setState('hurt', 0.35);
   }
 
   private die(): void {
@@ -260,8 +267,7 @@ export class Boss {
     this.sprite.clearTint();
     this.body.setVelocity(0, 0);
     this.body.enable = false;
-    this.sprite.stop();
-    this.sprite.setTexture(`warden-${this.scene.levelIndex}-2`);
+    this.sprite.play(`warden-${this.scene.levelIndex}-dead`);
     this.sprite.setFlipX(false);
     this.scene.emitBossHp(0, this.maxHp);
     this.scene.onBossDefeated(this.sprite.x, this.sprite.y);

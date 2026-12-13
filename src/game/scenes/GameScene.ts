@@ -14,6 +14,8 @@ import { bus } from '../bus';
 import { markCleared, state } from '../state';
 import { audio } from '../audio';
 import { padState } from '../controller';
+import { explore } from '../exploration';
+import { t } from '../../i18n/runtime';
 import { ATTACK_AMMO, INVINCIBLE_SECONDS, collect, discover, recordKill, recordBoss, rollDrop, checkAchievements } from '../progression';
 
 type EnemyKind = 'crawler' | 'drone' | 'spitter';
@@ -39,12 +41,13 @@ interface Enemy {
 }
 
 interface Pickup {
-  kind: 'shard' | 'memory' | 'heart' | 'relic' | 'attack' | 'invincible';
+  kind: 'shard' | 'memory' | 'heart' | 'relic' | 'seal' | 'attack' | 'invincible';
   id: string;
   sprite: Phaser.GameObjects.Sprite;
   glow: Phaser.GameObjects.Image;
   baseY: number;
   collected: boolean;
+  resonance: number;
 }
 
 interface Checkpoint {
@@ -85,6 +88,13 @@ export class GameScene extends Phaser.Scene {
   attackAmmo = 0;
   shieldTime = 0;
   private attackCooldown = 0;
+  sealRecovered = false;
+  private vaultProgress = new Map<string, number>();
+  private switchSprites: { id: string; ordinal: number; sprite: Phaser.GameObjects.Text }[] = [];
+  private interactionHint!: Phaser.GameObjects.Text;
+  private interactWas = false;
+  private interactQueued = false;
+  private reactiveDecor: Phaser.GameObjects.Image[] = [];
   private powerDrops = 0;
   private playerShots!: Phaser.Physics.Arcade.Group;
 
@@ -180,6 +190,12 @@ export class GameScene extends Phaser.Scene {
   }
 
   create(): void {
+    this.sealRecovered = false;
+    this.vaultProgress.clear();
+    this.switchSprites = [];
+    this.interactWas = false;
+    this.interactQueued = false;
+    this.reactiveDecor = [];
     // Sample input before a bounded fixed simulation step, then sync sprites once.
     this.physics.disableUpdate();
     this.physics.world.fixedStep = false;
@@ -195,6 +211,11 @@ export class GameScene extends Phaser.Scene {
     this.buildPlayer();
     this.buildEntities();
     this.buildFx();
+    this.interactionHint = this.add.text(VIEW_W / 2, VIEW_H - 37, '', { fontFamily: 'sans-serif', fontSize: '9px', align: 'center', wordWrap: { width: VIEW_W - 40 }, color: '#f3dfb9', backgroundColor: '#101b24e8', padding: { x: 6, y: 4 } }).setOrigin(0.5, 1).setScrollFactor(0).setDepth(60);
+    for (const vault of this.level.vaults) vault.switches.forEach((s, ordinal) => {
+      const sprite = this.add.text(s.x * TILE + 8, s.y * TILE + 8, ['Ⅰ', 'Ⅱ', 'Ⅲ'][ordinal], { fontSize: '14px', color: '#89b4c7', backgroundColor: '#172630', padding: { x: 4, y: 3 } }).setOrigin(0.5).setDepth(8);
+      this.switchSprites.push({ id: vault.id, ordinal, sprite });
+    });
     this.buildAmbience();
     this.applyMotionSettings();
     const unbindSettings = bus.on('settings:changed', () => this.applyMotionSettings());
@@ -224,6 +245,7 @@ export class GameScene extends Phaser.Scene {
       m: 'M',
       j: 'J',
       c: 'C',
+      e: 'E',
     }) as Record<string, Phaser.Input.Keyboard.Key>;
 
     // Preserve taps that begin and end between rendered frames.
@@ -232,6 +254,7 @@ export class GameScene extends Phaser.Scene {
       if (event.repeat) return;
       if (jumpCodes.includes(event.code)) this.pendingInput.jumpPressed = true;
       if (event.code === 'KeyJ' || event.code === 'KeyC') this.pendingInput.attack = true;
+      if (event.code === 'KeyE') this.interactQueued = true;
       if (event.code === 'ArrowDown' || event.code === 'KeyS') this.pendingInput.down = true;
     };
     const onKeyUp = (event: KeyboardEvent) => {
@@ -360,12 +383,27 @@ export class GameScene extends Phaser.Scene {
       const y = d.y * TILE;
       const hanging = d.type === 'banner' || d.type === 'chain';
       const img = this.add.image(x, y, key).setDepth(DEPTH.decor).setAlpha(0.92);
+      if (['tree', 'banner', 'chain', 'lamp'].includes(d.type)) this.reactiveDecor.push(img);
       if (hanging) {
         img.setOrigin(0.5, 0);
         img.setAlpha(0.8);
       } else {
         img.setOrigin(0.5, 1);
       }
+    }
+    const detail = this.add.graphics().setDepth(DEPTH.decor + 1);
+    const hue = [0x94724f, 0x648da0, 0x77985e, 0x9d7a76][this.levelIndex];
+    for (let x = 3; x < this.level.width - 2; x += 3) {
+      const y = this.groundTopAt(x) * TILE;
+      if (y <= 0) continue;
+      detail.lineStyle(1, hue, 0.48);
+      for (let i = 0; i < 3; i++) {
+        const px = x * TILE + i * 4, height = 3 + (x * 7 + i * 3) % 11;
+        detail.lineBetween(px, y, px + (this.levelIndex === 1 ? 0 : i - 1) * 2, y - height);
+        if (this.levelIndex === 2) detail.fillStyle(hue, 0.4).fillEllipse(px, y - height, 5, 2);
+      }
+      if (this.levelIndex === 1) detail.lineBetween(x * TILE, y - 2, x * TILE + 24, y - 2);
+      if (this.levelIndex === 3) detail.strokeCircle(x * TILE, y - 5, 4);
     }
 
     // additional low-contrast silhouettes behind the playfield
@@ -594,13 +632,13 @@ export class GameScene extends Phaser.Scene {
           this.spawnPickup('shard', e.x, e.y);
           break;
         case 'memory':
-          this.spawnPickup('memory', e.x, e.y);
+          this.spawnPickup('memory', e.x, e.y, e.id);
           break;
         case 'heart':
           this.spawnPickup('heart', e.x, e.y);
           break;
         case 'relic':
-          this.spawnPickup('relic', e.x, e.y);
+          this.spawnPickup('relic', e.x, e.y, e.id);
           break;
         case 'checkpoint':
           this.spawnCheckpoint(e);
@@ -669,9 +707,9 @@ export class GameScene extends Phaser.Scene {
   }
 
   private spawnCrawler(e: EntitySpawn): void {
-    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE, 'crawler-0');
+    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE, `crawler-${this.levelIndex}-0`);
     this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play('crawler-walk');
+    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`crawler-${this.levelIndex}-walk`);
     const body = spr.body as Phaser.Physics.Arcade.Body;
     body.setSize(18, 12);
     body.setOffset(3, 6);
@@ -692,9 +730,9 @@ export class GameScene extends Phaser.Scene {
   }
 
   private spawnDrone(e: EntitySpawn): void {
-    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE - 10, 'drone-0');
+    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE - 10, `drone-${this.levelIndex}-0`);
     this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play('drone-hover');
+    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`drone-${this.levelIndex}-hover`);
     const body = spr.body as Phaser.Physics.Arcade.Body;
     body.setSize(16, 12);
     body.setOffset(4, 4);
@@ -714,9 +752,9 @@ export class GameScene extends Phaser.Scene {
   }
 
   private spawnSpitter(e: EntitySpawn): void {
-    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE, 'spitter-0');
+    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE, `spitter-${this.levelIndex}-0`);
     this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play('spitter-idle');
+    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`spitter-${this.levelIndex}-idle`);
     const body = spr.body as Phaser.Physics.Arcade.Body;
     body.setSize(18, 16);
     body.setOffset(4, 8);
@@ -753,7 +791,7 @@ export class GameScene extends Phaser.Scene {
     spr.setData('alive', true);
   }
 
-  private spawnPickup(kind: Pickup['kind'], tx: number, ty: number): void {
+  private spawnPickup(kind: Pickup['kind'], tx: number, ty: number, id?: string): void {
     const x = tx * TILE + 8;
     const y = ty * TILE + 8;
     const glowColor = kind === 'memory' ? 0x82aca2 : 0xf0a75e;
@@ -764,7 +802,7 @@ export class GameScene extends Phaser.Scene {
       .setAlpha(kind === 'shard' ? 0.42 : 0.34)
       .setBlendMode(Phaser.BlendModes.ADD)
       .setScale(kind === 'shard' ? 0.75 : 0.6);
-    const power = kind === 'attack' || kind === 'invincible' || kind === 'relic';
+    const power = kind === 'attack' || kind === 'invincible' || kind === 'relic' || kind === 'seal';
     const tex = power ? `power-${kind}` : kind === 'shard' ? 'shard-0' : kind === 'memory' ? 'memory-0' : 'heart-0';
     const anim = kind === 'shard' ? 'shard-spin' : kind === 'memory' ? 'memory-pulse' : 'heart-pulse';
     const spr = this.add.sprite(x, y, tex).setDepth(DEPTH.pickup);
@@ -778,7 +816,7 @@ export class GameScene extends Phaser.Scene {
       repeat: -1,
       ease: 'Sine.easeInOut',
     });
-    const pickup: Pickup = { kind, id: `${kind}:${this.levelIndex}:${tx}:${ty}`, sprite: spr, glow, baseY: y, collected: false };
+    const pickup: Pickup = { kind, id: id ?? `${kind}:${this.levelIndex}:${tx}:${ty}`, sprite: spr, glow, baseY: y, collected: false, resonance: 0 };
     this.pickups.push(pickup);
     if (kind === 'attack' || kind === 'invincible') {
       pickup.id = `${kind}:drop:${this.levelIndex}:${this.powerDrops++}`;
@@ -1080,7 +1118,7 @@ export class GameScene extends Phaser.Scene {
     if (started) {
       this.bossStarted = true;
       bus.emit('boss:start', { hp: this.boss.hp, max: this.boss.maxHp });
-      audio.playMusic('boss');
+      audio.playMusic(this.theme.id);
     }
   }
 
@@ -1148,9 +1186,9 @@ export class GameScene extends Phaser.Scene {
     if (!arena) return;
     if (this.enemies.filter(e => e.alive && e.sprite.x > arena.x1 * TILE).length >= 5) return;
     const spawnX = this.player.sprite.x < (arena.x1 + arena.x2) / 2 * TILE ? arena.x1 + 6 : arena.x2 - 6;
-    const spr = this.physics.add.sprite(spawnX * TILE, (arena.floor - 1) * TILE, 'crawler-0');
+    const spr = this.physics.add.sprite(spawnX * TILE, (arena.floor - 1) * TILE, `crawler-${this.levelIndex}-0`);
     this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play('crawler-walk');
+    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`crawler-${this.levelIndex}-walk`);
     const body = spr.body as Phaser.Physics.Arcade.Body;
     body.setSize(18, 12);
     body.setOffset(3, 6);
@@ -1173,6 +1211,12 @@ export class GameScene extends Phaser.Scene {
   onBossDefeated(x: number, y: number): void {
     this.bossDefeated = true;
     recordBoss(this.levelIndex);
+    this.time.delayedCall(1200, () => {
+      const floor = this.level.bossArena!.floor * TILE;
+      this.spawnPickup('seal', (x - 8) / TILE, (floor - 28) / TILE, `seal:${this.levelIndex}`);
+      this.collectionFx('seal', x, floor - 24);
+      bus.emit('toast', { key: 'collect.sealDrop', duration: 4500 });
+    });
     this.sfx('explode');
     this.shake(0.02, 1200);
     this.cameras.main.flash(400, 255, 190, 120);
@@ -1350,7 +1394,7 @@ export class GameScene extends Phaser.Scene {
     this.pendingInput = {
       ...input, jumpPressed: input.jumpPressed || this.pendingInput.jumpPressed,
       jumpReleased: input.jumpReleased || this.pendingInput.jumpReleased,
-      down: input.down || this.pendingInput.down,
+      down: input.down,
       attack: input.attack || this.pendingInput.attack,
     };
     this.accumulator += dt;
@@ -1371,10 +1415,10 @@ export class GameScene extends Phaser.Scene {
       this.physics.world.postUpdate();
       this.pendingInput.jumpPressed = false;
       this.pendingInput.jumpReleased = false;
-      this.pendingInput.down = false;
       this.pendingInput.attack = false;
       if (!this.dead && !this.levelComplete) {
       this.updatePickups();
+      explore(this.levelIndex, this.player.x, this.player.y);
       this.updateCheckpoints();
       this.updateGoal();
       this.checkFallen();
@@ -1382,6 +1426,13 @@ export class GameScene extends Phaser.Scene {
     }
 
     this.updateParallax();
+    for (const prop of this.reactiveDecor) {
+      const near = Math.abs(prop.x - this.player.x) < 32 && Math.abs(prop.y - this.player.y) < 85;
+      const bend = near ? Phaser.Math.Clamp(this.player.body.velocity.x / 1600, -0.12, 0.12) : 0;
+      if (!state.settings.reducedMotion) prop.rotation += (bend - prop.rotation) * Math.min(1, dt * 10);
+      if (near && this.player.onGround && Math.abs(this.player.body.velocity.x) > 70 && Math.floor(this.elapsed * 4) !== Math.floor((this.elapsed - dt) * 4))
+        this.sparks(this.player.x, this.player.y - 3, 2, this.levelIndex === 2 ? 0xb5d88b : 0xd5b88a);
+    }
     this.updateCameraLook(input);
     this.playerGlow.setPosition(this.player.x - this.player.facing * 8, this.player.y - 17);
     this.shieldRing.setPosition(this.player.x, this.player.y - 17).setVisible(this.shieldTime > 0)
@@ -1425,7 +1476,7 @@ export class GameScene extends Phaser.Scene {
     return {
       left: k.left.isDown || k.a.isDown || padLeft,
       right: k.right.isDown || k.d.isDown || padRight,
-      down: Phaser.Input.Keyboard.JustDown(k.down) || Phaser.Input.Keyboard.JustDown(k.s) || padDownPressed,
+      down: k.down.isDown || k.s.isDown || padDown,
       jumpDown,
       jumpPressed,
       jumpReleased,
@@ -1456,7 +1507,9 @@ export class GameScene extends Phaser.Scene {
       if (!enemy.alive) continue;
       const b = enemy.body;
       if (enemy.kind === 'crawler') {
-        b.setVelocityX(enemy.dir * 38);
+        const speed = [38, 55, 27, 44][this.levelIndex];
+        const pulse = this.levelIndex === 3 && Math.sin(this.elapsed * 2 + enemy.phase) > 0.75 ? 1.7 : 1;
+        b.setVelocityX(enemy.dir * speed * pulse);
         enemy.sprite.setFlipX(enemy.dir < 0);
         if (b.blocked.left) enemy.dir = 1;
         if (b.blocked.right) enemy.dir = -1;
@@ -1470,8 +1523,8 @@ export class GameScene extends Phaser.Scene {
         }
       } else if (enemy.kind === 'drone') {
         const t = this.time.now * 0.0015 + enemy.phase;
-        const targetX = enemy.baseX + Math.sin(t) * 20;
-        const targetY = enemy.baseY + Math.sin(t * 1.7) * 9;
+        const targetX = enemy.baseX + Math.sin(t) * [20, 38, 13, 26][this.levelIndex];
+        const targetY = enemy.baseY + Math.sin(t * (this.levelIndex === 2 ? 0.8 : 1.7)) * [9, 5, 16, 20][this.levelIndex];
         b.setVelocityX((targetX - enemy.sprite.x) * 4);
         b.setVelocityY((targetY - enemy.sprite.y) * 4);
         enemy.sprite.setFlipX(this.player.x < enemy.sprite.x);
@@ -1481,13 +1534,13 @@ export class GameScene extends Phaser.Scene {
         if (enemy.shootTimer <= 0) {
           const dist = Phaser.Math.Distance.Between(enemy.sprite.x, enemy.sprite.y, this.player.x, this.player.y);
           if (dist < 300 && !this.dead) {
-            enemy.shootTimer = 2.6 + Math.random() * 1.2;
+            enemy.shootTimer = [2.6, 2.2, 3.2, 2][this.levelIndex] + Math.random() * 1.2;
             enemy.charging = 0.28;
-            enemy.sprite.setTexture('spitter-charge');
+            enemy.sprite.setTexture(`spitter-${this.levelIndex}-2`);
             this.sfx('pound');
             this.time.delayedCall(160, () => {
               if (!enemy.alive) return;
-              enemy.sprite.play('spitter-idle');
+              enemy.sprite.play(`spitter-${this.levelIndex}-idle`);
               this.spitterShoot(enemy);
             });
           } else {
@@ -1507,10 +1560,11 @@ export class GameScene extends Phaser.Scene {
     const body = proj.body as Phaser.Physics.Arcade.Body;
     body.setSize(8, 8);
     body.setAllowGravity(true);
-    body.setGravityY(460);
+    body.setGravityY([460, 280, 190, 520][this.levelIndex]);
     const dx = this.player.x - sx;
     const vx = Phaser.Math.Clamp(dx * 0.75, -160, 160);
-    body.setVelocity(vx, -190);
+    body.setVelocity(vx, this.levelIndex === 2 ? -130 : -190);
+    proj.setTint([0xffb066, 0x9bdae9, 0xc1e296, 0xe6b6d0][this.levelIndex]);
     this.time.delayedCall(5000, () => {
       if (proj.active) proj.destroy();
     });
@@ -1565,11 +1619,52 @@ export class GameScene extends Phaser.Scene {
   }
 
   private updatePickups(): void {
+    const interacting = this.keys.e.isDown || padState.interact;
+    const pressed = (interacting && !this.interactWas) || this.interactQueued;
+    this.interactQueued = false;
+    this.interactWas = interacting;
+    this.interactionHint.setText('');
+    for (const sw of this.switchSprites) {
+      const progress = this.vaultProgress.get(sw.id) ?? 0;
+      sw.sprite.setColor(sw.ordinal < progress ? '#f8dc93' : '#89b4c7');
+      if (progress === 3) continue;
+      if (Math.abs(sw.sprite.x - this.player.x) < 26 && Math.abs(sw.sprite.y - this.player.y + 12) < 25) {
+        this.interactionHint.setText(t('collect.switch', { n: progress + 1 }));
+        if (pressed) {
+          const next = sw.ordinal === progress ? progress + 1 : 0;
+          this.vaultProgress.set(sw.id, next);
+          this.sfx(next ? 'checkpoint' : 'uiBack');
+          this.ringFx(sw.sprite.x, sw.sprite.y, next ? 0xf5d393 : 0xbb6258, 0.6);
+          if (next === 3) bus.emit('toast', { key: 'collect.unlocked', duration: 3200 });
+        }
+      }
+    }
     for (const p of this.pickups) {
       if (p.collected) continue;
+      if (p.kind === 'memory' || p.kind === 'relic') {
+        const near = Math.abs(p.sprite.x - this.player.x) < 95 && Math.abs(p.sprite.y - this.player.y + 12) < 70;
+        p.sprite.setAlpha(near ? 1 : 0.12);
+        p.glow.setAlpha(near ? 0.35 : 0.04);
+      }
+      const nearby = Math.abs(p.sprite.x - this.player.x) < 20 && Math.abs(p.sprite.y - (this.player.y - 10)) < 26;
+      if (p.kind === 'memory') {
+        p.resonance = nearby && interacting && this.player.onGround ? Math.min(1.4, p.resonance + 1 / 60) : 0;
+        if (nearby) this.interactionHint.setText(t('collect.resonate', { n: Math.floor(p.resonance / 1.4 * 100) }));
+        p.glow.setScale(0.6 + p.resonance * 0.3);
+        if (p.resonance < 1.4) continue;
+      }
+      if (p.kind === 'relic' && (this.vaultProgress.get(p.id) ?? 0) < 3) {
+        if (nearby) this.interactionHint.setText(t('collect.locked'));
+        continue;
+      }
+      if (p.kind === 'seal' && nearby) {
+        this.interactionHint.setText(t('collect.seal'));
+        if (!pressed) continue;
+      }
       if (Math.abs(p.sprite.x - this.player.x) < 16 && Math.abs(p.sprite.y - (this.player.y - 10)) < 22) {
         p.collected = true;
         collect(p.kind, p.id);
+        if (['memory', 'relic', 'seal'].includes(p.kind)) this.collectionFx(p.kind, p.sprite.x, p.sprite.y);
         if (p.kind === 'shard') {
           this.shards += 1;
           this.sfx('shard');
@@ -1594,9 +1689,13 @@ export class GameScene extends Phaser.Scene {
           this.ringFx(p.sprite.x, p.sprite.y, 0xa6cced, 1);
           bus.emit('toast', { key: 'journal.relicFound', teal: true });
         } else if (p.kind === 'attack') {
-          this.attackAmmo = Math.min(24, this.attackAmmo + ATTACK_AMMO);
+          this.attackAmmo = ATTACK_AMMO;
           this.sfx('powerup');
           bus.emit('toast', { key: 'power.attackFound', duration: 3600 });
+        } else if (p.kind === 'seal') {
+          this.sealRecovered = true;
+          this.sfx('victory');
+          bus.emit('toast', { key: 'collect.sealFound', duration: 4500, teal: true });
         } else if (p.kind === 'invincible') {
           this.shieldTime = INVINCIBLE_SECONDS;
           this.sfx('powerup');
@@ -1645,6 +1744,10 @@ export class GameScene extends Phaser.Scene {
       this.goalSprite.y - 40,
     );
     if (dist > 58) return;
+    if (this.boss?.dead && !this.sealRecovered) {
+      if (this.sealedToastTimer <= 0) { this.sealedToastTimer = 3; bus.emit('toast', { key: 'collect.sealDrop' }); }
+      return;
+    }
     if (this.boss && !this.boss.dead) {
       if (this.sealedToastTimer <= 0) {
         this.sealedToastTimer = 2.5;
@@ -1760,11 +1863,10 @@ export class GameScene extends Phaser.Scene {
     } else this.player.sprite.clearTint();
     if (firing && this.attackAmmo > 0 && this.attackCooldown <= 0) {
       this.attackCooldown = 0.26;
-      this.attackAmmo--;
       state.journal.shots++;
       if (state.journal.shots === 1) checkAchievements();
       const x = this.player.x + this.player.facing * 13;
-      const y = this.player.y - 16;
+      const y = this.player.y - (this.player.crouching ? 7 : 16);
       const shot = this.physics.add.sprite(x, y, 'power-bolt').setDepth(DEPTH.projectile);
       this.playerShots.add(shot);
       shot.setFlipX(this.player.facing < 0);
@@ -1789,6 +1891,31 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
+  canStand(x: number, feet: number): boolean {
+    return !this.tileLayer.getTilesWithinWorldXY(x - 6, feet - 23, 12, 11).some(tile => tile.collides);
+  }
+
+  private collectionFx(kind: string, x: number, y: number): void {
+    const reduced = state.settings.reducedMotion;
+    const color = kind === 'memory' ? 0x9fe5d8 : kind === 'relic' ? 0xa9c9ff : 0xffd384;
+    const count = reduced ? 5 : kind === 'seal' ? 24 : 16;
+    for (let i = 0; i < count; i++) {
+      const angle = i / count * Math.PI * 2;
+      const texture = kind === 'memory' ? 'fx-glow-sm' : kind === 'relic' ? 'fx-debris-0' : 'fx-spark';
+      const img = this.add.image(x, y, texture).setTint(color).setDepth(35).setScale(kind === 'memory' ? 0.18 : 1);
+      const radius = kind === 'seal' ? 70 : 40;
+      this.tweens.add({ targets: img, x: x + Math.cos(angle) * radius, y: kind === 'memory' ? y - 55 - i * 2 : y + Math.sin(angle) * radius,
+        angle: kind === 'relic' ? 270 : 0, alpha: 0, duration: reduced ? 350 : 950 + i * 22, ease: 'Cubic.easeOut', onComplete: () => img.destroy() });
+    }
+    this.ringFx(x, y, color, kind === 'seal' ? 2 : 1);
+    if (kind === 'seal') {
+      const beam = this.add.rectangle(x, y - 65, 7, 150, color, 0.65).setDepth(30);
+      this.tweens.add({ targets: beam, scaleX: 4, alpha: 0, duration: 1400, onComplete: () => beam.destroy() });
+    }
+    const title = this.add.text(x, y - 24, t(`journal.${kind}`), { fontSize: '12px', color: '#fff2ce', stroke: '#101820', strokeThickness: 3 }).setOrigin(0.5).setDepth(40);
+    this.tweens.add({ targets: title, y: y - 65, alpha: 0, delay: 400, duration: 1500, onComplete: () => title.destroy() });
+  }
+
   resumeGame(): void {
     if (this.scene.isPaused()) {
       this.accumulator = 0;
@@ -1797,6 +1924,8 @@ export class GameScene extends Phaser.Scene {
       this.pendingInput.jumpReleased = false;
       this.pendingInput.down = false;
       this.pendingInput.attack = false;
+      this.interactQueued = false;
+      this.interactWas = false;
       this.scene.resume();
       bus.emit('game:resume');
     }

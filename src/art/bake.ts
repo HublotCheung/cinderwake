@@ -45,7 +45,8 @@ import {
 } from './fx';
 import { Ctx, dot, ellipse, px, seeded, span } from './canvas';
 import { makeRelicTexture } from './relics';
-import { drawWarden } from './wardens';
+import { drawWarden, WARDEN_W, WARDEN_H, WARDEN_MOODS } from './wardens';
+import { chapterFauna } from './fauna';
 
 const THEME_IDS: LevelThemeId[] = ['rust', 'rail', 'marsh', 'spire'];
 
@@ -175,6 +176,18 @@ export async function bakeAll(
       spit.height = 10;
       drawSpit(spit.getContext('2d')!);
       addCanvas(scene, 'spit', spit);
+      for (let chapter = 0; chapter < 4; chapter++) for (const kind of ['crawler', 'drone', 'spitter']) {
+        const count = kind === 'crawler' ? 6 : 4;
+        for (let f = 0; f < count; f++) {
+          const base = scene.textures.get(`${kind}-${f}`).getSourceImage() as HTMLCanvasElement;
+          const c = document.createElement('canvas'); c.width = base.width; c.height = base.height;
+          const ctx = c.getContext('2d')!; ctx.drawImage(base, 0, 0);
+          chapterFauna(ctx, chapter, kind, f);
+          addCanvas(scene, `${kind}-${chapter}-${f}`, c);
+        }
+        const suffix = kind === 'crawler' ? 'walk' : kind === 'drone' ? 'hover' : 'idle';
+        scene.anims.create({ key: `${kind}-${chapter}-${suffix}`, frames: Array.from({ length: count }, (_, f) => ({ key: `${kind}-${chapter}-${f}` })), frameRate: kind === 'spitter' ? 4 : 10, repeat: -1 });
+      }
 
       const bossFrames: [string, Parameters<typeof drawBoss>[1]][] = [
         ['boss-idle-0', { crouch: 0, armRaise: 0, phase: 0, hurt: false }],
@@ -191,13 +204,14 @@ export async function bakeAll(
         drawBoss(c.getContext('2d')!, opts);
         addCanvas(scene, key, c);
       }
-      for (let chapter = 0; chapter < 4; chapter++) {
-        for (const frame of [0, 1, 2]) {
-          const c = document.createElement('canvas'); c.width = BOSS_W; c.height = BOSS_H;
-          drawWarden(c.getContext('2d')!, chapter, frame % 2, frame === 2);
-          addCanvas(scene, `warden-${chapter}-${frame}`, c);
+      for (let chapter = 0; chapter < 4; chapter++) for (const mood of WARDEN_MOODS) {
+        for (let frame = 0; frame < 4; frame++) {
+          const c = document.createElement('canvas'); c.width = WARDEN_W; c.height = WARDEN_H;
+          drawWarden(c.getContext('2d')!, chapter, frame, mood);
+          addCanvas(scene, `warden-${chapter}-${mood}-${frame}`, c);
+          if (mood === 'idle' && frame === 0) addCanvas(scene, `warden-${chapter}-0`, c);
         }
-        scene.anims.create({ key: `warden-${chapter}`, frames: [{ key: `warden-${chapter}-0` }, { key: `warden-${chapter}-1` }], frameRate: 3, repeat: -1 });
+        scene.anims.create({ key: `warden-${chapter}-${mood}`, frames: [0, 1, 2, 3].map(f => ({ key: `warden-${chapter}-${mood}-${f}` })), frameRate: mood === 'walk' ? 10 : 6, repeat: mood === 'dead' ? 0 : -1 });
       }
     },
   });
@@ -206,7 +220,7 @@ export async function bakeAll(
   steps.push({
     label: 'RELICS',
     run: () => {
-      for (const kind of ['relic', 'attack', 'invincible', 'bolt'] as const) {
+      for (const kind of ['relic', 'seal', 'attack', 'invincible', 'bolt'] as const) {
         addCanvas(scene, `power-${kind}`, makeRelicTexture(kind));
       }
       for (let f = 0; f < 4; f++) {

@@ -5,7 +5,7 @@ import { bus } from './bus';
 export const CODEX_IDS = ['rook', 'crawler', 'drone', 'spitter', 'boss0', 'boss1', 'boss2', 'boss3', 'shard', 'memory', 'heart', 'relic', 'attack', 'invincible'];
 export const ACHIEVEMENTS = ['first-light', 'scavenger', 'archivist', 'collector', 'hunter', 'spark', 'aegis', 'relay', 'unbroken', 'dawn'];
 export type PowerKind = 'attack' | 'invincible';
-export const ATTACK_AMMO = 12;
+export const ATTACK_AMMO = 1; // acquired capability; never consumed
 export const INVINCIBLE_SECONDS = 10;
 
 /** One mutually exclusive roll per defeated creature; no guaranteed power. */
@@ -31,7 +31,7 @@ export function recordKill(kind: string): void {
 export function recordBoss(index: number): void {
   discover(`boss${index}`);
   if (!state.journal.bosses.includes(index)) state.journal.bosses.push(index);
-  collect('relic', `seal:${index}`);
+  checkAchievements();
 }
 export function countCollected(kind: string): number {
   return state.journal.collected.filter(id => id.startsWith(`${kind}:`)).length;

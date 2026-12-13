@@ -1,5 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { applyAccord } from './accord';
+import { applyExploration } from './exploration';
 export type Lang = 'zh-CN' | 'zh-TW' | 'en';
 
 export type Dict = Record<string, string>;
@@ -755,6 +756,7 @@ const en: Dict = {
 
 export const dicts: Record<Lang, Dict> = { 'zh-CN': zhCN, 'zh-TW': zhTW, en };
 applyAccord(dicts);
+applyExploration(dicts);
 
 export const LANGS: Lang[] = ['zh-CN', 'zh-TW', 'en'];
 

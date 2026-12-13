@@ -46,6 +46,8 @@ for (let i = 0; i < 8; i++) progress.collect('relic', `relic:${i}`);
 assert(saves.state.journal.achievements.includes('collector'));
 for (let i = 0; i < 4; i++) {
   progress.recordBoss(i);
+  assert(!saves.state.journal.collected.includes(`seal:${i}`), 'boss kills must not auto-collect seals');
+  progress.collect('seal', `seal:${i}`);
   saves.markCleared(i, { time: 90, shards: 1, fragments: 3, deaths: 0 });
 }
 progress.checkAchievements();
@@ -61,3 +63,28 @@ for (const lang of ['en', 'zh-CN', 'zh-TW']) {
   for (const id of progress.ACHIEVEMENTS) assert(dicts[lang][`achievement.${id}.body`]);
 }
 console.log('PASS complete localization keys and ownership in all three languages');
+
+const { LEVELS } = load('src/game/levels.ts');
+const exploration = load('src/game/exploration.ts');
+for (const level of LEVELS) {
+  assert.equal(level.vaults.length, 2);
+  const memories = level.entities.filter(e => e.type === 'memory');
+  assert.equal(memories.length, 3);
+  for (const relic of level.entities.filter(e => e.type === 'relic')) {
+    assert(relic.id && relic.id !== `relic:${level.index}:${relic.x}:${relic.y}`, 'legacy IDs preserved across relocation');
+    assert.equal(level.tiles[(relic.y + 1) * level.width + relic.x], 2, 'vault has a landing platform');
+  }
+  for (const memory of memories) assert.equal(level.tiles[(memory.y + 2) * level.width + memory.x], 2);
+  assert(exploration.REGION_SETS[level.index].size > 20);
+}
+saves.resetProgress();
+exploration.explore(0, 56, 224);
+const first = exploration.explored(0);
+assert(first > 0 && first < 100);
+exploration.explore(0, 56, 224);
+assert.equal(exploration.explored(0), first);
+for (const lang of ['en', 'zh-CN', 'zh-TW']) {
+  assert(!/Nintendo|任天堂|homage|致敬/.test(dicts[lang]['about.body.1'] + dicts[lang]['about.body.2']));
+  assert(dicts[lang]['power.ammo'].includes('∞'));
+}
+console.log('PASS vault routes, stable IDs, map denominator, no duplicate exploration and v3 copy');
