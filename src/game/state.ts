@@ -1,5 +1,7 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 export interface Settings {
+  touchMode: 'auto' | 'on' | 'off';
+  touchLayout: Record<'stick' | 'jump' | 'attack' | 'interact' | 'run', { x: number; y: number; size: number }>;
   music: number;
   sfx: number;
   shake: boolean;
@@ -21,6 +23,13 @@ export interface SaveData {
   levels: LevelRecord[];
   settings: Settings;
   journal: {
+    fragments: string[];
+    rooms: string[];
+    elites: string[];
+    cleanBosses: number[];
+    quickChapters: number[];
+    shieldKills: number;
+    crouchKills: number;
     collected: string[];
     discovered: string[];
     achievements: string[];
@@ -47,8 +56,13 @@ function defaults(): SaveData {
     exploration: [],
     unlocked: 1,
     levels: DEFAULT_LEVELS.map((l) => ({ ...l })),
-    journal: { collected: [], discovered: ['rook'], achievements: [], kills: 0, shots: 0, bosses: [], flawless: false },
+    journal: { fragments: [], rooms: [], elites: [], cleanBosses: [], quickChapters: [], shieldKills: 0, crouchKills: 0, collected: [], discovered: ['rook'], achievements: [], kills: 0, shots: 0, bosses: [], flawless: false },
     settings: {
+      touchMode: 'auto',
+      touchLayout: {
+        stick: { x: 15, y: 74, size: 112 }, jump: { x: 88, y: 72, size: 66 },
+        attack: { x: 76, y: 82, size: 58 }, interact: { x: 88, y: 46, size: 48 }, run: { x: 64, y: 83, size: 46 },
+      },
       music: 0.62,
       sfx: 0.75,
       shake: true,
@@ -75,7 +89,17 @@ export function loadState(): void {
       });
     }
     if (parsed.settings) {
+      const layout = defaults().settings.touchLayout;
       state.settings = { ...state.settings, ...parsed.settings };
+      for (const key of Object.keys(layout) as (keyof typeof layout)[]) {
+        const p = parsed.settings.touchLayout?.[key];
+        if (p) for (const axis of ['x', 'y', 'size'] as const) {
+          const v = Number(p[axis]);
+          if (Number.isFinite(v)) layout[key][axis] = Math.max(axis === 'size' ? 40 : 8, Math.min(axis === 'size' ? 150 : 92, v));
+        }
+      }
+      state.settings.touchLayout = layout;
+      if (!['auto', 'on', 'off'].includes(state.settings.touchMode)) state.settings.touchMode = 'auto';
       state.settings.music = clamp01(state.settings.music);
       state.settings.sfx = clamp01(state.settings.sfx);
     }
@@ -83,6 +107,13 @@ export function loadState(): void {
       const j = parsed.journal;
       const strings = (v: unknown): string[] => Array.isArray(v) ? [...new Set(v.filter((s): s is string => typeof s === 'string'))].slice(0, 10000) : [];
       state.journal.collected = strings(j.collected);
+      state.journal.fragments = strings(j.fragments);
+      state.journal.rooms = strings(j.rooms);
+      state.journal.elites = strings(j.elites);
+      state.journal.cleanBosses = Array.isArray(j.cleanBosses) ? j.cleanBosses.filter(n => Number.isInteger(n) && n >= 0 && n < 4) : [];
+      state.journal.quickChapters = Array.isArray(j.quickChapters) ? j.quickChapters.filter(n => Number.isInteger(n) && n >= 0 && n < 4) : [];
+      state.journal.shieldKills = Math.max(0, Number(j.shieldKills) || 0);
+      state.journal.crouchKills = Math.max(0, Number(j.crouchKills) || 0);
       state.journal.discovered = [...new Set(['rook', ...strings(j.discovered)])];
       state.journal.achievements = strings(j.achievements);
       state.journal.kills = Math.max(0, Math.floor(Number(j.kills) || 0));

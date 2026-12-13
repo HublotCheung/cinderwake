@@ -12,13 +12,13 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   try {
     for (const lang of ['en', 'zh-CN', 'zh-TW']) {
-      const response = await page.goto(`${base}?lang=${lang}&release=3.0`);
+      const response = await page.goto(`${base}?lang=${lang}&release=4.0`);
       assert.equal(response.status(), 200);
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await page.locator('.screen-title.is-active').waitFor();
       assert.equal(await page.locator('script[type="module"]').getAttribute('src'), expectedScript);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
-      assert((await page.locator('.title-rail').innerText()).includes('3.0'));
+      assert((await page.locator('.title-rail').innerText()).includes('4.0'));
       await page.click('[data-action="about"]');
       await page.locator('.screen-about.is-active').waitFor();
       assert(!/Nintendo|任天堂|homage|致敬/.test(await page.locator('.screen-about').innerText()));
@@ -45,7 +45,7 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
       await page.click('[data-action="journal"]');
       await page.click('[data-tab="codex"]');
       await page.locator('.screen-journal.is-active').waitFor();
-      assert.equal(await page.locator('.journal-card').count(), 14);
+      assert.equal(await page.locator('.journal-card').count(), 15);
       assert(await page.locator('.codex-portrait').count() >= 1);
       await page.click('.close-btn'); await page.click('[data-action="settings"]');
       const nextLang = lang === 'en' ? 'zh-CN' : 'en';
@@ -54,7 +54,16 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
       assert(new URL(page.url()).searchParams.get('lang') === nextLang);
       await page.click('.close-btn'); await page.click('[data-action="resume"]');
       await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isActive());
-      console.log(`PASS public ${lang}: HTTPS, exact 3.0 build, original-work About, story, directional jump, atlas, pause/journal, illustrated codex, language switch, resume`);
+      await page.evaluate(()=>{
+        const g=window.__CINDERWAKE__.game.scene.getScene('Game'), gate=g.level.passages.find(p=>p.to==='upper');
+        g.player.setPosition(gate.x*16+8,(gate.y+1)*16);
+      });
+      await page.keyboard.press('e');
+      await page.waitForFunction(()=>{
+        const g=window.__CINDERWAKE__.game.scene.getScene('Game');
+        return g.area==='upper'&&g.level.height===62&&g.enemies.filter(e=>e.kind==='guardian').length===3;
+      });
+      console.log(`PASS public ${lang}: exact 4.0 build, story, directional jump, atlas, journal, language switch, resume and physical submap entry with three guardians`);
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ base, expectedScript, runtimeErrors: errors, copyright: 'Hublot_Cheung' }, null, 2));

@@ -10,6 +10,8 @@ import { initI18n, setLang } from './i18n/runtime';
 import { setGame, startLevel } from './game/app';
 import { audio } from './game/audio';
 import { initControllers } from './game/controller';
+import { initTouch } from './game/touch';
+import './expedition.css';
 
 loadState();
 initI18n();
@@ -18,6 +20,7 @@ document.body.classList.toggle('reduced-motion', state.settings.reducedMotion);
 
 const ui = new UI();
 initControllers();
+initTouch();
 
 const config: Phaser.Types.Core.GameConfig = {
   type: Phaser.AUTO,
@@ -53,6 +56,8 @@ const config: Phaser.Types.Core.GameConfig = {
 
 const game = new Phaser.Game(config);
 setGame(game);
+// Parent dimensions also change when touch settings or orientation change.
+new ResizeObserver(() => game.scale.refresh()).observe(document.getElementById('game-root')!);
 
 // Expose a tiny QA surface (used by automated playtests and screenshots).
 (window as unknown as {

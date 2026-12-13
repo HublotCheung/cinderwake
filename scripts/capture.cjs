@@ -10,6 +10,9 @@ fs.mkdirSync(directory, { recursive: true });
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
   page.on('pageerror', error => { throw error; });
   const capture = async name => {
+    // A tab change removes the old DOM before mounting its replacement.
+    // Wait through that gap before testing the new panel's opacity.
+    await page.waitForTimeout(300);
     await page.waitForFunction(() => {
       const elements = document.querySelectorAll('.screen.is-active, .hud.is-visible, .boss-bar.is-visible');
       return [...elements].every(el => Number(getComputedStyle(el).opacity) >= 0.99);
@@ -18,8 +21,11 @@ fs.mkdirSync(directory, { recursive: true });
     console.log(`Captured ${name}`);
   };
   try {
-    for (const lang of ['en', 'zh-CN']) {
+    for (const lang of (process.env.CAPTURE_LANGS || 'en,zh-CN').split(',')) {
       await page.goto(`${target}?lang=${lang}`);
+      // Each language documents a fresh profile, independent of staged journal saves.
+      await page.evaluate(()=>localStorage.removeItem('cinderwake.save.v1'));
+      await page.reload();
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await capture(`title-${lang}`);
       for (let chapter = 0; chapter < 4; chapter++) {
@@ -63,12 +69,28 @@ fs.mkdirSync(directory, { recursive: true });
       await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.pause());
       await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
       await capture(`gameplay-${lang}`);
+      for(const area of ['depths','upper']) {
+        await page.evaluate(area => {
+          const g=window.__CINDERWAKE__.game.scene.getScene('Game');
+          g.scene.resume();g.scene.restart({levelIndex:0,area});
+        },area);
+        await page.waitForFunction(area=>{const g=window.__CINDERWAKE__.game.scene.getScene('Game');return g.area===area&&g.player&&g.scene.isActive();},area);
+        await page.waitForTimeout(700);
+        await page.evaluate(()=>{
+          const g=window.__CINDERWAKE__.game.scene.getScene('Game'),e=g.enemies.find(e=>e.kind==='guardian'&&e.phase===1);
+          g.player.setPosition(e.sprite.x-60,e.sprite.y);g.player.facing=1;g.player.invuln=0;g.shieldTime=99;g.attackAmmo=1;
+          g.cameras.main.stopFollow().centerOn(e.sprite.x,e.sprite.y-70);g.cameras.main.resetFX();g.emitHud();
+        });
+        await page.waitForTimeout(250);
+        await page.evaluate(()=>window.__CINDERWAKE__.game.scene.getScene('Game').scene.pause());
+        await capture(`${area}-${lang}`);
+      }
       await page.evaluate(() => {
         const api = window.__CINDERWAKE__, g = api.game.scene.getScene('Game');
         const v = g.level.vaults[0];
         g.scene.resume();
-        g.player.setPosition((v.x - 2) * 16 + 8, (v.y + 1) * 16);
-        g.player.invuln = 99; g.vaultProgress.set(v.id, 2);
+        g.player.setPosition(v.x * 16 + 8, (v.y + 1) * 16);
+        g.player.invuln = 99; g.vaultProgress.set(v.id, 3);
         g.cameras.main.stopFollow().centerOn((v.x - 1) * 16, v.y * 16 + 30);
         g.cameras.main.resetFX();
         g.collectionFx('relic', v.x * 16 + 8, v.y * 16 + 8);
@@ -85,18 +107,22 @@ fs.mkdirSync(directory, { recursive: true });
         for (let x = 0; x < level.width * 0.62; x += 1) for (let y = 0; y < level.height; y++) {
           const tile = level.tiles[y * level.width + x];
           if ((tile === 1 || tile === 2) && y > 0 && !level.tiles[(y - 1) * level.width + x])
-            api.state.exploration.push(`${g.levelIndex}:${Math.floor(x / 8)}:${Math.floor((y - 1) / 4)}`);
+            api.state.exploration.push(`${g.levelIndex}:${g.area}:${Math.floor(x / 8)}:${Math.floor((y - 1) / 4)}`);
         }
         api.state.exploration = [...new Set(api.state.exploration)];
         api.ui.openAtlas();
       });
       await page.locator('.screen-atlas.is-active').waitFor();
       await capture(`atlas-${lang}`);
+      await page.click('[data-action="atlasArea"][data-area="upper"]');
+      await page.click('[data-action="atlasZoom"][data-zoom="2"]');
+      await page.locator('.screen-atlas.is-active svg[data-detail="mechanisms"]').waitFor();
+      await capture(`atlas-detail-${lang}`);
       await page.evaluate(() => {
         const api = window.__CINDERWAKE__;
         api.ui.navigateToTitle();
         const j = api.state.journal;
-        j.discovered = ['rook', 'crawler', 'drone', 'spitter', 'boss0', 'boss1', 'boss2', 'boss3', 'shard', 'memory', 'heart', 'relic', 'attack', 'invincible'];
+        j.discovered = ['rook', 'crawler', 'drone', 'spitter', 'guardian', 'boss0', 'boss1', 'boss2', 'boss3', 'shard', 'memory', 'heart', 'relic', 'attack', 'invincible'];
         j.achievements = ['first-light', 'archivist', 'collector', 'spark', 'aegis', 'relay'];
         // Source IDs come from the real scene data, collected across the screenshot run.
         j.collected = window.qaCollection || [];
@@ -107,8 +133,13 @@ fs.mkdirSync(directory, { recursive: true });
         await page.waitForFunction(index => window.__CINDERWAKE__.game.scene.getScene('Game').levelIndex === index, index);
         await page.evaluate(index => {
           const api = window.__CINDERWAKE__, g = api.game.scene.getScene('Game');
-          api.state.journal.collected.push(...g.pickups.filter(p => p.kind === 'memory' || p.kind === 'relic').map(p => p.id), `seal:${index}`);
+          api.state.journal.collected.push(...g.level.entities.filter(p => p.type === 'memory').map(p => p.id), `seal:${index}`);
         }, index);
+        for(const area of ['upper','depths']){
+          await page.evaluate(({index,area})=>window.__CINDERWAKE__.game.scene.getScene('Game').scene.restart({levelIndex:index,area}),{index,area});
+          await page.waitForFunction(area=>window.__CINDERWAKE__.game.scene.getScene('Game').area===area,area);
+          await page.evaluate(()=>{const api=window.__CINDERWAKE__,g=api.game.scene.getScene('Game');api.state.journal.collected.push(...g.level.entities.filter(e=>e.type==='relic').map(e=>e.id));});
+        }
       }
       await page.evaluate(() => window.__CINDERWAKE__.ui.navigateToTitle());
       await page.locator('.act-card-layer.is-active').waitFor({ state: 'detached' });
@@ -123,6 +154,24 @@ fs.mkdirSync(directory, { recursive: true });
       await page.click('[data-action="settings"]');
       await page.locator('.screen-settings.is-active').waitFor();
       await capture(`settings-${lang}`);
+      const mobile=await browser.newContext({viewport:{width:844,height:390},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+      const phone=await mobile.newPage();
+      await phone.goto(`${target}?lang=${lang}`);
+      await phone.waitForFunction(()=>document.querySelector('#boot')?.style.display==='none');
+      await phone.evaluate(()=>window.__CINDERWAKE__.startLevel(0));
+      await phone.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').player?.onGround);
+      await phone.locator('.act-card-layer.is-active').waitFor({state:'detached'});
+      await phone.evaluate(()=>window.__CINDERWAKE__.game.scene.getScene('Game').scene.pause());
+      await phone.screenshot({path:`${directory}/mobile-landscape-${lang}.png`});
+      await phone.setViewportSize({width:390,height:844});
+      await phone.waitForTimeout(350);
+      await phone.screenshot({path:`${directory}/mobile-portrait-${lang}.png`});
+      await phone.evaluate(()=>window.__CINDERWAKE__.game.scene.getScene('Game').scene.resume());
+      await phone.click('#btn-hud-pause');await phone.click('[data-action="settings"]');
+      await phone.locator('.touch-preview').scrollIntoViewIfNeeded();
+      await phone.waitForTimeout(350);
+      await phone.screenshot({path:`${directory}/touch-layout-${lang}.png`});
+      await mobile.close();
     }
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

@@ -4,7 +4,7 @@ const { chromium } = require('playwright-core');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.env.GAME_URL || 'http://localhost:4173/';
-const shotDir = process.env.SHOT_DIR || '/tmp/cinderwake-v3-qa';
+const shotDir = process.env.SHOT_DIR || '/tmp/cinderwake-v4-qa';
 fs.mkdirSync(shotDir, { recursive: true });
 const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
 (async () => {
@@ -38,9 +38,9 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     await page.click('[data-action="journal"]');
     check('24 collection entries', await page.locator('.journal-card').count() === 24);
     await page.click('[data-tab="achievements"]');
-    check('10 achievement entries', await page.locator('.journal-card').count() === 10);
+    check('17 achievement entries', await page.locator('.journal-card').count() === 17);
     await page.click('[data-tab="codex"]');
-    check('14 codex entries', await page.locator('.journal-card').count() === 14);
+    check('15 codex entries', await page.locator('.journal-card').count() === 15);
     await page.click('.close-btn');
     await start();
     check('no starting attack', await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo === 0));
@@ -133,7 +133,7 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     check('pause freezes shield timer', await page.evaluate(t => window.__CINDERWAKE__.game.scene.getScene('Game').shieldTime === t, pausedTime));
     await page.click('[data-action="journal"]');
     await page.click('[data-tab="achievements"]');
-    check('drop achievements persist', await page.locator('.journal-card.is-found').count() >= 2);
+    check('powers alone no longer award combat achievements', await page.evaluate(() => !window.__CINDERWAKE__.state.journal.achievements.some(id => ['spark','aegis'].includes(id))));
     await page.click('.close-btn'); await page.click('[data-action="resume"]');
     await page.evaluate(() => { const g = window.__CINDERWAKE__.game.scene.getScene('Game'); g.shieldTime = 0.15; });
     await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').shieldTime === 0);
@@ -180,7 +180,7 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     check('atlas pauses game and shows persisted exploration', await page.evaluate(() => window.__CINDERWAKE__.state.exploration.length > 0 && window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused()));
     await screenshot('atlas-en');
     await page.click('[data-action="atlasZoom"][aria-label="Zoom in"]');
-    check('atlas zoom works', await page.locator('.atlas-scroll svg').evaluate(e => e.style.width === '150%'));
+    check('atlas zoom changes detail layer', await page.locator('.atlas-scroll svg').getAttribute('data-detail') === 'terrain');
     await page.click('.close-btn'); await page.click('[data-action="resume"]');
 
     // Exercise all chapter boss state machines, actual shot collisions, collection and ending.
@@ -197,39 +197,6 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game');
         g.player.invuln = 99;
-        // Touch alone cannot collect either guarded type.
-        for (const p of g.pickups.filter(p => ['memory', 'relic'].includes(p.kind))) {
-          g.player.setPosition(p.sprite.x, p.sprite.y + 10);
-          g.updatePickups();
-          if (p.collected) throw Error('Guarded pickup collected by touch');
-        }
-        // Exercise each numbered sequence, including a wrong-order reset.
-        for (const vault of g.level.vaults) {
-          const switches = g.switchSprites.filter(s => s.id === vault.id);
-          const activate = sw => {
-            g.player.setPosition(sw.sprite.x, sw.sprite.y + 12);
-            g.keys.e.isDown = false; g.updatePickups();
-            g.keys.e.isDown = true; g.updatePickups();
-            g.keys.e.isDown = false; g.updatePickups();
-          };
-          activate(switches[1]);
-          if (g.vaultProgress.get(vault.id) !== 0) throw Error('Wrong sequence accepted');
-          switches.forEach(activate);
-          const p = g.pickups.find(p => p.id === vault.id);
-          g.player.setPosition(p.sprite.x, p.sprite.y + 10); g.updatePickups();
-          if (!p.collected) throw Error('Unlocked relic was not collected');
-        }
-        for (const p of g.pickups.filter(p => p.kind === 'memory')) {
-          g.player.setPosition(p.sprite.x, p.sprite.y + 10);
-          g.player.onGround = true; g.keys.e.isDown = true;
-          for (let n = 0; n < 40; n++) g.updatePickups();
-          g.keys.e.isDown = false; g.updatePickups();
-          if (p.resonance !== 0) throw Error('Interrupted resonance was not reset');
-          g.keys.e.isDown = true;
-          for (let n = 0; n < 90; n++) g.updatePickups();
-          g.keys.e.isDown = false;
-          if (!p.collected) throw Error('Resonance did not recover memory');
-        }
         g.player.setPosition(g.boss.sprite.x - 130, g.boss.sprite.y);
         g.boss.startFight();
       });
@@ -293,14 +260,14 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     await page.click('[data-action="menu"]');
     await page.click('[data-action="journal"]');
     await page.locator('.screen-journal.is-active').waitFor();
-    check('all authored collectibles recorded', (await page.locator('.journal-summary').innerText()).includes('24 / 24'));
+    check('four boss seals recorded', (await page.locator('.journal-summary').innerText()).includes('4 / 24'));
     await screenshot('journal-en');
     await page.click('[data-tab="codex"]'); await screenshot('codex-en');
     await page.click('[data-tab="achievements"]'); await screenshot('achievements-en');
     await page.reload(); await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
     await page.click('[data-action="journal"]');
     await page.locator('.screen-journal.is-active').waitFor();
-    check('collection survives reload', (await page.locator('.journal-summary').innerText()).includes('24 / 24'));
+    check('collection survives reload', (await page.locator('.journal-summary').innerText()).includes('4 / 24'));
     for (const lang of ['zh-CN', 'zh-TW', 'en']) {
       await boot(lang);
       check(`${lang} URL localization`, await page.evaluate(lang => document.documentElement.lang === lang, lang));

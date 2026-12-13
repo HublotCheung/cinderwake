@@ -88,3 +88,31 @@ for (const lang of ['en', 'zh-CN', 'zh-TW']) {
   assert(dicts[lang]['power.ammo'].includes('∞'));
 }
 console.log('PASS vault routes, stable IDs, map denominator, no duplicate exploration and v3 copy');
+const {CHAPTER_MAPS, AREAS, fragmentId} = load('src/game/submaps.ts');
+const allFragments=new Set();
+for(const [chapter,rooms] of CHAPTER_MAPS.entries()) for(const area of AREAS) {
+  const room=rooms[area];
+  assert.equal(room.entities.filter(e=>e.type==='memory').length,3);
+  if(area!=='main') {
+    assert(room.height>=60);
+    assert.equal(room.vaults.length,1);
+    assert.equal(room.tiles[(room.vaults[0].y+1)*room.width+room.vaults[0].x],2);
+  }
+  for(const p of room.passages) {
+    const target=rooms[p.to].passages.find(q=>q.id===p.entry);
+    assert(target && target.to===area,'every passage has a return edge');
+    assert.equal(room.tiles[(p.y+1)*room.width+p.x], area==='main'||p.y===57?1:2,'passage has safe standing surface');
+  }
+  for(let i=0;i<3;i++) allFragments.add(fragmentId(chapter,i,area));
+}
+assert.equal(allFragments.size,36);
+saves.resetProgress();
+progress.discover('invincible');saves.state.journal.shots=100;
+progress.checkAchievements();
+assert(!saves.state.journal.achievements.includes('spark'));
+assert(!saves.state.journal.achievements.includes('aegis'));
+saves.state.journal.kills=149;progress.checkAchievements();
+assert(!saves.state.journal.achievements.includes('hunter'));
+progress.recordKill('crawler');assert(saves.state.journal.achievements.includes('hunter'));
+assert.equal(progress.ACHIEVEMENTS.length,17);
+console.log('PASS 12 reciprocal regions, safe entrances, 36 unique echoes and harder achievement boundaries');

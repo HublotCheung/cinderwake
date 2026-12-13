@@ -1,7 +1,7 @@
 {
   "name": "cinderwake",
   "private": true,
-  "version": "3.0.0",
+  "version": "4.0.0",
   "author": "Hublot_Cheung",
   "license": "SEE LICENSE IN LICENSE",
   "copyright": "© 2026 Hublot_Cheung · Non-commercial study and collaborative development only",
@@ -17,6 +17,7 @@
     "test:core": "node scripts/core-tests.cjs",
     "test:audio": "node scripts/audio-tests.cjs",
     "test:traversal": "node scripts/traversal-tests.cjs",
+    "test:expedition": "node scripts/expedition-tests.cjs",
     "screenshots": "node scripts/capture.cjs",
     "watermark": "node scripts/watermark.mjs"
   },

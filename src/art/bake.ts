@@ -47,6 +47,7 @@ import { Ctx, dot, ellipse, px, seeded, span } from './canvas';
 import { makeRelicTexture } from './relics';
 import { drawWarden, WARDEN_W, WARDEN_H, WARDEN_MOODS } from './wardens';
 import { chapterFauna } from './fauna';
+import { drawArtifact, drawGuardian } from './collectibles';
 
 const THEME_IDS: LevelThemeId[] = ['rust', 'rail', 'marsh', 'spire'];
 
@@ -220,6 +221,13 @@ export async function bakeAll(
   steps.push({
     label: 'RELICS',
     run: () => {
+      for (const kind of ['memory', 'relic', 'seal'] as const)
+        for (let n = 0; n < (kind === 'memory' ? 12 : kind === 'relic' ? 8 : 4); n++)
+          addCanvas(scene, `artifact-${kind}-${n}`, drawArtifact(kind, n));
+      for (let chapter = 0; chapter < 4; chapter++) {
+        for (let f = 0; f < 4; f++) addCanvas(scene, `guardian-${chapter}-${f}`, drawGuardian(chapter, f));
+        scene.anims.create({ key: `guardian-${chapter}`, frames: [0,1,2,3].map(f => ({ key: `guardian-${chapter}-${f}` })), frameRate: 5, repeat: -1 });
+      }
       for (const kind of ['relic', 'seal', 'attack', 'invincible', 'bolt'] as const) {
         addCanvas(scene, `power-${kind}`, makeRelicTexture(kind));
       }

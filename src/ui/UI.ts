@@ -16,6 +16,9 @@ import { ACHIEVEMENTS, CODEX_IDS, countCollected } from '../game/progression';
 import { padState } from '../game/controller';
 import { renderAtlas } from './Atlas';
 import { getGameScene } from '../game/app';
+import { touchSettings, changeTouch, defaultLayout } from '../game/touch';
+import { collectibleTexture } from '../art/collectibles';
+import { type Area } from '../game/submaps';
 
 type ScreenName =
   | 'title'
@@ -246,6 +249,7 @@ export class UI {
 
     this.screens.addEventListener('input', (event) => {
       const input = event.target as HTMLInputElement;
+      if (changeTouch(input)) return;
       if (!input.dataset.setting) return;
       const value = Number(input.value) / 100;
       if (input.dataset.setting === 'music') {
@@ -316,6 +320,12 @@ export class UI {
 
   private handleAction(action: string, el: HTMLElement): void {
     switch (action) {
+      case 'resetTouch':
+        state.settings.touchLayout = defaultLayout(); this.persistSettings(); this.rerender();
+        break;
+      case 'atlasArea':
+        this.showScreen('atlas', { ...this.current?.data, area: el.dataset.area, zoom: 1.5 });
+        break;
       case 'journal':
         this.openJournal();
         break;
@@ -323,7 +333,7 @@ export class UI {
         this.openAtlas();
         break;
       case 'atlasChapter':
-        this.showScreen('atlas', { ...this.current?.data, chapter: Number(el.dataset.index) });
+        this.showScreen('atlas', { ...this.current?.data, chapter: Number(el.dataset.index), area: 'main' });
         break;
       case 'atlasZoom':
         this.showScreen('atlas', { ...this.current?.data, zoom: Number(el.dataset.zoom) });
@@ -597,6 +607,15 @@ export class UI {
     });
     requestAnimationFrame(() => {
       el.classList.add('is-active');
+      if (name === 'atlas') {
+        const viewport = el.querySelector<HTMLElement>('.atlas-scroll');
+        const focus = el.querySelector('[data-map-player]') ?? el.querySelector('[data-map-passage]');
+        if (viewport && focus) {
+          const v = viewport.getBoundingClientRect(), p = focus.getBoundingClientRect();
+          viewport.scrollLeft += p.x + p.width / 2 - v.x - v.width / 2;
+          viewport.scrollTop += p.y + p.height / 2 - v.y - v.height / 2;
+        }
+      }
       if (padState.connected) el.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
     });
   }
@@ -604,7 +623,7 @@ export class UI {
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
       case 'atlas':
-        return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1));
+        return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1), (data.area ?? 'main') as Area);
       case 'journal':
         return this.renderJournal(data);
       case 'briefing':
@@ -687,7 +706,7 @@ export class UI {
             <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
             <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 3.0</span>
+            <span>${t('common.version')} 4.0</span>
             <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>
@@ -776,6 +795,7 @@ export class UI {
           </div>
         </div>
         <div class="panel-section">
+          ${touchSettings()}
           <div class="panel-section-title">${t('settings.data')}</div>
           <div class="setting-row">
             <div class="setting-label">${t('settings.resetProgress')}</div>
@@ -1109,7 +1129,7 @@ export class UI {
   private openAtlas(): void {
     let back = this.current?.name === 'pause' ? 'pause' : 'title';
     if (!this.current) { pauseGame(); back = 'pause'; }
-    this.showScreen('atlas', { back, chapter: getGameScene()?.levelIndex ?? 0, zoom: 1 });
+    this.showScreen('atlas', { back, chapter: getGameScene()?.levelIndex ?? 0, area: getGameScene()?.area ?? 'main', zoom: 1 });
   }
 
   private renderBriefing(index: number): string {
@@ -1127,9 +1147,9 @@ export class UI {
 
   private renderJournal(data: Record<string, unknown>): string {
     const tab = String(data.tab ?? 'collection');
-    const entry = (name: string, body: string, unlocked: boolean, mark: string, texture = '') => `<article class="journal-card ${unlocked ? 'is-found' : 'is-undiscovered'}">
-      ${unlocked && texture ? `<canvas class="codex-portrait" width="78" height="66" data-texture="${texture}" aria-hidden="true"></canvas>` : `<span class="journal-glyph">${unlocked ? mark : '◇'}</span>`}
-      <div><h3>${name}</h3><p>${unlocked ? body : t('journal.locked')}</p></div></article>`;
+    const entry = (name: string, body: string, unlocked: boolean, mark: string, texture = '', detail = '') => `<article class="journal-card ${unlocked ? 'is-found' : 'is-undiscovered'}">
+      ${texture ? `<canvas class="codex-portrait" width="78" height="66" data-texture="${texture}" aria-hidden="true"></canvas>` : `<span class="journal-glyph">${unlocked ? mark : '◇'}</span>`}
+      <div><h3>${name}</h3><p>${unlocked ? body : t('journal.locked')}</p>${detail}</div></article>`;
     let body = '';
     let summary = '';
     if (tab === 'collection') {
@@ -1140,10 +1160,12 @@ export class UI {
           const ordinal = e.type === 'memory' ? memory++ : relic++;
           const lore = `${e.type}.${chapter * (e.type === 'memory' ? 3 : 2) + ordinal}`;
           const found = state.journal.collected.includes(e.id ?? `${e.type}:${chapter}:${e.x}:${e.y}`);
-          return entry(`${t(`journal.${e.type}`)} ${ordinal + 1}`, t(lore), found, e.type === 'memory' ? '✧' : '⬡');
+          const pieces = found ? 3 : state.journal.fragments.filter(id => id.startsWith(`fragment:${e.id}:`)).length;
+          return entry(e.type === 'memory' ? t(`${lore}.name`) : t(lore).split(' · ')[0], t(lore), found, '', collectibleTexture(e.id!),
+            e.type === 'memory' ? `<span class="fragment-progress">${t('collect.pieces', { n: pieces })}</span>` : '');
         }).join('');
         return `<section class="journal-chapter"><h3>${t(`chapter.${chapter}.title`)}</h3><div class="journal-grid">${items}
-          ${entry(t('journal.seal'), t(`chapter.${chapter}.resolved`), state.journal.collected.includes(`seal:${chapter}`), '◈')}</div></section>`;
+          ${entry(t('journal.seal'), t(`chapter.${chapter}.resolved`), state.journal.collected.includes(`seal:${chapter}`), '', `artifact-seal-${chapter}`)}</div></section>`;
       }).join('');
     } else if (tab === 'achievements') {
       summary = t('journal.count', { n: state.journal.achievements.length, total: ACHIEVEMENTS.length });
@@ -1155,7 +1177,7 @@ export class UI {
       summary = t('journal.count', { n: CODEX_IDS.filter(id => state.journal.discovered.includes(id)).length, total: CODEX_IDS.length });
       body = `<div class="journal-grid">${CODEX_IDS.map(id => {
         const found = state.journal.discovered.includes(id);
-        const texture = id.startsWith('boss') ? `warden-${id.slice(4)}-0` : id === 'rook' ? 'rook-idle0' : ['relic', 'attack', 'invincible'].includes(id) ? `power-${id}` : `${id}-0`;
+        const texture = id === 'guardian' ? 'guardian-0-0' : id.startsWith('boss') ? `warden-${id.slice(4)}-0` : id === 'rook' ? 'rook-idle0' : ['relic', 'attack', 'invincible'].includes(id) ? `power-${id}` : `${id}-0`;
         return entry(found ? t(`codex.${id}.name`) : '???', t(`codex.${id}.body`), found, id.startsWith('boss') ? '♜' : '✧', texture);
       }).join('')}</div>`;
     }
@@ -1194,6 +1216,7 @@ export class UI {
 
   private toast(text: string, teal = false, duration = 2000): void {
     if (!text) return;
+    while (this.toastLayer.childElementCount >= 3) this.toastLayer.firstElementChild?.remove();
     const el = document.createElement('div');
     el.className = `toast ${teal ? 'is-teal' : ''}`;
     el.innerHTML = `<span class="toast-dot"></span><span>${text}</span>`;

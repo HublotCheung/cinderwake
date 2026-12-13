@@ -1,0 +1,60 @@
+/* © 2026 Hublot_Cheung · Non-commercial study and collaboration only. */
+#game-root { display:block; }
+#touch-controls { display:none; position:absolute; inset:0; z-index:35; pointer-events:none; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body.touch-enabled:has(#hud.is-visible):not(:has(#screens .is-active)) #touch-controls { display:block; }
+.touch-control { position:absolute; transform:translate(-50%,-50%); border:1px solid #d9c9a85e; border-radius:50%; background:#101b2299; color:#f6ddac; touch-action:none; user-select:none; -webkit-user-select:none; pointer-events:auto; backdrop-filter:blur(3px); }
+.touch-control.held { background:#7c684ac9; border-color:#ffe3a9; }
+.touch-control > span { font-size:24px; }.touch-control small { display:block;font-size:9px; }
+.stick-knob { position:absolute; width:38%;height:38%;left:31%;top:31%; border-radius:50%; background:#c6b48b55;border:1px solid #eed8ae66; }
+.stick-axis { opacity:.3; pointer-events:none; }
+.touch-settings p { font-size:12px; color:var(--text-dim); line-height:1.7; }
+.touch-settings select { background:#152128; color:#eedfbd; padding:8px; border:1px solid #536365; }
+.touch-settings fieldset { margin:15px 0;border:1px solid #ffffff15; display:grid;grid-template-columns:repeat(3,1fr);gap:12px; }
+.touch-settings legend { font-size:12px; color:#dfc493; }.touch-settings label { font-size:11px;display:block; }
+.touch-settings input { display:block;width:100%; }.touch-settings output { color:#a5c8c1; font-size:10px; }
+.touch-preview { position:relative; margin:16px 0;aspect-ratio:16/9;background:linear-gradient(160deg,#17272d,#302a20);border:1px solid #526465; }
+.touch-preview span { position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid #d2ba88;border-radius:50%;background:#152027b0;font-size:8px; }
+.atlas-areas { display:flex;gap:8px;flex-wrap:wrap;margin:14px 0; }.atlas-scroll svg { max-width:none; }.atlas-scroll { touch-action:pan-x pan-y; }
+.atlas-scroll { height:clamp(200px,30vh,300px); }
+.atlas-scroll svg[data-detail="connections"] { height:100%;min-height:0; }
+.journal-card .codex-portrait { image-rendering:pixelated; flex-shrink:0; }.journal-card.is-undiscovered .codex-portrait { opacity:.35; }
+.fragment-progress { display:block;color:#91b9b8;font-size:11px;margin-top:7px; }
+@media(pointer:coarse), (max-width:800px) {
+  #app { height:100dvh; }
+  .hud-actions { gap:5px; }.icon-btn { min-width:36px;min-height:36px; }
+  .panel { max-height:calc(100dvh - 24px);overflow-y:auto; }
+  .panel-screen { padding:12px; }
+  .atlas-chapters { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:900px) and (orientation:portrait) {
+  body.touch-enabled #game-root { bottom:24%;top:10%; }
+  body.touch-enabled #touch-controls { top:48%;bottom:3%; }
+  body.touch-enabled .hud-bottom { bottom:26%; }
+  .touch-settings fieldset { grid-template-columns:1fr; }
+  .hud-level-cn,.hud-act,.hud-control-hint { display:none; }
+  .atlas-tools { flex-wrap:wrap;gap:10px; }
+  .journal-grid { grid-template-columns:1fr; }
+}
+@media(max-height:500px) and (orientation:landscape) {
+  .hud-top { padding-top:max(8px,env(safe-area-inset-top)); }
+  .hud-bottom { bottom:5px; }.hud-control-hint { display:none; }
+  .act-card { transform:scale(.72); }
+}
+@media(max-width:860px), (max-height:560px) {
+  .title-grid { position:relative;inset:auto;min-height:calc(100dvh - 70px);padding:62px 24px 20px; }
+  .title-left { justify-content:center;padding:0; }
+  .title-foot { position:relative;inset:auto;margin:0 24px 20px;pointer-events:none; }
+  .title-foot .copyright,.title-foot .keys { flex:initial; }
+  .title-foot .keys { display:none; }
+  .title-eyebrow { margin-bottom:18px; }
+}
+@media(max-height:560px) and (orientation:landscape) {
+  .title-grid { display:block;padding-top:64px;min-height:0; }
+  .title-left { display:grid;grid-template-columns:1fr 1fr;column-gap:32px;max-width:none;align-content:center; }
+  .title-word { font-size:clamp(32px,5.5vw,54px);align-self:end; }
+  .title-eyebrow { grid-column:1;margin-bottom:14px; }
+  .title-cn { grid-column:1;align-self:start; }
+  .title-menu { grid-column:2;grid-row:1 / span 4;margin:0;width:100%; }
+  .menu-item { padding:9px 4px; }.menu-item .label { font-size:13px; }
+  .title-foot { margin-top:12px;font-size:7px; }
+}
