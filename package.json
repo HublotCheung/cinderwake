@@ -12,7 +12,7 @@
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/watermark.mjs",
     "preview": "vite preview --host 0.0.0.0",
-    "deploy": "npm run build && gh-pages -d dist --nojekyll",
+    "deploy": "npm run build && gh-pages -d dist --nojekyll --dotfiles",
     "test:browser": "node scripts/verify.cjs",
     "test:core": "node scripts/core-tests.cjs",
     "screenshots": "node scripts/capture.cjs",
