@@ -4,6 +4,10 @@
   "license": "LICENSE",
   "thirdParty": "Dependency copyrights and licenses are unchanged.",
   "files": {
+    "dist/.gitignore": {
+      "sha256": "5ca248941c2662a35d97e4e8da81692c08b9328171440b9f8b4c98b276fb2c35",
+      "attribution": "Hublot_Cheung"
+    },
     "dist/.nojekyll": {
       "sha256": "8a550c44f814e23027760ab3a8ebda94da8f2e6a62cbe275ef3db49733a8f530",
       "attribution": "Hublot_Cheung"
