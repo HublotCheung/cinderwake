@@ -210,7 +210,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "636b30a8033fd8806dff5d2db16e08a78956af5ee4e6dfb61cd344a0359b117b",
+      "sha256": "023aba54beb16d1072b2eeeb1b63bae3082739ee04f60af3b7f9ef8592e31420",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {
@@ -230,7 +230,7 @@
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "6ca61bcb0094d9c3eb36cb94eecb36e227244a8be67e1903e6a47b644fdfa6be",
+      "sha256": "75d3e9876bbb89e856ab629877078b357a8208b0a6c80d0d08f4927a5f6aef77",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -259,6 +259,10 @@
     },
     "scripts/drop-tests.cjs": {
       "sha256": "fd596766e66521c5ac5ee559f809ba1ca04ea8df0a5f83b58d03bed5a1553a8d",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/enemy-brain-tests.cjs": {
+      "sha256": "9f1a7548ee3392f0c69313506944ce5d6c57cdaf4a1a17294b09846c8409a101",
       "attribution": "Hublot_Cheung"
     },
     "scripts/expedition-tests.cjs": {
@@ -377,6 +381,18 @@
       "sha256": "1e76569293b325615bc371a4d4397c5bb54bcc8b68742607646dfe8a0bf41af0",
       "attribution": "Hublot_Cheung"
     },
+    "src/entities/enemies/EnemyView.ts": {
+      "sha256": "bd6d16143d1f2eb4b1cf82197841cc9dde2b418fd24d99c319cbc904943dd7a6",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/entities/enemies/enemyBrain.ts": {
+      "sha256": "f3ca4ad10bc4f2f7c169b792e41a626e2e362736b7d19df94d412ab3f8b8ac7f",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/entities/enemies/types.ts": {
+      "sha256": "12a828314137e18890decd46821b52837c50b12502f1674fb0a05a742128c97c",
+      "attribution": "Hublot_Cheung"
+    },
     "src/expedition.css": {
       "sha256": "f82ce108c0a7a0ded67adf4ab91f693c8b589bfef5439e5b63c85d923e043065",
       "attribution": "Hublot_Cheung"
@@ -426,7 +442,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/GameScene.ts": {
-      "sha256": "235b5c0e8190c647266a366ef53243aa0e517c9394de67742b19a776ec0ac2a5",
+      "sha256": "925b48420898a454f1f10ba82ebc6b9a1a7196de6ec49e6cb21c10a6e89da1cf",
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/TitleScene.ts": {

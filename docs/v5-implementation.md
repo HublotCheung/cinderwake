@@ -20,7 +20,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T0.4 Object pool and TimeScaler
 - [x] T1.1 Unified input edges
 - [ ] T1.2 Numeric configuration and snapshots
-- [ ] T1.3 Enemy brain and view
+- [x] T1.3 Enemy brain and view
 - [ ] T1.4 Boss FSM and view
 - [ ] T1.5 Damage pipeline
 - [ ] T1.6 Scene builders and event-driven UI
@@ -102,3 +102,7 @@ Each implementation commit records its commands and outcome here.
   Campaign's existing 1.4s scene override is retained alongside Player's 1.35s.
   Enemy/Boss timing and remaining scene constants move with T1.3/T1.4/T1.6;
   T1.2 remains open until those extractions finish.
+- T1.3: pure enemy observations/intents, FSM attack phases and theme motion table;
+  EnemyView owns sprite/body creation and health pips, including boss summons.
+  Spitter windup uses the fixed simulation clock (160ms) instead of an engine
+  delayed callback. `test:enemy`, build and full expedition/browser-touch pass.

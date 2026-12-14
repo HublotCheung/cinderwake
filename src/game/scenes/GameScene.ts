@@ -6,6 +6,8 @@ import { emptyInput } from '../../input/types';
 import { KeyboardAdapter, keyboardBindings } from '../../input/keyboard';
 import { sampleGamepad } from '../../input/gamepad';
 import { touchAdapter } from '../../input/touch';
+import { EnemyView as Enemy } from '../../entities/enemies/EnemyView';
+import { ENEMY_MOTION } from '../../entities/enemies/types';
 import {
   DEPTH,
   TILE,
@@ -31,31 +33,12 @@ import { explore } from '../exploration';
 import { t } from '../../i18n/runtime';
 import { ATTACK_AMMO, INVINCIBLE_SECONDS, collect, discover, recordKill, recordBoss, rollDrop, checkAchievements } from '../progression';
 
-type EnemyKind = 'crawler' | 'drone' | 'spitter' | 'guardian';
-
 const PLATFORM_TINT: Record<LevelThemeId, number> = {
   rust: 0xf3cfae,
   rail: 0xd8ebe8,
   marsh: 0xeadfb6,
   spire: 0xf0c0ac,
 };
-
-interface Enemy {
-  spawnId?: string;
-  echo?: string;
-  hp?: number;
-  hitUntil?: number;
-  kind: EnemyKind;
-  sprite: Phaser.Physics.Arcade.Sprite;
-  body: Phaser.Physics.Arcade.Body;
-  dir: number;
-  baseX: number;
-  baseY: number;
-  phase: number;
-  alive: boolean;
-  shootTimer: number;
-  charging: number;
-}
 
 interface Pickup {
   kind: 'shard' | 'memory' | 'fragment' | 'heart' | 'relic' | 'seal' | 'attack' | 'invincible';
@@ -768,80 +751,19 @@ export class GameScene extends Phaser.Scene {
     if (state.journal.elites.includes(echo)) {
       this.spawnPickup('fragment', e.x, e.y, echo); return;
     }
-    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE, `guardian-${this.levelIndex}-0`)
-      .setOrigin(.5, 1).setDepth(DEPTH.enemy).play(`guardian-${this.levelIndex}`);
-    this.enemyGroup.add(spr);
-    const body = spr.body as Phaser.Physics.Arcade.Body;
-    body.setAllowGravity(false).setSize(22, 30).setOffset(9, 10);
-    this.enemies.push({ kind: 'guardian', sprite: spr, body, dir: -1, baseX: spr.x, baseY: spr.y,
-      phase: ordinal, alive: true, shootTimer: 2 + ordinal * .3, charging: 0, hp: 3, echo, spawnId: echo });
+    this.enemies.push(new Enemy(this, this.enemyGroup, 'guardian', this.levelIndex, e.x, e.y, () => this.rng.next(), ordinal, echo));
   }
 
   private spawnCrawler(e: EntitySpawn): void {
-    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE, `crawler-${this.levelIndex}-0`);
-    this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`crawler-${this.levelIndex}-walk`);
-    const body = spr.body as Phaser.Physics.Arcade.Body;
-    body.setSize(18, 12);
-    body.setOffset(3, 6);
-    body.setCollideWorldBounds(true);
-    body.setGravityY(980);
-    this.enemies.push({
-      kind: 'crawler',
-      sprite: spr,
-      body,
-      dir: -1,
-      baseX: spr.x,
-      baseY: spr.y,
-      phase: this.rng.next() * Math.PI * 2,
-      alive: true,
-      shootTimer: 0,
-      charging: 0,
-    });
+    this.enemies.push(new Enemy(this, this.enemyGroup, 'crawler', this.levelIndex, e.x, e.y, () => this.rng.next()));
   }
 
   private spawnDrone(e: EntitySpawn): void {
-    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE - 10, `drone-${this.levelIndex}-0`);
-    this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`drone-${this.levelIndex}-hover`);
-    const body = spr.body as Phaser.Physics.Arcade.Body;
-    body.setSize(16, 12);
-    body.setOffset(4, 4);
-    body.setAllowGravity(false);
-    this.enemies.push({
-      kind: 'drone',
-      sprite: spr,
-      body,
-      dir: 1,
-      baseX: spr.x,
-      baseY: spr.y,
-      phase: this.rng.next() * Math.PI * 2,
-      alive: true,
-      shootTimer: 0,
-      charging: 0,
-    });
+    this.enemies.push(new Enemy(this, this.enemyGroup, 'drone', this.levelIndex, e.x, e.y, () => this.rng.next()));
   }
 
   private spawnSpitter(e: EntitySpawn): void {
-    const spr = this.physics.add.sprite(e.x * TILE + 8, (e.y + 1) * TILE, `spitter-${this.levelIndex}-0`);
-    this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`spitter-${this.levelIndex}-idle`);
-    const body = spr.body as Phaser.Physics.Arcade.Body;
-    body.setSize(18, 16);
-    body.setOffset(4, 8);
-    body.setGravityY(980);
-    this.enemies.push({
-      kind: 'spitter',
-      sprite: spr,
-      body,
-      dir: -1,
-      baseX: spr.x,
-      baseY: spr.y,
-      phase: this.rng.next() * Math.PI * 2,
-      alive: true,
-      shootTimer: 1.2 + this.rng.next(),
-      charging: 0,
-    });
+    this.enemies.push(new Enemy(this, this.enemyGroup, 'spitter', this.levelIndex, e.x, e.y, () => this.rng.next()));
   }
 
   private spawnCrate(e: EntitySpawn): void {
@@ -1263,25 +1185,10 @@ export class GameScene extends Phaser.Scene {
     if (!arena) return;
     if (this.enemies.filter(e => e.alive && e.sprite.x > arena.x1 * TILE).length >= 5) return;
     const spawnX = this.player.sprite.x < (arena.x1 + arena.x2) / 2 * TILE ? arena.x1 + 6 : arena.x2 - 6;
-    const spr = this.physics.add.sprite(spawnX * TILE, (arena.floor - 1) * TILE, `crawler-${this.levelIndex}-0`);
-    this.enemyGroup.add(spr);
-    spr.setOrigin(0.5, 1).setDepth(DEPTH.enemy).play(`crawler-${this.levelIndex}-walk`);
-    const body = spr.body as Phaser.Physics.Arcade.Body;
-    body.setSize(18, 12);
-    body.setOffset(3, 6);
-    body.setGravityY(980);
-    this.enemies.push({
-      kind: 'crawler',
-      sprite: spr,
-      body,
-      dir: -1,
-      baseX: spr.x,
-      baseY: spr.y,
-      phase: 0,
-      alive: true,
-      shootTimer: 0,
-      charging: 0,
-    });
+    const enemy = new Enemy(this, this.enemyGroup, 'crawler', this.levelIndex, spawnX - .5, arena.floor - 2, () => 0);
+    enemy.body.setCollideWorldBounds(false);
+    this.enemies.push(enemy);
+    const spr = enemy.sprite;
     this.sparks(spr.x, spr.y - 10, 10, 0xffb066);
   }
 
@@ -1563,63 +1470,22 @@ export class GameScene extends Phaser.Scene {
     for (const enemy of this.enemies) {
       if (!enemy.alive) continue;
       const b = enemy.body;
-      if (enemy.kind === 'guardian') {
-        const close = Phaser.Math.Distance.Between(enemy.sprite.x, enemy.sprite.y, this.player.x, this.player.y) < 160;
-        enemy.shootTimer -= dt;
-        if (close && enemy.shootTimer <= 0) {
-          enemy.shootTimer = 3.1; enemy.charging = .95;
-          enemy.dir = this.player.x < enemy.sprite.x ? -1 : 1;
-        }
-        enemy.charging = Math.max(0, enemy.charging - dt);
-        const lunge = enemy.charging > 0 && enemy.charging < .38;
-        b.setVelocityX(lunge ? enemy.dir * 175 : (enemy.baseX - enemy.sprite.x) * 2);
-        b.setVelocityY((enemy.baseY + Math.sin(this.elapsed * 2 + enemy.phase) * 5 - enemy.sprite.y) * 4);
-        enemy.sprite.setTint(enemy.charging >= .38 ? 0xffd987 : 0xffffff);
-        enemy.sprite.setFlipX(enemy.dir < 0);
-        if (close && enemy.charging > .38 && Math.floor(this.elapsed * 8) !== Math.floor((this.elapsed - dt) * 8))
-          this.sparks(enemy.sprite.x, enemy.sprite.y - 24, 2, 0xcbe9d5);
-      } else if (enemy.kind === 'crawler') {
-        const speed = [38, 55, 27, 44][this.levelIndex];
-        const pulse = this.levelIndex === 3 && Math.sin(this.elapsed * 2 + enemy.phase) > 0.75 ? 1.7 : 1;
-        b.setVelocityX(enemy.dir * speed * pulse);
-        enemy.sprite.setFlipX(enemy.dir < 0);
-        if (b.blocked.left) enemy.dir = 1;
-        if (b.blocked.right) enemy.dir = -1;
-        const aheadX = b.center.x + enemy.dir * 10;
-        const footY = b.bottom + 4;
-        if ((b.blocked.down || b.touching.down) && !this.solidAtPixel(aheadX, footY) && this.tileAtPixel(aheadX, footY) !== 2) {
-          enemy.dir *= -1;
-        }
-        if (b.blocked.down && this.tileAtPixel(b.center.x, b.bottom + 2) === 3) {
-          enemy.dir *= -1;
-        }
-      } else if (enemy.kind === 'drone') {
-        const t = this.time.now * 0.0015 + enemy.phase;
-        const targetX = enemy.baseX + Math.sin(t) * [20, 38, 13, 26][this.levelIndex];
-        const targetY = enemy.baseY + Math.sin(t * (this.levelIndex === 2 ? 0.8 : 1.7)) * [9, 5, 16, 20][this.levelIndex];
-        b.setVelocityX((targetX - enemy.sprite.x) * 4);
-        b.setVelocityY((targetY - enemy.sprite.y) * 4);
-        enemy.sprite.setFlipX(this.player.x < enemy.sprite.x);
-      } else if (enemy.kind === 'spitter') {
-        enemy.sprite.setFlipX(this.player.x < enemy.sprite.x);
-        enemy.shootTimer -= dt;
-        if (enemy.shootTimer <= 0) {
-          const dist = Phaser.Math.Distance.Between(enemy.sprite.x, enemy.sprite.y, this.player.x, this.player.y);
-          if (dist < 300 && !this.dead) {
-            enemy.shootTimer = [2.6, 2.2, 3.2, 2][this.levelIndex] + this.rng.next() * 1.2;
-            enemy.charging = 0.28;
-            enemy.sprite.setTexture(`spitter-${this.levelIndex}-2`);
-            this.sfx('pound');
-            this.time.delayedCall(160, () => {
-              if (!enemy.alive) return;
-              enemy.sprite.play(`spitter-${this.levelIndex}-idle`);
-              this.spitterShoot(enemy);
-            });
-          } else {
-            enemy.shootTimer = 0.8;
-          }
-        }
-      }
+      const probeDir = b.blocked.right ? -1 : b.blocked.left ? 1 : enemy.dir;
+      const aheadX = b.center.x + probeDir * ENEMY_MOTION.ledgeProbeX;
+      const footY = b.bottom + ENEMY_MOTION.ledgeProbeY;
+      const intent = enemy.update(dt, {
+        x: enemy.sprite.x, y: enemy.sprite.y, playerX: this.player.x, playerY: this.player.y,
+        playerDead: this.dead, elapsed: this.elapsed, nowMs: this.time.now,
+        blockedLeft: b.blocked.left, blockedRight: b.blocked.right,
+        ledge: (b.blocked.down || b.touching.down) && !this.solidAtPixel(aheadX, footY) && this.tileAtPixel(aheadX, footY) !== 2,
+        hazard: b.blocked.down && this.tileAtPixel(b.center.x, b.bottom + ENEMY_MOTION.hazardProbeY) === 3,
+      });
+      if (enemy.kind === 'guardian' && intent.windup &&
+          Math.hypot(enemy.sprite.x - this.player.x, enemy.sprite.y - this.player.y) < ENEMY_MOTION.guardianRange &&
+          Math.floor(this.elapsed * 8) !== Math.floor((this.elapsed - dt) * 8))
+        this.sparks(enemy.sprite.x, enemy.sprite.y - 24, 2, 0xcbe9d5);
+      if (enemy.kind === 'spitter' && intent.beganAttack) this.sfx('pound');
+      if (intent.fire) this.spitterShoot(enemy);
     }
   }
 
@@ -1697,7 +1563,7 @@ export class GameScene extends Phaser.Scene {
     this.drawPassages(pressed);
     this.clueArt.clear();
     for (const enemy of this.enemies) if(enemy.alive && enemy.kind==='guardian' && Math.abs(enemy.sprite.x-this.player.x)<180) {
-      for(let i=0;i<3;i++) this.clueArt.fillStyle(i<(enemy.hp??3)?0xd4dfb6:0x3e555d,.9).fillRect(enemy.sprite.x-7+i*6,enemy.sprite.y-48,4,2);
+      enemy.drawHealth(this.clueArt);
     }
     for (const sw of this.switchSprites) {
       const progress = this.vaultProgress.get(sw.id) ?? 0;
