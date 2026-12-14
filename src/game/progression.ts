@@ -10,7 +10,7 @@ export const ATTACK_AMMO = 1; // acquired capability; never consumed
 export const INVINCIBLE_SECONDS = 10;
 
 /** One mutually exclusive roll per defeated creature; no guaranteed power. */
-export function rollDrop(random: () => number = Math.random): PowerKind | null {
+export function rollDrop(random: () => number): PowerKind | null {
   const roll = random();
   return roll < 0.24 ? 'attack' : roll < 0.36 ? 'invincible' : null;
 }

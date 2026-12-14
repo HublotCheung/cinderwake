@@ -15,7 +15,7 @@ support and S/Down + Space platform descent.
 Unchecked tasks are not completed or advertised as shipped.
 
 - [ ] T0.1 Lint, formatting and CI
-- [ ] T0.2 Seeded RNG
+- [x] T0.2 Seeded RNG
 - [ ] T0.3 Generic FSM
 - [ ] T0.4 Object pool and TimeScaler
 - [ ] T1.1 Unified input edges
@@ -83,3 +83,7 @@ Each implementation commit records its commands and outcome here.
   files retain their formatting to avoid a repository-wide unrelated diff.
   `docs/ci-workflow.yml` is ready; remote installation remains blocked by the
   missing workflow scope. T0.1 stays unchecked until actual remote CI passes.
+- T0.2: fixed Mulberry32 vectors and FNV-1a hash; explicit RNG injection for
+  drops, enemy timing and boss selection. Cosmetic tween/audio randomness stays
+  separate. Browser fixtures now inject the owned RNG without changing their
+  behavioral assertions. `test:rng`, `test:core`, build and browser checks pass.

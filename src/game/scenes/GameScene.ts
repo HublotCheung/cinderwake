@@ -1,5 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
+import { Rng } from '../../core/rng';
 import {
   DEPTH,
   TILE,
@@ -82,6 +83,7 @@ interface Crumble {
 }
 
 export class GameScene extends Phaser.Scene {
+  rng = new Rng(Date.now());
   levelIndex = 0;
   level!: Room;
   area: Area = 'main';
@@ -814,7 +816,7 @@ export class GameScene extends Phaser.Scene {
       dir: -1,
       baseX: spr.x,
       baseY: spr.y,
-      phase: Math.random() * Math.PI * 2,
+      phase: this.rng.next() * Math.PI * 2,
       alive: true,
       shootTimer: 0,
       charging: 0,
@@ -836,7 +838,7 @@ export class GameScene extends Phaser.Scene {
       dir: 1,
       baseX: spr.x,
       baseY: spr.y,
-      phase: Math.random() * Math.PI * 2,
+      phase: this.rng.next() * Math.PI * 2,
       alive: true,
       shootTimer: 0,
       charging: 0,
@@ -858,9 +860,9 @@ export class GameScene extends Phaser.Scene {
       dir: -1,
       baseX: spr.x,
       baseY: spr.y,
-      phase: Math.random() * Math.PI * 2,
+      phase: this.rng.next() * Math.PI * 2,
       alive: true,
-      shootTimer: 1.2 + Math.random(),
+      shootTimer: 1.2 + this.rng.next(),
       charging: 0,
     });
   }
@@ -1440,7 +1442,7 @@ export class GameScene extends Phaser.Scene {
     }
     const reward = enemy.kind === 'drone' ? 2 : 1;
     this.shards += reward;
-    const drop = rollDrop();
+    const drop = rollDrop(() => this.rng.next());
     if (drop) this.spawnPickup(drop, (x - 8) / TILE, (y - 26) / TILE);
     this.emitHud();
     if (stomped) this.sfx('shard');
@@ -1670,7 +1672,7 @@ export class GameScene extends Phaser.Scene {
         if (enemy.shootTimer <= 0) {
           const dist = Phaser.Math.Distance.Between(enemy.sprite.x, enemy.sprite.y, this.player.x, this.player.y);
           if (dist < 300 && !this.dead) {
-            enemy.shootTimer = [2.6, 2.2, 3.2, 2][this.levelIndex] + Math.random() * 1.2;
+            enemy.shootTimer = [2.6, 2.2, 3.2, 2][this.levelIndex] + this.rng.next() * 1.2;
             enemy.charging = 0.28;
             enemy.sprite.setTexture(`spitter-${this.levelIndex}-2`);
             this.sfx('pound');

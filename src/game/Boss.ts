@@ -125,7 +125,7 @@ export class Boss {
           this.scene.sfx('impact');
           this.scene.dust(this.sprite.x, this.floorY, 18, 1.4);
           this.scene.bossShockwave(this.sprite.x, this.floorY);
-          this.setState('recover', 0.75 + Math.random() * 0.3);
+          this.setState('recover', 0.75 + this.scene.rng.next() * 0.3);
         }
         break;
       case 'recover':
@@ -182,7 +182,7 @@ export class Boss {
     const playerX = this.scene.player.sprite.x;
     const close = Math.abs(playerX - this.sprite.x) < 120;
     this.attackCount++;
-    const roll = Math.random();
+    const roll = this.scene.rng.next();
     const chapter = this.scene.levelIndex;
     if (chapter < 3) {
       this.body.setVelocityX(0);

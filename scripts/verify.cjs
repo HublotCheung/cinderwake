@@ -46,9 +46,9 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     check('no starting attack', await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo === 0));
     check('ordinary defeats can drop no power', await page.evaluate(() => {
       const g = window.__CINDERWAKE__.game.scene.getScene('Game');
-      const count = g.pickups.length, random = Math.random;
-      Math.random = () => 0.8;
-      try { g.defeatEnemy(g.enemies.find(e => e.alive), true); } finally { Math.random = random; }
+      const count = g.pickups.length, random = g.rng.next;
+      g.rng.next = () => 0.8;
+      try { g.defeatEnemy(g.enemies.find(e => e.alive), true); } finally { g.rng.next = random; }
       return g.pickups.length === count && g.attackAmmo === 0 && g.shieldTime === 0;
     }));
 
@@ -79,9 +79,9 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
         const g = window.__CINDERWAKE__.game.scene.getScene('Game');
         g.player.setPosition(100, 224);
         const enemy = g.enemies.find(e => e.alive);
-        const oldRandom = Math.random;
-        Math.random = () => roll;
-        try { g.defeatEnemy(enemy, true); } finally { Math.random = oldRandom; }
+        const oldRandom = g.rng.next;
+        g.rng.next = () => roll;
+        try { g.defeatEnemy(enemy, true); } finally { g.rng.next = oldRandom; }
         const p = g.pickups.find(p => p.kind === kind && !p.collected);
         if (!p) return false;
         g.player.setPosition(p.sprite.x, p.sprite.y + 10);
