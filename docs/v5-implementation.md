@@ -26,12 +26,12 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T1.6 Scene builders and event-driven UI
 - [x] T2.1 Prioritized invulnerability
 - [x] T2.2 Roll
-- [ ] T2.3 Parry and charm slot
-- [ ] T2.4 Weapons and equipment
-- [ ] T2.5 Attack execution and hit feedback
-- [ ] T2.6 Three scroll schools
-- [ ] T2.7 Mutations
-- [ ] T2.8 Integrated combat regression
+- [x] T2.3 Parry and charm slot
+- [x] T2.4 Weapons and equipment
+- [x] T2.5 Attack execution and hit feedback
+- [x] T2.6 Three scroll schools
+- [x] T2.7 Mutations
+- [x] T2.8 Integrated combat regression
 - [ ] T3.1 Chunk contracts
 - [ ] T3.2 Authored chunk library
 - [ ] T3.3 Connected room graphs
@@ -158,3 +158,37 @@ Each implementation commit records its commands and outcome here.
   damage and all device mappings. Pure tests cover exact timing boundaries,
   priority, stun accumulation and recovery. T2.3 remains open until the
   player-facing equipment slot is delivered with T2.4.
+- T2.3–T2.8 completed: eight data-driven attacks (three melee, three ranged,
+  two cooldown skills), selectable primary/secondary, two skill slots and a
+  removable lantern charm. AttackAction uses the pure FSM for windup, active
+  and recovery; recovery cancellation respects each weapon's roll/jump/pound
+  whitelist. Baseline melee and ranged equipment is sustainable. Existing
+  bonus-bolt drops retain their campaign behavior.
+  Keyboard skills use U/I because Q already opens the atlas; gamepad LT/RT
+  and native touch I/II provide the same actions. The pause menu edits
+  equipment and mutations through validated bus commands, with all three
+  languages and HUD cooldowns.
+- T2.5: real wall-clock TimeScaler stops simulation, timers, animation and
+  tweens without accumulating catch-up steps. Hits show damage/crit labels,
+  particles, flash and 120ms knockback; reduced-motion bypasses hitstop and
+  hit flashes. Enemy observations now use the simulation clock consistently,
+  fixing stun expiry previously compared against the engine clock.
+- T2.6–T2.7: checkpoint floors carry two authored scrolls each. Allocation is
+  a player choice in the equipment panel. Main damage scaling is +22% per
+  scroll only for the dominant school; tied maxima use the first school to
+  reach that count in recorded acquisition order. Bulwark adds 1 HP/scroll.
+  Six independent mutations implement low-HP damage, parry healing, pound
+  radius, ranged damage, recovery reduction and armor. Two matching scrolls
+  unlock each mutation; at most three can be equipped. Equipment, scrolls,
+  acquisition order, mutations and absolute skill deadlines survive passages.
+- M2 verification: build, core, architecture, config snapshots, enemy, boss,
+  damage, defense, input, combat, lint (0 errors), format and browser combat
+  pass. New browser fixtures verify actual starting melee, one-hit-per-swing,
+  crit damage, frozen simulation frames, reduced motion, scroll pickup,
+  allocation, UI equipment/charm edits, native touch and gamepad skills,
+  cooldown rejection, mutation cap/healing and real passage persistence.
+  Full campaign/four-boss, defense, platform-drop and expedition regressions
+  pass. Dedicated stun regression observes the guardian still stationary
+  700ms into its 900ms stun, not merely its entry state.
+  Foundation, audio, event-driven UI and both 15-tier traversal suites also
+  pass. GameScene remains 1,092 lines; combat presentation lives in CombatView.

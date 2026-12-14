@@ -65,7 +65,10 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
       const g = window.__CINDERWAKE__.game.scene.getScene('Game');
       g.player.setPosition(100, 222);
     });
-    check('no starting attack', await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo === 0));
+    check('starts with a melee loadout and no bonus bolt power', await page.evaluate(() => {
+      const g=window.__CINDERWAKE__.game.scene.getScene('Game');
+      return g.attackAmmo === 0 && g.player.combat.loadout.primary === 'cinderblade';
+    }));
     check('ordinary defeats can drop no power', await page.evaluate(() => {
       const g = window.__CINDERWAKE__.game.scene.getScene('Game');
       const count = g.pickups.length, random = g.rng.next;

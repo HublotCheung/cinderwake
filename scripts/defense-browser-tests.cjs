@@ -86,9 +86,13 @@ const assert=require('node:assert/strict');
       e.body.reset(g.player.x,g.player.y);e.brain.attackTime=.43;window.qaGuardian=e;
     });
     await page.waitForFunction(()=>window.qaGuardian.brain.fsm.state==='stun');
+    await page.waitForFunction(()=>{
+      const p=window.__CINDERWAKE__.game.scene.getScene('Game').player;
+      return p.now-p.combat.lastParryAt>=700;
+    });
     assert(await page.evaluate(()=>{
       const g=window.__CINDERWAKE__.game.scene.getScene('Game');
-      return g.hp===g.maxHp&&window.qaGuardian.body.velocity.x===0;
+      return g.hp===g.maxHp&&window.qaGuardian.body.velocity.x===0&&window.qaGuardian.brain.fsm.state==='stun';
     }));
     console.log('PASS guardian lunge is parried and the enemy enters stationary stun');
     await reset();await page.evaluate(()=>{

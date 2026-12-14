@@ -5,13 +5,14 @@ import { t, onLangChange } from '../i18n/runtime';
 import { touchAdapter } from '../input/touch';
 import { TOUCH } from './config';
 
-export const touchState = { left: false, right: false, down: false, jump: false, run: false, attack: false, interact: false, roll: false, guard: false };
-export type Control = 'stick' | 'jump' | 'attack' | 'interact' | 'run' | 'roll' | 'guard';
+export const touchState = { left: false, right: false, down: false, jump: false, run: false, attack: false, interact: false, roll: false, guard: false, skill1: false, skill2: false };
+export type Control = 'stick' | 'jump' | 'attack' | 'interact' | 'run' | 'roll' | 'guard' | 'skill1' | 'skill2';
 export interface Placement { x: number; y: number; size: number }
 export const defaultLayout = (): Record<Control, Placement> => ({
   stick: { x: 15, y: 74, size: 112 }, jump: { x: 88, y: 72, size: 66 },
   attack: { x: 76, y: 82, size: 58 }, interact: { x: 88, y: 46, size: 48 },
   run: { x: 38, y: 83, size: 46 }, roll: { x: 64, y: 83, size: 50 }, guard: { x: 76, y: 54, size: 46 },
+  skill1: { x: 50, y: 64, size: 42 }, skill2: { x: 60, y: 49, size: 42 },
 });
 export const resetTouch = (): void => { for (const k of Object.keys(touchState)) touchState[k as keyof typeof touchState] = false; touchAdapter.reset(); };
 
@@ -25,7 +26,7 @@ export function initTouch(): void {
     const layout = state.settings.touchLayout;
     root.innerHTML = (Object.keys(layout) as Control[]).map(id => {
       const p = layout[id];
-      return `<button class="touch-control touch-${id}" data-control="${id}" aria-label="${t(`touch.${id}`)}" style="left:clamp(${p.size/2+8}px,${p.x}%,calc(100% - ${p.size/2+8}px));top:clamp(${p.size/2+8}px,${p.y}%,calc(100% - ${p.size/2+8}px));width:${p.size}px;height:${p.size}px">${id === 'stick' ? '<span class="stick-knob"></span><span class="stick-axis">↔<br>⌄</span>' : `<span>${({ jump: '↑', attack: '✦', interact: '◇', run: '»', roll: '↻', guard: '◈' })[id]}</span><small>${t(`touch.${id}`)}</small>`}</button>`;
+      return `<button class="touch-control touch-${id}" data-control="${id}" aria-label="${t(`touch.${id}`)}" style="left:clamp(${p.size/2+8}px,${p.x}%,calc(100% - ${p.size/2+8}px));top:clamp(${p.size/2+8}px,${p.y}%,calc(100% - ${p.size/2+8}px));width:${p.size}px;height:${p.size}px">${id === 'stick' ? '<span class="stick-knob"></span><span class="stick-axis">↔<br>⌄</span>' : `<span>${({ jump: '↑', attack: '✦', interact: '◇', run: '»', roll: '↻', guard: '◈', skill1: 'Ⅰ', skill2: 'Ⅱ' })[id]}</span><small>${t(`touch.${id}`)}</small>`}</button>`;
     }).join('');
   };
   const sync = () => {

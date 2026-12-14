@@ -1,8 +1,9 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type Phaser from 'phaser';
+import type { PlayerCombat } from '../../entities/player/PlayerCombat';
 
 export interface Pickup {
-  kind: 'shard' | 'memory' | 'fragment' | 'heart' | 'relic' | 'seal' | 'attack' | 'invincible';
+  kind: 'shard' | 'memory' | 'fragment' | 'heart' | 'relic' | 'seal' | 'attack' | 'invincible' | 'scroll';
   id: string;
   sprite: Phaser.GameObjects.Sprite;
   glow: Phaser.GameObjects.Image;
@@ -12,6 +13,7 @@ export interface Pickup {
 }
 
 export interface Expedition {
+  combat?: ReturnType<PlayerCombat['buildSnapshot']>;
   taken: string[];
   defeated: string[];
   vaults: [string, number][];

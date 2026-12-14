@@ -45,6 +45,11 @@ export const COMBAT = {
   knockbackX: 170, knockbackY: -220, criticalMultiplier: 2,
   guardianHp: 3, guardianStompIframes: 0.18,
   stompHitstopMs: 38,
+  growth: { damagePerScroll: 0.22, hpPerScroll: 1, mutationSlots: 3, mutationThreshold: 2,
+    lowHpThreshold: 0.5, lowHpBonus: 0.35, parryHeal: 1, poundRadius: 1.5,
+    rangedBonus: 0.2, recoveryScale: 0.8, armorReduction: 0.25 },
+  weapon: { flashMs: 70, hitY: 16, critTint: 0xffdf84, tint: 0xc8f5ff,
+    particleCount: 8, knockbackY: -60, knockbackMs: 120, boltLifetimeMs: 1100 },
 } as const;
 export const STOMP = { minVelocity: 40, topTolerance: 12 } as const;
 export const BOSS_HP_BY_CHAPTER = [12, 16, 18, 24] as const;

@@ -10,6 +10,8 @@ export interface DeviceLevels {
   interact: boolean;
   roll?: boolean;
   guard?: boolean;
+  skill1?: boolean;
+  skill2?: boolean;
 }
 export function sampleGamepad(state: DeviceLevels): InputState {
   return {
@@ -23,5 +25,7 @@ export function sampleGamepad(state: DeviceLevels): InputState {
     interactHeld: state.interact,
     rollHeld: !!state.roll,
     guardHeld: !!state.guard,
+    skill1Held: !!state.skill1,
+    skill2Held: !!state.skill2,
   };
 }

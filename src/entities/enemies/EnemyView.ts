@@ -13,6 +13,11 @@ export class EnemyView {
   hitUntil = 0;
   spawnId?: string;
   echo?: string;
+  private knockbackUntil = 0;
+  private knockbackX = 0;
+  knockback(vx: number, vy: number, until: number): void {
+    this.knockbackX = vx; this.knockbackUntil = until; this.body.setVelocity(vx, vy);
+  }
   constructor(scene: Phaser.Scene, group: Phaser.Physics.Arcade.Group,
     readonly kind: EnemyKind, readonly chapter: number, x: number, y: number,
     random: () => number, ordinal = 0, echo?: string) {
@@ -43,6 +48,8 @@ export class EnemyView {
     const intent = this.brain.update(dt, sense);
     if (intent.vx !== undefined) this.body.setVelocityX(intent.vx);
     if (intent.vy !== undefined) this.body.setVelocityY(intent.vy);
+    if (sense.nowMs < this.knockbackUntil && !this.brain.stunned(sense.nowMs))
+      this.body.setVelocityX(this.knockbackX);
     this.sprite.setFlipX(intent.flip);
     if (this.kind === 'guardian') this.sprite.setTint(intent.windup ? 0xffd987 : 0xffffff);
     if (this.kind === 'spitter') {

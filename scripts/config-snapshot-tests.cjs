@@ -22,6 +22,11 @@ assert.deepEqual(plain(cfg.COMBAT), {
   hurtIframes: 1.35, campaignHurtIframes: 1.4, respawnIframes: 1.6,
   knockbackX: 170, knockbackY: -220, criticalMultiplier: 2,
   guardianHp: 3, guardianStompIframes: .18, stompHitstopMs: 38,
+  growth: { damagePerScroll:.22,hpPerScroll:1,mutationSlots:3,mutationThreshold:2,
+    lowHpThreshold:.5,lowHpBonus:.35,parryHeal:1,poundRadius:1.5,rangedBonus:.2,
+    recoveryScale:.8,armorReduction:.25 },
+  weapon: {flashMs:70,hitY:16,critTint:0xffdf84,tint:0xc8f5ff,particleCount:8,
+    knockbackY:-60,knockbackMs:120,boltLifetimeMs:1100},
 });
 assert.deepEqual(plain(cfg.BOSS_HP_BY_CHAPTER), [12,16,18,24]);
 assert.deepEqual(plain(cfg.STOMP), {minVelocity:40,topTolerance:12});

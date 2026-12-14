@@ -116,9 +116,9 @@ export class BossFsm {
       if (this.state === 'charge') this.transition('recover', T.edgeRecover);
     }
   }
-  shot(): boolean {
+  shot(amount: number = BOSS_COMBAT.shotDamage): boolean {
     if (this.dead || !this.awake) return false;
-    this.damage(BOSS_COMBAT.shotDamage); return true;
+    this.damage(amount); return true;
   }
   stomp(playerX: number, bottom: number, vy: number): boolean {
     if (this.dead || !this.awake || this.invuln > 0 || vy <= 0 ||

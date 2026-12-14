@@ -186,10 +186,15 @@ export function updatePickups(this: PickupsContext): void {
         } else
           bus.emit('toast', { key: 'collect.fragment', vars: { n }, teal: true, duration: 3000 });
         checkAchievements();
-      } else collect(p.kind, p.id);
+      } else if (p.kind !== 'scroll') collect(p.kind, p.id);
       if (['fragment', 'relic', 'seal'].includes(p.kind))
         this.collectionFx(p.kind, p.sprite.x, p.sprite.y, p.sprite.texture.key);
-      if (p.kind === 'shard') {
+      if (p.kind === 'scroll') {
+        this.player.combat.unspentScrolls++;
+        this.sfx('fragment');
+        this.ringFx(p.sprite.x,p.sprite.y,0xae8ed5,0.7);
+        bus.emit('toast',{key:'combat.scroll',duration:4000});
+      } else if (p.kind === 'shard') {
         this.shards += 1;
         this.sfx('shard');
         this.sparks(p.sprite.x, p.sprite.y, 5, 0xffd9a3);
@@ -210,7 +215,7 @@ export function updatePickups(this: PickupsContext): void {
         });
       } else if (p.kind === 'heart') {
         this.hearts += 1;
-        this.maxHp = Math.min(5, this.maxHp + 1);
+        this.maxHp = Math.min(5 + this.player.combat.scrolls.bulwark, this.maxHp + 1);
         this.hp = this.maxHp;
         this.sfx('powerup');
         this.ringFx(p.sprite.x, p.sprite.y, 0xffc27a, 1);

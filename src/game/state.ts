@@ -1,7 +1,7 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 export interface Settings {
   touchMode: 'auto' | 'on' | 'off';
-  touchLayout: Record<'stick' | 'jump' | 'attack' | 'interact' | 'run' | 'roll' | 'guard', { x: number; y: number; size: number }>;
+  touchLayout: Record<'stick' | 'jump' | 'attack' | 'interact' | 'run' | 'roll' | 'guard' | 'skill1' | 'skill2', { x: number; y: number; size: number }>;
   music: number;
   sfx: number;
   shake: boolean;
@@ -63,6 +63,7 @@ function defaults(): SaveData {
         stick: { x: 15, y: 74, size: 112 }, jump: { x: 88, y: 72, size: 66 },
         attack: { x: 76, y: 82, size: 58 }, interact: { x: 88, y: 46, size: 48 }, run: { x: 38, y: 83, size: 46 },
         roll: { x: 64, y: 83, size: 50 }, guard: { x: 76, y: 54, size: 46 },
+        skill1: { x: 50, y: 64, size: 42 }, skill2: { x: 60, y: 49, size: 42 },
       },
       music: 0.62,
       sfx: 0.75,

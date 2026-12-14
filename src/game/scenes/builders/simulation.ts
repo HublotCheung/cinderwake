@@ -1,6 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
-import { computeDamage, isStomp } from '../../../combat/damage';
+import { computeDamage, isStomp, type DamageInfo } from '../../../combat/damage';
 import { EnemyView as Enemy } from '../../../entities/enemies/EnemyView';
 import { ENEMY_MOTION } from '../../../entities/enemies/types';
 import { COMBAT, DEPTH, MOVE, PROJECTILES, WORLD_INTERACTION, TILE } from '../../config';
@@ -80,7 +80,7 @@ export function updateEnemies(this: SimulationContext, dt: number): void {
       playerY: this.player.y,
       playerDead: this.dead,
       elapsed: this.elapsed,
-      nowMs: this.time.now,
+      nowMs: this.elapsed * 1000,
       blockedLeft: b.blocked.left,
       blockedRight: b.blocked.right,
       ledge:
@@ -230,7 +230,7 @@ export function onEnemyOverlap(this: SimulationContext, spr: Phaser.Physics.Arca
   }
 }
 
-export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: boolean): void {
+export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: boolean, info?: DamageInfo): void {
   if (!enemy.alive) return;
   const damage = computeDamage(
     {
@@ -239,7 +239,7 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
       iframes: stomped ? enemy.hitUntil * 1000 : 0,
       invulnSource: 'hurt',
     },
-    { amount: 1, sourceX: this.player.x, sourceY: this.player.y },
+    info ?? { amount: 1, sourceX: this.player.x, sourceY: this.player.y },
     this.elapsed * 1000,
   );
   if (!damage.dealt) return;
@@ -252,6 +252,7 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
     if (!state.journal.elites.includes(enemy.echo!)) state.journal.elites.push(enemy.echo!);
     this.spawnPickup('fragment', (enemy.baseX - 8) / TILE, (enemy.baseY - 16) / TILE, enemy.echo);
   }
+  if (!damage.died) return;
   enemy.alive = false;
   if (this.shieldTime > 0) state.journal.shieldKills++;
   if (this.attackAmmo && this.player.crouching) state.journal.crouchKills++;

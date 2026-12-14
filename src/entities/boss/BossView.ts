@@ -4,6 +4,7 @@ import type { GameScene } from '../../game/scenes/GameScene';
 import { BossFsm } from './bossFsm';
 import { bossMood } from './bossPatterns';
 import { BOSS_COMBAT, BOSS_VISUAL as FX, DEPTH } from '../../game/config';
+import { state } from '../../game/state';
 
 export class BossView {
   sprite: Phaser.Physics.Arcade.Sprite;
@@ -34,7 +35,7 @@ export class BossView {
     this.body.setVelocityX(this.brain.vx);
     this.present();
   }
-  tryShot(): boolean { const result = this.brain.shot(); this.present(); return result; }
+  tryShot(amount: number = BOSS_COMBAT.shotDamage): boolean { const result = this.brain.shot(amount); this.present(); return result; }
   tryStomp(player: Phaser.Physics.Arcade.Sprite, bottom: number, vy: number): boolean {
     this.brain.x = this.sprite.x; this.brain.y = this.sprite.y;
     const result = this.brain.stomp(player.x, bottom, vy); this.present(); return result;
@@ -53,7 +54,7 @@ export class BossView {
           break;
         case 'intro':
           p.clearTint(); s.sfx('bossRoar'); s.shake(FX.intro.shake, FX.intro.shakeMs);
-          s.cameras.main.flash(...FX.intro.flash); s.emitBoss(true);
+          if (!state.settings.reducedMotion) s.cameras.main.flash(...FX.intro.flash); s.emitBoss(true);
           s.sparks(p.x, p.y - FX.intro.sparkY, FX.intro.sparks, FX.intro.tint); break;
         case 'launch': s.sfx('pound'); s.dust(p.x, this.brain.floorY, FX.launchDust, 1); break;
         case 'impact':
@@ -70,7 +71,7 @@ export class BossView {
           s.shake(event.amount > FX.hit.heavyThreshold ? FX.hit.heavyShake : FX.hit.shake, event.amount > FX.hit.heavyThreshold ? FX.hit.heavyShakeMs : FX.hit.shakeMs);
           s.sfx(event.amount > FX.hit.heavyThreshold ? 'bossHit' : 'boltHit');
           s.sparks(p.x, p.y - FX.hit.sparkY, event.amount > FX.hit.heavyThreshold ? FX.hit.heavySparks : FX.hit.sparks, FX.hit.tint);
-          p.setTintFill(FX.hit.flashTint);
+          if (!state.settings.reducedMotion) p.setTintFill(FX.hit.flashTint);
           s.time.delayedCall(FX.hit.flashMs, () => { if (!this.dead) p.clearTint(); }); break;
         case 'phase': s.emitBossPhase(event.phase); s.sfx('bossRoar'); s.shake(FX.phase.shake, FX.phase.shakeMs); break;
         case 'dead':

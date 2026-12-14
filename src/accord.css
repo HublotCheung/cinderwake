@@ -17,7 +17,12 @@
 .atlas-tools > div { white-space: nowrap; }
 @media (max-width: 650px) { .atlas-panel { padding: 20px 15px; } .atlas-heading { align-items: start; } .atlas-percent { font-size: 34px; } .atlas-tools { flex-wrap: wrap; } }
 .ownership-mark { position:fixed; right:20px; bottom:10px; z-index:100; pointer-events:none; color:#b6a38b; font:10px var(--font-mono); letter-spacing:.08em; text-shadow:0 1px 3px #000; }
-.hud-powers { display:flex; gap:18px; font:10px var(--font-mono); letter-spacing:.08em; color:#9a9388; align-items:center; }
+.hud-powers { display:flex; flex-wrap:wrap; gap:6px 12px; max-width:75vw; font:10px var(--font-mono); letter-spacing:.04em; color:#bdb4a6; align-items:center; }
+.combat-equipment summary { cursor:pointer; color:var(--text); font-size:16px; margin-bottom:10px; }
+.combat-equipment .panel-actions { flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
+.combat-equipment .btn { white-space:normal; font-size:11px; padding:8px 10px; min-height:40px; }
+.combat-equipment .btn:disabled { opacity:.4; cursor:not-allowed; }
+.combat-equipment p { font-size:12px; line-height:1.6; }
 .power-ready { color:#ffd092; }
 .power-shield { color:#a1ead3; border-bottom:2px solid currentColor; padding:5px; }
 .power-shield.is-expiring { color:#ffb489; }

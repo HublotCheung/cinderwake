@@ -18,6 +18,8 @@
     "test:enemy": "node scripts/enemy-brain-tests.cjs",
     "test:boss": "node scripts/boss-fsm-tests.cjs",
     "test:damage": "node scripts/damage-tests.cjs",
+    "test:combat": "node scripts/combat-tests.cjs",
+    "test:combat-browser": "node scripts/combat-browser-tests.cjs",
     "test:defense": "node scripts/iframe-tests.cjs && node scripts/roll-tests.cjs && node scripts/parry-tests.cjs && node scripts/defense-tests.cjs",
     "test:defense-browser": "node scripts/defense-browser-tests.cjs",
     "test:architecture": "node scripts/architecture-tests.cjs",

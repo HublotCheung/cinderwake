@@ -1,0 +1,167 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+import Phaser from 'phaser';
+import type { GameScene } from '../../game/scenes/GameScene';
+import type { EnemyView } from '../enemies/EnemyView';
+import type { DamageInfo } from '../../combat/damage';
+import { equip, isCritical, weapon, type Slot, type WeaponDef } from '../../combat/loadout';
+import { canEquipMutation } from '../../combat/modifiers';
+import { weaponScaling, addScroll, SCHOOLS, type School } from '../../combat/scrolls';
+import type { PlayerCombat } from './PlayerCombat';
+import { TimeScaler } from '../../core/time-scale';
+import { COMBAT, DEPTH, PROJECTILES } from '../../game/config';
+import { bus } from '../../game/bus';
+import { state } from '../../game/state';
+import type { InputState } from '../../input/types';
+
+export interface CombatPorts {
+  enemies(): EnemyView[];
+  shots(): Phaser.Physics.Arcade.Group;
+  damage(enemy: EnemyView, stomped: boolean, info?: DamageInfo): void;
+  hud(): void;
+  build?: ReturnType<PlayerCombat['buildSnapshot']>;
+}
+/** Engine adapter: the pure executor owns timings, this owns collision and feedback. */
+export class CombatView {
+  readonly scaler = new TimeScaler();
+  private realNow = 0;
+  private active: {def: WeaponDef; until: number; facing: number; hit: Set<object>} | null = null;
+  constructor(readonly scene: GameScene, readonly ports: CombatPorts) {
+    if(ports.build) scene.player.combat.restoreBuild(ports.build);
+    const unbindParry = bus.on('combat:parried', () => {
+      const c=scene.player.combat;
+      scene.hp=Math.min(scene.maxHp,scene.hp+c.modifiers(scene.hp,scene.maxHp).parryHeal);
+      ports.hud();
+    });
+    const unsub = bus.on('command:equipment', payload => {
+      if (!scene.scene.isPaused() || !payload || typeof payload !== 'object') return;
+      const data = payload as {slot?: Slot; id?: string | null; active?: 'primary'|'secondary'; mutation?: string;school?:School};
+      const c = scene.player.combat;
+      if (data.slot && ['primary','secondary','skill1','skill2','charm'].includes(data.slot))
+        equip(c.loadout,data.slot,data.id ?? null);
+      if (data.active === 'primary' || data.active === 'secondary') c.activeSlot = data.active;
+      if (data.mutation) {
+        if (c.mutations.includes(data.mutation)) c.mutations = c.mutations.filter(id => id !== data.mutation);
+        else if (canEquipMutation(data.mutation,c.mutations,c.scrolls)) c.mutations.push(data.mutation);
+      }
+      if(data.school && SCHOOLS.includes(data.school) && c.unspentScrolls>0) {
+        c.unspentScrolls--; addScroll(c.scrolls,data.school);
+        if(data.school==='bulwark') {scene.maxHp+=COMBAT.growth.hpPerScroll;scene.hp+=COMBAT.growth.hpPerScroll;}
+      }
+      ports.hud();
+    });
+    scene.events.once('shutdown', () => { unsub(); unbindParry(); this.scaler.clear(); this.restore(); });
+  }
+  restore(): void {
+    this.scene.time.timeScale = 1;
+    this.scene.tweens.timeScale = 1;
+    this.scene.anims.globalTimeScale = 1;
+  }
+  /** Wall clock keeps advancing while every game simulation and presentation clock stops. */
+  tick(time: number): boolean {
+    this.realNow = time;
+    const scale = state.settings.reducedMotion ? 1 : this.scaler.scale(time);
+    this.scene.time.timeScale = scale;
+    this.scene.tweens.timeScale = scale;
+    this.scene.anims.globalTimeScale = scale;
+    return scale === 1;
+  }
+  hitstop(ms: number): void {
+    if (!state.settings.reducedMotion) this.scaler.hitstop(ms,this.realNow);
+  }
+  update(input: InputState): void {
+    const s=this.scene,p=s.player,c=p.combat,now=p.now;
+    if (!p.active || s.frozen) return;
+    if (c.rollAction.phase(now)==='idle') {
+      const id = input.skill1Pressed ? c.loadout.skill1 : input.skill2Pressed ? c.loadout.skill2 :
+        input.attackHeld || input.attackPressed ? c.loadout[c.activeSlot] : null;
+      if (id) {
+        const def=weapon(id);
+        c.attack.begin(def,now,c.modifiers(s.hp,s.maxHp,def.weaponClass).recovery);
+      }
+    }
+    const activated=c.attack.update(now);
+    if (activated) {
+      if (activated.weaponClass==='ranged') this.projectile(activated);
+      else {
+        this.active={def:activated,until:now+activated.activeMs,facing:p.facing,hit:new Set()};
+        s.ringFx(p.x+p.facing*activated.range/2,p.body.center.y,
+          activated.element==='frost'?COMBAT.weapon.tint:COMBAT.weapon.critTint,activated.range/100);
+        s.sfx('pound');
+      }
+    }
+    if (!this.active) return;
+    if (now>=this.active.until || c.attack.fsm.state!=='active') {this.active=null;return;}
+    const a=this.active;
+    for(const enemy of this.ports.enemies()) {
+      if(!enemy.alive || a.hit.has(enemy) || !this.inRange(enemy.body,a.def,a.facing)) continue;
+      a.hit.add(enemy);
+      this.strike(enemy,a.def);
+    }
+    const boss=s.boss;
+    if(boss?.awake && !boss.dead && !a.hit.has(boss) && this.inRange(boss.body,a.def,a.facing)) {
+      a.hit.add(boss);
+      const info=this.info(a.def,false);
+      if(boss.tryShot(info.amount*(info.crit?COMBAT.criticalMultiplier:1)))
+        this.feedback(boss.sprite,a.def,!!info.crit,info.amount);
+    }
+  }
+  private inRange(body: Phaser.Physics.Arcade.Body, def: WeaponDef, facing: number): boolean {
+    const p=this.scene.player,dx=body.center.x-p.x;
+    return Math.abs(body.center.y-p.body.center.y)<def.range/2 &&
+      Math.abs(dx)<def.range+body.halfWidth && (def.weaponClass==='skill'||dx*facing>=-body.halfWidth);
+  }
+  private info(def: WeaponDef, bleeding: boolean): DamageInfo {
+    const s=this.scene,c=s.player.combat;
+    return {amount:def.baseDamage*weaponScaling(def,c.scrolls)*c.modifiers(s.hp,s.maxHp,def.weaponClass).damage,
+      sourceX:s.player.x,sourceY:s.player.y,element:def.element==='none'?undefined:def.element,
+      crit:isCritical(def.critRule,{hp:s.hp,maxHp:s.maxHp,now:s.player.now,lastParryAt:c.lastParryAt,bleeding})};
+  }
+  private strike(enemy: EnemyView, def: WeaponDef): void {
+    const info=this.info(def,!!enemy.sprite.getData('bleeding'));
+    this.feedback(enemy.sprite,def,!!info.crit,info.amount);
+    if(def.element==='rot') enemy.sprite.setData('bleeding',true);
+    if(def.element==='frost') enemy.brain.addStun(COMBAT.parry.stunAmount,this.scene.player.now);
+    this.ports.damage(enemy,false,info);
+    if(enemy.alive) enemy.knockback((enemy.sprite.x<this.scene.player.x?-1:1)*def.knockback,
+      COMBAT.weapon.knockbackY,this.scene.player.now+COMBAT.weapon.knockbackMs);
+  }
+  hitShot(shot: Phaser.Physics.Arcade.Sprite, enemy: EnemyView): void {
+    const id=shot.getData('weapon') as string | undefined;
+    if(id) this.strike(enemy,weapon(id));
+    else this.ports.damage(enemy,false);
+    shot.destroy();
+  }
+  private projectile(def: WeaponDef): void {
+    const s=this.scene,p=s.player,cfg=PROJECTILES.bolt;
+    const shot=s.physics.add.sprite(p.x+p.facing*cfg.offsetX,p.y-(p.crouching?cfg.crouchY:cfg.standingY),'power-bolt');
+    this.ports.shots().add(shot);
+    shot.setDepth(DEPTH.projectile).setFlipX(p.facing<0).setData('weapon',def.id);
+    const info=this.info(def,false);
+    shot.setData('damage',info.amount*(info.crit?COMBAT.criticalMultiplier:1)).setData('hitstop',def.hitstopMs);
+    (shot.body as Phaser.Physics.Arcade.Body).setAllowGravity(false).setSize(cfg.width,cfg.height)
+      .setOffset(cfg.bodyX,cfg.bodyY).setVelocityX(p.facing*def.speed);
+    shot.setTint(def.element==='frost'?COMBAT.weapon.tint:def.element==='rot'?0xb6d986:COMBAT.weapon.critTint);
+    s.time.delayedCall(Math.min(COMBAT.weapon.boltLifetimeMs,def.range/def.speed*1000),()=>{if(shot.active)shot.destroy();});
+    state.journal.shots++;
+    s.sfx('shard');
+  }
+  private feedback(sprite: Phaser.GameObjects.Sprite,def: WeaponDef,crit: boolean,amount: number): void {
+    const s=this.scene,cfg=COMBAT.weapon;
+    this.hitstop(def.hitstopMs);
+    s.sparks(sprite.x,sprite.y-cfg.hitY,cfg.particleCount,crit?cfg.critTint:cfg.tint);
+    s.sfx(crit?'parry':'boltHit');
+    if(!state.settings.reducedMotion) {
+      sprite.setTintFill(0xffffff);
+      s.time.delayedCall(cfg.flashMs,()=>{if(sprite.active)sprite.clearTint();});
+    }
+    const label=s.add.text(sprite.x,sprite.y-cfg.hitY,
+      `${crit?'✦ ':''}${(amount*(crit?COMBAT.criticalMultiplier:1)).toFixed(1)}`,
+      {fontSize:crit?'12px':'9px',color:crit?'#ffdf84':'#c8f5ff'}).setDepth(DEPTH.fx);
+    s.tweens.add({targets:label,y:label.y-(state.settings.reducedMotion?0:18),alpha:0,duration:500,onComplete:()=>label.destroy()});
+  }
+  snapshot() {
+    const c=this.scene.player.combat,now=this.scene.player.now;
+    return {loadout:{...c.loadout},active:c.activeSlot,scrolls:{...c.scrolls},mutations:[...c.mutations],unspentScrolls:c.unspentScrolls,
+      phase:c.attack.fsm.state,cooldowns:[c.loadout.skill1,c.loadout.skill2].map(id=>id?c.attack.remaining(id,now):0)};
+  }
+}

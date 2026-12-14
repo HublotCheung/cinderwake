@@ -7,7 +7,8 @@ import * as simulation from './builders/simulation';
 import * as world from './builders/world';
 import Phaser from 'phaser';
 import { THEMES,Theme } from '../../art/palette';
-import { computeDamage } from '../../combat/damage';
+import { computeDamage, type DamageInfo } from '../../combat/damage';
+import { CombatView } from '../../entities/player/CombatView';
 import { parryProjectile } from '../../entities/player/defense';
 import { Rng } from '../../core/rng';
 import { EnemyView as Enemy } from '../../entities/enemies/EnemyView';
@@ -244,6 +245,7 @@ export class GameScene extends Phaser.Scene {
 
   player!: Player;
   boss: Boss | null = null;
+  combatView!: CombatView;
   bossStarted = false;
   bossDefeated = false;
 
@@ -398,6 +400,8 @@ export class GameScene extends Phaser.Scene {
     this.buildOneWayAndMoving();
     this.buildPlayer();
     this.buildEntities();
+    this.combatView = new CombatView(this, { enemies: () => this.enemies, shots: () => this.playerShots,
+      damage: this.defeatEnemy.bind(this), hud: this.emitHud.bind(this), build: this.expedition?.combat });
     this.buildFx();
     this.passageArt = this.add.graphics().setDepth(FX.artDepth);
     this.clueArt = this.add.graphics().setDepth(FX.artDepth);
@@ -569,12 +573,9 @@ export class GameScene extends Phaser.Scene {
       const shot = obj as Phaser.Physics.Arcade.Sprite;
       const enemy = this.enemies.find(e => e.sprite === target && e.alive);
       if (!shot.active || !enemy) return;
-      this.defeatEnemy(enemy, false);
-      shot.destroy();
+      this.combatView.hitShot(shot, enemy);
     });
   }
-
-  // ---------------- entities ----------------
 
     private buildEntities(): void { return entities.buildEntities.call(this.entitiesContext, ); }
 
@@ -628,7 +629,7 @@ export class GameScene extends Phaser.Scene {
 
     squash(obj: Phaser.GameObjects.Sprite, sx: number, sy: number): void { return effects.squash.call(this.effectsContext, obj, sx, sy); }
 
-    hitstop(ms: number): void { return effects.hitstop.call(this.effectsContext, ms); }
+    hitstop(ms: number): void { this.combatView?.hitstop(ms); }
 
     poundTrail(on: boolean): void { return effects.poundTrail.call(this.effectsContext, on); }
 
@@ -639,7 +640,7 @@ export class GameScene extends Phaser.Scene {
     this.ringFx(x, y - FX.pound.ringY, FX.pound.ringTint, FX.pound.ringScale);
     for (const enemy of this.enemies) {
       if (!enemy.alive) continue;
-      if (Math.abs(enemy.sprite.x - x) < CAMPAIGN.pound.enemyX && Math.abs(enemy.sprite.y - y) < CAMPAIGN.pound.enemyY) {
+      if (Math.abs(enemy.sprite.x - x) < CAMPAIGN.pound.enemyX * this.player.combat.modifiers(this.hp, this.maxHp).poundRadius && Math.abs(enemy.sprite.y - y) < CAMPAIGN.pound.enemyY) {
         this.defeatEnemy(enemy, false);
       }
     }
@@ -790,7 +791,7 @@ export class GameScene extends Phaser.Scene {
 
     private onEnemyOverlap(spr: Phaser.Physics.Arcade.Sprite): void { return simulation.onEnemyOverlap.call(this.simulationContext, spr); }
 
-    private defeatEnemy(enemy: Enemy, stomped: boolean): void { return simulation.defeatEnemy.call(this.simulationContext, enemy, stomped); }
+    private defeatEnemy(enemy: Enemy, stomped: boolean, info?: DamageInfo): void { return simulation.defeatEnemy.call(this.simulationContext, enemy, stomped, info); }
 
   hurt(amount: number, fromX: number): void {
     if (this.dead || this.levelComplete) return;
@@ -800,14 +801,14 @@ export class GameScene extends Phaser.Scene {
       hp: this.hp, x: this.player.x,
       iframes: now + this.player.combat.iframes.remaining(now),
       invulnSource: this.player.combat.iframes.current(now),
-    }, { amount, sourceX: fromX, sourceY: this.player.y }, now);
+    }, { amount: amount * this.player.combat.modifiers(this.hp, this.maxHp).incoming, sourceX: fromX, sourceY: this.player.y }, now);
     if (!damage.dealt) return;
     this.hp -= damage.dealt;
     this.damageTaken += damage.dealt;
     if (this.bossStarted) this.bossDamage += damage.dealt;
     this.emitHud();
     this.sfx('hurt');
-    this.cameras.main.flash(...FX.hurt.flash);
+    if (!state.settings.reducedMotion) this.cameras.main.flash(...FX.hurt.flash);
     this.shake(FX.hurt.shake, FX.hurt.shakeMs);
     this.sparks(this.player.x, this.player.y - FX.hurt.sparkY, FX.hurt.sparks, FX.hurt.tint);
     if (damage.died) {
@@ -853,14 +854,13 @@ export class GameScene extends Phaser.Scene {
     this.emitHud();
   }
 
-  // ---------------- update ----------------
-
   update(time: number, delta: number): void {
     const dt = Math.min(delta, SIMULATION.maxDeltaMs) / 1000;
 
     if (this.scene.isPaused()) return;
     const input = this.readInput();
     this.pendingInput = queueInput(this.pendingInput, input);
+    if (!this.combatView.tick(time)) return;
     this.accumulator += dt;
     const step = SIMULATION.stepSeconds;
     while (this.accumulator >= step) {
@@ -874,6 +874,7 @@ export class GameScene extends Phaser.Scene {
           (body.bottom > platform.bottom && (body.right <= platform.left || body.left >= platform.right))) this.droppedPlatforms.delete(platform);
       }
       this.player.update(step, this.pendingInput, this.frozen);
+      this.combatView.update(this.pendingInput);
       this.updatePowers(step, this.pendingInput.attackHeld || this.pendingInput.attackPressed);
       this.updateEnemies(step);
       this.updateProjectiles(step);
@@ -890,6 +891,7 @@ export class GameScene extends Phaser.Scene {
       this.checkFallen();
       }
       consumeEdges(this.pendingInput);
+      if (!this.combatView.tick(time)) { this.accumulator = 0; break; }
     }
 
     this.updateParallax();
@@ -919,15 +921,10 @@ export class GameScene extends Phaser.Scene {
   }
 
     private updateMovingPlatforms(): void { return simulation.updateMovingPlatforms.call(this.simulationContext, ); }
-
     private updateEnemies(dt: number): void { return simulation.updateEnemies.call(this.simulationContext, dt); }
-
     private spitterShoot(enemy: Enemy): void { return simulation.spitterShoot.call(this.simulationContext, enemy); }
-
     private updateProjectiles(_dt: number): void { return simulation.updateProjectiles.call(this.simulationContext, _dt); }
-
     private updateCrumble(dt: number): void { return simulation.updateCrumble.call(this.simulationContext, dt); }
-
     private updatePickups(): void { return pickups.updatePickups.call(this.pickupsContext, ); }
 
     private updateCheckpoints(): void { return pickups.updateCheckpoints.call(this.pickupsContext, ); }
@@ -1012,6 +1009,7 @@ export class GameScene extends Phaser.Scene {
       deaths: this.deaths,
       attackAmmo: this.attackAmmo,
       shieldTime: this.shieldTime,
+      combat: this.combatView?.snapshot(),
     });
   }
 
@@ -1071,6 +1069,7 @@ export class GameScene extends Phaser.Scene {
       vaults:[...vaults],bossDefeated:this.bossDefeated,sealRecovered:this.sealRecovered,
       hp:this.hp,maxHp:this.maxHp,hearts:this.hearts,shards:this.shards,fragments:this.fragments,
       deaths:this.deaths,elapsed:this.elapsed,attackAmmo:this.attackAmmo,shieldTime:this.shieldTime,damage:this.damageTaken,
+      combat:this.player.combat.buildSnapshot(),
     };
     this.cameras.main.fadeOut(CAMPAIGN.travelFadeMs,...FX.travelColor);
     this.time.delayedCall(CAMPAIGN.travelRestartMs,()=>this.scene.restart({levelIndex:this.levelIndex,area:gate.to,entry:gate.entry,expedition}));

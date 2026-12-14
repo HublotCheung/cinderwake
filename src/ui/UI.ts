@@ -12,6 +12,7 @@ import { touchSettings, changeTouch, defaultLayout } from '../game/touch';
 import { collectibleTexture } from '../art/collectibles';
 import { type Area } from '../game/submaps';
 import type { GameLocation } from '../game/events';
+import { combatPanel, combatHud, type CombatHud } from './CombatPanel';
 
 const pauseGame = () => bus.emit('command:pause');
 const resumeGame = () => bus.emit('command:resume');
@@ -34,6 +35,7 @@ type ScreenName =
   | 'ending';
 
 interface HudData {
+  combat?: CombatHud;
   attackAmmo: number;
   shieldTime: number;
   hp: number;
@@ -320,6 +322,15 @@ export class UI {
 
   private handleAction(action: string, el: HTMLElement): void {
     switch (action) {
+      case 'combatEquip':
+      case 'combatActive':
+      case 'combatMutation':
+      case 'combatScroll':
+        bus.emit('command:equipment', action === 'combatEquip' ? { slot: el.dataset.slot, id: el.dataset.id || null } :
+          action === 'combatActive' ? { active: el.dataset.slot } :
+          action === 'combatScroll' ? { school: el.dataset.school } : { mutation: el.dataset.id });
+        this.rerender();
+        break;
       case 'resetTouch':
         state.settings.touchLayout = defaultLayout(); this.persistSettings(); this.rerender();
         break;
@@ -580,7 +591,7 @@ export class UI {
     this.hudLevelCn.textContent = t(`level.${d.index + 1}.cn`);
     this.hudFill.style.width = `${Math.round(d.progress * 100)}%`;
     this.hudMute.classList.toggle('is-muted', this.muted);
-    this.powers.innerHTML = `<span class="${d.attackAmmo ? 'power-ready' : ''}">${d.attackAmmo ? t('power.ammo', { n: d.attackAmmo }) : t('power.empty')}</span>
+    this.powers.innerHTML = `${combatHud(d.combat)}<span class="${d.attackAmmo ? 'power-ready' : ''}">${d.attackAmmo ? t('power.ammo', { n: d.attackAmmo }) : ''}</span>
       ${d.shieldTime > 0 ? `<span class="power-shield ${d.shieldTime < 3 ? 'is-expiring' : ''}">${t('power.shield', { n: d.shieldTime.toFixed(1) })}</span>` : ''}`;
   }
 
@@ -957,6 +968,7 @@ export class UI {
           </div>
           <button class="close-btn" data-action="resume">×</button>
         </div>
+        ${combatPanel(d?.combat)}
         <div class="pause-stats">
           <div class="pause-stat"><div class="k">${t('results.time')}</div><div class="v">${formatTime(
             d?.time ?? 0,

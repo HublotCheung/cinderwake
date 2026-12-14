@@ -1,0 +1,55 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+const assert = require('node:assert/strict');
+const load = require('./pure-loader.cjs')();
+const {WEAPONS,DEFAULT_LOADOUT,equip,isCritical,weapon} = load('src/combat/loadout.ts');
+const {AttackAction} = load('src/combat/attack.ts');
+const {freshScrolls,addScroll,dominantSchool,weaponScaling,maxHpFromBulwark} = load('src/combat/scrolls.ts');
+const {canEquipMutation,modifiers,MUTATIONS} = load('src/combat/modifiers.ts');
+assert.equal(WEAPONS.length,8);
+assert.equal(new Set(WEAPONS.map(w=>w.id)).size,8);
+const slots={...DEFAULT_LOADOUT};
+assert.equal(equip(slots,'primary','frostbow'),false);
+assert.equal(equip(slots,'primary',null),false);
+assert(equip(slots,'primary','maul'));
+assert(equip(slots,'charm',null)); assert(equip(slots,'charm','lantern'));
+assert.equal(equip(slots,'charm','maul'),false);
+const ctx={hp:1,maxHp:3,now:1000,lastParryAt:500,bleeding:true};
+assert(isCritical({type:'lowHp',threshold:.5},ctx));
+assert(isCritical({type:'afterParry',windowMs:500},ctx));
+assert(!isCritical({type:'afterParry',windowMs:499},ctx));
+assert(!isCritical({type:'afterParry',windowMs:999},{...ctx,lastParryAt:1001}));
+assert(isCritical({type:'bleeding'},ctx));
+for(const def of WEAPONS) {
+  const a=new AttackAction();
+  assert(a.begin(def,0)); assert(!a.begin(def,1)); assert(!a.cancel('roll'));
+  assert.equal(a.update(def.windupMs-1),null);
+  assert.equal(a.update(def.windupMs).id,def.id);
+  assert.equal(a.update(def.windupMs),null);
+  assert(!a.cancel('roll'));
+  a.update(def.windupMs+def.activeMs);
+  assert.equal(a.fsm.state,'recover');
+  for(const action of ['roll','jump','pound']) assert.equal(a.canCancel(action),def.cancelableBy.includes(action));
+  assert(a.cancel('roll'));
+  if(def.cooldownMs) {assert(!a.begin(def,500));assert(a.begin(def,def.cooldownMs));}
+  a.reset(); assert.equal(a.fsm.state,'idle');assert.equal(a.remaining(def.id,1),0);
+}
+const skip=new AttackAction();skip.begin(weapon('maul'),0);
+assert.equal(skip.update(10000).id,'maul');assert.equal(skip.fsm.state,'idle');assert.equal(skip.update(10001),null);
+const s=freshScrolls();assert.equal(dominantSchool(s),null);
+for(const key of ['echo','ember','ember','echo']) addScroll(s,key);
+assert.equal(dominantSchool(s),'ember','first to current tied maximum, not first acquired');
+assert.equal(weaponScaling(weapon('cinderblade'),s),1.44);
+assert.equal(weaponScaling(weapon('thorn'),s),1);
+addScroll(s,'bulwark');assert.equal(maxHpFromBulwark(s,3),4);
+const rich={ember:3,echo:3,bulwark:3};
+assert(!canEquipMutation('quake',[],s));
+assert(canEquipMutation('quake',[],rich));
+assert(!canEquipMutation('quake',['quake'],rich));
+assert(!canEquipMutation('quake',['focus','reprieve','tempo'],rich));
+const ids=MUTATIONS.map(m=>m.id),context={hp:1,maxHp:3,weaponClass:'ranged'};
+const mods=modifiers(ids,context);
+assert.equal(mods.damage,1.35*1.2);assert.equal(mods.parryHeal,1);assert.equal(mods.poundRadius,1.5);
+assert.equal(mods.incoming,.75);assert.equal(mods.recovery,.8);
+assert.deepEqual(modifiers([...ids].reverse(),context),mods);
+assert.deepEqual(modifiers([...ids,...ids],context),mods);
+console.log('PASS eight weapons, slots, crit boundaries, attack phases/cancels/cooldowns, ordered scroll ties, six mutations');

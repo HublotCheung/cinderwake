@@ -126,6 +126,8 @@ export class Player {
       }
       if (input.guardPressed) this.combat.guard(this.now);
       const rolling = this.combat.rollAction.phase(this.now) !== 'idle';
+      if (input.jumpPressed && !this.combat.attack.cancel(input.down ? 'pound' : 'jump'))
+        input = { ...input, jumpPressed: false, dropPressed: false };
       if (rolling) input = { ...input, left: false, right: false, jumpPressed: false,
         dropPressed: false, down: false };
       let onGroundNow = this.jumpLock <= 0 && (body.blocked.down || body.touching.down);

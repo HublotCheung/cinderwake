@@ -84,6 +84,9 @@ export function buildEntities(this: EntitiesContext): void {
       case 'shard':
         this.spawnPickup('shard', e.x, e.y, e.id);
         break;
+      case 'scroll':
+        this.spawnPickup('scroll', e.x, e.y, e.id);
+        break;
       case 'memory':
         this.spawnGuardian(e, memoryOrdinal++);
         break;
@@ -259,10 +262,19 @@ export function spawnPickup(
     .setBlendMode(Phaser.BlendModes.ADD)
     .setScale(kind === 'shard' ? 0.75 : 0.6);
   const unique = collectibleTexture(pickupId);
+  if(kind === 'scroll' && !this.engine.textures.exists('scroll')) {
+    const g=this.add.graphics();
+    g.fillStyle(0x302336).fillRect(1,1,14,18);
+    g.fillStyle(0xf4dc9d).fillRect(3,2,10,15);
+    g.fillStyle(0xe68765).fillRect(5,5,6,2);
+    g.fillStyle(0xae8ed5).fillRect(5,9,6,2);
+    g.fillStyle(0x89bb91).fillRect(5,13,6,2);
+    g.generateTexture('scroll',16,20);g.destroy();
+  }
   const power =
-    !!unique || kind === 'attack' || kind === 'invincible' || kind === 'relic' || kind === 'seal';
+    !!unique || kind === 'scroll' || kind === 'attack' || kind === 'invincible' || kind === 'relic' || kind === 'seal';
   const tex =
-    unique ||
+    (kind === 'scroll' ? 'scroll' : unique) ||
     (power
       ? `power-${kind}`
       : kind === 'shard'
@@ -345,7 +357,10 @@ export function spawnBoss(this: EntitiesContext, e: EntitySpawn): void {
     // Arcade normalizes sprite-vs-group callbacks to put the sprite first.
     const shot = (first === this.boss?.sprite ? second : first) as Phaser.Physics.Arcade.Sprite;
     if (!shot.active || !this.boss || this.boss.dead) return;
-    if (this.boss.tryShot()) this.ringFx(shot.x, shot.y, 0xffdda2, 0.45);
+    if (this.boss.tryShot(shot.getData('damage'))) {
+      this.ringFx(shot.x, shot.y, 0xffdda2, 0.45);
+      this.hitstop(shot.getData('hitstop') ?? 35);
+    }
     else this.sparks(shot.x, shot.y, 3, 0x8bb1b9);
     shot.destroy();
   });

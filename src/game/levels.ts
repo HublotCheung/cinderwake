@@ -18,6 +18,7 @@ export type EntityType =
   | 'movingV'
   | 'crumble'
   | 'goal'
+  | 'scroll'
   | 'boss';
 
 export interface EntitySpawn {
@@ -677,5 +678,13 @@ function level4(): LevelData {
 }
 
 export const LEVELS: LevelData[] = [level1(), level2(), level3(), level4()];
+// Authored safe checkpoint floors carry growth choices without altering terrain.
+for (const level of LEVELS) {
+  for (const [index, checkpoint] of level.entities.filter(e => e.type === 'checkpoint').entries()) {
+    for (let n = 0; n < 2; n++) level.entities.push({
+      type:'scroll',id:`scroll:${level.index}:${index}:${n}`,x:checkpoint.x+n*2,y:checkpoint.y-1,
+    });
+  }
+}
 
 export const LEVEL_THEMES: LevelThemeId[] = ['rust', 'rail', 'marsh', 'spire'];
