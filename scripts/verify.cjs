@@ -43,6 +43,28 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     check('15 codex entries', await page.locator('.journal-card').count() === 15);
     await page.click('.close-btn');
     await start();
+    await page.evaluate(() => {
+      const g = window.__CINDERWAKE__.game.scene.getScene('Game');
+      const update = g.player.update;
+      window.inputEdges = { pressed: 0, released: 0 };
+      g.player.update = function(dt, input, frozen) {
+        if (input.jumpPressed) window.inputEdges.pressed++;
+        if (input.jumpReleased) window.inputEdges.released++;
+        return update.call(this, dt, input, frozen);
+      };
+      window.restoreInputProbe = () => { g.player.update = update; };
+    });
+    await page.keyboard.down('Space');
+    await page.waitForTimeout(120);
+    await page.keyboard.up('Space');
+    await page.waitForTimeout(120);
+    check('keyboard jump edges fire once per press and release', await page.evaluate(() =>
+      window.inputEdges.pressed === 1 && window.inputEdges.released === 1));
+    await page.evaluate(() => {
+      window.restoreInputProbe();
+      const g = window.__CINDERWAKE__.game.scene.getScene('Game');
+      g.player.setPosition(100, 222);
+    });
     check('no starting attack', await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo === 0));
     check('ordinary defeats can drop no power', await page.evaluate(() => {
       const g = window.__CINDERWAKE__.game.scene.getScene('Game');
@@ -239,9 +261,9 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game'), p = g.pickups.find(p => p.kind === 'seal');
         g.player.setPosition(p.sprite.x, p.sprite.y + 10);
-        g.keys.e.isDown = false; g.updatePickups();
-        g.keys.e.isDown = true; g.updatePickups(); g.keys.e.isDown = false;
       });
+      await page.keyboard.press('KeyE');
+      await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').sealRecovered);
       await page.evaluate(() => {
         const g = window.__CINDERWAKE__.game.scene.getScene('Game');
         g.player.setPosition(g.goalSprite.x, g.goalSprite.y);

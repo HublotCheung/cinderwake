@@ -13,6 +13,7 @@
     "test:rng": "node scripts/rng-tests.cjs",
     "test:fsm": "node scripts/fsm-tests.cjs",
     "test:tools": "node scripts/tools-tests.cjs",
+    "test:input": "node scripts/input-tests.cjs",
     "test:foundation": "npm run test:lint && npm run test:rng && npm run test:fsm && npm run test:tools",
     "format:check": "prettier --check 'src/{core,combat,level,progression,input}/**/*.ts' eslint.config.js --ignore-unknown --no-error-on-unmatched-pattern",
     "dev": "vite --host 0.0.0.0",

@@ -18,17 +18,8 @@ import {
 } from './config';
 import type { GameScene } from './scenes/GameScene';
 
-export interface InputState {
-  left: boolean;
-  right: boolean;
-  down: boolean;
-  jumpDown: boolean;
-  jumpPressed: boolean;
-  jumpReleased: boolean;
-  dropPressed?: boolean;
-  run: boolean;
-  attack?: boolean;
-}
+import type { InputState } from '../input/types';
+export type { InputState } from '../input/types';
 
 export class Player {
   scene: GameScene;

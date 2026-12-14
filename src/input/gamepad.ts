@@ -1,0 +1,23 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+import { emptyInput, type InputState } from './types';
+export interface DeviceLevels {
+  left: boolean;
+  right: boolean;
+  down: boolean;
+  jump: boolean;
+  run: boolean;
+  attack: boolean;
+  interact: boolean;
+}
+export function sampleGamepad(state: DeviceLevels): InputState {
+  return {
+    ...emptyInput(),
+    left: state.left,
+    right: state.right,
+    down: state.down,
+    jumpDown: state.jump,
+    run: state.run,
+    attackHeld: state.attack,
+    interactHeld: state.interact,
+  };
+}

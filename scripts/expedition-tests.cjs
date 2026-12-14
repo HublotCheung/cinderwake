@@ -16,7 +16,7 @@ fs.mkdirSync('/tmp/cinderwake-v4-qa',{recursive:true});
   const travel=async id=>{
     const expected=await page.evaluate(id=>{
       const g=window.__CINDERWAKE__.game.scene.getScene('Game'),p=g.level.passages.find(p=>p.id===id);
-      g.player.setPosition(p.x*16+8,(p.y+1)*16);g.player.invuln=10;g.keys.e.isDown=false;g.interactWas=false;
+      g.player.setPosition(p.x*16+8,(p.y+1)*16);g.player.invuln=10;g.keys.e.isDown=false;
       return p.to;
     },id);
     await page.keyboard.press('e');
@@ -42,6 +42,7 @@ fs.mkdirSync('/tmp/cinderwake-v4-qa',{recursive:true});
         if(area==='depths') await travel('crown');
         const result=await page.evaluate(()=>{
           const g=window.__CINDERWAKE__.game.scene.getScene('Game');
+          const pickupStep=()=>{g.pendingInput=g.readInput();g.updatePickups();};
           g.player.invuln=99;
           const memoriesBefore=window.__CINDERWAKE__.state.journal.collected.filter(id=>id.startsWith('memory:')).length;
           for(const enemy of g.enemies.filter(e=>e.kind==='guardian')){
@@ -51,30 +52,30 @@ fs.mkdirSync('/tmp/cinderwake-v4-qa',{recursive:true});
             const p=g.pickups.find(p=>p.id===enemy.echo);
             if(!p)throw Error('missing echo drop');
             if(!p.sprite.texture.key.startsWith('artifact-memory-'))throw Error('generic echo texture');
-            g.player.setPosition(p.sprite.x,p.sprite.y+10);g.updatePickups();
+            g.player.setPosition(p.sprite.x,p.sprite.y+10);pickupStep();
             if(!p.collected)throw Error('echo was not recovered');
           }
           for(const vault of g.level.vaults){
             const p=g.pickups.find(p=>p.id===vault.id);
             if(!p)throw Error('missing relic');
-            g.player.setPosition(p.sprite.x,p.sprite.y+10);g.updatePickups();
+            g.player.setPosition(p.sprite.x,p.sprite.y+10);pickupStep();
             if(p.collected)throw Error('relic unlocked by touch');
             const switches=g.switchSprites.filter(s=>s.id===vault.id);
             const use=sw=>{
               g.player.setPosition(sw.sprite.x,sw.sprite.y);
-              g.keys.e.isDown=false;g.updatePickups();
-              g.keys.e.isDown=true;g.updatePickups();
-              g.keys.e.isDown=false;g.updatePickups();
+              g.keys.e.isDown=false;pickupStep();
+              g.keys.e.isDown=true;pickupStep();
+              g.keys.e.isDown=false;pickupStep();
             };
             use(switches[1]);if(g.vaultProgress.get(vault.id)!==0)throw Error('wrong order accepted');
             switches.forEach(use);
             if(g.vaultProgress.get(vault.id)!==3)throw Error('lantern order failed');
             g.player.setPosition(p.sprite.x,p.sprite.y+10);g.keys.e.isDown=true;
-            for(let n=0;n<20;n++)g.updatePickups();
-            g.keys.e.isDown=false;g.updatePickups();
+            for(let n=0;n<20;n++)pickupStep();
+            g.keys.e.isDown=false;pickupStep();
             if(p.resonance!==0||p.collected)throw Error('interrupted restoration did not reset');
             g.keys.e.isDown=true;
-            for(let n=0;n<80;n++)g.updatePickups();
+            for(let n=0;n<80;n++)pickupStep();
             g.keys.e.isDown=false;
             if(!p.collected)throw Error('restored relic not collected');
           }

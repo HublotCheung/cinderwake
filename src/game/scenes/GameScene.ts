@@ -1,6 +1,11 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import { Rng } from '../../core/rng';
+import { InputAggregator, queueInput, consumeEdges } from '../../input/aggregator';
+import { emptyInput } from '../../input/types';
+import { KeyboardAdapter, keyboardBindings } from '../../input/keyboard';
+import { sampleGamepad } from '../../input/gamepad';
+import { touchAdapter } from '../../input/touch';
 import {
   DEPTH,
   TILE,
@@ -118,18 +123,15 @@ export class GameScene extends Phaser.Scene {
   private vaultProgress = new Map<string, number>();
   private switchSprites: { id: string; ordinal: number; sprite: Phaser.GameObjects.Image }[] = [];
   private interactionHint!: Phaser.GameObjects.Text;
-  private interactWas = false;
-  private interactQueued = false;
   private reactiveDecor: Phaser.GameObjects.Image[] = [];
   private powerDrops = 0;
   private playerShots!: Phaser.Physics.Arcade.Group;
 
   private keys!: Record<string, Phaser.Input.Keyboard.Key>;
-  private jumpWasDown = false;
-  private padJumpWasDown = false;
-  private padDownWas = false;
+  private inputAggregator = new InputAggregator();
+  private keyboardAdapter = new KeyboardAdapter();
   private accumulator = 0;
-  private pendingInput: InputState = { left: false, right: false, down: false, jumpDown: false, jumpPressed: false, jumpReleased: false, run: false };
+  private pendingInput: InputState = emptyInput();
   private hudTimer = 0;
   private sealedToastTimer = 0;
   private checkpointPos = { x: 0, y: 0 };
@@ -217,10 +219,10 @@ export class GameScene extends Phaser.Scene {
     this.goalGlow = null;
     this.sealedToastTimer = 0;
     this.accumulator = 0;
-    this.jumpWasDown = false;
-    this.padJumpWasDown = false;
-    this.padDownWas = false;
-    this.pendingInput = { left: false, right: false, down: false, jumpDown: false, jumpPressed: false, jumpReleased: false, run: false };
+    this.inputAggregator.reset();
+    this.keyboardAdapter.reset();
+    touchAdapter.reset();
+    this.pendingInput = emptyInput();
     if (this.expedition) {
       const s = this.expedition;
       this.hp=s.hp; this.maxHp=s.maxHp; this.hearts=s.hearts; this.shards=s.shards;
@@ -235,8 +237,6 @@ export class GameScene extends Phaser.Scene {
     this.vaultProgress.clear();
     for (const [id, n] of this.expedition?.vaults ?? []) this.vaultProgress.set(id, n);
     this.switchSprites = [];
-    this.interactWas = false;
-    this.interactQueued = false;
     this.reactiveDecor = [];
     // Sample input before a bounded fixed simulation step, then sync sprites once.
     this.physics.disableUpdate();
@@ -270,42 +270,15 @@ export class GameScene extends Phaser.Scene {
     cam.setFollowOffset(0, 0);
     cam.fadeIn(520, 0, 0, 0);
 
-    this.keys = this.input.keyboard!.addKeys({
-      left: 'LEFT',
-      right: 'RIGHT',
-      up: 'UP',
-      down: 'DOWN',
-      a: 'A',
-      d: 'D',
-      w: 'W',
-      s: 'S',
-      space: 'SPACE',
-      z: 'Z',
-      k: 'K',
-      x: 'X',
-      shift: 'SHIFT',
-      esc: 'ESC',
-      p: 'P',
-      m: 'M',
-      j: 'J',
-      c: 'C',
-      e: 'E',
-    }) as Record<string, Phaser.Input.Keyboard.Key>;
+    this.keys = this.input.keyboard!.addKeys(keyboardBindings) as Record<string, Phaser.Input.Keyboard.Key>;
 
     // Preserve taps that begin and end between rendered frames.
-    const jumpCodes = ['Space', 'KeyZ', 'KeyK', 'KeyW', 'ArrowUp'];
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.repeat) return;
-      if (jumpCodes.includes(event.code)) {
-        this.pendingInput.jumpPressed = true;
-        if (this.keys.down.isDown || this.keys.s.isDown || padState.down || touchState.down) this.pendingInput.dropPressed = true;
-      }
-      if (event.code === 'KeyJ' || event.code === 'KeyC') this.pendingInput.attack = true;
-      if (event.code === 'KeyE') this.interactQueued = true;
-      if (event.code === 'ArrowDown' || event.code === 'KeyS') this.pendingInput.down = true;
+      this.keyboardAdapter.record(event.code, true, event.repeat,
+        this.keys.down.isDown || this.keys.s.isDown || padState.down || touchState.down);
     };
     const onKeyUp = (event: KeyboardEvent) => {
-      if (jumpCodes.includes(event.code)) this.pendingInput.jumpReleased = true;
+      this.keyboardAdapter.record(event.code, false, false, false);
     };
     this.input.keyboard!.on('keydown', onKeyDown);
     this.input.keyboard!.on('keyup', onKeyUp);
@@ -1507,13 +1480,7 @@ export class GameScene extends Phaser.Scene {
 
     if (this.scene.isPaused()) return;
     const input = this.readInput();
-    this.pendingInput = {
-      ...input, jumpPressed: input.jumpPressed || this.pendingInput.jumpPressed,
-      jumpReleased: input.jumpReleased || this.pendingInput.jumpReleased,
-      down: input.down,
-      dropPressed: input.dropPressed || this.pendingInput.dropPressed,
-      attack: input.attack || this.pendingInput.attack,
-    };
+    this.pendingInput = queueInput(this.pendingInput, input);
     this.accumulator += dt;
     const step = 1 / 60;
     while (this.accumulator >= step) {
@@ -1527,7 +1494,7 @@ export class GameScene extends Phaser.Scene {
           (body.bottom > platform.bottom && (body.right <= platform.left || body.left >= platform.right))) this.droppedPlatforms.delete(platform);
       }
       this.player.update(step, this.pendingInput, this.frozen);
-      this.updatePowers(step, !!this.pendingInput.attack);
+      this.updatePowers(step, this.pendingInput.attackHeld || this.pendingInput.attackPressed);
       this.updateEnemies(step);
       this.updateProjectiles(step);
       this.updateCrumble(step);
@@ -1535,10 +1502,6 @@ export class GameScene extends Phaser.Scene {
       }
       this.physics.world.update(time, step * 1000);
       this.physics.world.postUpdate();
-      this.pendingInput.jumpPressed = false;
-      this.pendingInput.jumpReleased = false;
-      this.pendingInput.dropPressed = false;
-      this.pendingInput.attack = false;
       if (!this.dead && !this.levelComplete) {
       this.updatePickups();
       if (explore(this.levelIndex, this.player.x, this.player.y, this.area)) checkAchievements();
@@ -1546,6 +1509,7 @@ export class GameScene extends Phaser.Scene {
       this.updateGoal();
       this.checkFallen();
       }
+      consumeEdges(this.pendingInput);
     }
 
     this.updateParallax();
@@ -1570,42 +1534,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private readInput(): InputState {
-    const k = this.keys;
-    const padLeft = padState.left || touchState.left;
-    const padRight = padState.right || touchState.right;
-    const padDown = padState.down || touchState.down;
-    const padJump = padState.jump || touchState.jump;
-    const padRun = padState.run || touchState.run;
-    const padDownPressed = padDown && !this.padDownWas;
-    this.padDownWas = padDown;
-    const jumpDown =
-      k.space.isDown ||
-      k.z.isDown ||
-      k.k.isDown ||
-      k.w.isDown ||
-      k.up.isDown ||
-      padJump;
-    const jumpPressed =
-      Phaser.Input.Keyboard.JustDown(k.space) ||
-      Phaser.Input.Keyboard.JustDown(k.z) ||
-      Phaser.Input.Keyboard.JustDown(k.k) ||
-      Phaser.Input.Keyboard.JustDown(k.w) ||
-      Phaser.Input.Keyboard.JustDown(k.up) ||
-      (padJump && !this.padJumpWasDown);
-    const jumpReleased = this.jumpWasDown && !jumpDown;
-    this.jumpWasDown = jumpDown;
-    this.padJumpWasDown = padJump;
-
-    return {
-      left: k.left.isDown || k.a.isDown || padLeft,
-      right: k.right.isDown || k.d.isDown || padRight,
-      down: k.down.isDown || k.s.isDown || padDown,
-      jumpDown,
-      jumpPressed,
-      jumpReleased,
-      run: k.shift.isDown || k.x.isDown || padRun,
-      attack: Phaser.Input.Keyboard.JustDown(k.j) || Phaser.Input.Keyboard.JustDown(k.c) || k.j.isDown || k.c.isDown || padState.attack || touchState.attack,
-    };
+    return this.inputAggregator.sample(
+      this.keyboardAdapter.sample(this.keys), sampleGamepad(padState), touchAdapter.sample(touchState));
   }
 
   private updateMovingPlatforms(): void {
@@ -1757,10 +1687,8 @@ export class GameScene extends Phaser.Scene {
   }
 
   private updatePickups(): void {
-    const interacting = this.keys.e.isDown || padState.interact || touchState.interact;
-    const pressed = (interacting && !this.interactWas) || this.interactQueued;
-    this.interactQueued = false;
-    this.interactWas = interacting;
+    const interacting = this.pendingInput.interactHeld;
+    const pressed = this.pendingInput.interactPressed;
     this.interactionHint.setText('');
     this.drawPassages(pressed);
     this.clueArt.clear();
@@ -1942,15 +1870,7 @@ export class GameScene extends Phaser.Scene {
     this.levelComplete = true;
     this.frozen = true;
     this.player.body.setVelocity(0, 0);
-    this.player.update(0, {
-      left: false,
-      right: false,
-      down: false,
-      jumpDown: false,
-      jumpPressed: false,
-      jumpReleased: false,
-      run: false,
-    }, true);
+    this.player.update(0, emptyInput(), true);
     this.player.play('rook-idle');
     this.sfx('victory');
     this.cameras.main.flash(400, 255, 220, 160);
@@ -2175,13 +2095,9 @@ export class GameScene extends Phaser.Scene {
     if (this.scene.isPaused()) {
       this.accumulator = 0;
       this.input.keyboard?.resetKeys();
-      this.pendingInput.jumpPressed = false;
-      this.pendingInput.jumpReleased = false;
-      this.pendingInput.dropPressed = false;
-      this.pendingInput.down = false;
-      this.pendingInput.attack = false;
-      this.interactQueued = false;
-      this.interactWas = false;
+      this.pendingInput = emptyInput();
+      this.inputAggregator.reset();
+      this.keyboardAdapter.reset();
       resetTouch();
       this.scene.resume();
       bus.emit('game:resume');

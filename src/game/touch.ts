@@ -2,6 +2,7 @@
 import { bus } from './bus';
 import { state, saveState } from './state';
 import { t, onLangChange } from '../i18n/runtime';
+import { touchAdapter } from '../input/touch';
 
 export const touchState = { left: false, right: false, down: false, jump: false, run: false, attack: false, interact: false };
 export type Control = 'stick' | 'jump' | 'attack' | 'interact' | 'run';
@@ -11,7 +12,7 @@ export const defaultLayout = (): Record<Control, Placement> => ({
   attack: { x: 76, y: 82, size: 58 }, interact: { x: 88, y: 46, size: 48 },
   run: { x: 64, y: 83, size: 46 },
 });
-export const resetTouch = (): void => { for (const k of Object.keys(touchState)) touchState[k as keyof typeof touchState] = false; };
+export const resetTouch = (): void => { for (const k of Object.keys(touchState)) touchState[k as keyof typeof touchState] = false; touchAdapter.reset(); };
 
 export function initTouch(): void {
   const root = document.createElement('div');
@@ -38,6 +39,7 @@ export function initTouch(): void {
     const dx = Math.max(-1, Math.min(1, (event.clientX - r.x - r.width / 2) / (r.width * .35)));
     const dy = Math.max(-1, Math.min(1, (event.clientY - r.y - r.height / 2) / (r.height * .35)));
     touchState.left = dx < -.22; touchState.right = dx > .22; touchState.down = dy > .5;
+    touchAdapter.record(touchState);
     el.querySelector<HTMLElement>('.stick-knob')!.style.transform = `translate(${dx * 24}px,${dy * 24}px)`;
   };
   root.addEventListener('pointerdown', event => {
@@ -49,6 +51,7 @@ export function initTouch(): void {
     el.setPointerCapture(event.pointerId); pointers.set(event.pointerId, id); el.classList.add('held');
     if (id !== 'stick') touchState[id] = true;
     move(event);
+    touchAdapter.record(touchState);
   });
   root.addEventListener('pointermove', move);
   const release = (event: PointerEvent) => {
@@ -58,6 +61,7 @@ export function initTouch(): void {
       touchState.left = touchState.right = touchState.down = false;
       root.querySelector<HTMLElement>('.stick-knob')!.style.transform = '';
     } else touchState[id] = false;
+    touchAdapter.record(touchState);
     root.querySelector(`[data-control="${id}"]`)?.classList.remove('held');
   };
   for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) root.addEventListener(name, release as EventListener);

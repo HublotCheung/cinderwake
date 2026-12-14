@@ -18,7 +18,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T0.2 Seeded RNG
 - [x] T0.3 Generic FSM
 - [x] T0.4 Object pool and TimeScaler
-- [ ] T1.1 Unified input edges
+- [x] T1.1 Unified input edges
 - [ ] T1.2 Numeric configuration and snapshots
 - [ ] T1.3 Enemy brain and view
 - [ ] T1.4 Boss FSM and view
@@ -92,3 +92,8 @@ Each implementation commit records its commands and outcome here.
 - T0.4: pure object pool protects against duplicate/foreign releases; TimeScaler
   tracks the union of stop windows and can reset between scenes. `test:tools`,
   `test:foundation`, lint, formatting, `test:core` and build pass.
+- T1.1: pure keyboard/gamepad/touch adapters and merged input edges; queued taps
+  survive frames without a fixed step and are consumed once. Pointer events also
+  preserve short taps. `test:input`, build, core, browser, drop and expedition
+  pass, including all four bosses and native multi-touch. Controlled expedition
+  fixtures sample the adapter before stepping pickups; seal QA uses real E.
