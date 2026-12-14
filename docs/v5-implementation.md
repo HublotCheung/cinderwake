@@ -19,7 +19,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T0.3 Generic FSM
 - [x] T0.4 Object pool and TimeScaler
 - [x] T1.1 Unified input edges
-- [ ] T1.2 Numeric configuration and snapshots
+- [x] T1.2 Numeric configuration and snapshots
 - [x] T1.3 Enemy brain and view
 - [x] T1.4 Boss FSM and view
 - [x] T1.5 Damage pipeline
@@ -125,3 +125,19 @@ Each implementation commit records its commands and outcome here.
   config, enemy, boss, damage, audio, browser, drop, expedition, traversal and
   dedicated `test:ui-events` pass. Traversal uses real keyboard climbs through
   both 15-tier submaps and real projectiles against a three-health guardian.
+- T1.2 completed: remaining Player, GameScene and BossView parameters now use
+  named campaign, projectile, collision and presentation groups. Spitter/bolt
+  trajectories and crumble timing in the extracted simulation module use the
+  same table. Expanded fixed snapshots protect down-drop, stand-up clearance,
+  respawn, camera, pound, projectile and reward values. An AST guard rejects
+  unnamed numeric tuning in these three classes (structural 0/1, half origins,
+  pair arithmetic and seconds-to-ms conversion are allowed).
+  Build, config, core, architecture, lint, formatting, foundation, input, enemy,
+  boss, damage, browser, drop, expedition and traversal pass.
+  The drop regression now captures its crossing observation atomically and
+  accepts an already-completed landing: the crumble-to-floor gap leaves only
+  two pixels for sampling a fully-cleared but still-airborne player.
+- M2 preparation only: pure iframe priority, roll timing/displacement and parry
+  window/stun primitives pass standalone VM tests. They are not yet connected to
+  gameplay; T2 tasks remain unchecked. Roll distance integrates partial final
+  steps, preserving 72.8px at 30/60/144Hz and irregular steps.

@@ -210,7 +210,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "4e8b55ae81cdb1b7bf6d3e43d04691e4e9410226ea11a74045bd86ff0f643081",
+      "sha256": "1df765f985c3031591e275eb7c5b085469c971e19c9f324b0ec5c20288bc2b7c",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {
@@ -258,7 +258,7 @@
       "attribution": "Hublot_Cheung"
     },
     "scripts/config-snapshot-tests.cjs": {
-      "sha256": "b9e23ed33b5435f4385cf3ddb7a249995fdb1c1ab6ffc40f0ed2bcc2e825e204",
+      "sha256": "9dc34396c3c8c8651e2571a6e180ad84e29d7aca0d3552e47a67d7d4eda97cab",
       "attribution": "Hublot_Cheung"
     },
     "scripts/core-tests.cjs": {
@@ -270,7 +270,7 @@
       "attribution": "Hublot_Cheung"
     },
     "scripts/drop-tests.cjs": {
-      "sha256": "fd596766e66521c5ac5ee559f809ba1ca04ea8df0a5f83b58d03bed5a1553a8d",
+      "sha256": "5ae8d90895bfff1a9c84b94863feb4d004f446541fadf5db2bff8ee9be950e02",
       "attribution": "Hublot_Cheung"
     },
     "scripts/enemy-brain-tests.cjs": {
@@ -285,12 +285,20 @@
       "sha256": "2b7621567b53bddf43fe4b761c716b36680f4f39dbc6e37092724fe07c9c31d8",
       "attribution": "Hublot_Cheung"
     },
+    "scripts/iframe-tests.cjs": {
+      "sha256": "d5ba09a02d81a4ce7aa4e05bb710bc695c6e5c9b83300ae00d104e3a47b21dc3",
+      "attribution": "Hublot_Cheung"
+    },
     "scripts/input-tests.cjs": {
       "sha256": "64e4a17c95ee226d67ab0c23da91d3cbcdfa59e19f0293dfa7f34202ea8b765c",
       "attribution": "Hublot_Cheung"
     },
     "scripts/lint-tests.cjs": {
       "sha256": "7a2c2fcee9c4f5b205e6c5092a401ede4a67249caf3ea38b2199d246704e4209",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/parry-tests.cjs": {
+      "sha256": "48d6ae347865e5fc2822e3119305c3a45c36dd7202affdb63de08ea4c14c8a95",
       "attribution": "Hublot_Cheung"
     },
     "scripts/public-smoke.cjs": {
@@ -303,6 +311,10 @@
     },
     "scripts/rng-tests.cjs": {
       "sha256": "54a756f13bff2baf46586239cb7f2bc1dc6a222409ebea0283ac9a755d49a387",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/roll-tests.cjs": {
+      "sha256": "cfd5a8ed8938add94335678b6f277503cd5487ac0e1b070268b8fa994686c77b",
       "attribution": "Hublot_Cheung"
     },
     "scripts/tools-tests.cjs": {
@@ -385,6 +397,14 @@
       "sha256": "18b61a7e84bc2a8aa65b7c72c4b34e87cb189806b8d4e939c4c7e45829806fe3",
       "attribution": "Hublot_Cheung"
     },
+    "src/combat/parry.ts": {
+      "sha256": "8523a82868a48db00872d0a098cd9678a92a5016ff33d08fb3d67fc5498d795c",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/combat/roll.ts": {
+      "sha256": "deccfaca2196ba57bb247959436f8fc191d392a4aaebf7991af159b528e07097",
+      "attribution": "Hublot_Cheung"
+    },
     "src/core/fsm.ts": {
       "sha256": "9ceff54dfbed39119b87ba0eeba0f405ee89bc137003749db903e2a69f89b549",
       "attribution": "Hublot_Cheung"
@@ -402,7 +422,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/entities/boss/BossView.ts": {
-      "sha256": "af31339bdc1559bec8d9be4482cff812a3f070a90c326b376ef417b6c293586c",
+      "sha256": "8f0836d37409233689ab7e26f90b3d9e779a84faf06c67a5f10fb66230a0ac87",
       "attribution": "Hublot_Cheung"
     },
     "src/entities/boss/bossFsm.ts": {
@@ -425,6 +445,10 @@
       "sha256": "12a828314137e18890decd46821b52837c50b12502f1674fb0a05a742128c97c",
       "attribution": "Hublot_Cheung"
     },
+    "src/entities/player/iframes.ts": {
+      "sha256": "629f0250409eae63c5fe95198f1ce06700bf779c05b5dd642bec41007639cb70",
+      "attribution": "Hublot_Cheung"
+    },
     "src/expedition.css": {
       "sha256": "f82ce108c0a7a0ded67adf4ab91f693c8b589bfef5439e5b63c85d923e043065",
       "attribution": "Hublot_Cheung"
@@ -434,7 +458,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/Player.ts": {
-      "sha256": "94d46b1f5630a9ac4396acc50dd55c1d75fafe8573ca7f0e774be1215fe4bdd6",
+      "sha256": "3ae3a079061f4208ca0492b154021ec0d451e77fffca5efd129ec44792aec97a",
       "attribution": "Hublot_Cheung"
     },
     "src/game/app.ts": {
@@ -450,7 +474,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/config.ts": {
-      "sha256": "5a8a6097d6e66aff85658428d9823017331e6570786652fe6c1a328b5a45c7dc",
+      "sha256": "251f142e1d4307b6794dc1650f11f65e48077c1689cec505b487f5b595a678a9",
       "attribution": "Hublot_Cheung"
     },
     "src/game/controller.ts": {
@@ -478,7 +502,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/GameScene.ts": {
-      "sha256": "462403d0fee2ffd1f6f8eafb7d881d434f7956ff7fe955f36b739677deff9acb",
+      "sha256": "cde2ea7c2b1b242e6e57824e9f059444677e944679aab395b6b10f0741262133",
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/TitleScene.ts": {
@@ -502,7 +526,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/builders/simulation.ts": {
-      "sha256": "d8f87dad5bdcfa36724cc313664ef523993a54f0a433142c97067ee4376b723c",
+      "sha256": "9e18d2d57497c0c638ece65f97ed20ad2695dbc069dc57fe1a53403be7c915b3",
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/builders/world.ts": {

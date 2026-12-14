@@ -34,8 +34,16 @@ const base = process.env.GAME_URL || 'http://localhost:4173/';
         await place(type);
         const feet=await page.evaluate(()=>window.__CINDERWAKE__.game.scene.getScene('Game').player.y);
         await page.keyboard.down(down);await page.keyboard.down('Space');
-        await page.waitForFunction(()=>{const g=window.__CINDERWAKE__.game.scene.getScene('Game');return g.player.body.top>window.qaSupport.body.bottom;},null,{timeout:2000});
-        assert(await page.evaluate(feet=>{const g=window.__CINDERWAKE__.game.scene.getScene('Game');return g.player.y>feet&&g.player.body.velocity.y>0&&g.player.jumpBuffer===0&&!g.player.pounding;},feet));
+        // The crumble-to-floor gap leaves only a two-pixel airborne sampling window.
+        // Capture at the condition, not a later protocol round trip; landing is valid.
+        const crossing = await page.waitForFunction(feet=>{
+          const p=window.__CINDERWAKE__.game.scene.getScene('Game').player;
+          if(p.body.top<=window.qaSupport.body.bottom)return false;
+          return {descended:p.y>feet,downward:p.body.velocity.y>0,
+            landed:p.body.blocked.down||p.body.touching.down,buffer:p.jumpBuffer,pounding:p.pounding};
+        },feet,{timeout:2000});
+        const observed = await crossing.jsonValue();
+        assert(observed.descended && (observed.downward || observed.landed) && observed.buffer===0 && !observed.pounding);
         await page.keyboard.up('Space');await page.keyboard.up(down);
         console.log(`PASS ${type}: ${down} + Space passes down through its supporting body`);
       }

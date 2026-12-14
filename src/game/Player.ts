@@ -17,6 +17,8 @@ import {
   WALK_SPEED,
   MOVE,
   COMBAT,
+  PLAYER_VISUAL as FX,
+  DEPTH,
 } from './config';
 import type { GameScene } from './scenes/GameScene';
 
@@ -49,7 +51,7 @@ export class Player {
     this.scene = scene;
     this.sprite = scene.physics.add.sprite(x, y, 'rook-idle0');
     this.sprite.setOrigin(0.5, 1);
-    this.sprite.setDepth(10);
+    this.sprite.setDepth(DEPTH.player);
     this.body = this.sprite.body as Phaser.Physics.Arcade.Body;
     this.body.setSize(MOVE.bodyWidth, MOVE.bodyHeight);
     this.body.setOffset(MOVE.bodyOffsetX, MOVE.bodyOffsetY);
@@ -99,7 +101,7 @@ export class Player {
     this.jumpLock = MOVE.jumpLock;
     this.jumpCutApplied = false;
     this.jumpHeld = false;
-    this.scene.squash(this.sprite, 1.18, 0.82);
+    this.scene.squash(this.sprite, FX.bounceSquashX, FX.bounceSquashY);
   }
 
   update(dt: number, input: InputState, frozen: boolean): void {
@@ -148,8 +150,8 @@ export class Player {
         body.setVelocityY(JUMP_VELOCITY);
         this.jumpLock = MOVE.jumpLock;
         this.scene.sfx('jump');
-        this.scene.dust(this.sprite.x, this.sprite.y, 4, 0.7);
-        this.scene.squash(this.sprite, 0.84, 1.14);
+        this.scene.dust(this.sprite.x, this.sprite.y, FX.jumpDust, FX.jumpDustScale);
+        this.scene.squash(this.sprite, FX.jumpSquashX, FX.jumpSquashY);
         this.landTimer = 0;
       }
 
@@ -187,11 +189,11 @@ export class Player {
 
     // landing
     const onGround = this.jumpLock <= 0 && (body.blocked.down || body.touching.down);
-    if (onGround && !this.wasOnGround && this.fallSpeed > 220) {
-      this.scene.dust(this.sprite.x, this.sprite.y, this.fallSpeed > 380 ? 9 : 5, 1);
+    if (onGround && !this.wasOnGround && this.fallSpeed > FX.landMinSpeed) {
+      this.scene.dust(this.sprite.x, this.sprite.y, this.fallSpeed > FX.heavyLandSpeed ? FX.heavyLandDust : FX.lightLandDust, 1);
       this.scene.sfx('land');
-      this.landTimer = 0.11;
-      this.scene.shake(0.0022, 90);
+      this.landTimer = FX.landSeconds;
+      this.scene.shake(FX.landShake, FX.landShakeMs);
       if (this.pounding) {
         this.scene.poundImpact(this.sprite.x, this.sprite.y);
         this.pounding = false;
@@ -209,11 +211,11 @@ export class Player {
     this.wasOnGround = onGround;
 
     // run dust
-    if (onGround && Math.abs(body.velocity.x) > 130 && !frozen) {
+    if (onGround && Math.abs(body.velocity.x) > FX.dustMinSpeed && !frozen) {
       this.dustTimer -= dt;
       if (this.dustTimer <= 0) {
-        this.dustTimer = input.run ? 0.11 : 0.17;
-        this.scene.dust(this.sprite.x - this.facing * 7, this.sprite.y, 1, 0.55);
+        this.dustTimer = input.run ? FX.runDustInterval : FX.walkDustInterval;
+        this.scene.dust(this.sprite.x - this.facing * FX.dustOffset, this.sprite.y, 1, FX.dustScale);
       }
     }
 
@@ -223,7 +225,7 @@ export class Player {
 
     // invulnerability blink
     if (this.invuln > 0) {
-      this.sprite.setAlpha(Math.sin(this.scene.time.now * 0.04) > 0 ? 0.35 : 1);
+      this.sprite.setAlpha(Math.sin(this.scene.time.now * FX.blinkFrequency) > 0 ? FX.blinkAlpha : 1);
     } else {
       this.sprite.setAlpha(1);
     }
@@ -232,7 +234,7 @@ export class Player {
   private updateAnim(dt: number, onGround: boolean, input: InputState): void {
     this.landTimer = Math.max(0, this.landTimer - dt);
     const speed = Math.abs(this.body.velocity.x);
-    this.runTime += dt * (0.4 + speed / 120);
+    this.runTime += dt * (FX.runClockBase + speed / FX.runClockSpeed);
     if (this.crouching) { this.play('rook-crouch'); return; }
 
     if (this.pounding) {
@@ -249,9 +251,9 @@ export class Player {
       this.play(this.body.velocity.y < 0 ? 'rook-jump' : 'rook-fall');
       return;
     }
-    if (speed > 14) {
+    if (speed > FX.animMinSpeed) {
       this.play('rook-run');
-      this.sprite.anims.timeScale = 0.55 + speed / 210;
+      this.sprite.anims.timeScale = FX.animBase + speed / FX.animSpeed;
       return;
     }
     this.sprite.anims.timeScale = 1;

@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import { computeDamage, isStomp } from '../../../combat/damage';
 import { EnemyView as Enemy } from '../../../entities/enemies/EnemyView';
 import { ENEMY_MOTION } from '../../../entities/enemies/types';
-import { COMBAT, DEPTH, MOVE, TILE } from '../../config';
+import { COMBAT, DEPTH, MOVE, PROJECTILES, WORLD_INTERACTION, TILE } from '../../config';
 import { checkAchievements, discover, recordKill, rollDrop } from '../../progression';
 import { state } from '../../state';
 
@@ -103,20 +103,21 @@ export function updateEnemies(this: SimulationContext, dt: number): void {
 }
 
 export function spitterShoot(this: SimulationContext, enemy: Enemy): void {
-  const sx = enemy.sprite.x + (enemy.sprite.flipX ? -10 : 10);
-  const sy = enemy.sprite.y - 14;
+  const cfg = PROJECTILES.spit;
+  const sx = enemy.sprite.x + (enemy.sprite.flipX ? -cfg.offsetX : cfg.offsetX);
+  const sy = enemy.sprite.y - cfg.offsetY;
   const proj = this.physics.add.sprite(sx, sy, 'spit');
   this.projectileGroup.add(proj);
   proj.setDepth(DEPTH.projectile);
   const body = proj.body as Phaser.Physics.Arcade.Body;
-  body.setSize(8, 8);
+  body.setSize(cfg.body, cfg.body);
   body.setAllowGravity(true);
-  body.setGravityY([460, 280, 190, 520][this.levelIndex]);
+  body.setGravityY(cfg.gravity[this.levelIndex]);
   const dx = this.player.x - sx;
-  const vx = Phaser.Math.Clamp(dx * 0.75, -160, 160);
-  body.setVelocity(vx, this.levelIndex === 2 ? -130 : -190);
-  proj.setTint([0xffb066, 0x9bdae9, 0xc1e296, 0xe6b6d0][this.levelIndex]);
-  this.time.delayedCall(5000, () => {
+  const vx = Phaser.Math.Clamp(dx * cfg.aimScale, -cfg.maxSpeedX, cfg.maxSpeedX);
+  body.setVelocity(vx, this.levelIndex === cfg.marshChapter ? cfg.marshSpeedY : cfg.speedY);
+  proj.setTint(cfg.tint[this.levelIndex]);
+  this.time.delayedCall(cfg.lifetimeMs, () => {
     if (proj.active) proj.destroy();
   });
   this.sparks(sx, sy, 5, 0xffb066);
@@ -128,9 +129,9 @@ export function updateProjectiles(this: SimulationContext, _dt: number): void {
     const spr = obj as Phaser.Physics.Arcade.Sprite;
     if (!spr.active) continue;
     if (
-      spr.y > this.level.height * TILE + 40 ||
-      spr.x < -40 ||
-      spr.x > this.level.width * TILE + 40
+      spr.y > this.level.height * TILE + PROJECTILES.cullMargin ||
+      spr.x < -PROJECTILES.cullMargin ||
+      spr.x > this.level.width * TILE + PROJECTILES.cullMargin
     ) {
       spr.destroy();
     }
@@ -149,8 +150,8 @@ export function updateCrumble(this: SimulationContext, dt: number): void {
       this.tweens.add({
         targets: c.sprite,
         alpha: 0,
-        y: baseY + 30,
-        duration: 320,
+        y: baseY + WORLD_INTERACTION.crumble.fallY,
+        duration: WORLD_INTERACTION.crumble.fadeMs,
         ease: 'Quad.easeIn',
         onComplete: () => {
           c.sprite.setVisible(false);
@@ -160,7 +161,7 @@ export function updateCrumble(this: SimulationContext, dt: number): void {
       this.debrisEmitter.explode(8, c.sprite.x + 16, c.sprite.y + 4);
       this.dust(c.sprite.x + 16, c.sprite.y + 6, 4, 0.8);
       this.sfx('crate');
-      this.time.delayedCall(3000, () => {
+      this.time.delayedCall(WORLD_INTERACTION.crumble.respawnMs, () => {
         if (c.state !== 'gone') return;
         c.state = 'idle';
         c.sprite.setAlpha(1);
@@ -176,17 +177,17 @@ export function updateCrumble(this: SimulationContext, dt: number): void {
 export function touchCrumble(this: SimulationContext, obj: Phaser.GameObjects.Image): void {
   const c = this.crumbleObjects.find((item) => item.sprite === obj);
   if (!c || c.state !== 'idle') return;
-  if (Math.abs(this.player.body.bottom - (obj.y + 4)) > 8) return;
+  if (Math.abs(this.player.body.bottom - (obj.y + WORLD_INTERACTION.crumble.topOffset)) > WORLD_INTERACTION.crumble.tolerance) return;
   c.state = 'shaking';
-  c.timer = 0.55;
+  c.timer = WORLD_INTERACTION.crumble.delay;
   c.sprite.setTexture('crumble-1');
-  this.tweens.add({ targets: obj, x: obj.x + 1, duration: 40, yoyo: true, repeat: 5 });
+  this.tweens.add({ targets: obj, x: obj.x + WORLD_INTERACTION.crumble.shakeX, duration: WORLD_INTERACTION.crumble.shakeMs, yoyo: true, repeat: WORLD_INTERACTION.crumble.shakeRepeats });
 }
 
 export function breakCrate(this: SimulationContext, spr: Phaser.Physics.Arcade.Sprite): void {
   if (!spr.getData('alive') || !spr.active) return;
   spr.setData('alive', false);
-  this.shards += 1;
+  this.shards += WORLD_INTERACTION.crateShards;
   this.sfx('crate');
   this.debrisEmitter.explode(10, spr.x, spr.y - 8);
   this.dust(spr.x, spr.y, 4, 0.8);
@@ -202,7 +203,7 @@ export function hitCapsule(this: SimulationContext, spr: Phaser.Physics.Arcade.S
   spr.setTexture('capsule-used-0');
   spr.stop();
   this.sfx('shard');
-  this.shards += 3;
+  this.shards += WORLD_INTERACTION.capsuleShards;
   this.tweens.add({ targets: spr, y: spr.y - 5, duration: 80, yoyo: true });
   this.sparks(spr.x, spr.y - 8, 12, 0xffd9a3);
   this.ringFx(spr.x, spr.y - 8, 0xffc27a, 0.5);
@@ -275,7 +276,7 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
     this.dust(x, y - 6, 6, 0.8);
     enemy.sprite.destroy();
   }
-  const reward = enemy.kind === 'drone' ? 2 : 1;
+  const reward = enemy.kind === 'drone' ? WORLD_INTERACTION.droneShards : WORLD_INTERACTION.enemyShards;
   this.shards += reward;
   const drop = rollDrop(() => this.rng.next());
   if (drop) this.spawnPickup(drop, (x - 8) / TILE, (y - 26) / TILE);
@@ -296,27 +297,28 @@ export function updatePowers(this: SimulationContext, dt: number, firing: boolea
     }
   } else this.player.sprite.clearTint();
   if (firing && this.attackAmmo > 0 && this.attackCooldown <= 0) {
-    this.attackCooldown = 0.26;
+    const cfg = PROJECTILES.bolt;
+    this.attackCooldown = cfg.cooldown;
     state.journal.shots++;
     if (state.journal.shots === 1) checkAchievements();
-    const x = this.player.x + this.player.facing * 13;
-    const y = this.player.y - (this.player.crouching ? 7 : 16);
+    const x = this.player.x + this.player.facing * cfg.offsetX;
+    const y = this.player.y - (this.player.crouching ? cfg.crouchY : cfg.standingY);
     const shot = this.physics.add.sprite(x, y, 'power-bolt').setDepth(DEPTH.projectile);
     this.playerShots.add(shot);
     shot.setFlipX(this.player.facing < 0);
     const body = shot.body as Phaser.Physics.Arcade.Body;
-    body.setAllowGravity(false).setSize(14, 6).setOffset(3, 7);
-    body.setVelocityX(this.player.facing * 380);
+    body.setAllowGravity(false).setSize(cfg.width, cfg.height).setOffset(cfg.bodyX, cfg.bodyY);
+    body.setVelocityX(this.player.facing * cfg.speed);
     this.sparks(x, y, state.settings.reducedMotion ? 2 : 5, 0xffd391);
     this.sfx('shard');
-    this.time.delayedCall(1100, () => shot.active && shot.destroy());
+    this.time.delayedCall(cfg.lifetimeMs, () => shot.active && shot.destroy());
     this.emitHud();
   }
   for (const enemy of this.enemies) {
     if (
       enemy.alive &&
-      Math.abs(enemy.sprite.x - this.player.x) < 190 &&
-      Math.abs(enemy.sprite.y - this.player.y) < 130
+      Math.abs(enemy.sprite.x - this.player.x) < WORLD_INTERACTION.discoverX &&
+      Math.abs(enemy.sprite.y - this.player.y) < WORLD_INTERACTION.discoverY
     )
       discover(enemy.kind);
   }
