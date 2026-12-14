@@ -1,0 +1,20 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+const assert = require('node:assert/strict');
+const { computeDamage, isStomp } = require('./pure-loader.cjs')()('src/combat/damage.ts');
+const target = {hp:3,iframes:100,invulnSource:'hurt',x:20};
+const hit = {amount:1,sourceX:30,sourceY:0};
+assert.equal(computeDamage(target,hit,99).dealt,0);
+assert.equal(computeDamage(target,hit,100).dealt,1);
+assert.equal(computeDamage(target,hit,100).knockbackDir,-1);
+assert.equal(computeDamage(target,{...hit,sourceX:10},100).knockbackDir,1);
+assert.equal(computeDamage(target,{...hit,ignoreIframes:true},0).dealt,1);
+assert.equal(computeDamage({...target,invulnSource:'powerup'},{...hit,ignoreIframes:true},0).dealt,0);
+assert.equal(computeDamage(target,{...hit,crit:true},100).dealt,2);
+const lethal = computeDamage(target,{...hit,amount:50},100);
+assert(lethal.died && lethal.dealt===3);
+assert(!computeDamage({...target,hp:0},hit,100).died);
+for(const amount of [-1,NaN,Infinity]) assert.equal(computeDamage(target,{...hit,amount},100).dealt,0);
+assert(!isStomp(40,0,0));
+assert(!isStomp(41,12,0));
+assert(isStomp(41,11.99,0));
+console.log('PASS iframe expiry, protection priority, crit, lethal clamp, knockback and stomp boundaries');

@@ -1,5 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { Fsm } from '../../core/fsm';
+import { computeDamage } from '../../combat/damage';
 import { BOSS_HP_BY_CHAPTER, BOSS_COMBAT } from '../../game/config';
 import { BOSS_TIMING as T, choosePattern, bossPhase, type BossState } from './bossPatterns';
 export type BossEvent =
@@ -126,7 +127,9 @@ export class BossFsm {
     this.damage(BOSS_COMBAT.stompDamage); return true;
   }
   private damage(amount: number): void {
-    this.hp = Math.max(0, this.hp - amount);
+    const result = computeDamage({ hp: this.hp, iframes: 0, invulnSource: null },
+      { amount, sourceX: 0, sourceY: 0 }, 0);
+    this.hp -= result.dealt;
     this.events.push({ kind: 'damage', amount });
     if (!this.hp) { this.transition('dead', 0); this.vx = 0; this.events.push({ kind: 'dead' }); return; }
     const next = bossPhase(this.hp, this.maxHp);

@@ -22,7 +22,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [ ] T1.2 Numeric configuration and snapshots
 - [x] T1.3 Enemy brain and view
 - [x] T1.4 Boss FSM and view
-- [ ] T1.5 Damage pipeline
+- [x] T1.5 Damage pipeline
 - [ ] T1.6 Scene builders and event-driven UI
 - [ ] T2.1 Prioritized invulnerability
 - [ ] T2.2 Roll
@@ -110,3 +110,7 @@ Each implementation commit records its commands and outcome here.
   chapter/phase selection and timing. BossView consumes ordered presentation
   events. `test:boss`, build and the complete browser suite pass, including each
   boss's distinct attack, stomp, consecutive shots, seal and completion.
+- T1.5: shared pure damage computation and stomp boundaries wired to players,
+  enemies and bosses. Absolute simulation-time iframe expiry, powerup priority,
+  critical multiplier, nonnegative damage and lethal clamping are unit tested.
+  `test:damage`, `test:boss`, build and expedition pass.

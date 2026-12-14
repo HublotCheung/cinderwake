@@ -8,6 +8,7 @@ import { sampleGamepad } from '../../input/gamepad';
 import { touchAdapter } from '../../input/touch';
 import { EnemyView as Enemy } from '../../entities/enemies/EnemyView';
 import { ENEMY_MOTION } from '../../entities/enemies/types';
+import { computeDamage, isStomp } from '../../combat/damage';
 import {
   DEPTH,
   TILE,
@@ -15,7 +16,6 @@ import {
   VIEW_W,
   COMBAT,
   MOVE,
-  STOMP,
   SIMULATION,
 } from '../config';
 import { LEVELS, LevelData, EntitySpawn } from '../levels';
@@ -1275,7 +1275,7 @@ export class GameScene extends Phaser.Scene {
     const enemy = this.enemies.find((e) => e.sprite === spr);
     if (!enemy || !enemy.alive) return;
     if (this.shieldTime > 0) { this.defeatEnemy(enemy, false); return; }
-    const stomp = this.player.body.velocity.y > STOMP.minVelocity && this.player.body.bottom < enemy.body.top + STOMP.topTolerance;
+    const stomp = isStomp(this.player.body.velocity.y, this.player.body.bottom, enemy.body.top);
     if (stomp) {
       this.defeatEnemy(enemy, true);
       this.player.bounce(MOVE.stompBounce);
@@ -1288,13 +1288,16 @@ export class GameScene extends Phaser.Scene {
 
   private defeatEnemy(enemy: Enemy, stomped: boolean): void {
     if (!enemy.alive) return;
+    const damage = computeDamage({
+      hp: enemy.hp, x: enemy.sprite.x, iframes: stomped ? enemy.hitUntil * 1000 : 0, invulnSource: 'hurt',
+    }, { amount: 1, sourceX: this.player.x, sourceY: this.player.y }, this.elapsed * 1000);
+    if (!damage.dealt) return;
+    enemy.hp -= damage.dealt;
     if (enemy.kind === 'guardian') {
-      if (stomped && this.elapsed < (enemy.hitUntil ?? 0)) return;
-      enemy.hp = (enemy.hp ?? COMBAT.guardianHp) - 1;
       enemy.hitUntil = this.elapsed + COMBAT.guardianStompIframes;
       this.ringFx(enemy.sprite.x, enemy.sprite.y - 20, 0xc8e9d4, .5);
       this.sfx('bossHit');
-      if (enemy.hp > 0) return;
+      if (!damage.died) return;
       if (!state.journal.elites.includes(enemy.echo!)) state.journal.elites.push(enemy.echo!);
       this.spawnPickup('fragment', (enemy.baseX - 8) / TILE, (enemy.baseY - 16) / TILE, enemy.echo);
     }
@@ -1333,16 +1336,23 @@ export class GameScene extends Phaser.Scene {
   }
 
   hurt(amount: number, fromX: number): void {
-    if (this.dead || this.levelComplete || this.player.invuln > 0 || this.shieldTime > 0) return;
-    this.hp -= amount;
-    this.damageTaken += amount;
-    if (this.bossStarted) this.bossDamage += amount;
+    if (this.dead || this.levelComplete) return;
+    const now = this.elapsed * 1000;
+    const damage = computeDamage({
+      hp: this.hp, x: this.player.x,
+      iframes: now + Math.max(this.player.invuln, this.shieldTime) * 1000,
+      invulnSource: this.shieldTime > 0 ? 'powerup' : 'hurt',
+    }, { amount, sourceX: fromX, sourceY: this.player.y }, now);
+    if (!damage.dealt) return;
+    this.hp -= damage.dealt;
+    this.damageTaken += damage.dealt;
+    if (this.bossStarted) this.bossDamage += damage.dealt;
     this.emitHud();
     this.sfx('hurt');
     this.cameras.main.flash(120, 190, 70, 50);
     this.shake(0.008, 180);
     this.sparks(this.player.x, this.player.y - 12, 10, 0xff8a6a);
-    if (this.hp <= 0) {
+    if (damage.died) {
       this.die('hp');
       return;
     }

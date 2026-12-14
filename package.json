@@ -17,6 +17,7 @@
     "test:config": "node scripts/config-snapshot-tests.cjs",
     "test:enemy": "node scripts/enemy-brain-tests.cjs",
     "test:boss": "node scripts/boss-fsm-tests.cjs",
+    "test:damage": "node scripts/damage-tests.cjs",
     "test:foundation": "npm run test:lint && npm run test:rng && npm run test:fsm && npm run test:tools",
     "format:check": "prettier --check 'src/{core,combat,level,progression,input}/**/*.ts' eslint.config.js --ignore-unknown --no-error-on-unmatched-pattern",
     "dev": "vite --host 0.0.0.0",
