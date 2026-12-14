@@ -3,6 +3,7 @@ import { applyAccord } from './accord';
 import { applyExploration } from './exploration';
 import { applyExpedition } from './expedition';
 import { applyCombat } from './combat';
+import { applyRun } from './run';
 export type Lang = 'zh-CN' | 'zh-TW' | 'en';
 
 export type Dict = Record<string, string>;
@@ -761,6 +762,7 @@ applyAccord(dicts);
 applyExploration(dicts);
 applyExpedition(dicts);
 applyCombat(dicts);
+applyRun(dicts);
 
 export const LANGS: Lang[] = ['zh-CN', 'zh-TW', 'en'];
 

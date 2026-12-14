@@ -1,4 +1,9 @@
 /* © 2026 Hublot_Cheung · Non-commercial study and collaboration only. */
+.run-field { display:grid; gap:8px; margin:20px 0; color:#ded3bb; }
+.run-field input, .run-field select { min-height:48px; padding:10px 14px; width:100%; box-sizing:border-box; border:1px solid #657175; background:#11151a; color:#f2ead8; font:inherit; }
+.run-field input:focus-visible, .run-field select:focus-visible { outline:2px solid #82aca2; outline-offset:3px; }
+.run-label { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:12px 0; overflow-wrap:anywhere; }
+.run-label strong { user-select:text; color:#82aca2; }
 #game-root { display:block; }
 #touch-controls { display:none; position:absolute; inset:0; z-index:35; pointer-events:none; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 body.touch-enabled:has(#hud.is-visible):not(:has(#screens .is-active)) #touch-controls { display:block; }

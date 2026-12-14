@@ -9,6 +9,9 @@ import { state } from '../../state';
 
 import type { GameScene } from '../GameScene';
 import { parryEnemy } from '../../../entities/player/defense';
+import { WEAPONS, equip } from '../../../combat/loadout';
+import { bus } from '../../bus';
+import { t } from '../../../i18n/runtime';
 
 /** Explicit live view port; no cached scene snapshots or engine globals. */
 export interface SimulationContext {
@@ -189,6 +192,11 @@ export function breakCrate(this: SimulationContext, spr: Phaser.Physics.Arcade.S
   if (!spr.getData('alive') || !spr.active) return;
   spr.setData('alive', false);
   this.shards += WORLD_INTERACTION.crateShards;
+  if (spr.getData('weaponCache')) {
+    const reward = this.rng.pick(WEAPONS.filter(w => w.weaponClass !== 'skill'));
+    equip(this.player.combat.loadout, reward.slot, reward.id);
+    bus.emit('toast', { key: 'run.weapon', vars: { weapon: t(reward.nameKey) }, teal: true });
+  }
   this.sfx('crate');
   this.debrisEmitter.explode(10, spr.x, spr.y - 8);
   this.dust(spr.x, spr.y, 4, 0.8);

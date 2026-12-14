@@ -13,6 +13,7 @@ import { collectibleTexture } from '../art/collectibles';
 import { type Area } from '../game/submaps';
 import type { GameLocation } from '../game/events';
 import { combatPanel, combatHud, type CombatHud } from './CombatPanel';
+import { runPanel, runLabel, type RunLabel } from './RunPanel';
 
 const pauseGame = () => bus.emit('command:pause');
 const resumeGame = () => bus.emit('command:resume');
@@ -32,7 +33,8 @@ type ScreenName =
   | 'briefing'
   | 'journal'
   | 'atlas'
-  | 'ending';
+  | 'ending'
+  | 'runSetup';
 
 interface HudData {
   combat?: CombatHud;
@@ -81,6 +83,7 @@ export class UI {
   private actLayer: HTMLElement;
 
   private current: ScreenState | null = null;
+  private run: RunLabel | null = null;
   private lastHud: HudData | null = null;
   private bossData: BossData | null = null;
   private muted = false;
@@ -182,6 +185,7 @@ export class UI {
         this.showTitleScreen();
       }, 280);
     });
+    bus.on('game:blueprint', payload => { this.run = payload as RunLabel; });
     bus.on('hud', (payload) => {
       this.lastHud = payload as HudData;
       this.renderHud();
@@ -268,6 +272,7 @@ export class UI {
     });
 
     window.addEventListener('keydown', (event) => {
+      if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
       if (event.code === 'KeyQ' && !event.repeat) {
         if (!this.current || this.current.name === 'pause') { event.preventDefault(); this.openAtlas(); return; }
         if (this.current.name === 'atlas') { this.handleAction('back', this.screens); return; }
@@ -355,6 +360,30 @@ export class UI {
       case 'enterChapter':
         this.beginLevel(Number(this.current?.data.index ?? 0), true);
         break;
+      case 'seeded': {
+        const params = new URLSearchParams(location.search);
+        this.showScreen('runSetup', { seed: params.get('seed') ?? '', chapter: Number(params.get('chapter') ?? 0) });
+        break;
+      }
+      case 'beginRun': {
+        const seed = this.screens.querySelector<HTMLInputElement>('#run-seed')?.value.trim().slice(0, 64) || Date.now().toString(36);
+        const index = Number(this.screens.querySelector<HTMLSelectElement>('#run-chapter')?.value ?? 0);
+        if (!Number.isInteger(index) || index < 0 || index >= state.unlocked) break;
+        bus.emit('command:start', { index, request: { mode: 'seeded', seed } });
+        break;
+      }
+      case 'copySeed': {
+        if (this.run?.mode !== 'seeded') break;
+        const url = new URL(location.href);
+        url.searchParams.set('seed', this.run.seed);
+        url.searchParams.set('chapter', String(this.run.chapter));
+        if (!navigator.clipboard) { this.toast(t('run.copyFailed'), false); break; }
+        void navigator.clipboard?.writeText(url.href).then(
+          () => this.toast(t('run.copied'), true),
+          () => this.toast(t('run.copyFailed'), false),
+        );
+        break;
+      }
       case 'newGame':
       case 'startJourney':
         this.showStory('intro', 0);
@@ -626,6 +655,8 @@ export class UI {
 
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
+      case 'runSetup':
+        return runPanel(String(data.seed ?? ''), Number(data.chapter ?? 0), state.unlocked);
       case 'atlas':
         return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1), (data.area ?? 'main') as Area, this.location);
       case 'journal':
@@ -696,6 +727,7 @@ export class UI {
         <div class="title-menu">
           ${canContinue ? this.menuItem('continue', 'menu.continue', 'menu.subContinue', idx++) : ''}
           ${this.menuItem('newGame', 'menu.newGame', 'menu.subNew', idx++)}
+          ${this.menuItem('seeded', 'run.title', 'run.sub', idx++)}
           ${this.menuItem('levels', 'menu.levelSelect', 'menu.subLevels', idx++)}
           ${this.menuItem('journal', 'journal.title', 'journal.sub', idx++)}
           ${this.menuItem('settings', 'menu.settings', 'menu.subSettings', idx++)}
@@ -968,6 +1000,7 @@ export class UI {
           </div>
           <button class="close-btn" data-action="resume">×</button>
         </div>
+        ${runLabel(this.run)}
         ${combatPanel(d?.combat)}
         <div class="pause-stats">
           <div class="pause-stat"><div class="k">${t('results.time')}</div><div class="v">${formatTime(
@@ -1111,13 +1144,13 @@ export class UI {
       button?.click();
       return;
     }
-    const controls = Array.from(this.screens.querySelectorAll<HTMLElement>('button:not(:disabled):not(.is-locked), input[type="range"], a[href]'));
+    const controls = Array.from(this.screens.querySelectorAll<HTMLElement>('button:not(:disabled):not(.is-locked), input, select, a[href]'));
     if (!controls.length) return;
     const focused = document.activeElement as HTMLElement;
     const index = controls.indexOf(focused);
     if (action === 'confirm') { (index < 0 ? controls[0] : focused).click(); return; }
     if (!['up', 'down', 'left', 'right'].includes(action)) return;
-    if (focused instanceof HTMLInputElement && (action === 'left' || action === 'right')) {
+    if (focused instanceof HTMLInputElement && focused.type === 'range' && (action === 'left' || action === 'right')) {
       focused.value = String(Math.max(0, Math.min(100, Number(focused.value) + (action === 'right' ? 5 : -5))));
       focused.dispatchEvent(new Event('input', { bubbles: true }));
       return;

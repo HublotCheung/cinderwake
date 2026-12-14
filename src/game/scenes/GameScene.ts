@@ -38,7 +38,8 @@ import { EntitySpawn,LEVELS } from '../levels';
 import { InputState,Player } from '../Player';
 import { checkAchievements,discover,recordBoss } from '../progression';
 import { markCleared,state } from '../state';
-import { CHAPTER_MAPS,type Area,type Passage,type Room } from '../submaps';
+import { type Area,type Passage,type Room } from '../submaps';
+import { levelBlueprint, type LevelRequest } from '../../level/provider';
 import { resetTouch,touchState } from '../touch';
 
 export class GameScene extends Phaser.Scene {
@@ -319,10 +320,13 @@ export class GameScene extends Phaser.Scene {
     super('Game');
   }
 
-  init(data: { levelIndex?: number; area?: Area; entry?: string; expedition?: Expedition }): void {
+  init(data: { levelIndex?: number; area?: Area; entry?: string; expedition?: Expedition; request?: LevelRequest }): void {
     this.levelIndex = Phaser.Math.Clamp(data?.levelIndex ?? 0, 0, LEVELS.length - 1);
     this.area = data.area ?? 'main';
-    this.level = CHAPTER_MAPS[this.levelIndex][this.area];
+    const blueprint = levelBlueprint(this.levelIndex, this.area, data.request);
+    this.level = blueprint.room; this.area = this.level.area;
+    if (blueprint.mode === 'seeded') this.rng = new Rng(blueprint.seed);
+    bus.emit('game:blueprint', { mode: blueprint.mode, seed: blueprint.seedText, chapter: this.levelIndex, fallback: blueprint.fallback });
     this.expedition = data.expedition ?? null;
     this.arrival = data.entry ?? '';
     this.travelling = false;
@@ -580,11 +584,8 @@ export class GameScene extends Phaser.Scene {
     private buildEntities(): void { return entities.buildEntities.call(this.entitiesContext, ); }
 
     private spawnGuardian(e: EntitySpawn, ordinal: number): void { return entities.spawnGuardian.call(this.entitiesContext, e, ordinal); }
-
     private spawnCrawler(e: EntitySpawn): void { return entities.spawnCrawler.call(this.entitiesContext, e); }
-
     private spawnDrone(e: EntitySpawn): void { return entities.spawnDrone.call(this.entitiesContext, e); }
-
     private spawnSpitter(e: EntitySpawn): void { return entities.spawnSpitter.call(this.entitiesContext, e); }
 
     private spawnCrate(e: EntitySpawn): void { return entities.spawnCrate.call(this.entitiesContext, e); }

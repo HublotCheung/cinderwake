@@ -32,12 +32,12 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T2.6 Three scroll schools
 - [x] T2.7 Mutations
 - [x] T2.8 Integrated combat regression
-- [ ] T3.1 Chunk contracts
-- [ ] T3.2 Authored chunk library
-- [ ] T3.3 Connected room graphs
-- [ ] T3.4 Assembler
-- [ ] T3.5 Guarantees and fallback
-- [ ] T3.6 Seed UI and runtime provider
+- [x] T3.1 Chunk contracts
+- [x] T3.2 Authored chunk library
+- [x] T3.3 Connected room graphs
+- [x] T3.4 Assembler
+- [x] T3.5 Guarantees and fallback
+- [x] T3.6 Seed UI and runtime provider
 - [ ] T3.7 Rune gates
 - [ ] T4.1 Versioned save v2
 - [ ] T4.2 Embers and permanent unlock pools
@@ -192,3 +192,32 @@ Each implementation commit records its commands and outcome here.
   700ms into its 900ms stun, not merely its entry state.
   Foundation, audio, event-driven UI and both 15-tier traversal suites also
   pass. GameScene remains 1,092 lines; combat presentation lives in CombatView.
+- T3.1–T3.4: 32 authored room variants (eight roles across rust/rail/marsh/spire),
+  with low gantries and three-tile switchbacks recreated from campaign/submap
+  motifs. Geometry is never procedurally invented. The initial graph is an
+  E/W spine with 9–12 rooms, random intermediate roles and guaranteed entry,
+  reward, supply cache, rest, boss and exit. A shop-tag room currently supplies
+  a free weapon cache; ember purchases belong to M4's furnace. The assembler
+  aligns declared ports, rejects overlap/conflicting cycles, offsets arena and
+  vault/switch coordinates and prefixes entity IDs with seed and room IDs.
+- T3.5: standing-surface traversal models body clearance, held-jump gravity,
+  apex, horizontal reach, one-way descent and swept collision. It excludes
+  rune abilities, moving lifts and damage boosts. Only accessible scrolls,
+  healing and weapon caches count toward guarantees. Invalid candidates get
+  three rerolls, then a separately validated deterministic fallback.
+  `test:level` passes 1,000 seeds for graph connectivity, skeleton roles,
+  byte-identical tiles/entities and reachable resources/exits. Dedicated
+  fixtures reject full-height walls, high ledges, long chasms and low-ceiling
+  jumps, accept switchback climbs/down-drops, and verify reroll/fallback limits.
+- T3.6: fixed and seeded LevelProviders both feed the actual GameScene. A
+  trilingual title entry accepts 64-character Unicode seeds and chapter
+  selection; pause shows the seed and copies a shareable URL. Restart preserves
+  the exact seed/chapter. The UI uses bus commands and serializable labels.
+  Teal weapon crates open with the existing ground-pound and equip a seeded
+  drop. Persistent RunState and pool restrictions follow in M4.
+  `test:level-browser` verifies UI seed entry/share, identical restart, distinct
+  seeds, real movement across a stitched seam, actual cache opening, all four
+  generated boss arenas and fixed campaign passages. Build, core, architecture,
+  lint (0 errors), format, full campaign/four-boss, down-drop and expedition
+  suites pass. GameScene remains 1,093 lines. T3.7 stays open until rune
+  collision/abilities and their persistent unlocks are connected with M4.

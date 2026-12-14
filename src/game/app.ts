@@ -2,15 +2,17 @@
 import Phaser from 'phaser';
 import type { GameScene } from './scenes/GameScene';
 import { bus } from './bus';
+import type { LevelRequest } from '../level/provider';
 
 let game: Phaser.Game | null = null;
+let activeRequest: LevelRequest | undefined;
 
 export function setGame(g: Phaser.Game): void {
   game = g;
   const unbind = [
     bus.on('command:start', (payload) => {
-      const index = (payload as { index?: unknown })?.index;
-      if (typeof index === 'number' && Number.isInteger(index)) startLevel(index);
+      const { index, request } = (payload ?? {}) as { index?: unknown; request?: LevelRequest };
+      if (typeof index === 'number' && Number.isInteger(index)) startLevel(index, request);
     }),
     bus.on('command:pause', () => pauseGame()),
     bus.on('command:resume', () => resumeGame()),
@@ -50,14 +52,16 @@ export function getGameScene(): GameScene | null {
   return (scene as GameScene) ?? null;
 }
 
-export function startLevel(index: number): void {
+export function startLevel(index: number, request?: LevelRequest): void {
   if (!game) return;
+  activeRequest = request?.mode === 'seeded' && typeof request.seed === 'string'
+    ? { mode: 'seeded', seed: request.seed.trim().slice(0, 64) || Date.now().toString(36) } : undefined;
   bus.emit('level:start', { index });
   const title = game.scene.getScene('Title');
   if (title?.scene.isActive()) game.scene.stop('Title');
   const gameScene = game.scene.getScene('Game');
   if (gameScene?.scene.isActive() || gameScene?.scene.isPaused()) game.scene.stop('Game');
-  game.scene.start('Game', { levelIndex: index });
+  game.scene.start('Game', { levelIndex: index, request: activeRequest });
 }
 
 export function showTitle(): void {
@@ -91,7 +95,7 @@ export function restartCurrentLevel(): void {
   if (!s) return;
   const index = s.levelIndex;
   candidatePauseCleanup();
-  startLevel(index);
+  startLevel(index, activeRequest);
 }
 
 function candidatePauseCleanup(): void {

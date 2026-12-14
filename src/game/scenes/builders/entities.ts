@@ -225,6 +225,10 @@ export function spawnCrate(this: EntitiesContext, e: EntitySpawn): void {
   spr.setDepth(DEPTH.pickup);
   spr.play('crate-idle');
   spr.setData('alive', true);
+  if (e.variant === 1) {
+    spr.setData('weaponCache', true);
+    spr.setTint(0x96d8cd);
+  }
 }
 
 export function spawnCapsule(this: EntitiesContext, e: EntitySpawn): void {
