@@ -46,7 +46,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/ci-workflow.yml": {
-      "sha256": "4da0378ee305d5de3881a7cbe2139072b12b0e612237714d2bac2dccafaa21d0",
+      "sha256": "5b881fec74d0ec5877af6cea718e7bb785e20616425a6bb4809f47f5b0ee9893",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/achievements-en.png": {
@@ -210,7 +210,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "ee40d5cc1bce56cd0d8e322cbdef58812c624e9ef25ada63cf74fc3a6186ecc0",
+      "sha256": "37c7f5a508f2f98349ea681c142efa86363f2de57491fcf9d3adfaa64e59930e",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {
@@ -230,7 +230,7 @@
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "5cf069953c63fbee3236175b3ee0c2c413b01089f66aac2f39cd31b1b7ce5d71",
+      "sha256": "14ed6106f163d73415b801c4417880654c0ff892f813c4924a726c30883e64ee",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -279,6 +279,10 @@
     },
     "scripts/rng-tests.cjs": {
       "sha256": "54a756f13bff2baf46586239cb7f2bc1dc6a222409ebea0283ac9a755d49a387",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/tools-tests.cjs": {
+      "sha256": "e17f72d521f9d03e28a7802a5aa48d014b39a8381c9a6573fb5e65b4db27b3a1",
       "attribution": "Hublot_Cheung"
     },
     "scripts/traversal-tests.cjs": {
@@ -353,8 +357,16 @@
       "sha256": "9ceff54dfbed39119b87ba0eeba0f405ee89bc137003749db903e2a69f89b549",
       "attribution": "Hublot_Cheung"
     },
+    "src/core/pool.ts": {
+      "sha256": "28c3dbf0f0ccf01d693bb8605a712587606a129111fafec415b16acf1d56e249",
+      "attribution": "Hublot_Cheung"
+    },
     "src/core/rng.ts": {
       "sha256": "aebc716eb6d069fa8084428d5adbaf53ffb888bcf2062889938a466e84080b5f",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/core/time-scale.ts": {
+      "sha256": "1e76569293b325615bc371a4d4397c5bb54bcc8b68742607646dfe8a0bf41af0",
       "attribution": "Hublot_Cheung"
     },
     "src/expedition.css": {

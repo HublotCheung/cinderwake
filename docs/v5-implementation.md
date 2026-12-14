@@ -17,7 +17,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [ ] T0.1 Lint, formatting and CI
 - [x] T0.2 Seeded RNG
 - [x] T0.3 Generic FSM
-- [ ] T0.4 Object pool and TimeScaler
+- [x] T0.4 Object pool and TimeScaler
 - [ ] T1.1 Unified input edges
 - [ ] T1.2 Numeric configuration and snapshots
 - [ ] T1.3 Enemy brain and view
@@ -89,3 +89,6 @@ Each implementation commit records its commands and outcome here.
   behavioral assertions. `test:rng`, `test:core`, build and browser checks pass.
 - T0.3: pure typed FSM with callback ordering, illegal-event rejection and
   reentrancy protection. `test:fsm`, `test:core` and build pass.
+- T0.4: pure object pool protects against duplicate/foreign releases; TimeScaler
+  tracks the union of stop windows and can reset between scenes. `test:tools`,
+  `test:foundation`, lint, formatting, `test:core` and build pass.
