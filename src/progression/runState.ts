@@ -18,6 +18,7 @@ const transitions: Record<RunPhase, Partial<Record<Event, RunPhase>>> = {
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 export function startRun(seed: string, chapter = 0, cell = 0): RunSnapshot {
   return {
+    flasks: 1,
     curse: null,
     difficultyCell: clampCell(cell),
     seed: seed.trim().slice(0, 64) || 'cinderwake',

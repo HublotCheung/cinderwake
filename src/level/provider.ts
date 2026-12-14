@@ -39,8 +39,33 @@ export class SeededLevelProvider implements LevelProvider {
     readonly seedText: string,
     readonly cell = 0,
   ) {}
-  get(chapter: number, _area: Area = 'main'): LevelBlueprint {
+  get(chapter: number, area: Area = 'main'): LevelBlueprint {
     const seed = hashSeed(`${this.seedText}:${chapter}`);
+    if (area !== 'main') {
+      const source = CHAPTER_MAPS[chapter][area];
+      const branchSeed = hashSeed(`${this.seedText}:${chapter}:${area}`);
+      const healing = source.entities.filter((e) => e.type === 'heart' || e.type === 'checkpoint');
+      healing.sort((a, b) => Number(b.type === 'checkpoint') - Number(a.type === 'checkpoint'));
+      const removed = new Set(healing.slice(healingPointCount(healing.length, this.cell)));
+      return {
+        room: {
+          ...source,
+          entities: [
+            ...source.entities.filter((e) => !removed.has(e)),
+            ...[51, 33, 15].map((y, n) => ({
+              type: 'scroll' as const,
+              x: area === 'upper' ? 34 : 33,
+              y,
+              id: `${branchSeed}:branch-scroll:${n}`,
+            })),
+          ],
+        },
+        seed: branchSeed,
+        seedText: this.seedText,
+        mode: 'seeded',
+        fallback: false,
+      };
+    }
     const blueprint = generateLevel(seed, chapter);
     blueprint.level.entities.push({
       id: `${seed}:cursed`,
@@ -60,7 +85,14 @@ export class SeededLevelProvider implements LevelProvider {
       rerolls: blueprint.report.rerolls,
     };
     return {
-      room: { ...blueprint.level, area: 'main', passages: [] },
+      room: {
+        ...blueprint.level,
+        area: 'main',
+        passages: [
+          { id: 'upper', x: 6, y: blueprint.level.spawn.y, to: 'upper', entry: 'entry' },
+          { id: 'depths', x: 22, y: blueprint.level.spawn.y, to: 'depths', entry: 'entry' },
+        ],
+      },
       seed,
       seedText: this.seedText,
       mode: 'seeded',

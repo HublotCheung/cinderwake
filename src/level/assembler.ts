@@ -83,6 +83,11 @@ export function assemble(graph: RunGraph, library: readonly Chunk[], rng: Rng): 
     decor: [],
     vaults: [],
     runeGates: [],
+    regions: rooms.map((p) => ({
+      x: p.x,
+      width: p.chunk.width,
+      role: graph.nodes.find((n) => n.id === p.id)!.tag,
+    })),
     spawn: { x: entry.x + entry.chunk.spawn.x, y: entry.y + entry.chunk.spawn.y },
     actKey: entry.chunk.actKey,
   };

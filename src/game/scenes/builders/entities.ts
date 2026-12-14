@@ -253,7 +253,7 @@ export function spawnCrate(this: EntitiesContext, e: EntitySpawn): void {
   spr.setData('alive', true);
   if (e.variant === 1) {
     spr.setData('weaponCache', true);
-    spr.setTint(0x96d8cd);
+    spr.stop().setTexture('accord-cache');
   }
 }
 
@@ -305,7 +305,7 @@ export function spawnPickup(
   const power =
     !!unique || kind === 'scroll' || kind === 'attack' || kind === 'invincible' || kind === 'relic' || kind === 'seal';
   const tex =
-    (kind === 'scroll' ? 'scroll' : unique) ||
+    (kind === 'scroll' ? 'accord-scroll' : unique) ||
     (power
       ? `power-${kind}`
       : kind === 'shard'

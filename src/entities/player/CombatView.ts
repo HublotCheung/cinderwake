@@ -3,7 +3,7 @@ import Phaser from 'phaser';
 import type { GameScene } from '../../game/scenes/GameScene';
 import type { EnemyView } from '../enemies/EnemyView';
 import type { DamageInfo } from '../../combat/damage';
-import { equip, isCritical, weapon, type Slot, type WeaponDef } from '../../combat/loadout';
+import { equip, isCritical, weapon, WEAPONS, DEFAULT_LOADOUT, type Slot, type WeaponDef } from '../../combat/loadout';
 import { canEquipMutation } from '../../combat/modifiers';
 import { weaponScaling, addScroll, SCHOOLS, type School } from '../../combat/scrolls';
 import type { PlayerCombat } from './PlayerCombat';
@@ -16,6 +16,7 @@ import type { InputState } from '../../input/types';
 import { blockedByShield } from '../../combat/affixes';
 import { ENCOUNTER } from '../../combat/enemies';
 import { runtimePools, releaseSprite } from '../RuntimePools';
+import { bakeExperience } from '../../art/experience';
 
 export interface CombatPorts {
   solid(x: number, y: number): boolean;
@@ -30,7 +31,10 @@ export class CombatView {
   readonly scaler = new TimeScaler();
   private realNow = 0;
   private active: {def: WeaponDef; until: number; facing: number; hit: Set<object>} | null = null;
+  private held: Phaser.GameObjects.Image;
   constructor(readonly scene: GameScene, readonly ports: CombatPorts) {
+    bakeExperience(scene);
+    this.held = scene.add.image(0,0,'equipment-cinderblade').setOrigin(.5,.85).setDepth(22).setScale(.65);
     if(ports.build) scene.player.combat.restoreBuild(ports.build);
     const unbindParry = bus.on('combat:parried', () => {
       const c=scene.player.combat;
@@ -78,6 +82,10 @@ export class CombatView {
   }
   update(input: InputState): void {
     const s=this.scene,p=s.player,c=p.combat,now=p.now;
+    const selected = WEAPONS.find(w=>w.id===c.loadout[c.activeSlot]) ?? weapon(DEFAULT_LOADOUT[c.activeSlot]);
+    this.held.setTexture(`equipment-${selected.id}`).setPosition(p.x+p.facing*9,p.y-8)
+      .setFlipX(p.facing<0).setRotation(c.attack.fsm.state==='active'?p.facing*1.2:p.facing*.25)
+      .setVisible(!s.dead);
     if (!p.active || s.frozen) return;
     if (c.rollAction.phase(now)==='idle') {
       const id = input.skill1Pressed ? c.loadout.skill1 : input.skill2Pressed ? c.loadout.skill2 :
@@ -95,6 +103,16 @@ export class CombatView {
         this.active={def:activated,until:now+activated.activeMs,facing:p.facing,hit:new Set()};
         s.ringFx(p.x+p.facing*activated.range/2,p.body.center.y,
           activated.element==='frost'?COMBAT.weapon.tint:COMBAT.weapon.critTint,activated.range/100);
+        const fx = s.add.graphics().setDepth(24);
+        const color = activated.school === 'ember' ? 0xf6ad70 : activated.school === 'echo' ? 0xc79be9 : 0xa6d7c0;
+        fx.lineStyle(activated.id==='maul'?5:2,color,.9);
+        const x=p.x+p.facing*activated.range/2,y=p.body.center.y;
+        if(activated.id==='maul') fx.strokeRect(x-12,y-14,24,28);
+        else if(activated.id==='thorn') for(let i=-1;i<=1;i++) fx.lineBetween(p.x,y+i*8,x+p.facing*20,y+i*8);
+        else if(activated.weaponClass==='skill') for(let i=0;i<8;i++) {
+          const a=i*Math.PI/4; fx.lineBetween(p.x+Math.cos(a)*15,y+Math.sin(a)*15,p.x+Math.cos(a)*activated.range,y+Math.sin(a)*activated.range);
+        } else fx.beginPath().arc(p.x,y,activated.range,-1.2+(p.facing<0?Math.PI:0),1.2+(p.facing<0?Math.PI:0)).strokePath();
+        s.tweens.add({targets:fx,alpha:0,duration:activated.activeMs+120,onComplete:()=>fx.destroy()});
         s.sfx(activated.weaponClass==='skill' ? activated.element==='frost'?'skillFrost':'skillEmber' : 'pound');
       }
     }
@@ -170,6 +188,8 @@ export class CombatView {
     (shot.body as Phaser.Physics.Arcade.Body).setAllowGravity(false).setSize(cfg.width,cfg.height)
       .setOffset(cfg.bodyX,cfg.bodyY).setVelocityX(p.facing*def.speed);
     shot.setTint(def.element==='frost'?COMBAT.weapon.tint:def.element==='rot'?0xb6d986:COMBAT.weapon.critTint);
+    if(def.id==='rotorb') shot.setScale(1.5).setAngle(45);
+    if(def.id==='frostbow') shot.setScale(1.7,.6);
     runtimePools(s).expire(shot,Math.min(COMBAT.weapon.boltLifetimeMs,def.range/def.speed*1000));
     state.journal.shots++;
     s.sfx('shard');
@@ -191,6 +211,9 @@ export class CombatView {
   snapshot() {
     const c=this.scene.player.combat,now=this.scene.player.now;
     return {loadout:{...c.loadout},active:c.activeSlot,scrolls:{...c.scrolls},mutations:[...c.mutations],unspentScrolls:c.unspentScrolls,
+      hp:this.scene.hp,maxHp:this.scene.maxHp,
+      modifiers:c.modifiers(this.scene.hp,this.scene.maxHp,
+        (WEAPONS.find(w=>w.id===c.loadout[c.activeSlot]) ?? weapon(DEFAULT_LOADOUT[c.activeSlot])).weaponClass),
       phase:c.attack.fsm.state,cooldowns:[c.loadout.skill1,c.loadout.skill2].map(id=>id?c.attack.remaining(id,now):0)};
   }
 }

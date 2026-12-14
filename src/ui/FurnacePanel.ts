@@ -4,7 +4,7 @@ import { t, formatTime } from '../i18n/runtime';
 import { META } from '../progression/meta';
 import { WEAPONS } from '../combat/loadout';
 import { escapeAttribute } from './RunPanel';
-export function furnacePanel(): string {
+export function furnacePanel(field = false): string {
   const m = state.metaProgression;
   const purchase = (kind: string, id: string, name: string, cost: number, owned: boolean) =>
     `<button class="btn furnace-item ${owned ? 'is-owned' : ''}" data-action="purchase" data-kind="${kind}" data-id="${id}" ${owned || m.ember < cost ? 'disabled' : ''}>
@@ -21,7 +21,7 @@ export function furnacePanel(): string {
     <h3>${t('furnace.flask')} · ${m.flaskLevel}/${META.flaskCosts.length}</h3>
     <p>${t('furnace.flaskHint')}</p>
     ${purchase('flask', '', t('furnace.upgrade'), META.flaskCosts[m.flaskLevel] ?? 0, m.flaskLevel >= META.flaskCosts.length)}
-    <div class="panel-actions"><button class="btn is-primary" data-action="seeded">${t('run.start')}</button>
+    <div class="panel-actions"><button class="btn is-primary" data-action="${field ? 'resume' : 'seeded'}">${t(field ? 'common.back' : 'run.start')}</button>
     <button class="btn" data-action="back">${t('common.back')}</button></div></div></div>`;
 }
 export function settlementPanel(): string {

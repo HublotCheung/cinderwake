@@ -13,6 +13,8 @@ import { computeDamage, type DamageInfo } from '../../combat/damage';
 import { CombatView } from '../../entities/player/CombatView';
 import { LightingView } from '../../entities/LightingView';
 import { RunView, savedExpedition } from '../../entities/player/RunView';
+import { WorldExperienceView, local } from '../../entities/WorldExperienceView';
+import { bakeExperience } from '../../art/experience';
 import { RuneView } from '../../entities/player/RuneView';
 import { parryProjectile } from '../../entities/player/defense';
 import { Rng } from '../../core/rng';
@@ -260,6 +262,7 @@ export class GameScene extends Phaser.Scene {
   runView?: RunView;
   runeView!: RuneView;
   runRequest?: LevelRequest;
+  private experience?: WorldExperienceView;
   bossStarted = false;
   bossDefeated = false;
 
@@ -279,7 +282,7 @@ export class GameScene extends Phaser.Scene {
   sealRecovered = false;
   private vaultProgress = new Map<string, number>();
   private switchSprites: { id: string; ordinal: number; sprite: Phaser.GameObjects.Image }[] = [];
-  private interactionHint!: Phaser.GameObjects.Text;
+  interactionHint!: Phaser.GameObjects.Text;
   private reactiveDecor: Phaser.GameObjects.Image[] = [];
   private powerDrops = 0;
   private playerShots!: Phaser.Physics.Arcade.Group;
@@ -336,8 +339,9 @@ export class GameScene extends Phaser.Scene {
   init(data: { levelIndex?: number; area?: Area; entry?: string; expedition?: Expedition; request?: LevelRequest }): void {
     this.levelIndex = Phaser.Math.Clamp(data?.levelIndex ?? 0, 0, LEVELS.length - 1);
     this.runView = undefined; this.runRequest = data.request;
-    data.expedition ??= savedExpedition(data.request, this.levelIndex);
+    this.experience = undefined;
     this.area = data.area ?? 'main';
+    data.expedition ??= savedExpedition(data.request, this.levelIndex, this.area);
     const blueprint = levelBlueprint(this.levelIndex, this.area, data.request);
     this.level = blueprint.room; this.area = this.level.area;
     if (blueprint.mode === 'seeded') this.rng = new Rng(blueprint.seed);
@@ -395,6 +399,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   create(): void {
+    bakeExperience(this);
     this.bindSimulation();
     this.bindWorld();
     this.bindEntities();
@@ -442,6 +447,8 @@ export class GameScene extends Phaser.Scene {
 
     // Preserve taps that begin and end between rendered frames.
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.code === 'KeyR' && !event.repeat) this.runView?.heal();
+      if (event.code === 'KeyB' && !event.repeat) { this.pauseGame(); bus.emit('experience:build'); }
       this.keyboardAdapter.record(event.code, true, event.repeat,
         this.keys.down.isDown || this.keys.s.isDown || padState.down || touchState.down);
     };
@@ -472,7 +479,8 @@ export class GameScene extends Phaser.Scene {
     const music = (['rust', 'rail', 'marsh', 'spire'] as const)[this.levelIndex];
     audio.playMusic(music);
     this.runView = new RunView(this, this.runRequest, { pickups: () => this.pickups, enemies: () => this.enemies,
-      vaults: () => this.vaultProgress, checkpoints: () => this.checkpoints, enemyGroup: () => this.enemyGroup });
+      vaults: () => this.vaultProgress, checkpoints: () => this.checkpoints, enemyGroup: () => this.enemyGroup }, !!this.arrival);
+    this.experience = new WorldExperienceView(this);
   }
 
     private buildBackground(): void { return world.buildBackground.call(this.worldContext, ); }
@@ -970,6 +978,7 @@ export class GameScene extends Phaser.Scene {
       attackAmmo: this.attackAmmo,
       shieldTime: this.shieldTime,
       combat: this.combatView?.snapshot(),
+      flasks: this.runRequest?.mode === 'seeded' ? state.runState?.flasks : undefined,
     });
   }
 
@@ -1015,10 +1024,18 @@ export class GameScene extends Phaser.Scene {
 
     private areaName(area: Area): string { return pickups.areaName.call(this.pickupsContext, area); }
 
-    private drawPassages(pressed: boolean): void { return pickups.drawPassages.call(this.pickupsContext, pressed); }
+    private drawPassages(pressed: boolean): void {
+      pickups.drawPassages.call(this.pickupsContext, pressed);
+      this.experience?.interact(pressed);
+    }
 
   private travel(gate: Passage): void {
     if(this.dead || this.levelComplete || this.travelling) return;
+    if (this.runView?.curse?.challenge?.data.phase === 'active') {
+      bus.emit('experience:toast', local('Finish the cursed challenge before leaving this area.',
+        '完成诅咒挑战后才能离开此区域。', '完成詛咒挑戰後才能離開此區域。'));
+      return;
+    }
     this.travelling=true;this.frozen=true;resetTouch();
     this.player.body.setVelocity(0,0);
     const previous=this.expedition;
@@ -1033,7 +1050,11 @@ export class GameScene extends Phaser.Scene {
       combat:this.player.combat.buildSnapshot(),
     };
     this.cameras.main.fadeOut(CAMPAIGN.travelFadeMs,...FX.travelColor);
-    this.time.delayedCall(CAMPAIGN.travelRestartMs,()=>this.scene.restart({levelIndex:this.levelIndex,area:gate.to,entry:gate.entry,expedition}));
+    this.runView?.sync(true);
+    this.time.delayedCall(CAMPAIGN.travelRestartMs,()=>this.scene.restart({
+      levelIndex:this.levelIndex,area:gate.to,entry:gate.entry,request:this.runRequest,
+      expedition:this.runRequest?.mode === 'seeded' ? savedExpedition(this.runRequest,this.levelIndex,gate.to) : expedition,
+    }));
   }
 
     private collectionFx(kind: string, x: number, y: number, texture = ''): void { return effects.collectionFx.call(this.effectsContext, kind, x, y, texture); }

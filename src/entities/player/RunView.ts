@@ -9,12 +9,13 @@ import { state, saveState } from '../../game/state';
 import { bus } from '../../game/bus';
 import { CAMPAIGN, TILE } from '../../game/config';
 import { CursedChestView } from './CursedChestView';
+import { META } from '../../progression/meta';
 
 const SAVE_INTERVAL = 3;
-export function savedExpedition(request: LevelRequest | undefined, chapter: number): Expedition | undefined {
+export function savedExpedition(request: LevelRequest | undefined, chapter: number, area = 'main'): Expedition | undefined {
   const r = state.runState;
   if (request?.mode !== 'seeded' || !r || r.seed !== request.seed || r.chapter !== chapter || r.difficultyCell !== (request.cell ?? 0)) return;
-  const scene = r.scenes[`${chapter}:main`];
+  const scene = r.scenes[`${chapter}:${area}`];
   return {
     taken: scene?.taken ?? [], defeated: scene?.defeated ?? [], vaults: scene?.vaults ?? [],
     bossDefeated: scene?.bossDefeated ?? false, sealRecovered: scene?.sealRecovered ?? false,
@@ -35,15 +36,15 @@ export class RunView {
   private run: RunSnapshot | null;
   private lastSaved = -Infinity;
   readonly active: boolean;
-  constructor(private scene: GameScene, request: LevelRequest | undefined, private ports: Ports) {
+  constructor(private scene: GameScene, request: LevelRequest | undefined, private ports: Ports, arrival = false) {
     this.active = request?.mode === 'seeded';
     this.run = this.active ? state.runState : null;
     if (!this.run) return;
     const fsm = new RunState(this.run);
-    const old = fsm.enterScene(`${scene.levelIndex}:main`);
+    const old = fsm.enterScene(`${scene.levelIndex}:${scene.area}`);
     Object.assign(this.run, fsm.snapshot());
     if (this.run.rngState !== undefined) scene.rng.restore(this.run.rngState);
-    if (old?.position) {
+    if (old?.position && !arrival) {
       const { x, y } = old.position;
       if (x > 0 && x < scene.level.width * TILE && y > 0 && y < scene.level.height * TILE) scene.player.setPosition(x, y);
     }
@@ -60,7 +61,12 @@ export class RunView {
         saveState();
       }),
       bus.on('boss:start', () => this.transition('boss')),
-      bus.on('run:rest', () => { this.transition('rest'); this.sync(true); }),
+      bus.on('run:rest', () => {
+        if (!this.ownsRun()) return;
+        this.run!.flasks = 1 + state.metaProgression.flaskLevel;
+        this.transition('rest'); this.sync(true);
+      }),
+      bus.on('command:heal', () => this.heal()),
     ];
     const onHidden = () => { if (document.hidden) this.sync(true); };
     const onExit = () => this.sync(true);
@@ -72,7 +78,17 @@ export class RunView {
       window.removeEventListener('pagehide', onExit);
     });
     this.sync(true);
-    this.curse = new CursedChestView(scene, this.run, () => this.sync(true), ports.enemies, ports.enemyGroup());
+    if (scene.area === 'main') this.curse = new CursedChestView(scene, this.run, () => this.sync(true), ports.enemies, ports.enemyGroup());
+  }
+  heal(): boolean {
+    if (!this.ownsRun() || this.scene.dead || this.scene.frozen || this.scene.scene.isPaused() ||
+      this.run!.flasks <= 0 || this.scene.hp >= this.scene.maxHp) return false;
+    this.run!.flasks--;
+    this.scene.hp = Math.min(this.scene.maxHp, this.scene.hp + META.flaskHealing);
+    this.scene.ringFx(this.scene.player.x, this.scene.player.y - 12, 0x9ee5c2, 0.7);
+    this.scene.sfx('heart');
+    this.sync(true);
+    return true;
   }
   private checkpointId(c: Checkpoint): string { return `checkpoint:${c.x}:${c.y}`; }
   private ownsRun(): boolean { return !!this.run && state.runState === this.run; }

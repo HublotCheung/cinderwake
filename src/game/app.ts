@@ -84,6 +84,7 @@ export function startLevel(index: number, request?: LevelRequest, resume = false
     ? { mode: 'seeded', seed: request.seed.trim().slice(0, 64) || Date.now().toString(36), cell: clampCell(request.cell ?? 0) } : undefined;
   if (activeRequest && !resume) {
     state.runState = startRun(activeRequest.seed, index, activeRequest.cell);
+    state.runState.flasks = 1 + state.metaProgression.flaskLevel;
     state.metaProgression.difficultyCell = activeRequest.cell!;
   }
   saveState();
@@ -92,7 +93,9 @@ export function startLevel(index: number, request?: LevelRequest, resume = false
   if (title?.scene.isActive()) game.scene.stop('Title');
   const gameScene = game.scene.getScene('Game');
   if (gameScene?.scene.isActive() || gameScene?.scene.isPaused()) game.scene.stop('Game');
-  game.scene.start('Game', { levelIndex: index, request: activeRequest });
+  const savedArea = resume ? state.runState?.sceneId.split(':')[1] : 'main';
+  const area = savedArea === 'upper' || savedArea === 'depths' ? savedArea : 'main';
+  game.scene.start('Game', { levelIndex: index, area, request: activeRequest });
 }
 
 export function showTitle(): void {

@@ -1,7 +1,7 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # Device verification matrix
 
-Release candidate: CINDERWAKE 5.0. Evidence updated on 2026-12-14.
+Release candidate: CINDERWAKE 5.1. Evidence updated on 2026-12-14.
 
 Automated browser coverage is not physical-device certification. No physical
 iPhone, Android phone or Bluetooth controller was available in this workspace.
@@ -48,6 +48,11 @@ Repeat on every physical device; attach a recording and measured frame timings.
 - [ ] Bluetooth pair, disconnect during play, reconnect, menus and sliders.
 
 ## Known limits
+
+5.1 adds carried flask (R / L3 / HUD), build access (B / R3 / HUD), field forge
+and relay interactions. Include these in physical-device checks. Native browser
+entry and conditional fixtures are recorded in
+[player audit](PLAYER-EXPERIENCE-AUDIT.md); they do not close hardware rows.
 
 Local saves use the browser origin's storage. Clearing site data, switching
 origins, private browsing or uninstall behavior can remove them. The retained

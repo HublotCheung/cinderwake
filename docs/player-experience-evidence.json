@@ -1,0 +1,285 @@
+{
+  "owner": "Hublot_Cheung",
+  "nativeEntryNoGrants": true,
+  "fixtures": [
+    "one scroll for Bulwark HP check",
+    "healing damage",
+    "virtual L3/R3 controller and one charge",
+    "field shop position",
+    "curse and passage positions",
+    "death trigger",
+    "later chapter selection"
+  ],
+  "evidence": [
+    {
+      "lang": "en",
+      "native": {
+        "restored": {
+          "x": 184.44444444444463,
+          "y": 256,
+          "hp": 3,
+          "maxHp": 3,
+          "area": "main",
+          "seed": "GDD-visible-loop",
+          "scrolls": 1,
+          "build": {
+            "loadout": {
+              "primary": "cinderblade",
+              "secondary": "emberwand",
+              "skill1": "flare",
+              "skill2": "nova",
+              "charm": "lantern"
+            },
+            "scrolls": {
+              "ember": 0,
+              "echo": 0,
+              "bulwark": 0,
+              "order": []
+            },
+            "mutations": [],
+            "unspentScrolls": 1,
+            "activeSlot": "primary",
+            "cooldowns": {}
+          },
+          "shards": 5,
+          "flask": 1,
+          "taken": [
+            "checkpoint:88:256",
+            "2157097508:room-0:rust-entry:1",
+            "relay:0:main"
+          ],
+          "scenes": [
+            "0:main"
+          ]
+        },
+        "damageBefore": "Cinderblade · EmberBase × school 1.00 · emberWindup / recovery 90/180msRange 44px · Crit HP ≤ 50%",
+        "damageAfter": "Cinderblade · EmberBase × school 1.44 · emberWindup / recovery 90/180msRange 44px · Crit HP ≤ 50%",
+        "roundTrip": {
+          "x": 184.8666666666669,
+          "y": 255.99999999999997,
+          "hp": 3,
+          "maxHp": 3,
+          "area": "main",
+          "seed": "GDD-visible-loop",
+          "scrolls": 0,
+          "build": {
+            "loadout": {
+              "primary": "cinderblade",
+              "secondary": "emberwand",
+              "skill1": "flare",
+              "skill2": "nova",
+              "charm": "lantern"
+            },
+            "scrolls": {
+              "ember": 2,
+              "echo": 0,
+              "bulwark": 0,
+              "order": [
+                "ember",
+                "ember"
+              ]
+            },
+            "mutations": [
+              "tempo"
+            ],
+            "unspentScrolls": 0,
+            "activeSlot": "primary",
+            "cooldowns": {}
+          },
+          "shards": 5,
+          "flask": 1,
+          "taken": [
+            "checkpoint:88:256",
+            "2157097508:room-0:rust-entry:1",
+            "relay:0:main",
+            "2157097508:room-0:rust-entry:2"
+          ],
+          "scenes": [
+            "0:main",
+            "0:upper"
+          ]
+        }
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "native": {
+        "restored": {
+          "x": 186.74444444444464,
+          "y": 255.99999999999997,
+          "hp": 3,
+          "maxHp": 3,
+          "area": "main",
+          "seed": "GDD-visible-loop",
+          "scrolls": 1,
+          "build": {
+            "loadout": {
+              "primary": "cinderblade",
+              "secondary": "emberwand",
+              "skill1": "flare",
+              "skill2": "nova",
+              "charm": "lantern"
+            },
+            "scrolls": {
+              "ember": 0,
+              "echo": 0,
+              "bulwark": 0,
+              "order": []
+            },
+            "mutations": [],
+            "unspentScrolls": 1,
+            "activeSlot": "primary",
+            "cooldowns": {}
+          },
+          "shards": 5,
+          "flask": 1,
+          "taken": [
+            "checkpoint:88:256",
+            "2157097508:room-0:rust-entry:1",
+            "relay:0:main"
+          ],
+          "scenes": [
+            "0:main"
+          ]
+        },
+        "damageBefore": "烬刃 · 灼基础 × 流派 1.00 · ember前摇 / 后摇 90/180ms范围 44px · 暴击 生命 ≤ 50%",
+        "damageAfter": "烬刃 · 灼基础 × 流派 1.44 · ember前摇 / 后摇 90/180ms范围 44px · 暴击 生命 ≤ 50%",
+        "roundTrip": {
+          "x": 182.5666666666669,
+          "y": 256,
+          "hp": 3,
+          "maxHp": 3,
+          "area": "main",
+          "seed": "GDD-visible-loop",
+          "scrolls": 0,
+          "build": {
+            "loadout": {
+              "primary": "cinderblade",
+              "secondary": "emberwand",
+              "skill1": "flare",
+              "skill2": "nova",
+              "charm": "lantern"
+            },
+            "scrolls": {
+              "ember": 2,
+              "echo": 0,
+              "bulwark": 0,
+              "order": [
+                "ember",
+                "ember"
+              ]
+            },
+            "mutations": [
+              "tempo"
+            ],
+            "unspentScrolls": 0,
+            "activeSlot": "primary",
+            "cooldowns": {}
+          },
+          "shards": 5,
+          "flask": 1,
+          "taken": [
+            "checkpoint:88:256",
+            "2157097508:room-0:rust-entry:1",
+            "relay:0:main",
+            "2157097508:room-0:rust-entry:2"
+          ],
+          "scenes": [
+            "0:main",
+            "0:upper"
+          ]
+        }
+      }
+    },
+    {
+      "lang": "zh-TW",
+      "native": {
+        "restored": {
+          "x": 184.44444444444463,
+          "y": 255.99999999999997,
+          "hp": 3,
+          "maxHp": 3,
+          "area": "main",
+          "seed": "GDD-visible-loop",
+          "scrolls": 1,
+          "build": {
+            "loadout": {
+              "primary": "cinderblade",
+              "secondary": "emberwand",
+              "skill1": "flare",
+              "skill2": "nova",
+              "charm": "lantern"
+            },
+            "scrolls": {
+              "ember": 0,
+              "echo": 0,
+              "bulwark": 0,
+              "order": []
+            },
+            "mutations": [],
+            "unspentScrolls": 1,
+            "activeSlot": "primary",
+            "cooldowns": {}
+          },
+          "shards": 5,
+          "flask": 1,
+          "taken": [
+            "checkpoint:88:256",
+            "2157097508:room-0:rust-entry:1",
+            "relay:0:main"
+          ],
+          "scenes": [
+            "0:main"
+          ]
+        },
+        "damageBefore": "燼刃 · 灼基礎 × 流派 1.00 · ember前搖 / 後搖 90/180ms範圍 44px · 暴擊 生命 ≤ 50%",
+        "damageAfter": "燼刃 · 灼基礎 × 流派 1.44 · ember前搖 / 後搖 90/180ms範圍 44px · 暴擊 生命 ≤ 50%",
+        "roundTrip": {
+          "x": 184.8666666666669,
+          "y": 255.99999999999997,
+          "hp": 3,
+          "maxHp": 3,
+          "area": "main",
+          "seed": "GDD-visible-loop",
+          "scrolls": 0,
+          "build": {
+            "loadout": {
+              "primary": "cinderblade",
+              "secondary": "emberwand",
+              "skill1": "flare",
+              "skill2": "nova",
+              "charm": "lantern"
+            },
+            "scrolls": {
+              "ember": 2,
+              "echo": 0,
+              "bulwark": 0,
+              "order": [
+                "ember",
+                "ember"
+              ]
+            },
+            "mutations": [
+              "tempo"
+            ],
+            "unspentScrolls": 0,
+            "activeSlot": "primary",
+            "cooldowns": {}
+          },
+          "shards": 5,
+          "flask": 1,
+          "taken": [
+            "checkpoint:88:256",
+            "2157097508:room-0:rust-entry:1",
+            "relay:0:main",
+            "2157097508:room-0:rust-entry:2"
+          ],
+          "scenes": [
+            "0:main",
+            "0:upper"
+          ]
+        }
+      }
+    }
+  ]
+}

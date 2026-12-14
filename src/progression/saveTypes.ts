@@ -29,6 +29,7 @@ export interface SceneSnapshot {
 }
 export type RunPhase = 'ready' | 'inChapter' | 'rest' | 'boss' | 'cleared' | 'dead';
 export interface RunSnapshot {
+  flasks: number;
   curse: CurseSnapshot | null;
   difficultyCell: number;
   rngState?: number;

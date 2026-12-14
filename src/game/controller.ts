@@ -71,6 +71,8 @@ export function initControllers(): void {
     if (pressed(padState.family === 'nintendo' ? 0 : 1)) next.add('back');
     if (pressed(9)) next.add('pause');
     if (pressed(8)) next.add('journal');
+    if (pressed(10)) next.add('heal');
+    if (pressed(11)) next.add('build');
     const now = performance.now();
     for (const action of next) {
       const fresh = !previous.has(action);

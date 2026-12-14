@@ -1,17 +1,80 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**5.0 — The Ember Circuit · 余烬回路**
+**5.1 — The Living Accord · 灯网新生**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 [**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-![English title — © Hublot_Cheung](docs/screenshots/title-en.png)
+![English title — © Hublot_Cheung](docs/screenshots/v51-title-en.png)
 
 `Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
 
-## New in 5.0
+## New in 5.1 — visible in play
+
+**Start with Seeded expedition**, now the first title action. The fixed campaign
+remains available for its authored story route; permanent ember settlement belongs
+to expeditions.
+
+- **Restore the Accord:** press Interact beside a field relay. Windows light up,
+  chapter landmarks change, a short voice answers and you receive five shards
+  once per area. Foundries, railway signals, water pipes and the spire give the
+  four promises a visible presence.
+- **Build choices:** **B / R3 / HUD** opens equipment. Collect real scrolls, compare
+  school-scaled damage, windup, recovery, range and critical conditions, then
+  allocate a school or select a mutation. Mutation cards show effects and the
+  two-scroll requirement. Bulwark immediately adds maximum HP.
+- **Carry a flask:** **R / L3 / HUD** heals 2 HP for one charge. Begin with one;
+  permanent upgrades add charges. First activation of a new rest lantern refills
+  them. Empty charges survive reloads; full health never spends a charge.
+- **Explore connected branches:** the seeded surface now has two passage doors.
+  The sanctuary and archive use the original tall authored staircases, with
+  three additional scrolls each. Each area saves its own pickups, enemies,
+  vaults and position; returning and resuming preserve the Run. Cell 4 removes
+  branch healing too. Active cursed challenges must finish before travel.
+- **Meet the forge keeper:** Interact at the marked shop room to purchase
+  permanent unlocks and return directly to play. Room signs expose combat,
+  traversal, reward, forge and rest beats; repeated patrol rooms are separated.
+- **Read the equipment:** original pixel silhouettes appear in hand and on
+  weapon/mutation cards. Blade arcs, thorn thrusts, maul impacts, skill rays,
+  frost arrows and rot orbs differ visibly. Scrolls, caches and cursed chests
+  have distinct original art.
+
+| English · restored settlement | 简体中文 · 灯网修复 |
+| --- | --- |
+| ![Native relay restoration — © Hublot_Cheung](docs/screenshots/v51-relay-en.png) | ![实际修复 — © Hublot_Cheung](docs/screenshots/v51-relay-zh-CN.png) |
+
+| English · actual scroll growth | 简体中文 · 武器与变异 |
+| --- | --- |
+| ![Collected scrolls and build — © Hublot_Cheung](docs/screenshots/v51-build-en.png) | ![卷轴成长 — © Hublot_Cheung](docs/screenshots/v51-build-zh-CN.png) |
+
+| English · unlocked Tempo | 简体中文 · 变异效果与门槛 |
+| --- | --- |
+| ![Native mutation unlock — © Hublot_Cheung](docs/screenshots/v51-mutations-en.png) | ![实际变异选择 — © Hublot_Cheung](docs/screenshots/v51-mutations-zh-CN.png) |
+
+| English · native sanctuary entry | 简体中文 · 药瓶与重生 |
+| --- | --- |
+| ![Connected branch — © Hublot_Cheung](docs/screenshots/v51-sanctuary-en.png) | ![Settlement — © Hublot_Cheung](docs/screenshots/v51-rebirth-zh-CN.png) |
+
+| Voices · railway relay | Water · restored pipes |
+| --- | --- |
+| ![Chapter II — © Hublot_Cheung](docs/screenshots/v51-chapter-2-en.png) | ![Chapter III — © Hublot_Cheung](docs/screenshots/v51-chapter-3-en.png) |
+
+| English · phone viewport | 简体中文 · 手机成长界面 |
+| --- | --- |
+| ![Touch emulation — © Hublot_Cheung](docs/screenshots/v51-mobile-en.png) | ![竖屏成长 — © Hublot_Cheung](docs/screenshots/v51-mobile-build-zh-CN.png) |
+
+Entry, relay, build and sanctuary images come from native title/keyboard/HUD
+controls with no teleports or inventory grants. Flask, field-forge, death and
+later-chapter images use explicitly marked conditional fixtures.
+Phone images use 390 × 844 browser touch emulation; the new build/flask buttons
+are checked at 44px height. This is not physical-device certification.
+See the [before/after player audit](docs/PLAYER-EXPERIENCE-AUDIT.md),
+[5.1 release notes](docs/UPGRADE-5.1.md) and
+[recorded native evidence](docs/player-experience-evidence.json).
+
+## Features introduced in 5.0
 
 Play the original four-chapter campaign or start a **seeded expedition**.
 Share a seed, choose **Ember cell 0–4**, collect guaranteed resources, find
@@ -136,6 +199,8 @@ Stomping creatures has a **24%** chance to drop unlimited shooting and a **12%**
 | Roll | `K` / `L` | East face / Roll |
 | Parry with lantern charm | `F` | Left shoulder / Guard |
 | Skills I / II | `U` / `I` | LT / RT / Skills |
+| Equipment / scrolls / mutations | `B` | R3 / HUD build button |
+| Carried expedition flask | `R` | L3 / HUD flask button |
 | Crouch | Hold `↓` / `S` on ground | Stick down / D-pad down / joystick down |
 | Drop through platform | Hold `S` / `↓` + press `Space` | Down + Jump / joystick down + Jump |
 | Passage, lamp, seal; hold to restore relic | `E` | North face button / Interact |
@@ -183,8 +248,8 @@ npm run dev             # localhost:5173
 npm run build           # TypeScript, production build, attribution
 npm run preview         # localhost:4173
 npm run test:core        # progression, migration, localized keys, map structure
-npm run test:unit        # all 22 pure/static suites (run build first)
-npm run test:browser-suite # complete 18-suite browser release regression
+npm run test:unit        # all 23 pure/static suites (run build first)
+npm run test:browser-suite # complete 19-suite browser release regression
 npm run test:debug-browser # development-only tools; dev server must be running
 npm run test:browser     # movement, powers, controllers, four bosses, UI
 npm run test:audio       # music switching and wet/dry bus isolation
@@ -201,7 +266,7 @@ Set `CHROME_PATH` to your Chrome executable and `GAME_URL` to another test targe
 
 Verification includes controlled combat/collection scenarios, real keyboard traversal and Chrome multi-touch emulation at **844 × 390, 390 × 844, 768 × 1024 and 667 × 375**. This is not an unassisted full-game clear, real-phone performance certification, or physical-controller certification.
 
-See [5.0 implementation and verification](docs/UPGRADE-5.0.md), [4.1](docs/UPGRADE-4.1.md), [4.0](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md). The remote quality workflow remains a validated template because the connected credential lacks `workflow` scope. Physical device/controller certification remains open; see the [device matrix](docs/QA-DEVICE-MATRIX.md) and [native packaging assessment](docs/NATIVE-PACKAGING-ASSESSMENT.md).
+See [5.1 player verification](docs/UPGRADE-5.1.md), [5.0](docs/UPGRADE-5.0.md), [4.1](docs/UPGRADE-4.1.md), [4.0](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md). The remote quality workflow remains a validated template because the connected credential lacks `workflow` scope. Physical device/controller certification remains open; see the [device matrix](docs/QA-DEVICE-MATRIX.md) and [native packaging assessment](docs/NATIVE-PACKAGING-ASSESSMENT.md).
 
 ## Design references
 
@@ -215,7 +280,17 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 5.0》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+**《烬醒 5.1》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+
+本次逐项核对GDD与5.0实际游玩：将种子远征置于首项，接入圣所/档案库并分别
+保存地图状态；新增 `B / R3 / HUD` 成长入口与 `R / L3 / HUD` 主动药瓶；
+灯网修复会点亮聚落并发放一次奖励，现场熔炉可购买永久解锁。武器持握、卷轴、
+变异、宝箱与四章聚落新增原创美术。真实按键验证了入口、成长、修复、支线及
+刷新续玩；条件测试和未完成项均在[体验审计](docs/PLAYER-EXPERIENCE-AUDIT.md)标明。
+
+| 中文 · 新版灯网修复 | 中文 · 新版成长界面 |
+| --- | --- |
+| ![灯网新生 — © Hublot_Cheung](docs/screenshots/v51-relay-zh-CN.png) | ![真实卷轴成长 — © Hublot_Cheung](docs/screenshots/v51-build-zh-CN.png) |
 
 新增种子远征、翻滚招架、六种武器与两项技能、三系卷轴与变异、符文门、
 余烬永久解锁和可恢复存档。八类敌人、五种词缀、五档灯烬等级与诅咒宝箱
@@ -270,7 +345,9 @@ Public references informed pacing and interaction principles; their assets and g
 
 ### 繁體中文
 
-主角「餘暉」重連燈網。5.0 新增種子遠征、翻滾招架、武器卷軸變異、永久成長、
+主角「餘暉」重連燈網。5.1 接入遠征支線與分區存檔，增加主動藥瓶、成長快捷
+入口、現場熔爐、聚落修復與原創武器美術。入口與支線回程使用真實按鍵驗證。
+5.0 引入種子遠征、翻滾招架、武器卷軸變異、永久成長、
 可恢復存檔、燈燼等級、詛咒挑戰及效能設定；保留 12 個互通場景、垂直探索、
 36 塊記憶碎片與 17 項成就。以 `?lang=zh-TW` 開啟完整繁體中文遊戲。
 

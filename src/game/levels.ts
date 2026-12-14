@@ -45,6 +45,7 @@ export interface DecorSpawn {
 }
 
 export interface LevelData {
+  regions?: { x: number; width: number; role: string }[];
   runeGates?: RuneGate[];
   vaults: { id: string; x: number; y: number; switches: { x: number; y: number }[] }[];
   index: number;

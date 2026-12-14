@@ -2,7 +2,7 @@
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string, string, string]> = {
   'run.title': ['Seeded expedition', '种子远征', '種子遠征'],
-  'run.sub': ['A new route. A seed to share.', '新的路线，共享同一种子。', '新的路線，共享同一種子。'],
+  'run.sub': ['Scrolls, branches, flasks and permanent embers.', '卷轴、支线、药瓶与永久余烬。', '卷軸、支線、藥瓶與永久餘燼。'],
   'run.seed': ['World seed', '世界种子', '世界種子'],
   'run.hint': ['The same seed and chapter reproduce the same rooms. Leave blank for a new seed.',
     '相同种子与章节会生成相同房间。留空可创建新种子。', '相同種子與章節會生成相同房間。留空可建立新種子。'],

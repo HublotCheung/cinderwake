@@ -38,6 +38,7 @@ type ScreenName =
   | 'runSetup' | 'furnace' | 'settlement';
 
 interface HudData {
+  flasks?: number;
   combat?: CombatHud;
   attackAmmo: number;
   shieldTime: number;
@@ -213,6 +214,10 @@ export class UI {
     bus.on('game:pause', () => {
       if (this.current?.name !== 'atlas' && this.current?.name !== 'journal') this.showPause();
     });
+    bus.on('experience:toast', payload => this.toast(String(payload), true, 4500));
+    bus.on('experience:forge', () => this.showScreen('furnace', { back: 'pause' }));
+    bus.on('experience:build', () => requestAnimationFrame(() =>
+      this.screens.querySelector('.combat-equipment')?.scrollIntoView({ block: 'start' })));
     bus.on('toast', (payload) => {
       const p = payload as { key: string; vars?: Record<string, string | number>; teal?: boolean; duration?: number };
       this.toast(t(p.key, p.vars), p.teal, p.duration);
@@ -248,6 +253,10 @@ export class UI {
   }
 
   private bindGlobal(): void {
+    this.powers.addEventListener('click', event => {
+      const el = (event.target as HTMLElement).closest<HTMLElement>('[data-action]');
+      if (el?.dataset.action) this.handleAction(el.dataset.action, el);
+    });
     this.screens.addEventListener('click', (event) => {
       const target = (event.target as HTMLElement).closest('[data-action], [data-lang]') as HTMLElement | null;
       if (!target) return;
@@ -342,6 +351,10 @@ export class UI {
       case 'resumeRun':
         bus.emit('command:resumeRun');
         break;
+      case 'heal':
+        bus.emit('command:heal'); break;
+      case 'build':
+        pauseGame(); bus.emit('experience:build'); break;
       case 'combatEquip':
       case 'combatActive':
       case 'combatMutation':
@@ -660,7 +673,7 @@ export class UI {
     this.hudLevelCn.textContent = t(`level.${d.index + 1}.cn`);
     this.hudFill.style.width = `${Math.round(d.progress * 100)}%`;
     this.hudMute.classList.toggle('is-muted', this.muted);
-    this.powers.innerHTML = `${combatHud(d.combat)}<span class="${d.attackAmmo ? 'power-ready' : ''}">${d.attackAmmo ? t('power.ammo', { n: d.attackAmmo }) : ''}</span>
+    this.powers.innerHTML = `<button class="btn" data-action="build">B · ${t('combat.title')}${d.combat?.unspentScrolls ? ` +${d.combat.unspentScrolls}` : ''}</button>${d.flasks === undefined ? '' : `<button class="btn" data-action="heal">R · ⚗ ${d.flasks} · +2 HP</button>`}${combatHud(d.combat)}<span class="${d.attackAmmo ? 'power-ready' : ''}">${d.attackAmmo ? t('power.ammo', { n: d.attackAmmo }) : ''}</span>
       ${d.shieldTime > 0 ? `<span class="power-shield ${d.shieldTime < 3 ? 'is-expiring' : ''}">${t('power.shield', { n: d.shieldTime.toFixed(1) })}</span>` : ''}`;
   }
 
@@ -695,7 +708,7 @@ export class UI {
 
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
-      case 'furnace': return furnacePanel();
+      case 'furnace': return furnacePanel(data.back === 'pause');
       case 'settlement': return settlementPanel();
       case 'runSetup':
         return runPanel(String(data.seed ?? ''), Number(data.chapter ?? 0), state.unlocked, Number(data.cell ?? state.metaProgression.difficultyCell));
@@ -767,9 +780,9 @@ export class UI {
           <span class="cue">${t('title.cue')}</span>
         </p>
         <div class="title-menu">
+          ${this.menuItem('seeded', 'run.title', 'run.sub', idx++)}
           ${canContinue ? this.menuItem('continue', 'menu.continue', 'menu.subContinue', idx++) : ''}
           ${this.menuItem('newGame', 'menu.newGame', 'menu.subNew', idx++)}
-          ${this.menuItem('seeded', 'run.title', 'run.sub', idx++)}
           ${state.runState ? this.menuItem('resumeRun', 'run.resume', 'run.sub', idx++) : ''}
           ${this.menuItem('furnace', 'furnace.title', 'furnace.hint', idx++)}
           ${this.menuItem('levels', 'menu.levelSelect', 'menu.subLevels', idx++)}
@@ -786,7 +799,7 @@ export class UI {
             <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
             <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 5.0</span>
+            <span>${t('common.version')} 5.1</span>
             <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>
@@ -1179,6 +1192,8 @@ export class UI {
 
   private controllerAction(action: string): void {
     if (!this.current) {
+      if (action === 'heal') bus.emit('command:heal');
+      if (action === 'build') { pauseGame(); bus.emit('experience:build'); }
       if (action === 'pause') pauseGame();
       if (action === 'journal') this.openJournal();
       return;

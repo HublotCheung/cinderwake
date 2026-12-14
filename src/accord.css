@@ -23,6 +23,10 @@
 .combat-equipment .btn { white-space:normal; font-size:11px; padding:8px 10px; min-height:40px; }
 .combat-equipment .btn:disabled { opacity:.4; cursor:not-allowed; }
 .combat-equipment p { font-size:12px; line-height:1.6; }
+.hud-powers .btn { pointer-events:auto; min-height:44px; padding:5px 8px; font-size:10px; }
+.hud-powers { row-gap:8px; }
+.equipment-card { display:flex; text-align:left; align-items:center; gap:6px; }
+.equipment-card canvas { width:48px; height:42px; image-rendering:pixelated; flex-shrink:0; }
 .power-ready { color:#ffd092; }
 .power-shield { color:#a1ead3; border-bottom:2px solid currentColor; padding:5px; }
 .power-shield.is-expiring { color:#ffb489; }

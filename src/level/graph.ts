@@ -41,6 +41,9 @@ export function generateGraph(
   const middle: ChunkTag[] = ['combat', 'platforming', 'reward'];
   while (middle.length < count - 5) middle.push(rng.pick(['combat', 'platforming', 'reward']));
   rng.shuffle(middle);
+  // A traversal/reward beat separates repeated patrol rooms.
+  for (let i = 1; i < middle.length; i++)
+    if (middle[i] === 'combat' && middle[i - 1] === 'combat') middle[i] = 'platforming';
   middle.splice(Math.floor(middle.length / 2), 0, 'shop');
   const tags: ChunkTag[] = ['entry', ...middle, 'rest', 'boss', 'exit'];
   const nodes: GraphNode[] = tags.map((tag, i) => ({

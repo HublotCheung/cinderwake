@@ -59,6 +59,7 @@ export function restoreRun(raw: unknown): RunSnapshot | null {
     return null;
   const r = startRun(v.seed, integer(v.chapter, 0, 3), integer(v.difficultyCell, 0, 4));
   r.curse = restoreCurse(v.curse);
+  r.flasks = integer(v.flasks, 1, 4);
   if (
     typeof v.rngState === 'number' &&
     Number.isInteger(v.rngState) &&

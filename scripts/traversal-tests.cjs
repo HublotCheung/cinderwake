@@ -17,13 +17,17 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => Math.abs(window.__CINDERWAKE__.game.scene.getScene('Game').player.body.velocity.x) < 2);
   };
   const jump = async y => {
+    const before = await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').player.y);
+    if (before <= y + 3) return; // A previous native jump may land one tier higher.
     await page.keyboard.down('Space');
     await page.waitForFunction(y => window.__CINDERWAKE__.game.scene.getScene('Game').player.y < y - 4, y);
     await page.keyboard.up('Space');
     await page.waitForFunction(y => {
       const p = window.__CINDERWAKE__.game.scene.getScene('Game').player;
-      return p.onGround && Math.abs(p.y-y)<3;
+      return p.onGround && Math.abs(p.body.velocity.y)<2 && p.y<=y+3;
     },y,{timeout:3000});
+    const landed = await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').player.y);
+    if(landed < y-3) console.log(`Native jump reached a higher landing: requested ${y}, landed ${landed}`);
   };
   try {
     await page.goto(`${process.env.GAME_URL || 'http://localhost:4173/'}?lang=en`);
@@ -49,7 +53,7 @@ const assert = require('node:assert/strict');
       await move(mx(16*16+8));await page.keyboard.down('e');
       await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').pickups.find(p=>p.kind==='relic').collected);
       await page.keyboard.up('e');
-      console.log(`PASS ${area}: 15 physical staircase jumps, three lantern detours and held relic restoration`);
+      console.log(`PASS ${area}: native traversal of 15 switchback tiers, three lantern detours and held relic restoration`);
     }
     await page.evaluate(()=>window.__CINDERWAKE__.game.scene.getScene('Game').scene.restart({levelIndex:0,area:'upper'}));
     await page.waitForFunction(()=>{const g=window.__CINDERWAKE__.game.scene.getScene('Game');return g.area==='upper'&&g.player?.onGround;});

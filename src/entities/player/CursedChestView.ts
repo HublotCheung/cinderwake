@@ -24,8 +24,8 @@ export class CursedChestView {
     const chest = scene.level.entities.find(e => e.type === 'cursed');
     const taken = run.scenes[run.sceneId]?.taken ?? [];
     if (chest?.id && !taken.includes(chest.id)) {
-      this.sprite = scene.add.sprite((chest.x + .5) * TILE, (chest.y + 1) * TILE, 'crate-0')
-        .setOrigin(.5, 1).setTint(CURSE.tint).setDepth(DEPTH.pickup).setData('id', chest.id);
+      this.sprite = scene.add.sprite((chest.x + .5) * TILE, (chest.y + 1) * TILE, 'accord-curse')
+        .setOrigin(.5, 1).setDepth(DEPTH.pickup).setData('id', chest.id);
     }
     this.hint = scene.add.text(0,0,'',{fontSize:'9px',color:'#f4d5ff',backgroundColor:'#171529',
       align:'center',padding:{x:6,y:4}}).setOrigin(.5,1).setDepth(DEPTH.fx);

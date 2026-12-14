@@ -4,10 +4,10 @@ const mode=process.argv[2];
 const suites=mode==='browser'?[
   'browser','drop','audio','presentation','expedition','traversal','defense-browser','combat-browser','enemy-browser',
   'level-browser','runes-browser','progression-browser','difficulty-browser','curse-browser',
-  'targeting-browser','touch-layout-browser','performance-browser','telemetry-browser'
+  'targeting-browser','touch-layout-browser','performance-browser','telemetry-browser','experience'
 ]:[
   'core','foundation','input','config','enemy','difficulty','curse','boss','damage','combat','defense',
-  'architecture','level','runes','progression','ui-events','targeting','touch-layout','performance','balance','telemetry','debug'
+  'architecture','level','runes','progression','ui-events','targeting','touch-layout','performance','balance','telemetry','debug','experience-model'
 ];
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),`cinderwake-${mode}-`));
 let passed=0;

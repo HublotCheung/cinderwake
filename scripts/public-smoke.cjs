@@ -4,6 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const base = process.env.GAME_URL || 'https://hublotcheung.github.io/cinderwake/';
 const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script[^>]+src="([^"]+)"/)[1];
+const expectedStyle = fs.readFileSync('dist/index.html', 'utf8').match(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"/)[1];
 (async () => {
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--mute-audio'] });
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
@@ -12,13 +13,15 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   try {
     for (const lang of ['en', 'zh-CN', 'zh-TW']) {
-      const response = await page.goto(`${base}?lang=${lang}&release=5.0`);
+      const response = await page.goto(`${base}?lang=${lang}&release=5.1`);
       assert.equal(response.status(), 200);
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await page.locator('.screen-title.is-active').waitFor();
+      assert.equal(await page.locator('.title-menu button').first().getAttribute('data-action'),'seeded');
       assert.equal(await page.locator('script[type="module"]').getAttribute('src'), expectedScript);
+      assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'), expectedStyle);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
-      assert((await page.locator('.title-rail').innerText()).includes('5.0'));
+      assert((await page.locator('.title-rail').innerText()).includes('5.1'));
       assert.equal(await page.locator('#cinderwake-dev-panel').count(),0);
       await page.click('[data-action="about"]');
       await page.locator('.screen-about.is-active').waitFor();
@@ -74,14 +77,30 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
       await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').runView?.active);
       assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.runState.difficultyCell),4);
       await page.locator('.act-card-layer.is-active').waitFor({state:'detached'});
+      assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.game.scene.getScene('Game').level.passages.length),2);
+      assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.runState.flasks),1);
+      assert((await page.locator('.hud-powers [data-action=heal]').boundingBox()).height>=44);
+      await page.keyboard.down('ArrowRight');
+      await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').player.x>=190);
+      await page.keyboard.up('ArrowRight'); await page.keyboard.press('e');
+      await page.waitForFunction(()=>window.__CINDERWAKE__.state.runState.scenes['0:main']?.taken.includes('relay:0:main'));
+      await page.click('.hud-powers [data-action=build]');
+      await page.locator('.screen-pause.is-active').waitFor();
+      assert.equal(await page.locator('[data-action=combatScroll][data-school=ember]').isEnabled(),true);
+      await page.click('.btn[data-action=resume].is-primary');
+      await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').scene.isActive());
       await page.locator('#btn-hud-pause').click();
       await page.locator('.btn[data-action="settings"]').click();
       for(const action of ['quality','frameRate','particles','toggleTelemetry','toggleAutoHit'])
         assert(await page.locator(`[data-action="${action}"]`).count()>0);
       assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.localTelemetry),false);
-      console.log(`PASS public ${lang}: exact 5.0 build, story, jump, drop, atlas, 19-entry journal, language, submap, seeded cell 4 and performance/telemetry controls`);
+      console.log(`PASS public ${lang}: exact 5.1 build, story, jump, drop, atlas, 19-entry journal, language, submap, seeded cell 4 and performance/telemetry controls`);
     }
     assert.deepEqual(errors, []);
-    console.log(JSON.stringify({ base, expectedScript, runtimeErrors: errors, copyright: 'Hublot_Cheung' }, null, 2));
+    const evidence = { base, version:'5.1', expectedScript, expectedStyle, languages:['en','zh-CN','zh-TW'],
+      checks:['exact asset','native jump/drop','story','atlas/codex','seeded relay','build access','flask count','branch entrances','settings'],
+      runtimeErrors: errors, copyright: 'Hublot_Cheung' };
+    fs.writeFileSync('docs/public-release-evidence-5.1.json',JSON.stringify(evidence,null,2)+'\n');
+    console.log(JSON.stringify(evidence, null, 2));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });
