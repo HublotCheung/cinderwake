@@ -8,7 +8,7 @@ import { LEVELS } from '../game/levels';
 import { ACHIEVEMENTS, CODEX_IDS, countCollected } from '../game/progression';
 import { padState } from '../game/controller';
 import { renderAtlas } from './Atlas';
-import { touchSettings, changeTouch, defaultLayout } from '../game/touch';
+import { touchSettings, changeTouch, defaultLayout, defaultTouchOpacity, enterTouchEdit, endTouchEdit, isTouchEditing } from '../game/touch';
 import { collectibleTexture } from '../art/collectibles';
 import { type Area } from '../game/submaps';
 import type { GameLocation } from '../game/events';
@@ -78,6 +78,7 @@ export class UI {
   private hudLevelCn: HTMLElement;
   private hudFill: HTMLElement;
   private hudMute: HTMLButtonElement;
+  private touchLayoutButton: HTMLButtonElement;
   private bossBar: HTMLElement;
   private bossName: HTMLElement;
   private bossMeter: HTMLElement;
@@ -122,6 +123,15 @@ export class UI {
     atlasButton.textContent = '⌘';
     atlasButton.addEventListener('click', () => this.openAtlas());
     this.hud.querySelector('.hud-actions')!.prepend(atlasButton);
+    this.touchLayoutButton = document.createElement('button');
+    this.touchLayoutButton.className = 'icon-btn touch-layout-trigger';
+    this.touchLayoutButton.textContent = '✥';
+    this.touchLayoutButton.setAttribute('aria-label', t('touch.edit'));
+    this.touchLayoutButton.addEventListener('click', () => {
+      audio.sfx('uiClick');
+      this.beginTouchEdit();
+    });
+    this.hud.querySelector('.hud-actions')!.prepend(this.touchLayoutButton);
 
     this.bossBar = document.createElement('div');
     this.bossBar.className = 'boss-bar';
@@ -149,6 +159,7 @@ export class UI {
 
   private bindHudButtons(): void {
     document.getElementById('btn-hud-pause')!.addEventListener('click', () => {
+      if (isTouchEditing()) return;
       audio.sfx('uiClick');
       this.pauseFromGame();
     });
@@ -287,6 +298,10 @@ export class UI {
     });
 
     window.addEventListener('keydown', (event) => {
+      if (isTouchEditing()) {
+        if (event.code === 'Escape') { event.preventDefault(); endTouchEdit(); }
+        return;
+      }
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
       if (event.code === 'KeyQ' && !event.repeat) {
         if (!this.current || this.current.name === 'pause') { event.preventDefault(); this.openAtlas(); return; }
@@ -365,7 +380,9 @@ export class UI {
         this.rerender();
         break;
       case 'resetTouch':
-        state.settings.touchLayout = defaultLayout(); this.persistSettings(); this.rerender();
+        state.settings.touchLayout = defaultLayout();
+        state.settings.touchOpacity = defaultTouchOpacity;
+        this.persistSettings(); this.rerender();
         break;
       case 'atlasArea':
         this.showScreen('atlas', { ...this.current?.data, area: el.dataset.area, zoom: 1.5 });
@@ -591,6 +608,16 @@ export class UI {
     pauseGame();
   }
 
+  /** Freeze the field, dismiss the pause surface and arrange touch controls directly. */
+  private beginTouchEdit(): void {
+    if (this.current || !this.hud.classList.contains('is-visible')) return;
+    pauseGame();
+    this.screens.innerHTML = '';
+    this.current = null;
+    this.hud.classList.add('is-visible');
+    enterTouchEdit(() => resumeGame());
+  }
+
   private toggleMute(): void {
     this.muted = !this.muted;
     audio.setMuted(this.muted);
@@ -641,6 +668,7 @@ export class UI {
     this.hud.querySelector('.journal-trigger')?.setAttribute('aria-label', t('journal.title'));
     this.hud.querySelector('.atlas-trigger')?.setAttribute('aria-label', t('map.title'));
     document.getElementById('btn-hud-pause')!.setAttribute('aria-label', t('hud.pause'));
+    this.touchLayoutButton.setAttribute('aria-label', t('touch.edit'));
     this.hudMute.setAttribute('aria-label', t('hud.mute'));
     this.bootStatus.textContent = t('boot.tip');
     const cn = this.boot.querySelector('.boot-cn');

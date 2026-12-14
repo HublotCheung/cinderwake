@@ -38,15 +38,40 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
       }
       await page.screenshot({path:`/tmp/cinderwake-touch-${viewport.width}.png`});
     }
+    await page.setViewportSize({width:844,height:390});
+    await page.waitForFunction(()=>innerWidth===844&&innerHeight===390);
+    await page.waitForFunction(()=>document.querySelector('#touch-controls')?.dataset.viewport==='844x390');
+    await page.locator('.touch-layout-trigger').tap();
+    await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
+    await page.locator('#touch-edit-bar:not([hidden])').waitFor();
+    const beforeDrag=await page.evaluate(()=>({...window.__CINDERWAKE__.state.settings.touchLayout.stick}));
+    const stickBox=await page.locator('[data-control=stick]').boundingBox();
+    await page.mouse.move(stickBox.x+stickBox.width/2,stickBox.y+stickBox.height/2);
+    await page.mouse.down();
+    await page.mouse.move(stickBox.x+stickBox.width/2+72,stickBox.y+stickBox.height/2-36,{steps:8});
+    await page.mouse.up();
+    await page.waitForTimeout(120);
+    const afterDrag=await page.evaluate(()=>({...window.__CINDERWAKE__.state.settings.touchLayout.stick}));
+    assert(afterDrag.x>beforeDrag.x+2&&afterDrag.y<beforeDrag.y-2,`drag not saved: ${JSON.stringify({beforeDrag,afterDrag})}`);
+    await page.locator('[data-touch-opacity]').fill('40');
+    await page.locator('[data-touch-edit-done]').tap();
+    await page.waitForFunction(()=>!window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
+    assert(await page.locator('#touch-edit-bar').isHidden());
+    await page.waitForTimeout(220);
+    const liveOpacity=await page.evaluate(()=>Number(getComputedStyle(document.querySelector('[data-control=attack]')).opacity));
+    assert(Math.abs(liveOpacity-0.4)<0.03,`opacity ${liveOpacity}`);
     await page.locator('#btn-hud-pause').click();await page.locator('.btn[data-action=settings]').click();
     await page.locator('[data-touch=skill1][data-axis=size]').fill('80');
     await page.locator('[data-touch=skill1][data-axis=x]').fill('82');
     await page.reload();await boot();
     assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),80);
+    assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchOpacity),0.4);
+    assert(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.stick.x)>beforeDrag.x+2);
     await page.locator('[data-action=settings]').first().click();
     await page.locator('[data-action=resetTouch]').click();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cinderwake.save.v2')).settings.touchLayout.skill1.size),44);
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('cinderwake.save.v2')).settings.touchOpacity),0.72);
     assert.deepEqual(errors,[]);
-    console.log('PASS mobile bounds/gaps, portrait skill drawer, skill tap, custom persistence and reset');
+    console.log('PASS mobile bounds/gaps, portrait skill drawer, skill tap, in-field drag, opacity, persistence and reset');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

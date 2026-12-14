@@ -26,6 +26,12 @@ cross-map pickups/defeats from being confused. Explicit passage arrivals take
 priority over old saved coordinates; normal reload restores the saved area.
 Active curses cannot be escaped through another map.
 
+The touch HUD now has an in-field editor. Tap **✥** in the HUD to pause play and
+drag any joystick or button to a new position without leaving the game view. The
+editor bar also sets opacity from **30% to 100%** so the controls stop covering
+the action. Both values save locally; Settings keeps the size/position sliders,
+the preview and reset.
+
 ## Verification
 
 `npm run test:experience` starts at the real title in English, Simplified and
@@ -43,7 +49,7 @@ tests cover conditional mechanics with controlled encounters.
 branch layouts, cell-4 healing removal, room rhythm, separate snapshots and
 old/depleted/malformed flask saves. The release runs the full unit and browser
 suite, build, lint, formatting, provenance and published three-language smoke.
-Final results: 23 unit/static suites and 19 browser suites passed. Thirty new
+Final results: 23 unit/static suites and 19 browser suites passed. Thirty-two new
 English/Chinese captures and six baseline captures are included. Existing
 GitHub Pages serves the exact 5.1 assets; its three-language gameplay smoke
 passed with zero runtime/console errors. See the
@@ -69,3 +75,7 @@ credentials retain the limitations in the existing device/packaging documents.
 成长说明和武器造型不足，再逐项补齐。入口、卷轴成长、变异、灯网修复、
 圣所出入及刷新续玩使用真实按键验证；受伤、现场熔炉位置、死亡与后续章节
 展示使用明确标注的条件测试。报告不会将支持算法或测试摆位称作新玩法或自然通关。
+
+触屏 HUD 新增画内编辑：点 HUD 的 ✥ 暂停后可直接拖动摇杆和任意按键，同一
+工具条把透明度调到 30%–100%，避免按键盖住战斗画面。位置与透明度保存在本机，
+设置页仍保留尺寸/坐标滑杆、预览与恢复默认。

@@ -50,8 +50,9 @@ Repeat on every physical device; attach a recording and measured frame timings.
 ## Known limits
 
 5.1 adds carried flask (R / L3 / HUD), build access (B / R3 / HUD), field forge
-and relay interactions. Include these in physical-device checks. Native browser
-entry and conditional fixtures are recorded in
+and relay interactions. The touch HUD can be arranged in place with the ✥ HUD
+button and faded to 30–100% opacity; include both in physical-device checks.
+Native browser entry and conditional fixtures are recorded in
 [player audit](PLAYER-EXPERIENCE-AUDIT.md); they do not close hardware rows.
 
 Local saves use the browser origin's storage. Clearing site data, switching

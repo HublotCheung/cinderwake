@@ -6,6 +6,7 @@ import { restoreCurse } from './curse';
 import { equip, WEAPONS, type Slot } from '../combat/loadout';
 import { canEquipMutation } from '../combat/modifiers';
 import { SCHOOLS } from '../combat/scrolls';
+import { clampTouchOpacity, TOUCH_LAYOUT } from '../input/touchLayout';
 import type { RunPhase, RunSnapshot, SaveData, SceneSnapshot } from './saveTypes';
 
 const object = (v: unknown): Record<string, unknown> =>
@@ -159,6 +160,9 @@ export function migrateV1ToV2(raw: unknown): SaveData {
     s.settings[key] = number(settings[key], s.settings[key], 1);
   if (settings.touchMode === 'auto' || settings.touchMode === 'on' || settings.touchMode === 'off')
     s.settings.touchMode = settings.touchMode;
+  s.settings.touchOpacity = clampTouchOpacity(
+    number(settings.touchOpacity, s.settings.touchOpacity, 1),
+  );
   const layout = object(settings.touchLayout);
   for (const key of Object.keys(
     s.settings.touchLayout,
@@ -167,8 +171,8 @@ export function migrateV1ToV2(raw: unknown): SaveData {
       const value = object(layout[key])[axis];
       if (typeof value === 'number' && Number.isFinite(value))
         s.settings.touchLayout[key][axis] = Math.max(
-          axis === 'size' ? 44 : 8,
-          Math.min(axis === 'size' ? 150 : 92, value),
+          axis === 'size' ? TOUCH_LAYOUT.minSize : TOUCH_LAYOUT.minPercent,
+          Math.min(axis === 'size' ? TOUCH_LAYOUT.maxSize : TOUCH_LAYOUT.maxPercent, value),
         );
     }
   }

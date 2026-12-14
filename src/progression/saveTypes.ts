@@ -62,6 +62,7 @@ export interface Settings {
   frameRate: 30 | 60;
   particles: 'off' | 'low' | 'full';
   touchMode: 'auto' | 'on' | 'off';
+  touchOpacity: number;
   autoHit: boolean;
   touchLayout: Record<
     'stick' | 'jump' | 'attack' | 'interact' | 'run' | 'roll' | 'guard' | 'skill1' | 'skill2',

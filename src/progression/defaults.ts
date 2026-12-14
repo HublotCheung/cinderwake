@@ -1,6 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { freshMeta } from './meta';
-import { defaultLayout } from '../input/touchLayout';
+import { defaultLayout, TOUCH_LAYOUT } from '../input/touchLayout';
 import type { SaveData } from './saveTypes';
 export function defaults(): SaveData {
   return {
@@ -39,6 +39,7 @@ export function defaults(): SaveData {
       frameRate: 60,
       particles: 'full',
       touchMode: 'auto',
+      touchOpacity: TOUCH_LAYOUT.defaultOpacity,
       autoHit: false,
       touchLayout: defaultLayout(),
       music: 0.62,

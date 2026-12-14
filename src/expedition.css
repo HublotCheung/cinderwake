@@ -14,11 +14,36 @@
 .run-label { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:12px 0; overflow-wrap:anywhere; }
 .run-label strong { user-select:text; color:#82aca2; }
 #game-root { display:block; }
-#touch-controls { display:none; position:absolute; inset:0; z-index:35; pointer-events:none; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+#touch-controls { display:none; position:absolute; inset:0; z-index:35; pointer-events:none; padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); --touch-opacity:.72; }
 body.touch-enabled:has(#hud.is-visible):not(:has(#screens .is-active)) #touch-controls { display:block; }
-.touch-control { position:absolute; transform:translate(-50%,-50%); border:1px solid #d9c9a85e; border-radius:50%; background:#101b2299; color:#f6ddac; touch-action:none; user-select:none; -webkit-user-select:none; pointer-events:auto; backdrop-filter:blur(3px); }
-.touch-control.held { background:#7c684ac9; border-color:#ffe3a9; }
+.touch-control { position:absolute; transform:translate(-50%,-50%); border:1px solid #d9c9a85e; border-radius:50%; background:#101b2299; color:#f6ddac; touch-action:none; user-select:none; -webkit-user-select:none; pointer-events:auto; backdrop-filter:blur(3px); opacity:var(--touch-opacity); transition:opacity 140ms ease, border-color 140ms ease; }
+.touch-control.held { background:#7c684ac9; border-color:#ffe3a9; opacity:1; }
 .touch-control > span { font-size:24px; }.touch-control small { display:block;font-size:9px; }
+body.touch-editing .touch-control { opacity:1; border-style:dashed; border-color:#d9c9a888; cursor:grab; }
+body.touch-editing .touch-control.dragging { cursor:grabbing; border-color:#ffe3a9; background:#7c684ac9; transform:translate(-50%,-50%) scale(1.06); }
+body.touch-editing .touch-control::after { content:''; position:absolute; inset:6px; border-radius:50%; border:1px dotted #f6ddac44; pointer-events:none; }
+.touch-layout-trigger { display:none; }
+body.touch-enabled .touch-layout-trigger { display:grid; }
+#touch-edit-bar { display:none; position:absolute; z-index:45; left:50%; top:max(8px,env(safe-area-inset-top)); transform:translateX(-50%); width:min(600px,calc(100% - 20px)); pointer-events:none; }
+body.touch-editing #touch-edit-bar { display:block; }
+#touch-edit-bar[hidden] { display:none; }
+.touch-edit-panel { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; padding:9px 12px; border:1px solid #d9c9a85e; background:#0a1014e8; color:#f6ddac; font:11px var(--font-mono); letter-spacing:.02em; pointer-events:auto; backdrop-filter:blur(8px); box-shadow:0 6px 24px #00000066; }
+.touch-edit-copy { display:grid; gap:2px; min-width:150px; flex:1 1 180px; }
+.touch-edit-copy strong { color:#ffe3a9; font-size:12px; letter-spacing:.08em; }
+.touch-edit-copy small { color:#c8c0ad; font-size:10px; line-height:1.5; }
+.touch-edit-opacity { display:flex; align-items:center; gap:8px; flex:1 1 190px; font-size:10px; color:#dfc493; }
+.touch-edit-opacity span { white-space:nowrap; }
+.touch-edit-opacity input { flex:1; min-width:90px; accent-color:#c8a86a; }
+.touch-edit-opacity output { color:#a5c8c1; font-size:10px; min-width:34px; }
+.touch-edit-actions { display:flex; gap:8px; }
+.touch-edit-btn { min-height:44px; padding:0 14px; border:1px solid #ffffff22; background:#152027; color:#e8dcc4; font:11px var(--font-mono); cursor:pointer; white-space:nowrap; }
+.touch-edit-btn.is-primary { border-color:#d9c9a888; background:#7c684a; color:#fff3d9; }
+body.touch-editing .hud-actions .icon-btn:not(.touch-layout-trigger),
+body.touch-editing .hud-powers .btn { pointer-events:none; opacity:.3; }
+body.touch-editing .touch-layout-trigger { display:none; }
+.touch-opacity-setting { margin-top:10px; }
+.touch-opacity-setting input { display:inline-block; width:min(240px,70%); vertical-align:middle; }
+.touch-opacity-setting output { color:#a5c8c1; font-size:10px; margin-left:6px; }
 .stick-knob { position:absolute; width:38%;height:38%;left:31%;top:31%; border-radius:50%; background:#c6b48b55;border:1px solid #eed8ae66; }
 .stick-axis { opacity:.3; pointer-events:none; }
 .touch-settings p { font-size:12px; color:var(--text-dim); line-height:1.7; }

@@ -1,6 +1,16 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 const assert=require('node:assert/strict'),load=require('./pure-loader.cjs')();
-const {resolveTouchLayout,defaultLayout}=load('src/input/touchLayout.ts');
+const {resolveTouchLayout,defaultLayout,clampTouchOpacity,movePlacement,TOUCH_LAYOUT}=load('src/input/touchLayout.ts');
+assert.equal(clampTouchOpacity(0.05),TOUCH_LAYOUT.minOpacity);
+assert.equal(clampTouchOpacity(4),TOUCH_LAYOUT.maxOpacity);
+assert.equal(clampTouchOpacity(Number.NaN),TOUCH_LAYOUT.defaultOpacity);
+const origin=defaultLayout().stick;
+const moved=movePlacement(origin,120,-120);
+assert.equal(moved.x,TOUCH_LAYOUT.maxPercent);assert.equal(moved.y,TOUCH_LAYOUT.minPercent);assert.equal(moved.size,origin.size);
+const still=movePlacement(origin,0,0);
+assert.equal(still.x,origin.x);assert.equal(still.y,origin.y);assert.equal(still.size,origin.size);
+const invalid=movePlacement(origin,Number.NaN,Number.NaN);
+assert.equal(invalid.x,origin.x);assert.equal(invalid.y,origin.y);
 for(const [width,height,portrait] of [[844,390,false],[667,375,false],[390,413,true],[768,502,true],[320,278,true]]) {
   for(const expanded of [false,true]) for(const custom of [false,true]) {
     const saved=defaultLayout();
@@ -15,4 +25,7 @@ for(const [width,height,portrait] of [[844,390,false],[667,375,false],[390,413,t
     assert.equal(!!result.skill1,!portrait||expanded);
   }
 }
-console.log('PASS five viewport layouts, worst-case overlaps, 44px targets, 8px gaps and immutable preferences');
+const editorPortrait=resolveTouchLayout(defaultLayout(),390,413,true,true,false);
+assert.equal(editorPortrait.more,undefined);
+assert(editorPortrait.skill1&&editorPortrait.interact&&editorPortrait.run,'editor exposes every control');
+console.log('PASS five viewport layouts, worst-case overlaps, 44px targets, 8px gaps, in-field editor and immutable preferences');

@@ -20,6 +20,12 @@ const assert=require('node:assert/strict');
       }
       await page.waitForTimeout(450);
       await page.screenshot({path:`docs/screenshots/v51-mobile-${lang}.png`});
+      await page.locator('.touch-layout-trigger').tap();
+      await page.locator('#touch-edit-bar:not([hidden])').waitFor();
+      await page.waitForTimeout(450);
+      await page.screenshot({path:`docs/screenshots/v51-touch-edit-${lang}.png`});
+      await page.locator('[data-touch-edit-done]').tap();
+      await page.waitForFunction(()=>!window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
       await page.click('.hud-powers [data-action=build]');
       await page.locator('.screen-pause.is-active').waitFor();await page.waitForTimeout(450);
       await page.screenshot({path:`docs/screenshots/v51-mobile-build-${lang}.png`});

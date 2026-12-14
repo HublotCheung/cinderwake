@@ -36,6 +36,10 @@ to expeditions.
 - **Meet the forge keeper:** Interact at the marked shop room to purchase
   permanent unlocks and return directly to play. Room signs expose combat,
   traversal, reward, forge and rest beats; repeated patrol rooms are separated.
+- **Arrange the touch HUD:** tap the new **✥** HUD button to pause and drag any
+  joystick or button directly on the field, away from the action. The same bar
+  sets control opacity from 30–100% so the scene stays readable. Layout and
+  opacity save on the device and remain editable from Settings.
 - **Read the equipment:** original pixel silhouettes appear in hand and on
   weapon/mutation cards. Blade arcs, thorn thrusts, maul impacts, skill rays,
   frost arrows and rot orbs differ visibly. Scrolls, caches and cursed chests
@@ -64,6 +68,10 @@ to expeditions.
 | English · phone viewport | 简体中文 · 手机成长界面 |
 | --- | --- |
 | ![Touch emulation — © Hublot_Cheung](docs/screenshots/v51-mobile-en.png) | ![竖屏成长 — © Hublot_Cheung](docs/screenshots/v51-mobile-build-zh-CN.png) |
+
+| English · in-field touch editor | 简体中文 · 画内拖动与透明度 |
+| --- | --- |
+| ![Drag controls and set opacity — © Hublot_Cheung](docs/screenshots/v51-touch-edit-en.png) | ![拖动按键与调节透明度 — © Hublot_Cheung](docs/screenshots/v51-touch-edit-zh-CN.png) |
 
 Entry, relay, build and sanctuary images come from native title/keyboard/HUD
 controls with no teleports or inventory grants. Flask, field-forge, death and
@@ -181,7 +189,7 @@ Legacy unlocks are not revoked; the revised thresholds govern new unlocks.
 
 ## Mobile controls and display
 
-Touch controls appear automatically on touch devices, or can be forced on/off in Settings. The **joystick and Jump, Fire, Interact and Run buttons each have independent size, horizontal position and vertical position sliders**, a layout preview and reset. Preferences persist locally.
+Touch controls appear automatically on touch devices, or can be forced on/off in Settings. Tap **✥ in the HUD** to pause and drag any control directly over the live field; the same bar adjusts control **opacity from 30% to 100%** so buttons do not hide the action. Settings keeps the **independent size, horizontal and vertical sliders**, a preview and reset. Layout and opacity persist locally.
 
 Multi-touch supports moving and jumping/firing together. Pull the joystick down to crouch. Pointer capture and cancel handling release held input when pausing, switching scenes or losing focus. HUD buttons open pause, journal and map.
 
@@ -313,7 +321,7 @@ Public references informed pacing and interaction principles; their assets and g
 **新增平台下跳：按住 `S` 或 `↓`，再按空格。** 固定、横向/纵向移动及碎裂平台均支持；手柄使用方向下 + 跳跃，手机使用摇杆下推 + 跳跃。只穿过当前脚下平台，下方平台仍能正常接住角色，实体地面保持碰撞。持续按住不会连续穿层，松开跳跃再按可继续下跳。
 
 - **17 项成就**：新增全碎片、精英讨伐、全部场景、80% 探索、四 Boss 战无伤与三章速通等挑战；提高碎片、击杀和能力类目标。旧成就保留。
-- **手机触控**：虚拟摇杆及跳跃、攻击、翻滚、招架、技能、交互和奔跑支持多点触控；热区至少 44px、间距至少 8px，竖屏“更多”收纳额外操作。可逐个调整位置与大小并恢复默认。
+- **手机触控**：虚拟摇杆及跳跃、攻击、翻滚、招架、技能、交互和奔跑支持多点触控；热区至少 44px、间距至少 8px，竖屏“更多”收纳额外操作。点 HUD 的 **✥** 可暂停并直接在画面上拖动任意按键避开战斗区域，同一工具条可把按键透明度调至 **30%–100%**；布局与透明度保存在本机，也可在设置中精确调整大小和位置并恢复默认。
 - **画面不拉伸**：保持 16:9 比例；横屏按比例留边，竖屏为操作区留出空间；小屏菜单可滚动。
 - **12 个互通场景**：每章地表、上层圣所、地下档案；八张高纵深子地图支持攀爬、下降和环形返程。切换场景保留本次探险的生命、能力和机关状态。
 - **地图分级缩放**：100% 看场景关系，150% 看地形，200–300% 看守卫和机关；分区切换、迷雾、探索度及回收标记。

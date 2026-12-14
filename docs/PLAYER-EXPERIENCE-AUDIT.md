@@ -65,13 +65,13 @@ they are not advertised as additional mechanics merely because their code exists
 | Menu-only furnace | Keeper and furnace are visible in shop rooms; Interact opens purchases and resumes play | Declared shop-position fixture and EN/CN forge screenshots |
 | Weak chapter presence | Four settlement facades and functional relays change windows/light/pipes/signals; short chapter response | Native chapter-1 relay; staged chapter 2–4 selection with native restore input |
 | Unreadable room graph | Role signs, optional rune descriptions and separated repeated patrol beats | Four-theme graph/model tests; existing rune/traversal browser checks |
-| New controls on touch/controller | 44px HUD buttons and virtual L3/R3 action paths | 390×844 EN/CN touch screenshots and scripted Gamepad API fixtures; hardware remains untested |
+| New controls on touch/controller | 44px HUD buttons, in-field drag layout, 30–100% opacity and virtual L3/R3 action paths | `test:touch-layout-browser` drags the stick, changes opacity, resumes play and reloads; EN/CN screenshots; hardware remains untested |
 
 Screenshots named `v51-title`, `v51-entry`, `v51-relay`, `v51-build`, `v51-attack`, `v51-sanctuary`
 are native access evidence without grants, teleports or invulnerability.
 `v51-flask`, `v51-forge`, `v51-rebirth`, `v51-chapter-*` use conditional
 fixtures. [Evidence JSON](player-experience-evidence.json) records native
-coordinates, build values, consumed IDs and scene keys. Thirty new English/
+coordinates, build values, consumed IDs and scene keys. Thirty-two new English/
 Simplified Chinese screenshots include four portrait touch-emulation views.
 Six baseline before captures remain available for direct comparison.
 

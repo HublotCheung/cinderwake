@@ -6,7 +6,33 @@ export interface Placement {
   y: number;
   size: number;
 }
-export const TOUCH_LAYOUT = { minSize: 44, maxSize: 150, gap: 8, grid: 8, portraitHeight: 0.49 };
+export const TOUCH_LAYOUT = {
+  minSize: 44,
+  maxSize: 150,
+  gap: 8,
+  grid: 8,
+  portraitHeight: 0.49,
+  minPercent: 8,
+  maxPercent: 92,
+  minOpacity: 0.3,
+  maxOpacity: 1,
+  defaultOpacity: 0.72,
+};
+export const clampTouchOpacity = (value: number): number =>
+  Math.max(
+    TOUCH_LAYOUT.minOpacity,
+    Math.min(TOUCH_LAYOUT.maxOpacity, Number.isFinite(value) ? value : TOUCH_LAYOUT.defaultOpacity),
+  );
+/** Apply a drag delta in percentage points without letting a control leave the surface. */
+export function movePlacement(start: Placement, dxPercent: number, dyPercent: number): Placement {
+  const clamp = (value: number) =>
+    Math.max(TOUCH_LAYOUT.minPercent, Math.min(TOUCH_LAYOUT.maxPercent, value));
+  return {
+    ...start,
+    x: clamp(start.x + (Number.isFinite(dxPercent) ? dxPercent : 0)),
+    y: clamp(start.y + (Number.isFinite(dyPercent) ? dyPercent : 0)),
+  };
+}
 export const defaultLayout = (): Record<Control, Placement> => ({
   stick: { x: 15, y: 74, size: 112 },
   jump: { x: 88, y: 72, size: 66 },
@@ -27,10 +53,11 @@ export function resolveTouchLayout(
   height: number,
   portrait: boolean,
   expanded: boolean,
+  includeMore = true,
 ): Partial<Record<ResolvedControl, Placement>> {
   const cfg = TOUCH_LAYOUT;
   const ids: ResolvedControl[] = ['stick', 'jump', 'attack', 'roll', 'guard'];
-  if (portrait) ids.push('more');
+  if (portrait && includeMore) ids.push('more');
   if (!portrait || expanded) ids.push('interact', 'run', 'skill1', 'skill2');
   const preferences = { ...saved, more: { x: 88, y: 22, size: 44 } };
   for (let reduction = 0; reduction <= cfg.maxSize - cfg.minSize; reduction += 2) {
