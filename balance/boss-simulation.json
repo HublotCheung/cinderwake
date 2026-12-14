@@ -1,0 +1,1605 @@
+{
+  "copyright": "© 2026 Hublot_Cheung · Non-commercial study and collaborative development only.",
+  "scenarios": [
+    {
+      "weaponId": "cinderblade",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 1,
+      "hits": 12,
+      "idealSeconds": 4.655
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 1,
+      "hits": 15,
+      "idealSeconds": 5.9
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 1,
+      "hits": 18,
+      "idealSeconds": 7.145
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 1,
+      "hits": 21,
+      "idealSeconds": 8.39
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 1,
+      "hits": 26,
+      "idealSeconds": 10.465
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 1,
+      "hits": 16,
+      "idealSeconds": 6.315
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 1,
+      "hits": 20,
+      "idealSeconds": 7.975
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 1,
+      "hits": 24,
+      "idealSeconds": 9.635
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 1,
+      "hits": 28,
+      "idealSeconds": 11.295
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 1,
+      "hits": 34,
+      "idealSeconds": 13.785
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 1,
+      "hits": 18,
+      "idealSeconds": 7.145
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 1,
+      "hits": 22,
+      "idealSeconds": 8.805
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 1,
+      "hits": 27,
+      "idealSeconds": 10.88
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 1,
+      "hits": 32,
+      "idealSeconds": 12.955
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 1,
+      "hits": 38,
+      "idealSeconds": 15.445
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 1,
+      "hits": 24,
+      "idealSeconds": 9.635
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 1,
+      "hits": 29,
+      "idealSeconds": 11.71
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 1,
+      "hits": 35,
+      "idealSeconds": 14.2
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 1,
+      "hits": 42,
+      "idealSeconds": 17.105
+    },
+    {
+      "weaponId": "cinderblade",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 1,
+      "hits": 51,
+      "idealSeconds": 20.84
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 3,
+      "hits": 4,
+      "idealSeconds": 3.495
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 3,
+      "hits": 5,
+      "idealSeconds": 4.52
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 3,
+      "hits": 6,
+      "idealSeconds": 5.545
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 3,
+      "hits": 7,
+      "idealSeconds": 6.57
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 3,
+      "hits": 9,
+      "idealSeconds": 8.62
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 3,
+      "hits": 6,
+      "idealSeconds": 5.545
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 3,
+      "hits": 7,
+      "idealSeconds": 6.57
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 3,
+      "hits": 8,
+      "idealSeconds": 7.595
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 3,
+      "hits": 10,
+      "idealSeconds": 9.645
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 3,
+      "hits": 12,
+      "idealSeconds": 11.695
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 3,
+      "hits": 6,
+      "idealSeconds": 5.545
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 3,
+      "hits": 8,
+      "idealSeconds": 7.595
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 3,
+      "hits": 9,
+      "idealSeconds": 8.62
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 3,
+      "hits": 11,
+      "idealSeconds": 10.67
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 3,
+      "hits": 13,
+      "idealSeconds": 12.72
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 3,
+      "hits": 8,
+      "idealSeconds": 7.595
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 3,
+      "hits": 10,
+      "idealSeconds": 9.645
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 3,
+      "hits": 12,
+      "idealSeconds": 11.695
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 3,
+      "hits": 14,
+      "idealSeconds": 13.745
+    },
+    {
+      "weaponId": "maul",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 3,
+      "hits": 17,
+      "idealSeconds": 16.82
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 0.75,
+      "hits": 16,
+      "idealSeconds": 4.48
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 0.75,
+      "hits": 20,
+      "idealSeconds": 5.66
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 0.75,
+      "hits": 24,
+      "idealSeconds": 6.84
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 0.75,
+      "hits": 28,
+      "idealSeconds": 8.02
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 0.75,
+      "hits": 34,
+      "idealSeconds": 9.79
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 0.75,
+      "hits": 22,
+      "idealSeconds": 6.25
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 0.75,
+      "hits": 26,
+      "idealSeconds": 7.43
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 0.75,
+      "hits": 31,
+      "idealSeconds": 8.905
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 0.75,
+      "hits": 38,
+      "idealSeconds": 10.97
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 0.75,
+      "hits": 45,
+      "idealSeconds": 13.035
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 0.75,
+      "hits": 24,
+      "idealSeconds": 6.84
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 0.75,
+      "hits": 29,
+      "idealSeconds": 8.315
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 0.75,
+      "hits": 35,
+      "idealSeconds": 10.085
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 0.75,
+      "hits": 42,
+      "idealSeconds": 12.15
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 0.75,
+      "hits": 51,
+      "idealSeconds": 14.805
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 0.75,
+      "hits": 32,
+      "idealSeconds": 9.2
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 0.75,
+      "hits": 39,
+      "idealSeconds": 11.265
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 0.75,
+      "hits": 47,
+      "idealSeconds": 13.625
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 0.75,
+      "hits": 56,
+      "idealSeconds": 16.28
+    },
+    {
+      "weaponId": "thorn",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 0.75,
+      "hits": 68,
+      "idealSeconds": 19.82
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 1,
+      "hits": 12,
+      "idealSeconds": 5.595
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 1,
+      "hits": 15,
+      "idealSeconds": 7.08
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 1,
+      "hits": 18,
+      "idealSeconds": 8.565
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 1,
+      "hits": 21,
+      "idealSeconds": 10.05
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 1,
+      "hits": 26,
+      "idealSeconds": 12.525
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 1,
+      "hits": 16,
+      "idealSeconds": 7.575
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 1,
+      "hits": 20,
+      "idealSeconds": 9.555
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 1,
+      "hits": 24,
+      "idealSeconds": 11.535
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 1,
+      "hits": 28,
+      "idealSeconds": 13.515
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 1,
+      "hits": 34,
+      "idealSeconds": 16.485
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 1,
+      "hits": 18,
+      "idealSeconds": 8.565
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 1,
+      "hits": 22,
+      "idealSeconds": 10.545
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 1,
+      "hits": 27,
+      "idealSeconds": 13.02
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 1,
+      "hits": 32,
+      "idealSeconds": 15.495
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 1,
+      "hits": 38,
+      "idealSeconds": 18.465
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 1,
+      "hits": 24,
+      "idealSeconds": 11.535
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 1,
+      "hits": 29,
+      "idealSeconds": 14.01
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 1,
+      "hits": 35,
+      "idealSeconds": 16.98
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 1,
+      "hits": 42,
+      "idealSeconds": 20.445
+    },
+    {
+      "weaponId": "emberwand",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 1,
+      "hits": 51,
+      "idealSeconds": 24.9
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 1.5,
+      "hits": 8,
+      "idealSeconds": 5.13
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 1.5,
+      "hits": 10,
+      "idealSeconds": 6.51
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 1.5,
+      "hits": 12,
+      "idealSeconds": 7.89
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 1.5,
+      "hits": 14,
+      "idealSeconds": 9.27
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 1.5,
+      "hits": 17,
+      "idealSeconds": 11.34
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 1.5,
+      "hits": 11,
+      "idealSeconds": 7.2
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 1.5,
+      "hits": 13,
+      "idealSeconds": 8.58
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 1.5,
+      "hits": 16,
+      "idealSeconds": 10.65
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 1.5,
+      "hits": 19,
+      "idealSeconds": 12.72
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 1.5,
+      "hits": 23,
+      "idealSeconds": 15.48
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 1.5,
+      "hits": 12,
+      "idealSeconds": 7.89
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 1.5,
+      "hits": 15,
+      "idealSeconds": 9.96
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 1.5,
+      "hits": 18,
+      "idealSeconds": 12.03
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 1.5,
+      "hits": 21,
+      "idealSeconds": 14.1
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 1.5,
+      "hits": 26,
+      "idealSeconds": 17.55
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 1.5,
+      "hits": 16,
+      "idealSeconds": 10.65
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 1.5,
+      "hits": 20,
+      "idealSeconds": 13.41
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 1.5,
+      "hits": 24,
+      "idealSeconds": 16.17
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 1.5,
+      "hits": 28,
+      "idealSeconds": 18.93
+    },
+    {
+      "weaponId": "frostbow",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 1.5,
+      "hits": 34,
+      "idealSeconds": 23.07
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 0.8,
+      "hits": 15,
+      "idealSeconds": 5.85
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 0.8,
+      "hits": 18,
+      "idealSeconds": 7.08
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 0.8,
+      "hits": 22,
+      "idealSeconds": 8.72
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 0.8,
+      "hits": 27,
+      "idealSeconds": 10.77
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 0.8,
+      "hits": 32,
+      "idealSeconds": 12.82
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 0.8,
+      "hits": 20,
+      "idealSeconds": 7.9
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 0.8,
+      "hits": 24,
+      "idealSeconds": 9.54
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 0.8,
+      "hits": 29,
+      "idealSeconds": 11.59
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 0.8,
+      "hits": 35,
+      "idealSeconds": 14.05
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 0.8,
+      "hits": 42,
+      "idealSeconds": 16.92
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 0.8,
+      "hits": 23,
+      "idealSeconds": 9.13
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 0.8,
+      "hits": 27,
+      "idealSeconds": 10.77
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 0.8,
+      "hits": 33,
+      "idealSeconds": 13.23
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 0.8,
+      "hits": 40,
+      "idealSeconds": 16.1
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 0.8,
+      "hits": 48,
+      "idealSeconds": 19.38
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 0.8,
+      "hits": 30,
+      "idealSeconds": 12
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 0.8,
+      "hits": 36,
+      "idealSeconds": 14.46
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 0.8,
+      "hits": 44,
+      "idealSeconds": 17.74
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 0.8,
+      "hits": 53,
+      "idealSeconds": 21.43
+    },
+    {
+      "weaponId": "rotorb",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 0.8,
+      "hits": 64,
+      "idealSeconds": 25.94
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 3,
+      "hits": 4,
+      "idealSeconds": 18.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 3,
+      "hits": 5,
+      "idealSeconds": 24.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 3,
+      "hits": 6,
+      "idealSeconds": 30.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 3,
+      "hits": 7,
+      "idealSeconds": 36.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 3,
+      "hits": 9,
+      "idealSeconds": 48.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 3,
+      "hits": 6,
+      "idealSeconds": 30.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 3,
+      "hits": 7,
+      "idealSeconds": 36.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 3,
+      "hits": 8,
+      "idealSeconds": 42.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 3,
+      "hits": 10,
+      "idealSeconds": 54.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 3,
+      "hits": 12,
+      "idealSeconds": 66.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 3,
+      "hits": 6,
+      "idealSeconds": 30.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 3,
+      "hits": 8,
+      "idealSeconds": 42.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 3,
+      "hits": 9,
+      "idealSeconds": 48.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 3,
+      "hits": 11,
+      "idealSeconds": 60.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 3,
+      "hits": 13,
+      "idealSeconds": 72.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 3,
+      "hits": 8,
+      "idealSeconds": 42.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 3,
+      "hits": 10,
+      "idealSeconds": 54.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 3,
+      "hits": 12,
+      "idealSeconds": 66.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 3,
+      "hits": 14,
+      "idealSeconds": 78.2
+    },
+    {
+      "weaponId": "flare",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 3,
+      "hits": 17,
+      "idealSeconds": 96.2
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 0,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 12,
+      "damage": 2,
+      "hits": 6,
+      "idealSeconds": 40.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 0,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 14.399999999999999,
+      "damage": 2,
+      "hits": 8,
+      "idealSeconds": 56.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 0,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 17.4,
+      "damage": 2,
+      "hits": 9,
+      "idealSeconds": 64.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 0,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 21,
+      "damage": 2,
+      "hits": 11,
+      "idealSeconds": 80.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 0,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 25.200000000000003,
+      "damage": 2,
+      "hits": 13,
+      "idealSeconds": 96.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 1,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 16,
+      "damage": 2,
+      "hits": 8,
+      "idealSeconds": 56.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 1,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 19.2,
+      "damage": 2,
+      "hits": 10,
+      "idealSeconds": 72.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 1,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 23.2,
+      "damage": 2,
+      "hits": 12,
+      "idealSeconds": 88.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 1,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 28,
+      "damage": 2,
+      "hits": 14,
+      "idealSeconds": 104.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 1,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 33.6,
+      "damage": 2,
+      "hits": 17,
+      "idealSeconds": 128.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 2,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 18,
+      "damage": 2,
+      "hits": 9,
+      "idealSeconds": 64.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 2,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 21.599999999999998,
+      "damage": 2,
+      "hits": 11,
+      "idealSeconds": 80.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 2,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 26.099999999999998,
+      "damage": 2,
+      "hits": 14,
+      "idealSeconds": 104.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 2,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 31.5,
+      "damage": 2,
+      "hits": 16,
+      "idealSeconds": 120.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 2,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 37.800000000000004,
+      "damage": 2,
+      "hits": 19,
+      "idealSeconds": 144.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 3,
+      "cell": 0,
+      "scrolls": 0,
+      "hp": 24,
+      "damage": 2,
+      "hits": 12,
+      "idealSeconds": 88.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 3,
+      "cell": 1,
+      "scrolls": 0,
+      "hp": 28.799999999999997,
+      "damage": 2,
+      "hits": 15,
+      "idealSeconds": 112.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 3,
+      "cell": 2,
+      "scrolls": 0,
+      "hp": 34.8,
+      "damage": 2,
+      "hits": 18,
+      "idealSeconds": 136.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 3,
+      "cell": 3,
+      "scrolls": 0,
+      "hp": 42,
+      "damage": 2,
+      "hits": 21,
+      "idealSeconds": 160.16
+    },
+    {
+      "weaponId": "nova",
+      "chapter": 3,
+      "cell": 4,
+      "scrolls": 0,
+      "hp": 50.400000000000006,
+      "damage": 2,
+      "hits": 26,
+      "idealSeconds": 200.16
+    }
+  ]
+}

@@ -29,6 +29,18 @@
       "sha256": "fb578aa037273618806b55def26d07f9e41ee9fd01c1c1379b4e3ea3c4b319c2",
       "attribution": "Hublot_Cheung"
     },
+    "balance/README.md": {
+      "sha256": "3edd9ffc16c82c8a9092aa3e76f101ca723367dfcaf06f21dc14774265e0bb03",
+      "attribution": "Hublot_Cheung"
+    },
+    "balance/boss-simulation.json": {
+      "sha256": "e577f0c8504632ac4b9a67c83ab408c46dc192108cabe5311bcdf806513a99ea",
+      "attribution": "Hublot_Cheung"
+    },
+    "balance/tables.json": {
+      "sha256": "f630f0a352f11b5a45229ee2c802d2a93f5b5d0d8f7120927548c5d1a48c93f8",
+      "attribution": "Hublot_Cheung"
+    },
     "docs/QA-DEVICE-MATRIX.md": {
       "sha256": "26b3ff6a121e19b278e2832a47b282cc2bc395878d60ff66d3428d2f7e7674c8",
       "attribution": "Hublot_Cheung"
@@ -214,7 +226,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "319e946edc5cd639598a4130a9b156b2f498f7dbbeed9dbf50b9e8a518aa47db",
+      "sha256": "2aabe78d51de7949d3ffc4cb5d55f37482ac40890d957715b7b85730c7a97b5c",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {
@@ -234,7 +246,7 @@
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "a511b9efd1b6ec669ba846464f346eea3924ec3ebc77ed38ac8444dd4a518dff",
+      "sha256": "e1ac9bae231f92d2c587791f79bf5a5a751c1b890c2ffd55eb421564a1004954",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -251,6 +263,10 @@
     },
     "scripts/audio-tests.cjs": {
       "sha256": "b5e05801110e8ff5397d1ba53d3ccc4f897b9292eaf164b04754e617c9b03735",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/balance-tests.cjs": {
+      "sha256": "5c7d296671d80674896d68a995392f99395f0eca25bf505d31f956d8ceb0c229",
       "attribution": "Hublot_Cheung"
     },
     "scripts/boss-fsm-tests.cjs": {
@@ -487,6 +503,14 @@
     },
     "src/art/wardens.ts": {
       "sha256": "b53fbefd8df77bd68c5ae99c9c410eca5b5888f4ade1bd1028abb5ac303b0dbd",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/balance/simulate.ts": {
+      "sha256": "d118bee2639e07ea40c9ed07545ee44330ec5866b2fa87c0f0179f1fbb7b89b0",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/balance/tables.ts": {
+      "sha256": "a515e926d1186f042fdfcfe88c60126855ff06a88c0b15419868407db33cdb87",
       "attribution": "Hublot_Cheung"
     },
     "src/combat/affixes.ts": {
