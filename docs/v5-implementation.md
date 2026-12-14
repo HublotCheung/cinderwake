@@ -50,7 +50,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T5.3 Windup cues
 - [x] T5.4 Difficulty cells 0–4
 - [x] T5.5 Cursed chests
-- [ ] T5.6 Boss difficulty regression
+- [x] T5.6 Boss difficulty regression
 - [ ] T6.1 Animation density
 - [ ] T6.2 Dynamic lighting
 - [ ] T6.3 Audio
@@ -97,6 +97,18 @@ Each implementation commit records its commands and outcome here.
   The simulation deadline, kill count, consumed chest and defeated guards
   persist across reload. Challenge guards cannot be respawned for rewards.
   The pure state machine contains no engine code.
+- T5.6 verification: pure tests cover all five cells, migration/clamping,
+  healing monotonicity, four Boss HP tables and all three phase thresholds.
+  Browser matrix covers four Bosses at cells 0/2/4 with native keyboard
+  parry, roll, and repeated starter-blade attacks. Arena positions and
+  stationary Bosses isolate defense/damage; this is not a human balance
+  certification. The separate full campaign regression exercises all four
+  moving Boss attack patterns, seal recovery and chapter completion.
+  Curse browser tests cover native acceptance, refresh during challenge,
+  guard restoration, successful reward, no duplicate claim, lethal damage
+  and timeout. Persistence, 1,000-seed guarantees, core localization,
+  configuration, architecture, formatting, lint and production build pass.
+
 - T5.1–T5.3: each procedural theme now samples eight enemy types, including
   the existing guardian charge plus explosive vessels, shield sentinels,
   bounded summoners and ground-spike engines. Shared pure configuration drives
