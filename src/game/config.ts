@@ -92,6 +92,7 @@ export const CAMPAIGN = {
 } as const;
 
 export const PLAYER_VISUAL = {
+  hurtPoseMs: 200,
   bounceSquashX: 1.18, bounceSquashY: 0.82,
   jumpDust: 4, jumpDustScale: 0.7, jumpSquashX: 0.84, jumpSquashY: 1.14,
   landMinSpeed: 220, heavyLandSpeed: 380, heavyLandDust: 9, lightLandDust: 5,

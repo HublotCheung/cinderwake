@@ -44,6 +44,14 @@ function basePose(): RookPose {
 }
 
 export const ROOK_POSES: Record<string, RookPose> = {
+  windup0: { ...basePose(), lean: -1, frontHand: [19, 19], backHand: [9, 24], scarfPhase: 1 },
+  windup1: { ...basePose(), lean: -2, crouch: 1, frontHand: [14, 14], backHand: [10, 22], scarfPhase: 2 },
+  strike0: { ...basePose(), lean: 3, frontHand: [27, 17], backHand: [12, 22], frontFoot: [24, GROUND], scarfPhase: 3, scarfLift: 3 },
+  strike1: { ...basePose(), lean: 4, frontHand: [29, 23], backHand: [13, 24], frontFoot: [25, GROUND], scarfPhase: 4, scarfLift: 2 },
+  recover0: { ...basePose(), lean: 2, frontHand: [26, 28], backHand: [11, 25], scarfPhase: 5 },
+  recover1: { ...basePose(), lean: 1, frontHand: [23, 27], backHand: [10, 26], scarfPhase: 6 },
+  hurt1: { ...basePose(), lean: -4, bob: 1, frontHand: [22, 18], backHand: [6, 22], headTilt: -2, scarfPhase: 2, scarfLift: 3 },
+  hurt2: { ...basePose(), lean: -1, frontHand: [23, 24], backHand: [8, 25], headTilt: -1, scarfPhase: 3 },
   roll0: { ...basePose(), bob: 8, crouch: 2, lean: 4, frontFoot: [24, GROUND], backFoot: [8, GROUND - 4], frontHand: [24, 32], backHand: [10, 29], scarfPhase: 1 },
   roll1: { ...basePose(), bob: 10, crouch: 2, lean: 1, frontFoot: [21, GROUND - 2], backFoot: [10, GROUND], frontHand: [21, 33], backHand: [12, 32], scarfPhase: 2 },
   roll2: { ...basePose(), bob: 9, crouch: 2, lean: -3, frontFoot: [17, GROUND], backFoot: [8, GROUND - 2], frontHand: [19, 30], backHand: [9, 33], scarfPhase: 3 },
@@ -402,6 +410,9 @@ export function drawRook(ctx: Ctx, pose: RookPose): void {
 }
 
 export const ROOK_ANIMS: { key: string; frames: string[]; frameRate: number; repeat: number }[] = [
+  { key: 'attack-windup', frames: ['windup0', 'windup1'], frameRate: 16, repeat: 0 },
+  { key: 'attack-active', frames: ['strike0', 'strike1'], frameRate: 20, repeat: 0 },
+  { key: 'attack-recover', frames: ['recover0', 'recover1'], frameRate: 12, repeat: 0 },
   { key: 'roll', frames: ['roll0', 'roll1', 'roll2', 'roll3'], frameRate: 16, repeat: -1 },
   { key: 'crouch', frames: ['crouch'], frameRate: 1, repeat: -1 },
   { key: 'idle', frames: ['idle0', 'idle1', 'idle2', 'idle3'], frameRate: 5, repeat: -1 },
@@ -409,7 +420,7 @@ export const ROOK_ANIMS: { key: string; frames: string[]; frameRate: number; rep
   { key: 'jump', frames: ['jump0', 'jump1'], frameRate: 8, repeat: -1 },
   { key: 'fall', frames: ['fall0', 'fall1'], frameRate: 6, repeat: -1 },
   { key: 'land', frames: ['land'], frameRate: 8, repeat: 0 },
-  { key: 'hurt', frames: ['hurt'], frameRate: 8, repeat: 0 },
+  { key: 'hurt', frames: ['hurt', 'hurt1', 'hurt2'], frameRate: 15, repeat: 0 },
   { key: 'dead', frames: ['dead'], frameRate: 8, repeat: 0 },
   { key: 'pound', frames: ['pound'], frameRate: 8, repeat: 0 },
 ];

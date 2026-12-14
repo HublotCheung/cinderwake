@@ -53,6 +53,7 @@ export class Player {
   private dustTimer = 0;
   private runTime = 0;
   private jumpLock = 0;
+  private hurtPoseUntil = 0;
 
   constructor(scene: GameScene, x: number, y: number) {
     this.scene = scene;
@@ -82,6 +83,7 @@ export class Player {
 
   setPosition(x: number, y: number): void {
     this.combat.reset(this.now);
+    this.hurtPoseUntil = 0;
     this.scene.clearPlatformDrop();
     this.crouching = false;
     this.body.setSize(MOVE.bodyWidth, MOVE.bodyHeight, false).setOffset(MOVE.bodyOffsetX, MOVE.bodyOffsetY);
@@ -253,6 +255,9 @@ export class Player {
   private updateAnim(dt: number, onGround: boolean, input: InputState): void {
     this.sprite.anims.timeScale = 1;
     if (this.combat.rollAction.phase(this.now) === 'roll') { this.play('rook-roll'); return; }
+    if (this.now < this.hurtPoseUntil) { this.play('rook-hurt'); return; }
+    const attackPhase = this.combat.attack.fsm.state;
+    if (attackPhase !== 'idle') { this.play(`rook-attack-${attackPhase}`); return; }
     this.landTimer = Math.max(0, this.landTimer - dt);
     const speed = Math.abs(this.body.velocity.x);
     this.runTime += dt * (FX.runClockBase + speed / FX.runClockSpeed);
@@ -291,5 +296,6 @@ export class Player {
     const dir = this.sprite.x < fromX ? -1 : 1;
     this.body.setVelocity(dir * COMBAT.knockbackX, COMBAT.knockbackY);
     this.invuln = COMBAT.hurtIframes;
+    this.hurtPoseUntil = this.now + FX.hurtPoseMs;
   }
 }
