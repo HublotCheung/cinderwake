@@ -24,8 +24,8 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T1.4 Boss FSM and view
 - [x] T1.5 Damage pipeline
 - [x] T1.6 Scene builders and event-driven UI
-- [ ] T2.1 Prioritized invulnerability
-- [ ] T2.2 Roll
+- [x] T2.1 Prioritized invulnerability
+- [x] T2.2 Roll
 - [ ] T2.3 Parry and charm slot
 - [ ] T2.4 Weapons and equipment
 - [ ] T2.5 Attack execution and hit feedback
@@ -141,3 +141,20 @@ Each implementation commit records its commands and outcome here.
   window/stun primitives pass standalone VM tests. They are not yet connected to
   gameplay; T2 tasks remain unchecked. Roll distance integrates partial final
   steps, preserving 72.8px at 30/60/144Hz and irregular steps.
+- T2.1–T2.2 runtime: PlayerCombat owns absolute-time defense; hurt/roll/powerup
+  priorities are 2/1/3. Death and relocation reset windows. Roll travels 72.8px
+  over 280ms, protects for 180ms, recovers for 120ms and has a 450ms cooldown.
+  Physics resolves walls; gravity continues; movement/jump/drop cannot cancel
+  the roll. K/L, standard-pad east and native touch trigger it. K is no longer
+  a jump alias; Space/Z/W/Up remain. RB runs; LB guards. Saved legacy default
+  touch layouts move Run aside and receive Roll/Parry controls.
+  Build, core, config, architecture, enemy, input, defense, lint, formatting,
+  full browser and platform-drop suites pass.
+- T2.3 runtime defense is integrated: F/LB/touch Parry consumes a single
+  150ms press, requires the lantern charm, reflects hostile projectiles into
+  friendly collision handling, and puts lunging guardians into a 900ms stun.
+  Browser tests verify damage inside/outside roll windows, enemy pass-through,
+  cooldown rejection, actual projectile reflection, guardian stun, no-charm
+  damage and all device mappings. Pure tests cover exact timing boundaries,
+  priority, stun accumulation and recovery. T2.3 remains open until the
+  player-facing equipment slot is delivered with T2.4.

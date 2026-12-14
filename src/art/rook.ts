@@ -44,6 +44,10 @@ function basePose(): RookPose {
 }
 
 export const ROOK_POSES: Record<string, RookPose> = {
+  roll0: { ...basePose(), bob: 8, crouch: 2, lean: 4, frontFoot: [24, GROUND], backFoot: [8, GROUND - 4], frontHand: [24, 32], backHand: [10, 29], scarfPhase: 1 },
+  roll1: { ...basePose(), bob: 10, crouch: 2, lean: 1, frontFoot: [21, GROUND - 2], backFoot: [10, GROUND], frontHand: [21, 33], backHand: [12, 32], scarfPhase: 2 },
+  roll2: { ...basePose(), bob: 9, crouch: 2, lean: -3, frontFoot: [17, GROUND], backFoot: [8, GROUND - 2], frontHand: [19, 30], backHand: [9, 33], scarfPhase: 3 },
+  roll3: { ...basePose(), bob: 7, crouch: 3, lean: 3, frontFoot: [23, GROUND], backFoot: [12, GROUND - 2], frontHand: [24, 29], backHand: [12, 31], scarfPhase: 4 },
   crouch: { ...basePose(), bob: 7, crouch: 4, lean: 3, frontFoot: [24, GROUND], backFoot: [9, GROUND], frontHand: [26, 33], backHand: [12, 33], scarfPhase: 3.2 },
   idle0: { ...basePose(), bob: 0, scarfPhase: 0.2 },
   idle1: { ...basePose(), bob: -1, scarfPhase: 0.9, scarfLift: 1 },
@@ -398,6 +402,7 @@ export function drawRook(ctx: Ctx, pose: RookPose): void {
 }
 
 export const ROOK_ANIMS: { key: string; frames: string[]; frameRate: number; repeat: number }[] = [
+  { key: 'roll', frames: ['roll0', 'roll1', 'roll2', 'roll3'], frameRate: 16, repeat: -1 },
   { key: 'crouch', frames: ['crouch'], frameRate: 1, repeat: -1 },
   { key: 'idle', frames: ['idle0', 'idle1', 'idle2', 'idle3'], frameRate: 5, repeat: -1 },
   { key: 'run', frames: ['run0', 'run1', 'run2', 'run3', 'run4', 'run5', 'run6', 'run7'], frameRate: 15, repeat: -1 },

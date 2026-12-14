@@ -13,6 +13,8 @@ export const keyboardBindings = {
   space: 'SPACE',
   z: 'Z',
   k: 'K',
+  l: 'L',
+  f: 'F',
   x: 'X',
   shift: 'SHIFT',
   esc: 'ESC',
@@ -22,7 +24,7 @@ export const keyboardBindings = {
   c: 'C',
   e: 'E',
 };
-const jumpCodes = ['Space', 'KeyZ', 'KeyK', 'KeyW', 'ArrowUp'];
+const jumpCodes = ['Space', 'KeyZ', 'KeyW', 'ArrowUp'];
 export class KeyboardAdapter {
   private queued = emptyInput();
   record(code: string, down: boolean, repeat: boolean, downHeld: boolean): void {
@@ -33,6 +35,8 @@ export class KeyboardAdapter {
     }
     if (down && (code === 'KeyJ' || code === 'KeyC')) this.queued.attackPressed = true;
     if (down && code === 'KeyE') this.queued.interactPressed = true;
+    if (down && (code === 'KeyK' || code === 'KeyL')) this.queued.rollPressed = true;
+    if (down && code === 'KeyF') this.queued.guardPressed = true;
   }
   sample(keys: Record<string, { isDown: boolean }>): InputState {
     const held = (...names: string[]) => names.some((name) => keys[name]?.isDown);
@@ -41,7 +45,9 @@ export class KeyboardAdapter {
       left: held('left', 'a'),
       right: held('right', 'd'),
       down: held('down', 's'),
-      jumpDown: held('space', 'z', 'k', 'w', 'up'),
+      jumpDown: held('space', 'z', 'w', 'up'),
+      rollHeld: held('k', 'l'),
+      guardHeld: held('f'),
       run: held('shift', 'x'),
       attackHeld: held('j', 'c'),
       interactHeld: held('e'),

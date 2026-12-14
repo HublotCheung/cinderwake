@@ -1,8 +1,13 @@
 // © 2026 Hublot_Cheung · English / 简体中文 / 繁體中文. Non-commercial only.
 import type { Dict, Lang } from './index';
 const copy: Record<string, [string,string,string]> = {
+  'touch.roll': ['Roll','翻滚','翻滾'], 'touch.guard': ['Parry','招架','招架'],
   'controls.drop': ['Drop through platform', '向下穿过平台', '向下穿過平臺'],
-  'controls.hint': ['← → / A D move · Space jump · S / ↓ + Space drop through platform · Shift run · ↓ crouch · J / C shoot · E interact · Q map · Tab journal · Esc pause', '← → / A D 移动 · 空格跳跃 · S / ↓ + 空格下跳平台 · Shift 奔跑 · ↓ 下蹲 · J / C 射击 · E 互动 · Q 地图 · Tab 手记 · Esc 暂停', '← → / A D 移動 · 空白鍵跳躍 · S / ↓ + 空白鍵下跳平臺 · Shift 奔跑 · ↓ 蹲下 · J / C 射擊 · E 互動 · Q 地圖 · Tab 手記 · Esc 暫停'],
+  'controls.roll': ['Roll','翻滚','翻滾'], 'controls.guard': ['Parry (lantern charm)','招架（灯盏护符）','招架（燈盞護符）'],
+  'controls.hint': ['← → / A D move · Space jump · S / ↓ + Space drop through platform · Shift run · K / L roll · F parry with lantern charm · ↓ crouch · J / C shoot · E interact · Q map · Tab journal · Esc pause', '← → / A D 移动 · 空格跳跃 · S / ↓ + 空格下跳平台 · Shift 奔跑 · K / L 翻滚 · F 灯盏招架 · ↓ 下蹲 · J / C 射击 · E 互动 · Q 地图 · Tab 手记 · Esc 暂停', '← → / A D 移動 · 空白鍵跳躍 · S / ↓ + 空白鍵下跳平臺 · Shift 奔跑 · K / L 翻滾 · F 燈盞招架 · ↓ 蹲下 · J / C 射擊 · E 互動 · Q 地圖 · Tab 手記 · Esc 暫停'],
+  'pad.xbox': ['Xbox · A jump / B roll / X shoot / LB parry / RB run', 'Xbox · A 跳跃 / B 翻滚 / X 射击 / LB 招架 / RB 奔跑', 'Xbox · A 跳躍 / B 翻滾 / X 射擊 / LB 招架 / RB 奔跑'],
+  'pad.nintendo': ['Nintendo · B jump / A roll / Y shoot / L parry / R run', '任天堂 · B 跳跃 / A 翻滚 / Y 射击 / L 招架 / R 奔跑', '任天堂 · B 跳躍 / A 翻滾 / Y 射擊 / L 招架 / R 奔跑'],
+  'pad.playstation': ['PlayStation · × jump / ○ roll / □ shoot / L1 parry / R1 run', 'PlayStation · × 跳跃 / ○ 翻滚 / □ 射击 / L1 招架 / R1 奔跑', 'PlayStation · × 跳躍 / ○ 翻滾 / □ 射擊 / L1 招架 / R1 奔跑'],
   'touch.title': ['TOUCH LAYOUT', '触屏布局', '觸控配置'],
   'touch.hint': ['Adjust each control independently. Positions use the control area shown below; your layout is saved on this device. Joystick down crouches; down + Jump drops through a platform. Hold » to run.', '可分别调整每个控件，位置对应下方操作区预览，设置保存在本机。摇杆下推为下蹲，下推 + 跳跃可下跳平台，按住 » 奔跑。', '可分別調整每個控件，位置對應下方操作區預覽，設定儲存在本機。搖桿下推為蹲下，下推 + 跳躍可下跳平臺，按住 » 奔跑。'],
   'touch.mode': ['Touch controls', '触屏控制', '觸控操作'],

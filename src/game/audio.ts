@@ -706,6 +706,14 @@ class AudioEngine {
     if (!this.unlocked || this.muted || this.sfxVolume <= 0.001) return;
     const ctx = this.ctx!;
     switch (name) {
+      case 'roll':
+        this.noiseBurst(0.14, 1200, 0.09, 'bandpass');
+        this.sweep(180, 70, 0.15, 'triangle', 0.07);
+        break;
+      case 'parry':
+        this.sweep(1046, 2093, 0.16, 'sine', 0.14);
+        this.sweep(1568, 2349, 0.22, 'triangle', 0.09, 0.04);
+        break;
       case 'jump':
         this.sweep(320, 620, 0.1, 'square', 0.08);
         this.noiseBurst(0.06, 2400, 0.03, 'highpass');

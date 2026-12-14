@@ -35,6 +35,10 @@ export const MOVE = {
   bodyOffsetX: 10, bodyOffsetY: 18, crouchOffsetY: 28,
 } as const;
 export const COMBAT = {
+  iframePriority: { roll: 1, hurt: 2, powerup: 3 },
+  roll: { durationMs: 280, iframeMs: 180, speed: 260, cooldownMs: 450, recoveryMs: 120 },
+  parry: { windowMs: 150, reflectMultiplier: 1.5, stunAmount: 100, stunThreshold: 100,
+    stunMs: 900, rewardIframesMs: 180, tint: 0xc8f5ff, sparks: 12, ringScale: 0.7 },
   hurtIframes: 1.35,
   // Existing campaign scene overrides Player.hurtKnockback's duration.
   campaignHurtIframes: 1.4, respawnIframes: 1.6,

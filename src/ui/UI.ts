@@ -709,6 +709,8 @@ export class UI {
           <span><span class="key-cap">A</span><span class="key-cap">D</span>${t('controls.move')}</span>
           <span><span class="key-cap">SPACE</span>${t('controls.jump')}</span>
           <span><span class="key-cap">SHIFT</span>${t('controls.run')}</span>
+          <span><span class="key-cap">K / L</span>${t('controls.roll')}</span>
+          <span><span class="key-cap">F</span>${t('controls.guard')}</span>
           <span><span class="key-cap">↓</span>${t('controls.pound')}</span>
           <span><span class="key-cap">↓ + SPACE</span>${t('controls.drop')}</span>
           <span><span class="key-cap">ESC</span>${t('controls.pause')}</span>

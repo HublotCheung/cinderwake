@@ -8,6 +8,7 @@ import * as world from './builders/world';
 import Phaser from 'phaser';
 import { THEMES,Theme } from '../../art/palette';
 import { computeDamage } from '../../combat/damage';
+import { parryProjectile } from '../../entities/player/defense';
 import { Rng } from '../../core/rng';
 import { EnemyView as Enemy } from '../../entities/enemies/EnemyView';
 import { InputAggregator,consumeEdges,queueInput } from '../../input/aggregator';
@@ -549,6 +550,7 @@ export class GameScene extends Phaser.Scene {
     this.physics.add.overlap(this.player.sprite, this.projectileGroup, (_p, obj) => {
       const proj = obj as Phaser.Physics.Arcade.Sprite;
       if (!proj.active) return;
+      if (parryProjectile(this, proj, this.projectileGroup, this.playerShots)) return;
       this.hurt(1, proj.x);
       this.burst(proj.x, proj.y, FX.projectileHitCount, FX.emberTint);
       proj.destroy();
@@ -793,10 +795,11 @@ export class GameScene extends Phaser.Scene {
   hurt(amount: number, fromX: number): void {
     if (this.dead || this.levelComplete) return;
     const now = this.elapsed * 1000;
+    this.player.combat.syncPowerup(now, this.shieldTime);
     const damage = computeDamage({
       hp: this.hp, x: this.player.x,
-      iframes: now + Math.max(this.player.invuln, this.shieldTime) * 1000,
-      invulnSource: this.shieldTime > 0 ? 'powerup' : 'hurt',
+      iframes: now + this.player.combat.iframes.remaining(now),
+      invulnSource: this.player.combat.iframes.current(now),
     }, { amount, sourceX: fromX, sourceY: this.player.y }, now);
     if (!damage.dealt) return;
     this.hp -= damage.dealt;
@@ -822,6 +825,7 @@ export class GameScene extends Phaser.Scene {
     this.dead = true;
     this.attackAmmo = 0;
     this.shieldTime = 0;
+    this.player.combat.reset(this.elapsed * 1000);
     this.deaths++;
     if (this.bossStarted) this.bossDamage++;
     this.hp = 0;

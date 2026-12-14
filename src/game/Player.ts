@@ -21,6 +21,7 @@ import {
   DEPTH,
 } from './config';
 import type { GameScene } from './scenes/GameScene';
+import { PlayerCombat } from '../entities/player/PlayerCombat';
 
 import type { InputState } from '../input/types';
 export type { InputState } from '../input/types';
@@ -40,7 +41,13 @@ export class Player {
   crouching = false;
   landTimer = 0;
   active = true;
-  invuln = 0;
+  readonly combat = new PlayerCombat();
+  get now(): number { return this.scene.elapsed * 1000; }
+  get invuln(): number { return this.combat.iframes.remaining(this.now) / 1000; }
+  set invuln(seconds: number) {
+    if (seconds <= 0) this.combat.iframes.clear(this.now);
+    else this.combat.iframes.grant(this.now + seconds * 1000, 'hurt', this.now, COMBAT.iframePriority.hurt);
+  }
   wasOnGround = false;
   fallSpeed = 0;
   private dustTimer = 0;
@@ -74,6 +81,7 @@ export class Player {
   }
 
   setPosition(x: number, y: number): void {
+    this.combat.reset(this.now);
     this.scene.clearPlatformDrop();
     this.crouching = false;
     this.body.setSize(MOVE.bodyWidth, MOVE.bodyHeight, false).setOffset(MOVE.bodyOffsetX, MOVE.bodyOffsetY);
@@ -107,10 +115,19 @@ export class Player {
   update(dt: number, input: InputState, frozen: boolean): void {
     if (!this.active) return;
     const body = this.body;
-    this.invuln = Math.max(0, this.invuln - dt);
     this.jumpLock = Math.max(0, this.jumpLock - dt);
 
     if (!frozen) {
+      if (input.rollPressed && this.combat.roll(this.now, this.facing)) {
+        this.pounding = false;
+        this.jumpBuffer = 0;
+        this.scene.poundTrail(false);
+        this.scene.sfx('roll');
+      }
+      if (input.guardPressed) this.combat.guard(this.now);
+      const rolling = this.combat.rollAction.phase(this.now) !== 'idle';
+      if (rolling) input = { ...input, left: false, right: false, jumpPressed: false,
+        dropPressed: false, down: false };
       let onGroundNow = this.jumpLock <= 0 && (body.blocked.down || body.touching.down);
       if (onGroundNow) {
         this.coyote = COYOTE_TIME;
@@ -178,7 +195,7 @@ export class Player {
       if (next < target) next = Math.min(target, next + maxDelta);
       else if (next > target) next = Math.max(target, next - maxDelta);
       if (this.pounding) next *= MOVE.poundHorizontalMultiplier;
-      body.setVelocityX(next);
+      body.setVelocityX(rolling ? this.combat.rollAction.velocity(this.now, dt * 1000) : next);
 
       // gravity
       let gravity = body.velocity.y < 0 ? GRAVITY_RISE : GRAVITY_FALL;
@@ -232,6 +249,8 @@ export class Player {
   }
 
   private updateAnim(dt: number, onGround: boolean, input: InputState): void {
+    this.sprite.anims.timeScale = 1;
+    if (this.combat.rollAction.phase(this.now) === 'roll') { this.play('rook-roll'); return; }
     this.landTimer = Math.max(0, this.landTimer - dt);
     const speed = Math.abs(this.body.velocity.x);
     this.runTime += dt * (FX.runClockBase + speed / FX.runClockSpeed);

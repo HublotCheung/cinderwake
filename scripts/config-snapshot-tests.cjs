@@ -15,6 +15,10 @@ assert.deepEqual(plain(cfg.MOVE), {
   bodyOffsetY: 18, crouchOffsetY: 28,
 });
 assert.deepEqual(plain(cfg.COMBAT), {
+  iframePriority: {roll:1,hurt:2,powerup:3},
+  roll: {durationMs:280,iframeMs:180,speed:260,cooldownMs:450,recoveryMs:120},
+  parry: {windowMs:150,reflectMultiplier:1.5,stunAmount:100,stunThreshold:100,
+    stunMs:900,rewardIframesMs:180,tint:0xc8f5ff,sparks:12,ringScale:.7},
   hurtIframes: 1.35, campaignHurtIframes: 1.4, respawnIframes: 1.6,
   knockbackX: 170, knockbackY: -220, criticalMultiplier: 2,
   guardianHp: 3, guardianStompIframes: .18, stompHitstopMs: 38,

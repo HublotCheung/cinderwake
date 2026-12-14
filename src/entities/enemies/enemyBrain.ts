@@ -1,7 +1,9 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { Fsm } from '../../core/fsm';
+import { accumulateStun } from '../../combat/parry';
+import { COMBAT } from '../../game/config';
 import { ENEMY_CONFIG, ENEMY_MOTION as M, type EnemyKind } from './types';
-type Phase = 'idle' | 'windup' | 'active' | 'recover';
+type Phase = 'idle' | 'windup' | 'active' | 'recover' | 'stun';
 export interface EnemySense {
   x: number; y: number; playerX: number; playerY: number; playerDead: boolean;
   elapsed: number; nowMs: number; blockedLeft: boolean; blockedRight: boolean;
@@ -16,14 +18,28 @@ export class EnemyBrain {
   readonly fsm = new Fsm<Phase, Phase>({
     initial: 'idle',
     transitions: {
-      idle: { windup: 'windup' }, windup: { active: 'active' },
-      active: { recover: 'recover' }, recover: { idle: 'idle' },
+      idle: { windup: 'windup', stun: 'stun' }, windup: { active: 'active', stun: 'stun' },
+      active: { recover: 'recover', stun: 'stun' }, recover: { idle: 'idle', stun: 'stun' },
+      stun: { idle: 'idle', stun: 'stun' },
     },
   });
   dir: number;
   shootTimer: number;
   charging = 0;
   private attackTime = 0;
+  private stunUntil = 0;
+  private stunValue = 0;
+  stunned(now: number): boolean { return now < this.stunUntil; }
+  addStun(amount: number, now: number): void {
+    const result = accumulateStun(this.stunValue, amount, COMBAT.parry.stunThreshold);
+    this.stunValue = result.value;
+    if (result.stunned) {
+      this.stunUntil = now + COMBAT.parry.stunMs;
+      this.fsm.send('stun');
+      this.charging = 0;
+      this.shootTimer = COMBAT.parry.stunMs / 1000;
+    }
+  }
   constructor(
     readonly kind: EnemyKind, readonly chapter: number,
     readonly baseX: number, readonly baseY: number,
@@ -35,6 +51,8 @@ export class EnemyBrain {
   }
   update(dt: number, s: EnemySense): EnemyIntent {
     const out: EnemyIntent = { flip: s.playerX < s.x, windup: false, beganAttack: false, fire: false };
+    if (this.stunned(s.nowMs)) return { ...out, vx: 0, vy: 0 };
+    if (this.fsm.state === 'stun') this.fsm.send('idle');
     if (this.kind === 'crawler') {
       const pulse = this.chapter === 3 && Math.sin(s.elapsed * 2 + this.phase) > M.pulseThreshold ? M.pulseMultiplier : 1;
       out.vx = this.dir * M.crawlerSpeed[this.chapter] * pulse;

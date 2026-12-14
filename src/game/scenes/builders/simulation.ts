@@ -8,6 +8,7 @@ import { checkAchievements, discover, recordKill, rollDrop } from '../../progres
 import { state } from '../../state';
 
 import type { GameScene } from '../GameScene';
+import { parryEnemy } from '../../../entities/player/defense';
 
 /** Explicit live view port; no cached scene snapshots or engine globals. */
 export interface SimulationContext {
@@ -213,6 +214,7 @@ export function hitCapsule(this: SimulationContext, spr: Phaser.Physics.Arcade.S
 export function onEnemyOverlap(this: SimulationContext, spr: Phaser.Physics.Arcade.Sprite): void {
   const enemy = this.enemies.find((e) => e.sprite === spr);
   if (!enemy || !enemy.alive) return;
+  if (parryEnemy(this, enemy)) return;
   if (this.shieldTime > 0) {
     this.defeatEnemy(enemy, false);
     return;
@@ -286,6 +288,7 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
 
 export function updatePowers(this: SimulationContext, dt: number, firing: boolean): void {
   this.shieldTime = Math.max(0, this.shieldTime - dt);
+  this.player.combat.syncPowerup(this.elapsed * 1000, this.shieldTime);
   this.attackCooldown = Math.max(0, this.attackCooldown - dt);
   if (this.shieldTime > 0) {
     this.player.sprite.setTint(0xbfffe3);
@@ -296,7 +299,7 @@ export function updatePowers(this: SimulationContext, dt: number, firing: boolea
       this.sparks(this.player.x, this.player.y - 12, 1, 0xa1ead3);
     }
   } else this.player.sprite.clearTint();
-  if (firing && this.attackAmmo > 0 && this.attackCooldown <= 0) {
+  if (firing && this.player.combat.rollAction.phase(this.elapsed * 1000) === 'idle' && this.attackAmmo > 0 && this.attackCooldown <= 0) {
     const cfg = PROJECTILES.bolt;
     this.attackCooldown = cfg.cooldown;
     state.journal.shots++;

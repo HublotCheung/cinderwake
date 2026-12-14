@@ -8,6 +8,8 @@ export interface DeviceLevels {
   run: boolean;
   attack: boolean;
   interact: boolean;
+  roll?: boolean;
+  guard?: boolean;
 }
 export function sampleGamepad(state: DeviceLevels): InputState {
   return {
@@ -19,5 +21,7 @@ export function sampleGamepad(state: DeviceLevels): InputState {
     run: state.run,
     attackHeld: state.attack,
     interactHeld: state.interact,
+    rollHeld: !!state.roll,
+    guardHeld: !!state.guard,
   };
 }
