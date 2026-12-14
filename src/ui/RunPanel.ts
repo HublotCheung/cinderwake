@@ -6,7 +6,7 @@ export function escapeAttribute(text: string): string {
 export function runPanel(seed: string, chapter: number, unlocked: number): string {
   return `<div class="panel-screen"><div class="panel run-panel">
     <div class="kicker">CINDERWAKE</div><h2>${t('run.title')}</h2>
-    <p>${t('run.hint')}</p>
+    <p>${t('run.hint')}</p><p>${t('run.persistence')}</p>
     <label class="run-field">${t('run.seed')}<input id="run-seed" type="text" maxlength="64"
       autocomplete="off" spellcheck="false" value="${escapeAttribute(seed)}"></label>
     <label class="run-field">${t('run.chapter')}<select id="run-chapter">

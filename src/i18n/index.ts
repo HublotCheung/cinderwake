@@ -4,6 +4,7 @@ import { applyExploration } from './exploration';
 import { applyExpedition } from './expedition';
 import { applyCombat } from './combat';
 import { applyRun } from './run';
+import { applyMeta } from './meta';
 export type Lang = 'zh-CN' | 'zh-TW' | 'en';
 
 export type Dict = Record<string, string>;
@@ -763,6 +764,7 @@ applyExploration(dicts);
 applyExpedition(dicts);
 applyCombat(dicts);
 applyRun(dicts);
+applyMeta(dicts);
 
 export const LANGS: Lang[] = ['zh-CN', 'zh-TW', 'en'];
 

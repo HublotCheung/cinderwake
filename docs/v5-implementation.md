@@ -40,11 +40,11 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T3.6 Seed UI and runtime provider
 - [ ] T3.7 Rune gates
 - [x] T4.1 Versioned save v2
-- [ ] T4.2 Embers and permanent unlock pools
-- [ ] T4.3 Run FSM
-- [ ] T4.4 Death settlement
+- [x] T4.2 Embers and permanent unlock pools
+- [x] T4.3 Run FSM
+- [x] T4.4 Death settlement
 - [x] T4.5 Save migration
-- [ ] T4.6 Furnace and settlement UI
+- [x] T4.6 Furnace and settlement UI
 - [ ] T5.1 Expanded theme enemy pools
 - [ ] T5.2 Elite affixes
 - [ ] T5.3 Windup cues
@@ -76,6 +76,27 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T4.2–T4.4/T4.6 runtime: seeded expeditions now bank embers on death and
+  final victory, clear the run exactly once, and retain permanent records.
+  Fixed campaigns preserve checkpoint respawns and existing equipment access.
+  The furnace purchases weapon-pool entries, two persistent rune unlocks and
+  three flask levels. Runes gain world interactions in T3.7. Seeded equipment
+  requires finding a weapon in that run; unlocking never increases damage.
+  Rest lanterns heal two health plus two per flask level.
+- Run snapshots save every three simulation seconds, on pause, page hide and
+  scene exit. Reload restores position, HP, build, cooldowns, inventory,
+  consumed caches, defeated enemies, checkpoints, vaults, seals and RNG stream.
+  Next chapter preserves the seed/build/inventory and clears bonus bolt/aegis
+  powers. Restart/new expedition explicitly discards unbanked run progress.
+  EN, Simplified and Traditional Chinese explain both boundaries.
+- Verification: build, core, progression VM/browser, RNG, architecture, config,
+  lint (0 errors, 8 existing warnings), formatting, full campaign browser,
+  level browser, combat browser, expedition and drop suites pass.
+  Browser lifecycle covers migration, real menu resume, lethal damage,
+  settlement, purchase, new-run drop-pool selection, consumed-cache reload
+  and native next-chapter navigation. The old seed-label check now waits for
+  the pause panel's visibility before reading `innerText`.
 
 - T4.1/T4.5: independent pure v2 types, defensive field-by-field migration and
   v2 persistence with retained v1 backup. Existing campaign records, journal,

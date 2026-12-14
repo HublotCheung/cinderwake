@@ -5,6 +5,9 @@ const {migrateV1ToV2, restoreRun} = load('src/progression/migrate.ts');
 const {startRun, RunState, settleRun} = load('src/progression/runState.ts');
 const {unlock, unlockRune, hasRune, upgradeFlask, spendEmber, dropPool, META} = load('src/progression/meta.ts');
 const json = value => JSON.parse(JSON.stringify(value));
+const {Rng}=load('src/core/rng.ts');
+const rng=new Rng(42);rng.next();const savedRng=rng.snapshot();const following=rng.next();
+rng.restore(savedRng);assert.equal(rng.next(),following);assert.throws(()=>rng.restore(-1));
 const old = { unlocked: 4, levels: [{cleared:true,bestTime:123.4,shards:42,fragments:3,deaths:2}], exploration:['0:main:4'],
   journal:{ collected:['seal:0','memory:1'],achievements:['dawn','archivist'],kills:432,rooms:['0:main'], discovered:['boss0'] },
   settings:{music:0.3,sfx:0.9,shake:false,touchMode:'on',touchLayout:{jump:{x:84,y:71,size:75}}} };

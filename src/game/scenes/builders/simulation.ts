@@ -10,11 +10,13 @@ import { state } from '../../state';
 import type { GameScene } from '../GameScene';
 import { parryEnemy } from '../../../entities/player/defense';
 import { WEAPONS, equip } from '../../../combat/loadout';
+import { dropPool } from '../../../progression/meta';
 import { bus } from '../../bus';
 import { t } from '../../../i18n/runtime';
 
 /** Explicit live view port; no cached scene snapshots or engine globals. */
 export interface SimulationContext {
+  runView: GameScene['runView'];
   attackAmmo: GameScene['attackAmmo'];
   attackCooldown: GameScene['attackCooldown'];
   crumbleObjects: GameScene['crumbleObjects'];
@@ -193,8 +195,9 @@ export function breakCrate(this: SimulationContext, spr: Phaser.Physics.Arcade.S
   spr.setData('alive', false);
   this.shards += WORLD_INTERACTION.crateShards;
   if (spr.getData('weaponCache')) {
-    const reward = this.rng.pick(WEAPONS.filter(w => w.weaponClass !== 'skill'));
+    const reward = this.rng.pick((this.runView?.active ? dropPool(state.metaProgression) : WEAPONS).filter(w => w.weaponClass !== 'skill'));
     equip(this.player.combat.loadout, reward.slot, reward.id);
+    if (this.runView?.active && state.runState && !state.runState.inventory.includes(reward.id)) state.runState.inventory.push(reward.id);
     bus.emit('toast', { key: 'run.weapon', vars: { weapon: t(reward.nameKey) }, teal: true });
   }
   this.sfx('crate');
@@ -202,6 +205,7 @@ export function breakCrate(this: SimulationContext, spr: Phaser.Physics.Arcade.S
   this.dust(spr.x, spr.y, 4, 0.8);
   this.shake(0.003, 80);
   this.ringFx(spr.x, spr.y - 8, 0xd9a05e, 0.4);
+  if (spr.getData('spawnId')) bus.emit('run:consumed', spr.getData('spawnId'));
   spr.destroy();
   this.emitHud();
 }
@@ -213,6 +217,7 @@ export function hitCapsule(this: SimulationContext, spr: Phaser.Physics.Arcade.S
   spr.stop();
   this.sfx('shard');
   this.shards += WORLD_INTERACTION.capsuleShards;
+  if (spr.getData('spawnId')) bus.emit('run:consumed', spr.getData('spawnId'));
   this.tweens.add({ targets: spr, y: spr.y - 5, duration: 80, yoyo: true });
   this.sparks(spr.x, spr.y - 8, 12, 0xffd9a3);
   this.ringFx(spr.x, spr.y - 8, 0xffc27a, 0.5);
@@ -265,6 +270,7 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
   if (this.shieldTime > 0) state.journal.shieldKills++;
   if (this.attackAmmo && this.player.crouching) state.journal.crouchKills++;
   recordKill(enemy.kind);
+  bus.emit('combat:kill', { kind: enemy.kind });
   enemy.body.enable = false;
   this.sfx('stomp');
   this.shake(0.004, 90);

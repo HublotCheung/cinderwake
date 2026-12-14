@@ -10,9 +10,11 @@ import { state } from '../../state';
 import { type Area } from '../../submaps';
 
 import type { GameScene } from '../GameScene';
+import { META } from '../../../progression/meta';
 
 /** Explicit live view port; no cached scene snapshots or engine globals. */
 export interface PickupsContext {
+  runView: GameScene['runView'];
   areaName: GameScene['areaName'];
   attackAmmo: GameScene['attackAmmo'];
   boss: GameScene['boss'];
@@ -262,7 +264,8 @@ export function updateCheckpoints(this: PickupsContext): void {
         repeat: -1,
       });
       this.respawnPos = { x: c.x, y: c.y };
-      this.hp = this.maxHp;
+      this.hp = this.runView?.active ? Math.min(this.maxHp, this.hp + META.flaskHealing * (1 + state.metaProgression.flaskLevel)) : this.maxHp;
+      bus.emit('run:rest');
       this.sfx('checkpoint');
       this.sparks(c.x, c.y - 24, 14, 0xffd9a3);
       this.ringFx(c.x, c.y - 20, 0xffc27a, 0.8);

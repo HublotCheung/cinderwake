@@ -12,6 +12,14 @@ export class Rng {
   get seed(): number {
     return this.initialSeed;
   }
+  snapshot(): number {
+    return this.state;
+  }
+  restore(state: number): void {
+    if (!Number.isInteger(state) || state < 0 || state > 0xffffffff)
+      throw new RangeError('Invalid RNG state');
+    this.state = state;
+  }
 
   next(): number {
     this.state = (this.state + 0x6d2b79f5) >>> 0;

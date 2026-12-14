@@ -63,6 +63,7 @@ export interface EntitiesContext {
 export function buildEntities(this: EntitiesContext): void {
   let memoryOrdinal = 0;
   for (const e of this.level.entities) {
+    if (e.id && this.expedition?.taken.includes(e.id) && (e.type === 'crate' || e.type === 'capsule')) continue;
     if (e.type !== 'memory' && this.expedition?.defeated.includes(e.id!)) continue;
     const enemyCount = this.enemies.length;
     switch (e.type) {
@@ -224,6 +225,7 @@ export function spawnCrate(this: EntitiesContext, e: EntitySpawn): void {
   spr.refreshBody();
   spr.setDepth(DEPTH.pickup);
   spr.play('crate-idle');
+  spr.setData('spawnId', e.id);
   spr.setData('alive', true);
   if (e.variant === 1) {
     spr.setData('weaponCache', true);
@@ -241,6 +243,7 @@ export function spawnCapsule(this: EntitiesContext, e: EntitySpawn): void {
   spr.refreshBody();
   spr.setDepth(DEPTH.pickup);
   spr.play('capsule-pulse');
+  spr.setData('spawnId', e.id);
   spr.setData('alive', true);
 }
 

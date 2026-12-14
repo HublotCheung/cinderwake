@@ -36,7 +36,8 @@ export class CombatView {
       if (!scene.scene.isPaused() || !payload || typeof payload !== 'object') return;
       const data = payload as {slot?: Slot; id?: string | null; active?: 'primary'|'secondary'; mutation?: string;school?:School};
       const c = scene.player.combat;
-      if (data.slot && ['primary','secondary','skill1','skill2','charm'].includes(data.slot))
+      if (data.slot && ['primary','secondary','skill1','skill2','charm'].includes(data.slot) &&
+        (!scene.runView?.active || data.slot === 'charm' || data.id === null || state.runState?.inventory.includes(data.id ?? '')))
         equip(c.loadout,data.slot,data.id ?? null);
       if (data.active === 'primary' || data.active === 'secondary') c.activeSlot = data.active;
       if (data.mutation) {
@@ -48,6 +49,7 @@ export class CombatView {
         if(data.school==='bulwark') {scene.maxHp+=COMBAT.growth.hpPerScroll;scene.hp+=COMBAT.growth.hpPerScroll;}
       }
       ports.hud();
+      scene.runView?.sync(true);
     });
     scene.events.once('shutdown', () => { unsub(); unbindParry(); this.scaler.clear(); this.restore(); });
   }

@@ -26,6 +26,7 @@
     "test:level": "node scripts/level-tests.cjs",
     "test:level-browser": "node scripts/level-browser-tests.cjs",
     "test:progression": "node scripts/progression-tests.cjs",
+    "test:progression-browser": "node scripts/progression-browser-tests.cjs",
     "test:ui-events": "node scripts/ui-events-tests.cjs",
     "test:foundation": "npm run test:lint && npm run test:rng && npm run test:fsm && npm run test:tools",
     "format:check": "prettier --check 'src/{core,combat,level,progression,input}/**/*.ts' eslint.config.js --ignore-unknown --no-error-on-unmatched-pattern",

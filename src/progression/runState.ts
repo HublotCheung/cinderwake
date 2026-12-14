@@ -57,6 +57,7 @@ export class RunState {
     if (event === 'clear') this.data.chaptersCleared++;
     if (event === 'die' || event === 'next') this.data.temporary = { ammo: 0, shield: 0 };
     if (event === 'next') {
+      delete this.data.rngState;
       this.data.chapter++;
       this.data.scenes = {};
       this.data.sceneId = '';

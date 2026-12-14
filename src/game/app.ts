@@ -3,6 +3,9 @@ import Phaser from 'phaser';
 import type { GameScene } from './scenes/GameScene';
 import { bus } from './bus';
 import type { LevelRequest } from '../level/provider';
+import { state, saveState } from './state';
+import { startRun, RunState } from '../progression/runState';
+import { unlock, unlockRune, upgradeFlask } from '../progression/meta';
 
 let game: Phaser.Game | null = null;
 let activeRequest: LevelRequest | undefined;
@@ -17,6 +20,27 @@ export function setGame(g: Phaser.Game): void {
     bus.on('command:pause', () => pauseGame()),
     bus.on('command:resume', () => resumeGame()),
     bus.on('command:restart', () => restartCurrentLevel()),
+    bus.on('command:resumeRun', () => {
+      const r = state.runState;
+      if (r) {
+        if (r.phase === 'cleared') {
+          const next = new RunState(r);
+          if (next.send('next')) state.runState = next.snapshot();
+        }
+        const run = state.runState!;
+        startLevel(run.chapter, { mode: 'seeded', seed: run.seed }, true);
+      }
+    }),
+    bus.on('command:purchase', payload => {
+      const p = payload as { kind?: string; id?: string };
+      if (!p || getGameScene()?.scene.isActive()) return;
+      const meta = state.metaProgression;
+      const success = p.kind === 'weapon' ? unlock(meta, p.id ?? '') :
+        p.kind === 'rune' && (p.id === 'vine' || p.id === 'ram') ? unlockRune(meta, p.id) :
+        p.kind === 'flask' ? upgradeFlask(meta) : false;
+      if (success) saveState();
+      bus.emit('meta:changed', { success });
+    }),
     bus.on('command:title', () => showTitle()),
     bus.on('command:portrait', (payload) => {
       const { canvas, key } = payload as { canvas: HTMLCanvasElement; key: string };
@@ -52,10 +76,13 @@ export function getGameScene(): GameScene | null {
   return (scene as GameScene) ?? null;
 }
 
-export function startLevel(index: number, request?: LevelRequest): void {
+export function startLevel(index: number, request?: LevelRequest, resume = false): void {
   if (!game) return;
+  getGameScene()?.runView?.sync(true);
   activeRequest = request?.mode === 'seeded' && typeof request.seed === 'string'
     ? { mode: 'seeded', seed: request.seed.trim().slice(0, 64) || Date.now().toString(36) } : undefined;
+  if (activeRequest && !resume) state.runState = startRun(activeRequest.seed, index);
+  saveState();
   bus.emit('level:start', { index });
   const title = game.scene.getScene('Title');
   if (title?.scene.isActive()) game.scene.stop('Title');

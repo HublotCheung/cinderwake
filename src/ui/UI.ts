@@ -14,6 +14,7 @@ import { type Area } from '../game/submaps';
 import type { GameLocation } from '../game/events';
 import { combatPanel, combatHud, type CombatHud } from './CombatPanel';
 import { runPanel, runLabel, type RunLabel } from './RunPanel';
+import { furnacePanel, settlementPanel } from './FurnacePanel';
 
 const pauseGame = () => bus.emit('command:pause');
 const resumeGame = () => bus.emit('command:resume');
@@ -34,7 +35,7 @@ type ScreenName =
   | 'journal'
   | 'atlas'
   | 'ending'
-  | 'runSetup';
+  | 'runSetup' | 'furnace' | 'settlement';
 
 interface HudData {
   combat?: CombatHud;
@@ -157,6 +158,11 @@ export class UI {
   }
 
   private bindBus(): void {
+    bus.on('run:settled', () => { this.hud.classList.remove('is-visible'); this.showScreen('settlement'); });
+    bus.on('meta:changed', payload => {
+      if (!(payload as { success: boolean }).success) this.toast(t('furnace.failed'));
+      this.rerender();
+    });
     bus.on('game:location', payload => {
       this.location = payload as GameLocation;
     });
@@ -327,6 +333,15 @@ export class UI {
 
   private handleAction(action: string, el: HTMLElement): void {
     switch (action) {
+      case 'furnace':
+        this.showScreen('furnace');
+        break;
+      case 'purchase':
+        bus.emit('command:purchase', { kind: el.dataset.kind, id: el.dataset.id });
+        break;
+      case 'resumeRun':
+        bus.emit('command:resumeRun');
+        break;
       case 'combatEquip':
       case 'combatActive':
       case 'combatMutation':
@@ -439,6 +454,7 @@ export class UI {
         break;
       }
       case 'nextLevel': {
+        if (this.run?.mode === 'seeded') { bus.emit('command:resumeRun'); break; }
         const idx = Number(this.current?.data.index ?? 0);
         if (idx >= LEVELS.length - 1) {
           this.showStory('outro', 0);
@@ -449,6 +465,7 @@ export class UI {
       }
       case 'replay': {
         const idx = Number(this.current?.data.index ?? 0);
+        if (this.run?.mode === 'seeded') { bus.emit('command:start', { index: idx, request: { mode: 'seeded', seed: this.run.seed } }); break; }
         this.beginLevel(idx);
         break;
       }
@@ -655,6 +672,8 @@ export class UI {
 
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
+      case 'furnace': return furnacePanel();
+      case 'settlement': return settlementPanel();
       case 'runSetup':
         return runPanel(String(data.seed ?? ''), Number(data.chapter ?? 0), state.unlocked);
       case 'atlas':
@@ -728,6 +747,8 @@ export class UI {
           ${canContinue ? this.menuItem('continue', 'menu.continue', 'menu.subContinue', idx++) : ''}
           ${this.menuItem('newGame', 'menu.newGame', 'menu.subNew', idx++)}
           ${this.menuItem('seeded', 'run.title', 'run.sub', idx++)}
+          ${state.runState ? this.menuItem('resumeRun', 'run.resume', 'run.sub', idx++) : ''}
+          ${this.menuItem('furnace', 'furnace.title', 'furnace.hint', idx++)}
           ${this.menuItem('levels', 'menu.levelSelect', 'menu.subLevels', idx++)}
           ${this.menuItem('journal', 'journal.title', 'journal.sub', idx++)}
           ${this.menuItem('settings', 'menu.settings', 'menu.subSettings', idx++)}
@@ -1001,7 +1022,7 @@ export class UI {
           <button class="close-btn" data-action="resume">×</button>
         </div>
         ${runLabel(this.run)}
-        ${combatPanel(d?.combat)}
+        ${combatPanel(d?.combat, this.run?.mode === 'seeded')}
         <div class="pause-stats">
           <div class="pause-stat"><div class="k">${t('results.time')}</div><div class="v">${formatTime(
             d?.time ?? 0,

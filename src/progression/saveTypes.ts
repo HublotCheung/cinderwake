@@ -28,6 +28,7 @@ export interface SceneSnapshot {
 }
 export type RunPhase = 'ready' | 'inChapter' | 'rest' | 'boss' | 'cleared' | 'dead';
 export interface RunSnapshot {
+  rngState?: number;
   seed: string;
   phase: RunPhase;
   chapter: number;

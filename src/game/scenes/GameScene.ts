@@ -9,6 +9,7 @@ import Phaser from 'phaser';
 import { THEMES,Theme } from '../../art/palette';
 import { computeDamage, type DamageInfo } from '../../combat/damage';
 import { CombatView } from '../../entities/player/CombatView';
+import { RunView, savedExpedition } from '../../entities/player/RunView';
 import { parryProjectile } from '../../entities/player/defense';
 import { Rng } from '../../core/rng';
 import { EnemyView as Enemy } from '../../entities/enemies/EnemyView';
@@ -47,6 +48,7 @@ export class GameScene extends Phaser.Scene {
   private bindSimulation(): void {
     const host = this;
     this.simulationContext = {
+      get runView() { return host.runView; },
       get attackAmmo() { return host.attackAmmo; }, set attackAmmo(value: GameScene['attackAmmo']) { host.attackAmmo = value; },
       get attackCooldown() { return host.attackCooldown; }, set attackCooldown(value: GameScene['attackCooldown']) { host.attackCooldown = value; },
       get crumbleObjects() { return host.crumbleObjects; }, set crumbleObjects(value: GameScene['crumbleObjects']) { host.crumbleObjects = value; },
@@ -190,6 +192,7 @@ export class GameScene extends Phaser.Scene {
   private bindPickups(): void {
     const host = this;
     this.pickupsContext = {
+      get runView() { return host.runView; },
       areaName: host.areaName.bind(host),
       get attackAmmo() { return host.attackAmmo; }, set attackAmmo(value: GameScene['attackAmmo']) { host.attackAmmo = value; },
       get boss() { return host.boss; }, set boss(value: GameScene['boss']) { host.boss = value; },
@@ -247,6 +250,8 @@ export class GameScene extends Phaser.Scene {
   player!: Player;
   boss: Boss | null = null;
   combatView!: CombatView;
+  runView?: RunView;
+  private runRequest?: LevelRequest;
   bossStarted = false;
   bossDefeated = false;
 
@@ -322,6 +327,8 @@ export class GameScene extends Phaser.Scene {
 
   init(data: { levelIndex?: number; area?: Area; entry?: string; expedition?: Expedition; request?: LevelRequest }): void {
     this.levelIndex = Phaser.Math.Clamp(data?.levelIndex ?? 0, 0, LEVELS.length - 1);
+    this.runView = undefined; this.runRequest = data.request;
+    data.expedition ??= savedExpedition(data.request, this.levelIndex);
     this.area = data.area ?? 'main';
     const blueprint = levelBlueprint(this.levelIndex, this.area, data.request);
     this.level = blueprint.room; this.area = this.level.area;
@@ -457,13 +464,11 @@ export class GameScene extends Phaser.Scene {
 
     const music = (['rust', 'rail', 'marsh', 'spire'] as const)[this.levelIndex];
     audio.playMusic(music);
+    this.runView = new RunView(this, this.runRequest, { pickups: () => this.pickups, enemies: () => this.enemies,
+      vaults: () => this.vaultProgress, checkpoints: () => this.checkpoints });
   }
 
-  // ---------------- backgrounds ----------------
-
     private buildBackground(): void { return world.buildBackground.call(this.worldContext, ); }
-
-  // ---------------- terrain ----------------
 
     private isSolid(x: number, y: number): boolean { return world.isSolid.call(this.worldContext, x, y); }
 
@@ -473,17 +478,11 @@ export class GameScene extends Phaser.Scene {
 
     private buildTerrain(): void { return world.buildTerrain.call(this.worldContext, ); }
 
-  // ---------------- decor ----------------
-
     private buildDecor(): void { return world.buildDecor.call(this.worldContext, ); }
 
     private groundTopAt(tx: number): number { return world.groundTopAt.call(this.worldContext, tx); }
 
-  // ---------------- platforms ----------------
-
     private buildOneWayAndMoving(): void { return world.buildOneWayAndMoving.call(this.worldContext, ); }
-
-  // ---------------- player + interactions ----------------
 
   private buildPlayer(): void {
     const entry = this.level.passages.find(p => p.id === this.arrival);
@@ -661,8 +660,6 @@ export class GameScene extends Phaser.Scene {
     }
   }
 
-  // ---------------- bosses ----------------
-
   emitBoss(started: boolean): void {
     if (!this.boss) return;
     if (started) {
@@ -782,8 +779,6 @@ export class GameScene extends Phaser.Scene {
     this.time.delayedCall(reward.musicDelayMs, () => audio.playMusic(this.levelIndex === reward.endingChapter ? 'ending' : this.theme.id));
   }
 
-  // ---------------- interactions ----------------
-
     private touchCrumble(obj: Phaser.GameObjects.Image): void { return simulation.touchCrumble.call(this.simulationContext, obj); }
 
     private breakCrate(spr: Phaser.Physics.Arcade.Sprite): void { return simulation.breakCrate.call(this.simulationContext, spr); }
@@ -841,7 +836,7 @@ export class GameScene extends Phaser.Scene {
     this.player.sprite.setTexture('rook-dead');
     this.dust(this.player.x, this.player.y, FX.death.dust, FX.death.dustScale);
     bus.emit('toast', { key: 'toast.death' });
-    this.time.delayedCall(CAMPAIGN.respawnDelayMs, () => this.respawn());
+    if (!this.runView?.death()) this.time.delayedCall(CAMPAIGN.respawnDelayMs, () => this.respawn());
   }
 
   private respawn(): void {
@@ -959,6 +954,7 @@ export class GameScene extends Phaser.Scene {
     if (this.deaths === 0 && this.elapsed <= CAMPAIGN.quickChapterSeconds && !state.journal.quickChapters.includes(this.levelIndex)) state.journal.quickChapters.push(this.levelIndex);
     checkAchievements();
     bus.emit('hud:hide');
+    if (this.runView?.complete()) return;
     this.time.delayedCall(CAMPAIGN.resultDelayMs, () => {
       bus.emit('level:complete', {
         ...stats,
@@ -995,6 +991,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   private emitHud(): void {
+    this.runView?.sync();
     bus.emit('game:location', {
       chapter: this.levelIndex, area: this.area,
       x: this.player?.x ?? 0, y: this.player?.y ?? 0, active: true,
@@ -1020,6 +1017,7 @@ export class GameScene extends Phaser.Scene {
     if (this.levelComplete) return;
     if (!this.scene.isPaused()) {
       this.emitHud();
+      this.runView?.sync(true);
       this.scene.pause();
       bus.emit('game:pause', { index: this.levelIndex });
     }

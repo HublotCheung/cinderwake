@@ -57,6 +57,13 @@ export function restoreRun(raw: unknown): RunSnapshot | null {
   if (typeof v.seed !== 'string' || !v.seed.trim() || !phases.includes(v.phase as RunPhase))
     return null;
   const r = startRun(v.seed, integer(v.chapter, 0, 3));
+  if (
+    typeof v.rngState === 'number' &&
+    Number.isInteger(v.rngState) &&
+    v.rngState >= 0 &&
+    v.rngState <= 0xffffffff
+  )
+    r.rngState = v.rngState;
   r.phase = v.phase as RunPhase;
   r.maxHp = Math.max(1, number(v.maxHp, r.maxHp, 1000));
   r.hp = number(v.hp, r.maxHp, r.maxHp);
