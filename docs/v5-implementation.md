@@ -38,7 +38,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T3.4 Assembler
 - [x] T3.5 Guarantees and fallback
 - [x] T3.6 Seed UI and runtime provider
-- [ ] T3.7 Rune gates
+- [x] T3.7 Rune gates
 - [x] T4.1 Versioned save v2
 - [x] T4.2 Embers and permanent unlock pools
 - [x] T4.3 Run FSM
@@ -76,6 +76,18 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T3.7: every generated reward room now marks optional Vine/Ram routes.
+  Hold Jump beside the vine to climb the eight-tile wall; roll into the cracked
+  barrier with Ram to reach an extra weapon cache. The ground-floor spine and
+  guaranteed resources remain accessible without either rune. Pure traversal
+  treats unopened ram gates as solid and never uses climbing to pass guarantees.
+  Gate IDs are seed/room-prefixed; broken barriers persist in the run snapshot.
+  Existing campaign lantern/vault puzzles remain available alongside these routes.
+  Three-language proximity hints explain the action or required furnace unlock.
+  `test:runes` and `test:runes-browser` verify locked/unlocked collisions, native
+  climbing/rolling, optional reward height, graph markers and reload persistence.
+  Build, 1,000-seed level suite, core, config, architecture and lint pass.
 
 - T4.2–T4.4/T4.6 runtime: seeded expeditions now bank embers on death and
   final victory, clear the run exactly once, and retain permanent records.

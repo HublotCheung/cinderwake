@@ -81,6 +81,7 @@ export function assemble(graph: RunGraph, library: readonly Chunk[], rng: Rng): 
     entities: [],
     decor: [],
     vaults: [],
+    runeGates: [],
     spawn: { x: entry.x + entry.chunk.spawn.x, y: entry.y + entry.chunk.spawn.y },
     actKey: entry.chunk.actKey,
   };
@@ -99,6 +100,14 @@ export function assemble(graph: RunGraph, library: readonly Chunk[], rng: Rng): 
       ...c.entities.map((e, n) => ({ ...e, x: e.x + p.x, y: e.y + p.y, id: prefix + (e.id ?? n) })),
     );
     level.decor.push(...c.decor.map((e) => ({ ...e, x: e.x + p.x, y: e.y + p.y })));
+    level.runeGates!.push(
+      ...(c.runeGates ?? []).map((g) => ({
+        ...g,
+        id: prefix + g.id,
+        x: g.x + p.x,
+        y: g.y + p.y,
+      })),
+    );
     level.vaults.push(
       ...c.vaults.map((v) => ({
         ...v,

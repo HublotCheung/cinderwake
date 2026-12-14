@@ -1,5 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { LevelThemeId } from '../art/palette';
+import type { RuneGate } from '../level/runes';
 
 export type TileKind = 0 | 1 | 2 | 3 | 4; // empty, solid, one-way, hazard, spikes
 
@@ -38,6 +39,7 @@ export interface DecorSpawn {
 }
 
 export interface LevelData {
+  runeGates?: RuneGate[];
   vaults: { id: string; x: number; y: number; switches: { x: number; y: number }[] }[];
   index: number;
   theme: LevelThemeId;

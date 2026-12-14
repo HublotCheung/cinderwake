@@ -6,6 +6,7 @@ export interface GraphNode {
   id: string;
   tag: ChunkTag;
   chunkId?: string;
+  optionalRunes?: ('vine' | 'ram')[];
 }
 export interface GraphEdge {
   a: string;
@@ -42,7 +43,11 @@ export function generateGraph(
   rng.shuffle(middle);
   middle.splice(Math.floor(middle.length / 2), 0, 'shop');
   const tags: ChunkTag[] = ['entry', ...middle, 'rest', 'boss', 'exit'];
-  const nodes = tags.map((tag, i) => ({ id: `room-${i}`, tag }));
+  const nodes: GraphNode[] = tags.map((tag, i) => ({
+    id: `room-${i}`,
+    tag,
+    ...(tag === 'reward' ? { optionalRunes: ['vine', 'ram'] as ('vine' | 'ram')[] } : {}),
+  }));
   // E/W spine gives a guaranteed bidirectional return route. Optional rune
   // alcoves live inside chunks and never replace a required spine edge.
   const edges = nodes.slice(1).map((n, i) => ({

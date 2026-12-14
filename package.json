@@ -25,6 +25,8 @@
     "test:architecture": "node scripts/architecture-tests.cjs",
     "test:level": "node scripts/level-tests.cjs",
     "test:level-browser": "node scripts/level-browser-tests.cjs",
+    "test:runes": "node scripts/rune-tests.cjs",
+    "test:runes-browser": "node scripts/rune-browser-tests.cjs",
     "test:progression": "node scripts/progression-tests.cjs",
     "test:progression-browser": "node scripts/progression-browser-tests.cjs",
     "test:ui-events": "node scripts/ui-events-tests.cjs",

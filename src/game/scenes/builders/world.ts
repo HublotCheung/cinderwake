@@ -1,9 +1,16 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import { LevelThemeId } from '../../../art/palette';
-import { DEPTH, TILE, VIEW_H, VIEW_W } from '../../config';
+import { CAMPAIGN, DEPTH, TILE, VIEW_H, VIEW_W } from '../../config';
 
 import type { GameScene } from '../GameScene';
+
+export function configureCamera(cam: Phaser.Cameras.Scene2D.Camera, player: Phaser.GameObjects.Sprite): void {
+  cam.startFollow(player, true, CAMPAIGN.camera.followX, CAMPAIGN.camera.followY);
+  cam.setDeadzone(CAMPAIGN.camera.deadzoneW, CAMPAIGN.camera.deadzoneH);
+  cam.setFollowOffset(0, 0);
+  cam.fadeIn(CAMPAIGN.camera.fadeInMs, 0, 0, 0);
+}
 
 const PLATFORM_TINT: Record<LevelThemeId, number> = {
   rust: 0xf3cfae,

@@ -10,6 +10,7 @@ import { THEMES,Theme } from '../../art/palette';
 import { computeDamage, type DamageInfo } from '../../combat/damage';
 import { CombatView } from '../../entities/player/CombatView';
 import { RunView, savedExpedition } from '../../entities/player/RunView';
+import { RuneView } from '../../entities/player/RuneView';
 import { parryProjectile } from '../../entities/player/defense';
 import { Rng } from '../../core/rng';
 import { EnemyView as Enemy } from '../../entities/enemies/EnemyView';
@@ -251,6 +252,7 @@ export class GameScene extends Phaser.Scene {
   boss: Boss | null = null;
   combatView!: CombatView;
   runView?: RunView;
+  runeView!: RuneView;
   private runRequest?: LevelRequest;
   bossStarted = false;
   bossDefeated = false;
@@ -414,6 +416,7 @@ export class GameScene extends Phaser.Scene {
     this.combatView = new CombatView(this, { enemies: () => this.enemies, shots: () => this.playerShots,
       damage: this.defeatEnemy.bind(this), hud: this.emitHud.bind(this), build: this.expedition?.combat });
     this.buildFx();
+    this.runeView = new RuneView(this, this.expedition?.taken);
     this.passageArt = this.add.graphics().setDepth(FX.artDepth);
     this.clueArt = this.add.graphics().setDepth(FX.artDepth);
     this.interactionHint = this.add.text(VIEW_W / 2, VIEW_H - FX.hintBottom, '', { fontFamily: 'sans-serif', fontSize: '9px', align: 'center', wordWrap: { width: VIEW_W - FX.hintMargin }, color: '#f3dfb9', backgroundColor: '#101b24e8', padding: { x: FX.hintPaddingX, y: FX.hintPaddingY } }).setOrigin(0.5, 1).setScrollFactor(0).setDepth(FX.hintDepth);
@@ -425,11 +428,7 @@ export class GameScene extends Phaser.Scene {
     this.applyMotionSettings();
     const unbindSettings = bus.on('settings:changed', () => this.applyMotionSettings());
 
-    const cam = this.cameras.main;
-    cam.startFollow(this.player.sprite, true, CAMPAIGN.camera.followX, CAMPAIGN.camera.followY);
-    cam.setDeadzone(CAMPAIGN.camera.deadzoneW, CAMPAIGN.camera.deadzoneH);
-    cam.setFollowOffset(0, 0);
-    cam.fadeIn(CAMPAIGN.camera.fadeInMs, 0, 0, 0);
+    world.configureCamera(this.cameras.main, this.player.sprite);
 
     this.keys = this.input.keyboard!.addKeys(keyboardBindings) as Record<string, Phaser.Input.Keyboard.Key>;
 
@@ -870,6 +869,7 @@ export class GameScene extends Phaser.Scene {
           (body.bottom > platform.bottom && (body.right <= platform.left || body.left >= platform.right))) this.droppedPlatforms.delete(platform);
       }
       this.player.update(step, this.pendingInput, this.frozen);
+      this.runeView.update(this.pendingInput);
       this.combatView.update(this.pendingInput);
       this.updatePowers(step, this.pendingInput.attackHeld || this.pendingInput.attackPressed);
       this.updateEnemies(step);

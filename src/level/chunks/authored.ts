@@ -2,6 +2,7 @@
 import { LevelBuilder } from '../../game/levels';
 import type { LevelThemeId } from '../../art/palette';
 import type { Chunk, ChunkTag } from '../chunk';
+import type { RuneGate } from '../runes';
 
 export interface ThemePlan {
   theme: LevelThemeId;
@@ -32,6 +33,7 @@ export function authoredTheme(plan: ThemePlan): Chunk[] {
     b.ground(0, ROOM.width, ROOM.floor).start(3, ROOM.port);
     b.d(plan.decor, 5, ROOM.floor).d('lamp', 2, ROOM.floor).d('lamp', 25, ROOM.floor);
     let difficulty: Chunk['difficulty'] = 1;
+    const runeGates: RuneGate[] = [];
     if (tag === 'combat') {
       b.platform(8, 13, 6).platform(18, 13, 5);
       b.e(plan.enemy, 11, 15).e('drone', 20, 10).line(8, 11, 3);
@@ -44,8 +46,16 @@ export function authoredTheme(plan: ThemePlan): Chunk[] {
       b.line(11, 8, 3).e('scroll', 20, 15);
       difficulty = 2;
     } else if (tag === 'reward') {
-      for (const [x, y, width] of plan.landings) b.platform(x, y, width);
-      b.e('scroll', 6, 15).e('scroll', 21, 15).line(10, 9, 4);
+      // Eight-tile rise exceeds the basic jump. A solid roof/back prevent
+      // bypassing the inner ram gate; the entire ground-floor spine stays open.
+      b.solid(8, 8, 17, 1).solid(8, 3, 17, 1).solid(24, 4, 1, 4);
+      b.solid(8, 9, 1, 4);
+      b.e('scroll', 6, 15).e('scroll', 21, 15).e('scroll', 12, 7);
+      b.e('crate', 21, 7, { variant: 1 });
+      runeGates.push(
+        { id: 'vine', kind: 'vine', x: 6, y: 6, width: 2, height: 10 },
+        { id: 'ram', kind: 'ram', x: 17, y: 4, width: 1, height: 4 },
+      );
     } else if (tag === 'shop') {
       b.e('crate', 10, 15, { variant: 1 }).e('heart', 18, 15).d('sign', 14, 16);
     } else if (tag === 'rest') {
@@ -70,6 +80,7 @@ export function authoredTheme(plan: ThemePlan): Chunk[] {
       decor: b.decor,
       spawn: b.spawn,
       vaults: [],
+      runeGates,
       bossArena: b.bossArena,
       actKey: `level.${plan.chapter + 1}.name`,
       chunkId,

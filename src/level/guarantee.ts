@@ -33,7 +33,13 @@ const EPSILON = 0.001;
  * held-jump gravity/apex and body size; one-way platforms block only descent.
  * Deliberately excludes combat, moving lifts, damage boosts and rune powers. */
 export function reachableSurfaces(level: LevelData): Set<number> {
-  const { width, height, tiles } = level;
+  const { width, height } = level;
+  const tiles = level.tiles.slice();
+  // Locked gates are obstacles, never removed to make a guarantee pass.
+  for (const gate of level.runeGates ?? [])
+    if (gate.kind === 'ram')
+      for (let y = gate.y; y < gate.y + gate.height; y++)
+        for (let x = gate.x; x < gate.x + gate.width; x++) tiles[y * width + x] = 1;
   const tile = (x: number, y: number) =>
     x < 0 || x >= width || y < 0 || y >= height ? 1 : tiles[y * width + x];
   const clear = (cx: number, feet: number): boolean => {
