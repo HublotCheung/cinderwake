@@ -12,13 +12,14 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   try {
     for (const lang of ['en', 'zh-CN', 'zh-TW']) {
-      const response = await page.goto(`${base}?lang=${lang}&release=4.1`);
+      const response = await page.goto(`${base}?lang=${lang}&release=5.0`);
       assert.equal(response.status(), 200);
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await page.locator('.screen-title.is-active').waitFor();
       assert.equal(await page.locator('script[type="module"]').getAttribute('src'), expectedScript);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
-      assert((await page.locator('.title-rail').innerText()).includes('4.1'));
+      assert((await page.locator('.title-rail').innerText()).includes('5.0'));
+      assert.equal(await page.locator('#cinderwake-dev-panel').count(),0);
       await page.click('[data-action="about"]');
       await page.locator('.screen-about.is-active').waitFor();
       assert(!/Nintendo|任天堂|homage|致敬/.test(await page.locator('.screen-about').innerText()));
@@ -29,6 +30,7 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
       assert((await page.locator('.briefing-panel').innerText()).includes(lang === 'en' ? 'WARMTH' : lang === 'zh-CN' ? '温暖' : '溫暖'));
       await page.click('[data-action="enterChapter"]');
       await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').player?.onGround);
+      await page.locator('.act-card-layer.is-active').waitFor({state:'detached'});
       const before = await page.evaluate(() => { const p = window.__CINDERWAKE__.game.scene.getScene('Game').player; return { x: p.x, y: p.y }; });
       await page.keyboard.down('ArrowRight'); await page.keyboard.down('Space');
       await page.waitForTimeout(160);
@@ -45,14 +47,14 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
       await page.click('[data-action="journal"]');
       await page.click('[data-tab="codex"]');
       await page.locator('.screen-journal.is-active').waitFor();
-      assert.equal(await page.locator('.journal-card').count(), 15);
+      assert.equal(await page.locator('.journal-card').count(), 19);
       assert(await page.locator('.codex-portrait').count() >= 1);
       await page.click('.close-btn'); await page.click('[data-action="settings"]');
       const nextLang = lang === 'en' ? 'zh-CN' : 'en';
       await page.click(`[data-lang="${nextLang}"]`);
       assert.equal(await page.locator('html').getAttribute('lang'), nextLang);
       assert(new URL(page.url()).searchParams.get('lang') === nextLang);
-      await page.click('.close-btn'); await page.click('[data-action="resume"]');
+      await page.click('.close-btn'); await page.click('.btn[data-action="resume"].is-primary');
       await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').scene.isActive());
       await page.evaluate(()=>window.__CINDERWAKE__.game.scene.getScene('Game').player.setPosition(240,174));
       await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').player.onGround);
@@ -68,7 +70,16 @@ const expectedScript = fs.readFileSync('dist/index.html', 'utf8').match(/<script
         const g=window.__CINDERWAKE__.game.scene.getScene('Game');
         return g.area==='upper'&&g.level.height===62&&g.enemies.filter(e=>e.kind==='guardian').length===3;
       });
-      console.log(`PASS public ${lang}: exact 4.1 build, story, jump, platform drop, atlas, journal, language switch, resume and submap entry`);
+      await page.evaluate(()=>window.__CINDERWAKE__.startLevel(0,{mode:'seeded',seed:'public-v5',cell:4}));
+      await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').runView?.active);
+      assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.runState.difficultyCell),4);
+      await page.locator('.act-card-layer.is-active').waitFor({state:'detached'});
+      await page.locator('#btn-hud-pause').click();
+      await page.locator('.btn[data-action="settings"]').click();
+      for(const action of ['quality','frameRate','particles','toggleTelemetry','toggleAutoHit'])
+        assert(await page.locator(`[data-action="${action}"]`).count()>0);
+      assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.localTelemetry),false);
+      console.log(`PASS public ${lang}: exact 5.0 build, story, jump, drop, atlas, 19-entry journal, language, submap, seeded cell 4 and performance/telemetry controls`);
     }
     assert.deepEqual(errors, []);
     console.log(JSON.stringify({ base, expectedScript, runtimeErrors: errors, copyright: 'Hublot_Cheung' }, null, 2));

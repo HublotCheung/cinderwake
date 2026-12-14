@@ -21,11 +21,4 @@ jobs:
       - run: npm run lint
       - run: npm run format:check
       - run: npm run build
-      - run: npm run test:core
-      - run: npm run test:foundation
-      - run: npm run test:input
-      - run: npm run test:config
-      - run: npm run test:enemy
-      - run: npm run test:boss
-      - run: npm run test:damage
-      - run: npm run test:architecture
+      - run: npm run test:unit

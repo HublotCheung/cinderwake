@@ -1,7 +1,7 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**4.1 — Drop Through the Wasteland · 向下探索荒原**
+**5.0 — The Ember Circuit · 余烬回路**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
@@ -9,7 +9,48 @@ An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 ![English title — © Hublot_Cheung](docs/screenshots/title-en.png)
 
-`Phaser 3` · `TypeScript` · `Vite` · keyboard · standard-mapped controllers · mobile multi-touch
+`Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
+
+## New in 5.0
+
+Play the original four-chapter campaign or start a **seeded expedition**.
+Share a seed, choose **Ember cell 0–4**, collect guaranteed resources, find
+optional Vine/Ram routes and recover your run after a reload.
+
+- **Combat:** roll, lantern parry and reflected shots; six weapons, two skills,
+  three scroll schools and three mutation slots. Attacks have windup, active and
+  recovery phases; stronger impacts add hitstop and clear critical feedback.
+- **Progression:** earn embers at settlement, unlock equipment pools and runes
+  at the furnace, upgrade healing, and retain permanent progress across deaths.
+  Version-2 run snapshots migrate older saves without reclaiming earned items.
+- **Encounters:** eight enemy archetypes, five elite affixes, readable attack
+  warnings, cell-scaled Bosses and optional 30-second/three-kill cursed chests.
+  Cell 4 removes map healing; successful cursed rewards persist exactly once.
+- **Presentation and mobile:** eight running frames, staged attack/hurt poses,
+  additive lamp lighting and synthesized combat sounds; 30/60 FPS limits,
+  three quality presets, particle density and scanlines. Touch targets keep
+  44px size and 8px gaps. Portrait More holds skills, run and interaction.
+- **Optional assistance:** aim assistance faces a nearby visible enemy only
+  when you attack. It defaults off. Local playtest logging also defaults off,
+  stores up to 200 allow-listed events on this device and never uploads them
+  automatically. You can export, erase or disable it in Settings.
+
+| English · seeded expedition | English · equipment and scrolls |
+| --- | --- |
+| ![Seeded route — © Hublot_Cheung](docs/screenshots/v5-expedition-en.png) | ![Build choices — © Hublot_Cheung](docs/screenshots/v5-equipment-en.png) |
+
+| English · seed and difficulty | English · performance settings |
+| --- | --- |
+| ![Expedition setup — © Hublot_Cheung](docs/screenshots/v5-seed-en.png) | ![Settings — © Hublot_Cheung](docs/screenshots/settings-en.png) |
+
+| English · mutations | English · opt-in local playtest log |
+| --- | --- |
+| ![Mutation choices — © Hublot_Cheung](docs/screenshots/v5-mutations-en.png) | ![Local data controls — © Hublot_Cheung](docs/screenshots/v5-local-data-en.png) |
+
+Screenshots show rendered game views; some positions and scroll inventories
+are staged to show details. See the [5.0 release notes](docs/UPGRADE-5.0.md),
+[implementation ledger](docs/v5-implementation.md), [balance workbench](balance/README.md)
+and [device matrix](docs/QA-DEVICE-MATRIX.md).
 
 ## New in 4.1: drop through platforms
 
@@ -44,7 +85,7 @@ Each chapter has its own story, scenery, creature variants, warden choreography 
 
 Each chapter now contains **three connected scenes**: its surface route, an upper sanctuary and an underground archive. **12 scenes** include eight tall, 68 × 62-tile branches with switchback platforms, lantern routes, checkpoints and elite encounters. Enter luminous archways with `E`, the controller’s north face button, or touch Interact. The sanctuary rises from its foot; the mirrored archive descends toward its return passage.
 
-Health, acquired powers, defeated enemies and puzzle progress carry through passages during the current expedition. Journal progress, fragments, discovered rooms and explored regions persist across reloads. Reloading starts a fresh run, not an exact scene-position checkpoint.
+Health, acquired powers, defeated enemies and puzzle progress carry through passages during the current expedition. Journal progress, fragments, discovered rooms and explored regions persist across reloads. Fixed campaign reloads begin a fresh attempt. Seeded expeditions persist the run, build, scene resources and position; resuming requires an explicit action.
 
 Open the **Lantern Atlas** with `Q` or the map icon. At **100%**, inspect scene connections; at **150%**, inspect discovered terrain; at **200–300%**, inspect guardians, mechanisms and collectible markers. Select scene tabs and scroll/pan the map. Unvisited regions retain fog, and chapter/world exploration percentages are saved.
 
@@ -54,7 +95,7 @@ Open the **Lantern Atlas** with `Q` or the map icon. At **100%**, inspect scene 
 - **8 relics.** Climb or descend lantern routes, activate three lamps in order, then hold Interact for **1.2 seconds** near the relic. A wrong lamp resets the order; releasing or moving away interrupts restoration. Proximity reveals orbiting motes and threads; restoration produces layered rings and metal sparks.
 - **4 warden seals.** Defeat the warden and interact with its physical drop before leaving. Constellation lines, orbiting sparks and the seal’s own image animate its recovery.
 - **24 distinct collectible designs.** Every complete memory, relic and seal has a lore-specific silhouette shared by its world sprite and journal portrait. Fragments carry their memory’s artwork.
-- **15 illustrated codex entries** cover Auren, creatures, wardens, collectibles and powers.
+- **19 illustrated codex entries** cover Auren, creatures, wardens, collectibles and powers.
 
 The journal tracks partial memories and unique collections without duplicate rewards. Earlier saves retain their collected items and already-earned achievements.
 
@@ -89,9 +130,12 @@ Stomping creatures has a **24%** chance to drop unlimited shooting and a **12%**
 | Action | Keyboard | Controller / touch |
 | --- | --- | --- |
 | Move | `← →` / `A D` | Stick / D-pad / touch joystick |
-| Jump | `Space` / `Z K W ↑` | South face button / Jump |
-| Run | `Shift` / `X` | East face / right shoulder / Run |
-| Fire acquired power | `J` / `C` | West face / left shoulder / Fire |
+| Jump | `Space` / `Z W ↑` | South face button / Jump |
+| Run | `Shift` / `X` | Right shoulder / Run |
+| Attack / fire acquired power | `J` / `C` | West face / Attack |
+| Roll | `K` / `L` | East face / Roll |
+| Parry with lantern charm | `F` | Left shoulder / Guard |
+| Skills I / II | `U` / `I` | LT / RT / Skills |
 | Crouch | Hold `↓` / `S` on ground | Stick down / D-pad down / joystick down |
 | Drop through platform | Hold `S` / `↓` + press `Space` | Down + Jump / joystick down + Jump |
 | Passage, lamp, seal; hold to restore relic | `E` | North face button / Interact |
@@ -139,12 +183,16 @@ npm run dev             # localhost:5173
 npm run build           # TypeScript, production build, attribution
 npm run preview         # localhost:4173
 npm run test:core        # progression, migration, localized keys, map structure
+npm run test:unit        # all 22 pure/static suites (run build first)
+npm run test:browser-suite # complete 18-suite browser release regression
+npm run test:debug-browser # development-only tools; dev server must be running
 npm run test:browser     # movement, powers, controllers, four bosses, UI
 npm run test:audio       # music switching and wet/dry bus isolation
 npm run test:expedition  # fragments, passages, relics, mobile input and fit
 npm run test:traversal   # keyboard staircase climbs and real guardian shots
 npm run test:drop        # both chords, moving/crumble/stacked platforms, ground
 npm run screenshots     # bilingual documentation screenshots
+npm run screenshots:v5  # bilingual seeded/build/performance details
 npm run watermark      # PNG metadata and ownership manifests
 npm run deploy          # requires authorized GitHub repository credentials
 ```
@@ -153,7 +201,7 @@ Set `CHROME_PATH` to your Chrome executable and `GAME_URL` to another test targe
 
 Verification includes controlled combat/collection scenarios, real keyboard traversal and Chrome multi-touch emulation at **844 × 390, 390 × 844, 768 × 1024 and 667 × 375**. This is not an unassisted full-game clear, real-phone performance certification, or physical-controller certification.
 
-See [4.1 implementation and verification](docs/UPGRADE-4.1.md), [4.0](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md).
+See [5.0 implementation and verification](docs/UPGRADE-5.0.md), [4.1](docs/UPGRADE-4.1.md), [4.0](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md). The remote quality workflow remains a validated template because the connected credential lacks `workflow` scope. Physical device/controller certification remains open; see the [device matrix](docs/QA-DEVICE-MATRIX.md) and [native packaging assessment](docs/NATIVE-PACKAGING-ASSESSMENT.md).
 
 ## Design references
 
@@ -167,18 +215,35 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 4.1》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+**《烬醒 5.0》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+
+新增种子远征、翻滚招架、六种武器与两项技能、三系卷轴与变异、符文门、
+余烬永久解锁和可恢复存档。八类敌人、五种词缀、五档灯烬等级与诅咒宝箱
+扩展战斗；画质、30/60 FPS、粒子和触控布局可调整。辅助瞄准与本地试玩
+记录默认关闭，记录仅存本机，可导出或删除。
+
+| 中文 · 种子远征 | 中文 · 装备与卷轴 |
+| --- | --- |
+| ![远征路线 — © Hublot_Cheung](docs/screenshots/v5-expedition-zh-CN.png) | ![构筑选择 — © Hublot_Cheung](docs/screenshots/v5-equipment-zh-CN.png) |
+
+| 中文 · 种子与等级 | 中文 · 性能设置 |
+| --- | --- |
+| ![远征设置 — © Hublot_Cheung](docs/screenshots/v5-seed-zh-CN.png) | ![设置 — © Hublot_Cheung](docs/screenshots/settings-zh-CN.png) |
+
+| 中文 · 变异 | 中文 · 可选本地试玩记录 |
+| --- | --- |
+| ![变异选择 — © Hublot_Cheung](docs/screenshots/v5-mutations-zh-CN.png) | ![本地数据设置 — © Hublot_Cheung](docs/screenshots/v5-local-data-zh-CN.png) |
 
 **新增平台下跳：按住 `S` 或 `↓`，再按空格。** 固定、横向/纵向移动及碎裂平台均支持；手柄使用方向下 + 跳跃，手机使用摇杆下推 + 跳跃。只穿过当前脚下平台，下方平台仍能正常接住角色，实体地面保持碰撞。持续按住不会连续穿层，松开跳跃再按可继续下跳。
 
 - **17 项成就**：新增全碎片、精英讨伐、全部场景、80% 探索、四 Boss 战无伤与三章速通等挑战；提高碎片、击杀和能力类目标。旧成就保留。
-- **手机触控**：虚拟摇杆及跳跃、攻击、交互、奔跑四个按键支持多点触控；设置中逐个调整大小与横纵位置，预览、保存和恢复默认。摇杆向下可下蹲。
+- **手机触控**：虚拟摇杆及跳跃、攻击、翻滚、招架、技能、交互和奔跑支持多点触控；热区至少 44px、间距至少 8px，竖屏“更多”收纳额外操作。可逐个调整位置与大小并恢复默认。
 - **画面不拉伸**：保持 16:9 比例；横屏按比例留边，竖屏为操作区留出空间；小屏菜单可滚动。
 - **12 个互通场景**：每章地表、上层圣所、地下档案；八张高纵深子地图支持攀爬、下降和环形返程。切换场景保留本次探险的生命、能力和机关状态。
 - **地图分级缩放**：100% 看场景关系，150% 看地形，200–300% 看守卫和机关；分区切换、迷雾、探索度及回收标记。
 - **36 块记忆碎片合成 12 份记忆**：击败拥有三格生命和蓄力突进的独特精英守卫，每份记忆需收齐本章三个场景的碎片；移除突兀的罗马数字标记。
 - **8 件遗物**：依次点亮灯具，再靠近按住交互 1.2 秒修复；增加靠近微光、环绕轨迹和修复粒子。**4 枚印记**增加星座连线与独特图像吸收动画。
-- **24 件收藏物各有独立形象**，世界内和手记使用一致的专属美术；图鉴扩展至 15 条目。
+- **24 件收藏物各有独立形象**，世界内和手记使用一致的专属美术；图鉴扩展至 19 条目。
 - 保留四章专属音乐、主题 Boss、多语言、无限射击能力、限时无敌、下蹲射击和标准映射手柄支持。
 
 测试已覆盖 Chrome 手机尺寸与原生多点触控模拟；实体手机、USB/蓝牙手柄仍需实机体验验证。
@@ -205,7 +270,9 @@ Public references informed pacing and interaction principles; their assets and g
 
 ### 繁體中文
 
-主角「餘暉」重連燈網。4.0 新增 12 個互通場景、垂直探索、36 塊記憶碎片、獨特收藏造型與 17 項成就；支援手機多點觸控、自訂按鍵位置大小與等比例畫面。以 `?lang=zh-TW` 開啟完整繁體中文遊戲。
+主角「餘暉」重連燈網。5.0 新增種子遠征、翻滾招架、武器卷軸變異、永久成長、
+可恢復存檔、燈燼等級、詛咒挑戰及效能設定；保留 12 個互通場景、垂直探索、
+36 塊記憶碎片與 17 項成就。以 `?lang=zh-TW` 開啟完整繁體中文遊戲。
 
 ## Copyright & collaboration / 版权与共同开发
 

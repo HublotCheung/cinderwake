@@ -61,8 +61,8 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T7.1 Balance tables and simulation
 - [x] T7.2 Development-only debug panel
 - [x] T7.3 Opt-in local telemetry
-- [ ] T7.4 EA checklist and packaging assessment
-- [ ] English-first README and English/Chinese screenshots
+- [x] T7.4 EA checklist and packaging assessment
+- [x] English-first README and English/Chinese screenshots
 - [ ] Source push, Pages release and public smoke
 
 ## Known external limits
@@ -76,6 +76,27 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- Release 5.0: all 22 pure/static suites pass. The 18 browser suites have
+  individual release evidence; the campaign suite was repeated after the
+  external-destruction pool fix, including all four moving Bosses, physical
+  seal recovery, controller emulation and three-language UI. The independent
+  12-case Boss/cell 0/2/4 matrix also passes. Local public smoke verifies the
+  exact emitted script, version 5.0, movement, platform descent, passages,
+  seeded cell 4 and Settings in English, Simplified and Traditional Chinese.
+  Screenshot scripts captured English/Chinese title, campaign, atlas, journal,
+  seeded expedition, equipment, mutations, quality/local data and mobile views.
+  Documentation states which scenes were staged.
+- The latest pool probe measured 29.89 FPS and 0.9963 simulated seconds per
+  wall second. Six FX cycles stayed at 252 display objects, 51 retained pooled
+  objects and zero live leases. These are headless-host observations.
+- T7.4: the Web EA checklist and native packaging assessment are delivered.
+  An isolated Capacitor 9.2 / Node 24 spike generated both platform projects
+  and copied/synchronized the existing Web bundle. CLI shutdown then failed
+  with EACCES creating `~/Library/Preferences/capacitor`; automatic permission
+  review rejected that write. Native compilation/signing/install were not run.
+  This completes the assessment, not native release certification. T6.7 remains
+  open for physical devices; T0.1 remains open only for remote CI publication.
 
 - T7.3: default-off local logging uses a strict allow-list and a 200-event
   capacity for death points, 20-second stalled regions, item IDs and elapsed

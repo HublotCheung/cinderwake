@@ -24,7 +24,7 @@ fs.mkdirSync(directory, { recursive: true });
     for (const lang of (process.env.CAPTURE_LANGS || 'en,zh-CN').split(',')) {
       await page.goto(`${target}?lang=${lang}`);
       // Each language documents a fresh profile, independent of staged journal saves.
-      await page.evaluate(()=>localStorage.removeItem('cinderwake.save.v1'));
+      await page.evaluate(()=>{localStorage.removeItem('cinderwake.save.v1');localStorage.removeItem('cinderwake.save.v2');});
       await page.reload();
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await capture(`title-${lang}`);

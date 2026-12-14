@@ -1,6 +1,12 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string,string,string]> = {
+  'controls.hint':['← → / A D move · Space jump · S / ↓ + Space drop · Shift run · J / C attack · K / L roll · F lantern parry · U / I skills · E interact · Q map · Tab journal · Esc pause',
+    '← → / A D 移动 · 空格跳跃 · S / ↓ + 空格下跳 · Shift 奔跑 · J / C 攻击 · K / L 翻滚 · F 灯盏招架 · U / I 技能 · E 交互 · Q 地图 · Tab 手记 · Esc 暂停',
+    '← → / A D 移動 · 空白鍵跳躍 · S / ↓ + 空白鍵下跳 · Shift 奔跑 · J / C 攻擊 · K / L 翻滾 · F 燈盞招架 · U / I 技能 · E 互動 · Q 地圖 · Tab 手記 · Esc 暫停'],
+  'controls.gamepad':['Standard controller: stick/D-pad move · south jump · east roll · west attack · north interact · RB run · LB parry · LT/RT skills · Start pause · View/Share journal.',
+    '标准映射手柄：摇杆/方向键移动 · 下侧键跳跃 · 右侧键翻滚 · 左侧键攻击 · 上侧键交互 · RB 奔跑 · LB 招架 · LT/RT 技能 · Start 暂停 · View/Share 手记。',
+    '標準映射手把：搖桿/方向鍵移動 · 下側鍵跳躍 · 右側鍵翻滾 · 左側鍵攻擊 · 上側鍵互動 · RB 奔跑 · LB 招架 · LT/RT 技能 · Start 暫停 · View/Share 手記。'],
   'settings.telemetry':['Local playtest log','本地试玩记录','本機試玩記錄'],
   'settings.telemetryHint':['Off by default. Stores up to 200 death points, stalled regions, equipped item IDs and elapsed times on this device. No automatic upload or personal identifiers. Turning off deletes the log.',
     '默认关闭。仅在本机保存最多 200 条死亡点、停滞区段、装备编号及用时；不自动上传，不记录个人标识。关闭即删除记录。',

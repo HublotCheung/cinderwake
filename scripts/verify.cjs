@@ -123,6 +123,8 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     check('more than twelve shots keep unlimited capability', await page.evaluate(() => window.__CINDERWAKE__.game.scene.getScene('Game').attackAmmo === 1));
     await page.keyboard.down('ArrowDown');
     await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').player.crouching);
+    // The new attack poses correctly finish recovery before returning to crouch.
+    await page.waitForFunction(() => window.__CINDERWAKE__.game.scene.getScene('Game').player.sprite.anims.currentAnim?.key === 'rook-crouch');
     check('crouching uses low collision body and low muzzle', await page.evaluate(() => {
       const g = window.__CINDERWAKE__.game.scene.getScene('Game');
       g.attackCooldown = 0; g.updatePowers(0, true);

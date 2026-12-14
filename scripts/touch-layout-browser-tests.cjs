@@ -26,6 +26,7 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
     for(const viewport of [{width:844,height:390},{width:390,height:844},{width:768,height:1024},{width:667,height:375}]) {
       await page.setViewportSize(viewport);
       await page.waitForFunction(({width,height})=>innerWidth===width&&innerHeight===height,viewport);
+      await page.waitForFunction(({width,height})=>document.querySelector('#touch-controls')?.dataset.viewport===`${width}x${height}`,viewport);
       await check();
       if(viewport.height>viewport.width) {
         assert.equal(await page.locator('[data-control=skill1]').count(),0);

@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { ESLint } = require('eslint');
 (async () => {
   const eslint = new ESLint();
-  for (const dir of ['core', 'combat', 'level', 'progression']) {
+  for (const dir of ['core', 'combat', 'level', 'progression', 'input', 'balance']) {
     const [result] = await eslint.lintText("import Phaser from 'phaser';\nexport { Phaser };", {
       filePath: `src/${dir}/forbidden.ts`,
     });

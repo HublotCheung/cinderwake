@@ -16,7 +16,7 @@ for (const file of walk('src/ui')) {
   const text = fs.readFileSync(file, 'utf8');
   assert(!/__CINDERWAKE__|getGameScene|from ['"].*game\/app/.test(text), `${file}: UI must use bus commands/snapshots`);
 }
-for (const file of ['core', 'combat', 'level', 'progression', 'input'].flatMap(dir => walk(`src/${dir}`))) {
+for (const file of ['core', 'combat', 'level', 'progression', 'input', 'balance'].flatMap(dir => walk(`src/${dir}`))) {
   const ast = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
   const visit = node => {
     if (ts.isImportDeclaration(node)) {

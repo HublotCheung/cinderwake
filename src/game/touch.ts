@@ -27,6 +27,7 @@ export function initTouch(): void {
       const raw = layout[id]!,p={...raw,x:raw.x+left,y:raw.y+top};
       return `<button class="touch-control touch-${id}" ${id==='more'?`data-touch-more aria-expanded="${expanded}"`:`data-control="${id}"`} aria-label="${t(`touch.${id}`)}" style="left:${p.x}px;top:${p.y}px;width:${p.size}px;height:${p.size}px">${id === 'stick' ? '<span class="stick-knob"></span><span class="stick-axis">↔<br>⌄</span>' : `<span>${({ jump: '↑', attack: '✦', interact: '◇', run: '»', roll: '↻', guard: '◈', skill1: 'Ⅰ', skill2: 'Ⅱ', more:expanded?'−':'+' })[id]}</span><small>${t(`touch.${id}`)}</small>`}</button>`;
     }).join('');
+    root.dataset.viewport = `${innerWidth}x${innerHeight}`;
   };
   const sync = () => {
     const enabled = state.settings.touchMode === 'on' || (state.settings.touchMode !== 'off' && (matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0));

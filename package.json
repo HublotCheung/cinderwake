@@ -1,7 +1,7 @@
 {
   "name": "cinderwake",
   "private": true,
-  "version": "4.1.0",
+  "version": "5.0.0",
   "author": "Hublot_Cheung",
   "license": "SEE LICENSE IN LICENSE",
   "copyright": "© 2026 Hublot_Cheung · Non-commercial study and collaborative development only",
@@ -36,7 +36,7 @@
     "test:progression-browser": "node scripts/progression-browser-tests.cjs",
     "test:ui-events": "node scripts/ui-events-tests.cjs",
     "test:foundation": "npm run test:lint && npm run test:rng && npm run test:fsm && npm run test:tools",
-    "format:check": "prettier --check 'src/{core,combat,level,progression,input}/**/*.ts' eslint.config.js --ignore-unknown --no-error-on-unmatched-pattern",
+    "format:check": "prettier --check 'src/{core,combat,level,progression,input,balance}/**/*.ts' eslint.config.js --ignore-unknown --no-error-on-unmatched-pattern",
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/watermark.mjs",
@@ -48,6 +48,8 @@
     "test:performance": "node scripts/performance-tests.cjs",
     "test:balance": "node scripts/balance-tests.cjs",
     "test:debug": "node scripts/debug-tests.cjs",
+    "test:unit": "node scripts/test-suite.cjs unit",
+    "test:browser-suite": "node scripts/test-suite.cjs browser",
     "test:telemetry": "node scripts/telemetry-tests.cjs",
     "test:telemetry-browser": "node scripts/telemetry-browser-tests.cjs",
     "test:debug-browser": "node scripts/debug-browser-tests.cjs",
@@ -61,6 +63,7 @@
     "test:expedition": "node scripts/expedition-tests.cjs",
     "test:drop": "node scripts/drop-tests.cjs",
     "screenshots": "node scripts/capture.cjs",
+    "screenshots:v5": "node scripts/capture-v5.cjs",
     "watermark": "node scripts/watermark.mjs"
   },
   "dependencies": {

@@ -786,7 +786,7 @@ export class UI {
             <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
             <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 4.1</span>
+            <span>${t('common.version')} 5.0</span>
             <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>

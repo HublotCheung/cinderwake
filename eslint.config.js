@@ -18,7 +18,7 @@ export default [
     },
   },
   {
-    files: ['src/{core,combat,level,progression}/**/*.ts'],
+    files: ['src/{core,combat,level,progression,input,balance}/**/*.ts'],
     rules: {
       'no-restricted-imports': [
         'error',

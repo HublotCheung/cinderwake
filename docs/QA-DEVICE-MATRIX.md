@@ -1,7 +1,7 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # Device verification matrix
 
-Release candidate: Technical Task Book v5. Evidence updated on 2026-12-14.
+Release candidate: CINDERWAKE 5.0. Evidence updated on 2026-12-14.
 
 Automated browser coverage is not physical-device certification. No physical
 iPhone, Android phone or Bluetooth controller was available in this workspace.
@@ -14,6 +14,8 @@ Do not mark a physical row passed based on viewport emulation.
 | macOS, local headless Chrome | Cursed chest acceptance, pending resume, reward, death, timeout | PASS | `test:curse-browser` |
 | Chromium synthetic Gamepad API | Xbox, PlayStation, Nintendo button layouts, disconnect pause | PASS, simulated | `test:browser`; not a Bluetooth transport test |
 | Chromium touch emulation | Multiple pointers, aim assistance, saved/reset control layout, orientation, 44px targets and 8px gaps | PASS, simulated | `test:touch-layout-browser`, `test:targeting-browser`, `test:combat-browser`; four viewport sizes; physical notch behavior remains unverified |
+| macOS, local headless Chrome | Quality/particle settings, pool reuse/expiry/cleanup and 30 FPS pacing | PASS, host-only | `test:performance-browser`: 29.89 FPS, 0.9963 simulation seconds/wall second; 1,000 leases and six stable FX cycles |
+| macOS, local headless Chrome | Default-off local telemetry, real death/stall, export and erase | PASS | `test:telemetry-browser`; no outgoing telemetry requests |
 | High-end iPhone, Safari | Full physical checklist below | NOT RUN | Record model, iOS/Safari version, thermal state and video |
 | Mid-range / older supported iPhone, Safari | Full physical checklist below | NOT RUN | Record model, iOS/Safari version and memory-pressure behavior |
 | High-end Android, Chrome | Full physical checklist below | NOT RUN | Record model, Android/Chrome version and refresh rate |
