@@ -1,0 +1,6 @@
+# © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+dist
+node_modules
+.screenshots
+package-lock.json
+OWNERSHIP.json

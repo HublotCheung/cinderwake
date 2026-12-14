@@ -1,0 +1,85 @@
+<!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
+# Technical Task Book v5 implementation ledger
+
+Source: user-supplied `CINDERWAKE_技术任务书.txt`, Technical Task Book v5.0.
+The referenced `CINDERWAKE_GDD_v5.md` was not supplied. Concrete values below
+follow the technical task book; additional design decisions are recorded here.
+
+Baseline: main `1eb913e`, version 4.1.0, GameScene 2,188 lines.
+Baseline `test:core` and production build passed on 2026-12-14.
+Keep campaign records, achievements, unlocks, trilingual UI, controller/touch
+support and S/Down + Space platform descent.
+
+## Status
+
+Unchecked tasks are not completed or advertised as shipped.
+
+- [ ] T0.1 Lint, formatting and CI
+- [ ] T0.2 Seeded RNG
+- [ ] T0.3 Generic FSM
+- [ ] T0.4 Object pool and TimeScaler
+- [ ] T1.1 Unified input edges
+- [ ] T1.2 Numeric configuration and snapshots
+- [ ] T1.3 Enemy brain and view
+- [ ] T1.4 Boss FSM and view
+- [ ] T1.5 Damage pipeline
+- [ ] T1.6 Scene builders and event-driven UI
+- [ ] T2.1 Prioritized invulnerability
+- [ ] T2.2 Roll
+- [ ] T2.3 Parry and charm slot
+- [ ] T2.4 Weapons and equipment
+- [ ] T2.5 Attack execution and hit feedback
+- [ ] T2.6 Three scroll schools
+- [ ] T2.7 Mutations
+- [ ] T2.8 Integrated combat regression
+- [ ] T3.1 Chunk contracts
+- [ ] T3.2 Authored chunk library
+- [ ] T3.3 Connected room graphs
+- [ ] T3.4 Assembler
+- [ ] T3.5 Guarantees and fallback
+- [ ] T3.6 Seed UI and runtime provider
+- [ ] T3.7 Rune gates
+- [ ] T4.1 Versioned save v2
+- [ ] T4.2 Embers and permanent unlock pools
+- [ ] T4.3 Run FSM
+- [ ] T4.4 Death settlement
+- [ ] T4.5 Save migration
+- [ ] T4.6 Furnace and settlement UI
+- [ ] T5.1 Expanded theme enemy pools
+- [ ] T5.2 Elite affixes
+- [ ] T5.3 Windup cues
+- [ ] T5.4 Difficulty cells 0–4
+- [ ] T5.5 Cursed chests
+- [ ] T5.6 Boss difficulty regression
+- [ ] T6.1 Animation density
+- [ ] T6.2 Dynamic lighting
+- [ ] T6.3 Audio
+- [ ] T6.4 Mobile auto-hit
+- [ ] T6.5 Touch layout
+- [ ] T6.6 Quality presets and runtime pools
+- [ ] T6.7 Device verification matrix
+- [ ] T7.1 Balance tables and simulation
+- [ ] T7.2 Development-only debug panel
+- [ ] T7.3 Opt-in local telemetry
+- [ ] T7.4 EA checklist and packaging assessment
+- [ ] English-first README and English/Chinese screenshots
+- [ ] Source push, Pages release and public smoke
+
+## Known external limits
+
+- GitHub OAuth currently has `repo`, `read:org`, `gist`, but no `workflow`
+  scope. A CI template can be validated locally; publishing a new workflow
+  requires a workflow-authorized credential. Never bypass that restriction.
+- Browser device emulation and synthetic gamepad input are automated coverage,
+  not physical Android/iOS/controller certification.
+
+## Verification evidence
+
+Each implementation commit records its commands and outcome here.
+
+- T0.1 local: installed ESLint 9, TypeScript parser/plugin and Prettier.
+  `lint`, `format:check`, `build`, `test:core`, `test:lint` pass.
+  The formatting gate covers new pure/input layers and the lint config; legacy
+  files retain their formatting to avoid a repository-wide unrelated diff.
+  `docs/ci-workflow.yml` is ready; remote installation remains blocked by the
+  missing workflow scope. T0.1 stays unchecked until actual remote CI passes.

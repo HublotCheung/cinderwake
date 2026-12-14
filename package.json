@@ -8,6 +8,9 @@
   "description": "CINDERWAKE: The Lantern Accord / 烬醒：灯网协议 — by Hublot_Cheung",
   "type": "module",
   "scripts": {
+    "lint": "eslint src",
+    "test:lint": "node scripts/lint-tests.cjs",
+    "format:check": "prettier --check 'src/{core,combat,level,progression,input}/**/*.ts' eslint.config.js --ignore-unknown --no-error-on-unmatched-pattern",
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
     "postbuild": "node scripts/watermark.mjs",
@@ -26,8 +29,12 @@
     "phaser": "3.90.0"
   },
   "devDependencies": {
+    "@typescript-eslint/eslint-plugin": "^8.75.0",
+    "@typescript-eslint/parser": "^8.75.0",
+    "eslint": "^9.39.5",
     "gh-pages": "^6.3.0",
     "playwright-core": "^1.66.0",
+    "prettier": "^3.10.3",
     "typescript": "^5.9.3",
     "vite": "^7.1.0"
   }

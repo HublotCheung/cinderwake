@@ -13,6 +13,14 @@
       "sha256": "5ca248941c2662a35d97e4e8da81692c08b9328171440b9f8b4c98b276fb2c35",
       "attribution": "Hublot_Cheung"
     },
+    ".prettierignore": {
+      "sha256": "c3bcfa4ae5049f91d63ef7179f814aecf47f93aa252b853c524b4eba875ff9c5",
+      "attribution": "Hublot_Cheung"
+    },
+    ".prettierrc.cjs": {
+      "sha256": "88f36f066e5710ace422c0ada2bb5e26e906659b291db0f8abfc030cfd9b6eb8",
+      "attribution": "Hublot_Cheung"
+    },
     "LICENSE": {
       "sha256": "2d3267b1a43fef9428fc1ef2a182f38190fd4370561d4f00c6d7182b9e1698c1",
       "attribution": "Hublot_Cheung"
@@ -35,6 +43,10 @@
     },
     "docs/UPGRADE-4.1.md": {
       "sha256": "a1b7ff1ba2e93211ed2aff88734ce543c7e4cc2b52ecba591c384efda6f2188a",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/ci-workflow.yml": {
+      "sha256": "4da0378ee305d5de3881a7cbe2139072b12b0e612237714d2bac2dccafaa21d0",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/achievements-en.png": {
@@ -197,6 +209,14 @@
       "sha256": "3c087c18e8ff18edc5bb6133192b0bb81ee1cc8a6c46edd3fa5ee7fac5c615c3",
       "attribution": "Hublot_Cheung"
     },
+    "docs/v5-implementation.md": {
+      "sha256": "92697083882aa489509055bcc6521894770bebff113113801a0abcb0b617951f",
+      "attribution": "Hublot_Cheung"
+    },
+    "eslint.config.js": {
+      "sha256": "0c23af39bfaef3ab57b701392ef24a178dc2c5171ded184542d4d4a7bc3f7c1e",
+      "attribution": "Hublot_Cheung"
+    },
     "favicon.svg": {
       "sha256": "d817b225b666e18ebc8cc63f8be4078f2acdf898ec5c8cafc00b5ec775693b0c",
       "attribution": "Hublot_Cheung"
@@ -206,11 +226,11 @@
       "attribution": "Hublot_Cheung"
     },
     "package-lock.json": {
-      "sha256": "6775354d2db63711d391193661c25c3783371ffb8586144c96d5e90ae0b7f0c2",
+      "sha256": "5d966c7d89ba0eca9193eb691ccaf78ead56f59da80417e11d696e04946aa80c",
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "08dd004a9a132cab47af5d5162fc81dea1e6a8fdcba739ad60705243a50c58d7",
+      "sha256": "5628d953735d327b7fbfd6f715f18bef551fcc685da82aeefbc8f89dbaf3e0cc",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -239,6 +259,10 @@
     },
     "scripts/expedition-tests.cjs": {
       "sha256": "b49182d53f7b0217d7f5fc82a2bcd5142bd732308b29c02940ff1539e80bf4f3",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/lint-tests.cjs": {
+      "sha256": "7a2c2fcee9c4f5b205e6c5092a401ede4a67249caf3ea38b2199d246704e4209",
       "attribution": "Hublot_Cheung"
     },
     "scripts/public-smoke.cjs": {
