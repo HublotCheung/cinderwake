@@ -30,6 +30,22 @@ const assert=require('node:assert/strict');
     });
     await page.waitForFunction(()=>window.poses.has('rook-hurt'));
     await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').player.sprite.anims.currentAnim.key!=='rook-hurt');
+    await page.waitForFunction(()=>!window.__CINDERWAKE__.game.scene.getScene('Game').cameras.main.fadeEffect.isRunning);
+    const lightBefore=await page.evaluate(()=>{
+      const g=window.__CINDERWAKE__.game.scene.getScene('Game');
+      window.lightSamples=[];
+      g.events.on('postupdate',()=>window.lightSamples.push(g.playerGlow.scaleX));
+      return g.children.list.filter(c=>c.getData('ambientLight')).length;
+    });
+    assert(lightBefore>0&&lightBefore<=48);
+    await page.waitForFunction(()=>new Set(window.lightSamples).size>4);
+    await page.screenshot({path:'/tmp/cinderwake-lighting.png'});
+    await page.evaluate(()=>{
+      window.__CINDERWAKE__.state.settings.reducedMotion=true;window.lightSamples=[];
+    });
+    await page.waitForFunction(()=>window.lightSamples.length>10);
+    assert(await page.evaluate(()=>new Set(window.lightSamples).size===1),'reduced motion fixes light intensity');
+    await page.screenshot({path:'/tmp/cinderwake-lighting-reduced.png'});
     assert.deepEqual(errors,[]);
     console.log('PASS baked run/attack/hurt frames, distinct enemy frames, native attack phases and hurt recovery',art);
   }finally{await browser.close();}

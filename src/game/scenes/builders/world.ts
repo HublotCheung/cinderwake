@@ -1,7 +1,8 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import { LevelThemeId } from '../../../art/palette';
-import { CAMPAIGN, DEPTH, TILE, VIEW_H, VIEW_W } from '../../config';
+import { CAMPAIGN, DEPTH, TILE, VIEW_H, VIEW_W, LIGHTING } from '../../config';
+import { state } from '../../state';
 
 import type { GameScene } from '../GameScene';
 
@@ -63,6 +64,9 @@ export function buildBackground(this: WorldContext): void {
   this.bgFar = layer(`bg-far-${id}`, DEPTH.far);
   this.bgMid = layer(`bg-mid-${id}`, DEPTH.mid);
   this.bgNear = layer(`bg-near-${id}`, DEPTH.near);
+  this.bgFar.setTint(LIGHTING.backgroundTint).setAlpha(LIGHTING.farAlpha);
+  this.bgMid.setTint(LIGHTING.backgroundTint);
+  this.bgNear.setTint(LIGHTING.backgroundTint).setAlpha(LIGHTING.nearAlpha);
   this.bgFog = this.add
     .tileSprite(0, VIEW_H - 120, VIEW_W, 120, `bg-fog-${id}`)
     .setOrigin(0)
@@ -304,6 +308,7 @@ export function buildOneWayAndMoving(this: WorldContext): void {
 
 export function updateParallax(this: WorldContext): void {
   const cam = this.cameras.main;
+  if (state.settings.reducedMotion) return;
   this.bgFar.tilePositionX = cam.scrollX * 0.06;
   this.bgFar.tilePositionY = cam.scrollY * 0.04;
   this.bgMid.tilePositionX = cam.scrollX * 0.16;

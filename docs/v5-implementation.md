@@ -51,9 +51,9 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T5.4 Difficulty cells 0–4
 - [x] T5.5 Cursed chests
 - [x] T5.6 Boss difficulty regression
-- [ ] T6.1 Animation density
-- [ ] T6.2 Dynamic lighting
-- [ ] T6.3 Audio
+- [x] T6.1 Animation density
+- [x] T6.2 Dynamic lighting
+- [x] T6.3 Audio
 - [ ] T6.4 Mobile auto-hit
 - [ ] T6.5 Touch layout
 - [ ] T6.6 Quality presets and runtime pools
@@ -76,6 +76,21 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T6.1–T6.3: eight run frames, six attack poses keyed to windup/active/recovery,
+  and three hurt frames now drive the player. Each new enemy has six distinct
+  procedurally baked frames (verified from canvas pixels). Bounded, camera-culled
+  additive lamp lights and a breathing carried light supplement existing rays,
+  fog and checkpoint glows; this uses light sprites, not normal-map shading.
+  Distant scenery is dimmed with a neutral tint to retain foreground silhouettes.
+  Reduced motion fixes light intensity and disables automatic parallax/fog drift.
+  Screenshot review at 1440×900 confirmed readable player, platforms and pickups.
+  Distinct skill, critical and hitstop sounds retain SFX wet/dry isolation; parry
+  keeps its own high reward tone. Browser tests verify animation phases, hurt
+  recovery, all six enemy frames, live/static light behavior and audio graph
+  isolation during seven track switches. Configuration, architecture, lint
+  (0 errors, 8 warnings) and build pass. Boss attack extraction was committed
+  separately after the 12-case Boss/cell browser regression passed.
 
 - T5.4: five immutable difficulty rows scale enemy/Boss HP by
   1/1.2/1.45/1.75/2.1 and damage by 1/1.15/1.3/1.5/1.75.

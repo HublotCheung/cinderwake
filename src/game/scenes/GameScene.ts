@@ -10,6 +10,7 @@ import * as bossAttacks from './builders/boss-attacks';
 import { THEMES,Theme } from '../../art/palette';
 import { computeDamage, type DamageInfo } from '../../combat/damage';
 import { CombatView } from '../../entities/player/CombatView';
+import { LightingView } from '../../entities/LightingView';
 import { RunView, savedExpedition } from '../../entities/player/RunView';
 import { RuneView } from '../../entities/player/RuneView';
 import { parryProjectile } from '../../entities/player/defense';
@@ -415,6 +416,7 @@ export class GameScene extends Phaser.Scene {
     this.buildOneWayAndMoving();
     this.buildPlayer();
     this.buildEntities();
+    new LightingView(this, this.playerGlow);
     this.combatView = new CombatView(this, { enemies: () => this.enemies, shots: () => this.playerShots,
       damage: this.defeatEnemy.bind(this), hud: this.emitHud.bind(this), build: this.expedition?.combat });
     this.buildFx();
