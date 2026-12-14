@@ -21,7 +21,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T1.1 Unified input edges
 - [ ] T1.2 Numeric configuration and snapshots
 - [x] T1.3 Enemy brain and view
-- [ ] T1.4 Boss FSM and view
+- [x] T1.4 Boss FSM and view
 - [ ] T1.5 Damage pipeline
 - [ ] T1.6 Scene builders and event-driven UI
 - [ ] T2.1 Prioritized invulnerability
@@ -106,3 +106,7 @@ Each implementation commit records its commands and outcome here.
   EnemyView owns sprite/body creation and health pips, including boss summons.
   Spitter windup uses the fixed simulation clock (160ms) instead of an engine
   delayed callback. `test:enemy`, build and full expedition/browser-touch pass.
+- T1.4: BossFsm owns legal transitions, HP and damage gates; pure patterns hold
+  chapter/phase selection and timing. BossView consumes ordered presentation
+  events. `test:boss`, build and the complete browser suite pass, including each
+  boss's distinct attack, stomp, consecutive shots, seal and completion.

@@ -210,7 +210,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "023aba54beb16d1072b2eeeb1b63bae3082739ee04f60af3b7f9ef8592e31420",
+      "sha256": "a86a8188ce3bcde62892a8b9d9c799c30329bcf3d82c17b6ca441fe642888a34",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {
@@ -230,7 +230,7 @@
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "75d3e9876bbb89e856ab629877078b357a8208b0a6c80d0d08f4927a5f6aef77",
+      "sha256": "62265630ac7035ae7b20662d94e0480f84480751f495855d6d8995a8b87bc621",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -243,6 +243,10 @@
     },
     "scripts/audio-tests.cjs": {
       "sha256": "49068be0deaf795c2bcd829af5dfbe3ced6094bc4ab1700db88ea4d218b2f41d",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/boss-fsm-tests.cjs": {
+      "sha256": "f771369f7208b6777e67e02ad81e40629a06aceba386e5c934e4e67d3177c625",
       "attribution": "Hublot_Cheung"
     },
     "scripts/capture.cjs": {
@@ -381,6 +385,18 @@
       "sha256": "1e76569293b325615bc371a4d4397c5bb54bcc8b68742607646dfe8a0bf41af0",
       "attribution": "Hublot_Cheung"
     },
+    "src/entities/boss/BossView.ts": {
+      "sha256": "af31339bdc1559bec8d9be4482cff812a3f070a90c326b376ef417b6c293586c",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/entities/boss/bossFsm.ts": {
+      "sha256": "945f2fb955f00ece298a59321dda2cafef6b2fb501e932dde17c9e6387d98289",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/entities/boss/bossPatterns.ts": {
+      "sha256": "08a71727657fbee5281ebf90583d10c42c8538eb17eabfea281b650b87d29a70",
+      "attribution": "Hublot_Cheung"
+    },
     "src/entities/enemies/EnemyView.ts": {
       "sha256": "bd6d16143d1f2eb4b1cf82197841cc9dde2b418fd24d99c319cbc904943dd7a6",
       "attribution": "Hublot_Cheung"
@@ -398,7 +414,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/Boss.ts": {
-      "sha256": "5bdfb22ee927ec26eaa226b2613496677824298ac37307c4052fdb601411fba3",
+      "sha256": "3f3a379ef800ac1c6520d7cd04c36f35edb0a6253f44101cf5337944b3560c32",
       "attribution": "Hublot_Cheung"
     },
     "src/game/Player.ts": {
