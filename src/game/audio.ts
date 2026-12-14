@@ -714,6 +714,22 @@ class AudioEngine {
         this.sweep(1046, 2093, 0.16, 'sine', 0.14);
         this.sweep(1568, 2349, 0.22, 'triangle', 0.09, 0.04);
         break;
+      case 'critical':
+        this.sweep(1319, 2637, 0.12, 'triangle', 0.1);
+        this.sweep(1976, 2960, 0.19, 'sine', 0.08, 0.03);
+        break;
+      case 'hitstop':
+        this.sweep(90, 38, 0.045, 'sine', 0.07);
+        this.noiseBurst(0.025, 600, 0.025, 'lowpass');
+        break;
+      case 'skillEmber':
+        this.noiseBurst(0.25, 1700, 0.1, 'bandpass');
+        this.sweep(150, 520, 0.24, 'sawtooth', 0.045);
+        break;
+      case 'skillFrost':
+        this.sweep(880, 1760, 0.25, 'sine', 0.08);
+        this.sweep(1320, 660, 0.32, 'triangle', 0.055, 0.03);
+        break;
       case 'jump':
         this.sweep(320, 620, 0.1, 'square', 0.08);
         this.noiseBurst(0.06, 2400, 0.03, 'highpass');

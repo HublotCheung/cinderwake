@@ -70,6 +70,7 @@ export class CombatView {
     return scale === 1;
   }
   hitstop(ms: number): void {
+    if (ms > 0 && this.scaler.scale(this.realNow) === 1) this.scene.sfx('hitstop');
     if (!state.settings.reducedMotion) this.scaler.hitstop(ms,this.realNow);
   }
   update(input: InputState): void {
@@ -90,7 +91,7 @@ export class CombatView {
         this.active={def:activated,until:now+activated.activeMs,facing:p.facing,hit:new Set()};
         s.ringFx(p.x+p.facing*activated.range/2,p.body.center.y,
           activated.element==='frost'?COMBAT.weapon.tint:COMBAT.weapon.critTint,activated.range/100);
-        s.sfx('pound');
+        s.sfx(activated.weaponClass==='skill' ? activated.element==='frost'?'skillFrost':'skillEmber' : 'pound');
       }
     }
     if (!this.active) return;
@@ -158,7 +159,7 @@ export class CombatView {
     const s=this.scene,cfg=COMBAT.weapon;
     this.hitstop(def.hitstopMs);
     s.sparks(sprite.x,sprite.y-cfg.hitY,cfg.particleCount,crit?cfg.critTint:cfg.tint);
-    s.sfx(crit?'parry':'boltHit');
+    s.sfx(crit?'critical':'boltHit');
     if(!state.settings.reducedMotion) {
       sprite.setTintFill(0xffffff);
       s.time.delayedCall(cfg.flashMs,()=>{if(sprite.active)sprite.clearTint();});

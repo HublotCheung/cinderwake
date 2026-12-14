@@ -31,6 +31,20 @@ const assert = require('node:assert/strict');
         return [...(edges.get(node) ?? [])].some(next => reaches(next, target, omit, visited));
       };
       const oldBuses = [], tracks = [];
+      const cues = ['roll', 'parry', 'critical', 'hitstop', 'skillEmber', 'skillFrost'];
+      const signatures = [];
+      for (const cue of cues) {
+        const before = new Set(edges.keys());
+        a.sfx(cue);
+        const fresh = [...edges.keys()].filter(node => !before.has(node));
+        if (!fresh.length) throw Error(`Silent cue: ${cue}`);
+        for (const node of fresh) {
+          if (reaches(node, a.master, a.sfxBus)) throw Error(`${cue} bypasses SFX volume`);
+          if (reaches(node, a.musicBus)) throw Error(`${cue} leaks into music bus`);
+        }
+        if (!fresh.some(node => reaches(node, a.sfxBus))) throw Error(`Disconnected cue: ${cue}`);
+        signatures.push(cue);
+      }
       for (const name of ['rust', 'rail', 'marsh', 'spire', 'title', 'ending', 'rust']) {
         a.playMusic(name); a.schedule();
         tracks.push(a.currentTrack);
@@ -43,7 +57,7 @@ const assert = require('node:assert/strict');
       a.setMuted(true); a.setMusicVolume(0); a.setSfxVolume(0);
       a.stopMusic();
       if (a.timer !== null || oldBuses.some(node => reaches(node, a.master))) throw Error('Stop leaves music graph active');
-      return { tracks, oldBusesDisconnected: oldBuses.length, musicWetIsolated: true, sfxWetIsolated: true };
+      return { tracks, cues: signatures, oldBusesDisconnected: oldBuses.length, musicWetIsolated: true, sfxWetIsolated: true };
     });
     assert.equal(result.oldBusesDisconnected, 7);
     console.log('PASS rapid track switching / one scheduler / all old routes disconnected / independent wet volume', result);
