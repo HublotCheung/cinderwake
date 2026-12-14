@@ -59,6 +59,8 @@ const config: Phaser.Types.Core.GameConfig = {
 
 const game = new Phaser.Game(config);
 setGame(game);
+if (import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === '1')
+  void import('./dev/DebugPanel').then(({ mountDebugPanel }) => mountDebugPanel(game));
 // Parent dimensions also change when touch settings or orientation change.
 new ResizeObserver(() => game.scale.refresh()).observe(document.getElementById('game-root')!);
 

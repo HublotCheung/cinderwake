@@ -1,6 +1,11 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string,string,string]> = {
+  'debug.title':['Development tools','开发工具','開發工具'],
+  'debug.god':['Invulnerability','无敌','無敵'],
+  'debug.scroll':['Give Ember scroll','给予灼系卷轴','給予灼系卷軸'],
+  'debug.start':['Start seed / cell','启动种子 / 等级','啟動種子 / 等級'],
+  'debug.preview':['Preview layout','预览布局','預覽佈局'],
   'settings.quality':['Visual quality','画质','畫質'],
   'settings.frameRate':['Frame rate limit','帧率上限','幀率上限'],
   'settings.particles':['Particle density','粒子密度','粒子密度'],

@@ -58,8 +58,8 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T6.5 Touch layout
 - [x] T6.6 Quality presets and runtime pools
 - [ ] T6.7 Device verification matrix
-- [ ] T7.1 Balance tables and simulation
-- [ ] T7.2 Development-only debug panel
+- [x] T7.1 Balance tables and simulation
+- [x] T7.2 Development-only debug panel
 - [ ] T7.3 Opt-in local telemetry
 - [ ] T7.4 EA checklist and packaging assessment
 - [ ] English-first README and English/Chinese screenshots
@@ -76,6 +76,14 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T7.1: authoritative runtime references export all balance data and 160 ideal
+  weapon/chapter/cell budgets. Snapshot tests reject drift; monotonic HP/damage,
+  bounded inputs and zero-scroll starter viability pass. Results describe
+  uninterrupted damage, not human win rates. T7.2: `?debug=1` only in Vite dev
+  mounts an event-driven panel for invulnerability, unspent scroll grants,
+  seeded/cell starts and rendered layout previews. Native browser controls pass;
+  production bundle assertions exclude the module, panel and command handlers.
 
 - T6.6: persistent three-language high/medium/low quality, 30/60 FPS limits,
   full/low/off particle density and scanline settings now control the runtime.

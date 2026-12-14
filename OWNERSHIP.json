@@ -246,7 +246,7 @@
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "e1ac9bae231f92d2c587791f79bf5a5a751c1b890c2ffd55eb421564a1004954",
+      "sha256": "c94903ee90bf3a229a899678c6897d01317b6400fcc4379012f6dff31319173f",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -303,6 +303,14 @@
     },
     "scripts/damage-tests.cjs": {
       "sha256": "dae331fbff6cbada52d5928fc6c292893e33c784279332a76e5a26b688dbd396",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/debug-browser-tests.cjs": {
+      "sha256": "0cce21f168288fd9ade8bcd12758bd0956dcee89e417e6a0d5bf8f0cd3009dfb",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/debug-tests.cjs": {
+      "sha256": "22401f939d64d8a75dcf212a503658a36392da99607ac801df234bff46edf3d2",
       "attribution": "Hublot_Cheung"
     },
     "scripts/defense-browser-tests.cjs": {
@@ -573,6 +581,10 @@
       "sha256": "1e76569293b325615bc371a4d4397c5bb54bcc8b68742607646dfe8a0bf41af0",
       "attribution": "Hublot_Cheung"
     },
+    "src/dev/DebugPanel.ts": {
+      "sha256": "6bed9b60f0ceb80582d327aee65b150f9514a62c01009ea3a5ffed08900fef54",
+      "attribution": "Hublot_Cheung"
+    },
     "src/entities/FrameLimiter.ts": {
       "sha256": "b5b306a6adbb17b600f63f2213c47051bca40c523c23148d4554cf7f7fc21bcc",
       "attribution": "Hublot_Cheung"
@@ -742,7 +754,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/global.d.ts": {
-      "sha256": "f97ac6a6bd0a956326c8f9ab1ec188578dc29cfe31e5fe4e338f447c175cdead",
+      "sha256": "3e54504528bb30d1620fb7cf17b89799b4ef9544347065565f565dc1db84f242",
       "attribution": "Hublot_Cheung"
     },
     "src/i18n/accord.ts": {
@@ -750,7 +762,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/i18n/combat.ts": {
-      "sha256": "f19fbc7b32427396ca01b1c70b27d16a6f2b6acce1cd07d8e4a3f436e70b58ed",
+      "sha256": "dcd2511e48dabb5dd43ebf1c396508424c4ab1fa01e1ec0a3543a0dfed896ca8",
       "attribution": "Hublot_Cheung"
     },
     "src/i18n/expedition.ts": {
@@ -850,7 +862,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/main.ts": {
-      "sha256": "c6e4f11a69dbd8d68dae6560a59905883dc0d17609f0ad92f1bf499d93746cda",
+      "sha256": "7409b3cc7e84869e2c552d264d2e525ab656e8d5999a3e13fb6908ad05bf18ac",
       "attribution": "Hublot_Cheung"
     },
     "src/progression/curse.ts": {

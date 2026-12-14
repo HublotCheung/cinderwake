@@ -47,6 +47,8 @@
     "test:audio": "node scripts/audio-tests.cjs",
     "test:performance": "node scripts/performance-tests.cjs",
     "test:balance": "node scripts/balance-tests.cjs",
+    "test:debug": "node scripts/debug-tests.cjs",
+    "test:debug-browser": "node scripts/debug-browser-tests.cjs",
     "test:performance-browser": "node scripts/performance-browser-tests.cjs",
     "test:presentation": "node scripts/presentation-tests.cjs",
     "test:targeting": "node scripts/targeting-tests.cjs",
