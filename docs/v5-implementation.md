@@ -39,11 +39,11 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T3.5 Guarantees and fallback
 - [x] T3.6 Seed UI and runtime provider
 - [ ] T3.7 Rune gates
-- [ ] T4.1 Versioned save v2
+- [x] T4.1 Versioned save v2
 - [ ] T4.2 Embers and permanent unlock pools
 - [ ] T4.3 Run FSM
 - [ ] T4.4 Death settlement
-- [ ] T4.5 Save migration
+- [x] T4.5 Save migration
 - [ ] T4.6 Furnace and settlement UI
 - [ ] T5.1 Expanded theme enemy pools
 - [ ] T5.2 Elite affixes
@@ -76,6 +76,14 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T4.1/T4.5: independent pure v2 types, defensive field-by-field migration and
+  v2 persistence with retained v1 backup. Existing campaign records, journal,
+  achievements, exploration, language and touch/audio settings remain intact.
+  Corrupt data is bounded or defaulted; unavailable storage remains playable.
+  New pure tests cover round trips, malformed data, unlock idempotency, rune
+  persistence, Run FSM legality, scene/build restore, temporary-power reset and
+  idempotent death settlement. T4.2–T4.4 remain open until runtime integration.
 
 - T0.1 local: installed ESLint 9, TypeScript parser/plugin and Prettier.
   `lint`, `format:check`, `build`, `test:core`, `test:lint` pass.
