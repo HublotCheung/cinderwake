@@ -14,6 +14,7 @@ export type EntityType =
   | 'summoner'
   | 'spiker'
   | 'crate'
+  | 'cursed'
   | 'capsule'
   | 'shard'
   | 'memory'

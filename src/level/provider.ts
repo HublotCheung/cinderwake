@@ -5,6 +5,7 @@ import { generateLevel, type GuaranteeReport } from './guarantee';
 import { Rng } from '../core/rng';
 import { validate } from './guarantee';
 import { healingPointCount } from '../progression/difficulty';
+import { CURSE } from '../progression/curse';
 
 export interface LevelRequest {
   mode: 'fixed' | 'seeded';
@@ -41,6 +42,12 @@ export class SeededLevelProvider implements LevelProvider {
   get(chapter: number, _area: Area = 'main'): LevelBlueprint {
     const seed = hashSeed(`${this.seedText}:${chapter}`);
     const blueprint = generateLevel(seed, chapter);
+    blueprint.level.entities.push({
+      id: `${seed}:cursed`,
+      type: 'cursed',
+      x: blueprint.level.spawn.x + CURSE.spawnOffset,
+      y: blueprint.level.spawn.y,
+    });
     const healing = blueprint.level.entities.filter(
       (e) => e.type === 'heart' || e.type === 'checkpoint',
     );

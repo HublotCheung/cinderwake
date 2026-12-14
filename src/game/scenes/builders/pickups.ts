@@ -56,6 +56,7 @@ export interface PickupsContext {
 }
 
 export function updatePickups(this: PickupsContext): void {
+  this.runView?.curse?.update(this.pendingInput);
   const interacting = this.pendingInput.interactHeld;
   const pressed = this.pendingInput.interactPressed;
   this.interactionHint.setText('');

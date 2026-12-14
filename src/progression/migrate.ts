@@ -2,6 +2,7 @@
 import { defaults } from './defaults';
 import { META, STARTER_POOL } from './meta';
 import { startRun } from './runState';
+import { restoreCurse } from './curse';
 import { equip, WEAPONS, type Slot } from '../combat/loadout';
 import { canEquipMutation } from '../combat/modifiers';
 import { SCHOOLS } from '../combat/scrolls';
@@ -57,6 +58,7 @@ export function restoreRun(raw: unknown): RunSnapshot | null {
   if (typeof v.seed !== 'string' || !v.seed.trim() || !phases.includes(v.phase as RunPhase))
     return null;
   const r = startRun(v.seed, integer(v.chapter, 0, 3), integer(v.difficultyCell, 0, 4));
+  r.curse = restoreCurse(v.curse);
   if (
     typeof v.rngState === 'number' &&
     Number.isInteger(v.rngState) &&

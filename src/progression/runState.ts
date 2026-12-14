@@ -18,6 +18,7 @@ const transitions: Record<RunPhase, Partial<Record<Event, RunPhase>>> = {
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
 export function startRun(seed: string, chapter = 0, cell = 0): RunSnapshot {
   return {
+    curse: null,
     difficultyCell: clampCell(cell),
     seed: seed.trim().slice(0, 64) || 'cinderwake',
     phase: 'ready',
@@ -59,6 +60,7 @@ export class RunState {
     if (event === 'clear') this.data.chaptersCleared++;
     if (event === 'die' || event === 'next') this.data.temporary = { ammo: 0, shield: 0 };
     if (event === 'next') {
+      this.data.curse = null;
       delete this.data.rngState;
       this.data.chapter++;
       this.data.scenes = {};

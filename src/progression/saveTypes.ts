@@ -1,6 +1,7 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Loadout } from '../combat/loadout';
 import type { ScrollState } from '../combat/scrolls';
+import type { CurseSnapshot } from './curse';
 
 export type RuneId = 'vine' | 'ram';
 export interface MetaProgression {
@@ -28,6 +29,7 @@ export interface SceneSnapshot {
 }
 export type RunPhase = 'ready' | 'inChapter' | 'rest' | 'boss' | 'cleared' | 'dead';
 export interface RunSnapshot {
+  curse: CurseSnapshot | null;
   difficultyCell: number;
   rngState?: number;
   seed: string;

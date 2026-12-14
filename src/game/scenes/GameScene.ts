@@ -466,7 +466,7 @@ export class GameScene extends Phaser.Scene {
     const music = (['rust', 'rail', 'marsh', 'spire'] as const)[this.levelIndex];
     audio.playMusic(music);
     this.runView = new RunView(this, this.runRequest, { pickups: () => this.pickups, enemies: () => this.enemies,
-      vaults: () => this.vaultProgress, checkpoints: () => this.checkpoints });
+      vaults: () => this.vaultProgress, checkpoints: () => this.checkpoints, enemyGroup: () => this.enemyGroup });
   }
 
     private buildBackground(): void { return world.buildBackground.call(this.worldContext, ); }
@@ -799,7 +799,7 @@ export class GameScene extends Phaser.Scene {
       hp: this.hp, x: this.player.x,
       iframes: now + this.player.combat.iframes.remaining(now),
       invulnSource: this.player.combat.iframes.current(now),
-    }, { amount: amount * this.player.combat.modifiers(this.hp, this.maxHp).incoming, sourceX: fromX, sourceY: this.player.y }, now);
+    }, { amount: this.runView?.curse?.damage(amount * this.player.combat.modifiers(this.hp, this.maxHp).incoming) ?? amount * this.player.combat.modifiers(this.hp, this.maxHp).incoming, sourceX: fromX, sourceY: this.player.y }, now);
     if (!damage.dealt) return;
     this.hp -= damage.dealt;
     this.damageTaken += damage.dealt;

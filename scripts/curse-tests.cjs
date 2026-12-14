@@ -1,0 +1,22 @@
+// © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+const assert=require('node:assert/strict');
+const load=require('./pure-loader.cjs')();
+const {CursedChallenge,CURSE,restoreCurse}=load('src/progression/curse.ts');
+const hit=CursedChallenge.begin('hit',0);
+assert.equal(hit.lethalDamage(0,5,1),0);
+assert.equal(hit.lethalDamage(1,5,1),5);
+assert(hit.hit(1));assert(!hit.claim());
+hit.kill(2);assert.equal(hit.data.kills,0);
+const timeout=CursedChallenge.begin('timeout',0);
+timeout.kill(CURSE.duration);assert.equal(timeout.data.phase,'failed');assert(!timeout.claim());
+const win=CursedChallenge.begin('won',5);
+for(let n=0;n<CURSE.kills;n++)win.kill(6+n);
+assert.equal(win.data.phase,'won');assert(!win.hit(10));assert(win.claim());assert(!win.claim());
+assert.equal(win.lethalDamage(1,5,11),1);
+assert.deepEqual(restoreCurse(JSON.parse(JSON.stringify(win.data))),win.data);
+assert.equal(restoreCurse({id:'bad',until:NaN,kills:0,phase:'active'}),null);
+const resumed=new CursedChallenge(restoreCurse(CursedChallenge.begin('resume',10).data));
+assert.equal(resumed.data.until,40);
+resumed.tick(39);assert.equal(resumed.data.phase,'active');
+resumed.tick(40);assert.equal(resumed.data.phase,'failed');
+console.log('PASS curse lethal hit, strict deadline, success-only single reward, snapshot restore and corruption');

@@ -49,7 +49,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T5.2 Elite affixes
 - [x] T5.3 Windup cues
 - [x] T5.4 Difficulty cells 0–4
-- [ ] T5.5 Cursed chests
+- [x] T5.5 Cursed chests
 - [ ] T5.6 Boss difficulty regression
 - [ ] T6.1 Animation density
 - [ ] T6.2 Dynamic lighting
@@ -88,6 +88,15 @@ Each implementation commit records its commands and outcome here.
   Difficulty is chosen in the trilingual expedition menu, frozen into the
   run snapshot, and retained on resume/restart/next chapter/share links.
   Old runs default to cell 0. Fixed campaign values remain unchanged.
+- T5.5: a purple chest near each seeded chapter entrance explicitly offers
+  a 30-second, three-kill challenge. Accepting spawns three difficulty-scaled
+  guards so even sparse seeds have enough targets within reach. Effective
+  damage is lethal; ordinary roll/parry/powerup immunity still works.
+  Timeout ends the curse without a reward. Success adds an eligible weapon
+  (preferring an unowned one) plus two unspent scrolls, exactly once.
+  The simulation deadline, kill count, consumed chest and defeated guards
+  persist across reload. Challenge guards cannot be respawned for rewards.
+  The pure state machine contains no engine code.
 - T5.1–T5.3: each procedural theme now samples eight enemy types, including
   the existing guardian charge plus explosive vessels, shield sentinels,
   bounded summoners and ground-spike engines. Shared pure configuration drives

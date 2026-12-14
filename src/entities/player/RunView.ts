@@ -8,6 +8,7 @@ import type { RunSnapshot } from '../../progression/saveTypes';
 import { state, saveState } from '../../game/state';
 import { bus } from '../../game/bus';
 import { CAMPAIGN, TILE } from '../../game/config';
+import { CursedChestView } from './CursedChestView';
 
 const SAVE_INTERVAL = 3;
 export function savedExpedition(request: LevelRequest | undefined, chapter: number): Expedition | undefined {
@@ -22,6 +23,7 @@ export function savedExpedition(request: LevelRequest | undefined, chapter: numb
   };
 }
 interface Ports {
+  enemyGroup(): import('phaser').Physics.Arcade.Group;
   pickups(): Pickup[];
   enemies(): EnemyView[];
   vaults(): Map<string, number>;
@@ -29,6 +31,7 @@ interface Ports {
 }
 /** Persists only logical snapshots. Engine bodies/tweens never enter a save. */
 export class RunView {
+  readonly curse?: CursedChestView;
   private run: RunSnapshot | null;
   private lastSaved = -Infinity;
   readonly active: boolean;
@@ -69,6 +72,7 @@ export class RunView {
       window.removeEventListener('pagehide', onExit);
     });
     this.sync(true);
+    this.curse = new CursedChestView(scene, this.run, () => this.sync(true), ports.enemies, ports.enemyGroup());
   }
   private checkpointId(c: Checkpoint): string { return `checkpoint:${c.x}:${c.y}`; }
   private ownsRun(): boolean { return !!this.run && state.runState === this.run; }
@@ -80,6 +84,7 @@ export class RunView {
   sync(force = false): void {
     if (!this.ownsRun() || !this.scene.player || this.scene.dead) return;
     const s = this.scene, r = this.run!;
+    r.curse = this.curse?.challenge?.data ?? r.curse;
     const previous = r.scenes[r.sceneId];
     r.hp = s.hp; r.maxHp = s.maxHp; r.elapsed = s.elapsed; r.shards = s.shards;
     r.build = s.player.combat.buildSnapshot();
@@ -95,6 +100,7 @@ export class RunView {
   }
   death(): boolean {
     if (!this.active || !this.ownsRun()) return false;
+    this.curse?.death();
     const r = this.run!, s = this.scene;
     r.hp = 0; r.elapsed = s.elapsed; r.shards = s.shards;
     const fsm = new RunState(r); fsm.onDeath(); Object.assign(r, fsm.snapshot());

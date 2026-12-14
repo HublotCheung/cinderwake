@@ -18,6 +18,8 @@
     "test:enemy": "node scripts/enemy-brain-tests.cjs",
     "test:enemy-browser": "node scripts/enemy-browser-tests.cjs",
     "test:difficulty": "node scripts/difficulty-affix-tests.cjs",
+    "test:curse": "node scripts/curse-tests.cjs",
+    "test:curse-browser": "node scripts/curse-browser-tests.cjs",
     "test:boss": "node scripts/boss-fsm-tests.cjs",
     "test:damage": "node scripts/damage-tests.cjs",
     "test:combat": "node scripts/combat-tests.cjs",
