@@ -30,7 +30,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/QA-DEVICE-MATRIX.md": {
-      "sha256": "6ae6f0a907f5e428880c4da7594fc1bbf118279d403357ad731e11b57cf320cb",
+      "sha256": "26b3ff6a121e19b278e2832a47b282cc2bc395878d60ff66d3428d2f7e7674c8",
       "attribution": "Hublot_Cheung"
     },
     "docs/UPGRADE-2.0.md": {
@@ -214,7 +214,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "e48f3e5f53e52325214c3daaf4e681b2e9d6bd02e6dd3b222e213617d5639afb",
+      "sha256": "319e946edc5cd639598a4130a9b156b2f498f7dbbeed9dbf50b9e8a518aa47db",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {
@@ -234,7 +234,7 @@
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "ebae00ff6587fbb603d76f23fb1ad0a484d0ce7452ef73b9754758a18d19c1bd",
+      "sha256": "c6877cc618a056b9ce7efeb8c8ce727992e94041adda7b0aa9ff9d1430ddeb68",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -395,6 +395,14 @@
     },
     "scripts/tools-tests.cjs": {
       "sha256": "e17f72d521f9d03e28a7802a5aa48d014b39a8381c9a6573fb5e65b4db27b3a1",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/touch-layout-browser-tests.cjs": {
+      "sha256": "8a3080fc8398cba49e88d4c51c69fd35cd988d9009e4d26a99f0c2bd14a7747e",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/touch-layout-tests.cjs": {
+      "sha256": "3642c2aeb6b6431f38bf003d73d97b18d3146122c91d2187e2536dc614af5d43",
       "attribution": "Hublot_Cheung"
     },
     "scripts/traversal-tests.cjs": {
@@ -586,7 +594,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/expedition.css": {
-      "sha256": "862b644ac123ba33af3be427fdded40d8533c49116e329bd824bfffc919d91e3",
+      "sha256": "f1515f1eee3e72cd22d9e4b994e267dcc703b56eab99b4100a4a4f4c4b800f07",
       "attribution": "Hublot_Cheung"
     },
     "src/game/Boss.ts": {
@@ -686,7 +694,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/touch.ts": {
-      "sha256": "de9ac3293ba33ec0297f6dbbcb891172438c8eb1abc97b882f264c9fa467b705",
+      "sha256": "5e257c5078c93d968c12027b1647749a3246c921168a4a0a6e3b9a5af4f2fe14",
       "attribution": "Hublot_Cheung"
     },
     "src/global.d.ts": {
@@ -698,7 +706,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/i18n/combat.ts": {
-      "sha256": "c2a1e4d1a3b6387d661179d64318e9fcfa57e02a63b9ec4d4c688e135fa08dc4",
+      "sha256": "a6416f88a08360b9041b6c94f1951658eb545f5703514134992111fe14319d24",
       "attribution": "Hublot_Cheung"
     },
     "src/i18n/expedition.ts": {
@@ -739,6 +747,10 @@
     },
     "src/input/touch.ts": {
       "sha256": "02858b3b886430fff786e242d2e66ab3985979d13929696dedc66b23725a6fd9",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/input/touchLayout.ts": {
+      "sha256": "de4e0a201ddc94b484816a74fea57b07d3192e9ab6a2206c43659a1bf13283ef",
       "attribution": "Hublot_Cheung"
     },
     "src/input/types.ts": {
@@ -802,7 +814,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/progression/defaults.ts": {
-      "sha256": "19f95d3dbfc2ece12406229fc403801f22038f7d120b34953c9ad5f514791ca4",
+      "sha256": "3171617045511b903bef29c3ed4549fa569b9e4f05fef4fe19fc1dd8fbc7df21",
       "attribution": "Hublot_Cheung"
     },
     "src/progression/difficulty.ts": {
@@ -814,7 +826,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/progression/migrate.ts": {
-      "sha256": "7e43295d132454e091bcb940a7d75a75079216d53426759d8a96412960ec81ad",
+      "sha256": "c5a89b08dab55c4b4976771f660599bc30200789f72a2bf3cb964f69829c42d0",
       "attribution": "Hublot_Cheung"
     },
     "src/progression/runState.ts": {

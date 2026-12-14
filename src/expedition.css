@@ -35,7 +35,7 @@ body.touch-enabled:has(#hud.is-visible):not(:has(#screens .is-active)) #touch-co
 .fragment-progress { display:block;color:#91b9b8;font-size:11px;margin-top:7px; }
 @media(pointer:coarse), (max-width:800px) {
   #app { height:100dvh; }
-  .hud-actions { gap:5px; }.icon-btn { min-width:36px;min-height:36px; }
+  .hud-actions { gap:8px; }.icon-btn { min-width:44px;min-height:44px; }
   .panel { max-height:calc(100dvh - 24px);overflow-y:auto; }
   .panel-screen { padding:12px; }
   .atlas-chapters { grid-template-columns:repeat(2,1fr); }

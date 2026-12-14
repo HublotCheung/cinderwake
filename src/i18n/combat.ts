@@ -1,6 +1,10 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string,string,string]> = {
+  'touch.more':['More','更多','更多'],
+  'touch.spacing':['Controls keep 44px targets and 8px gaps. Narrow screens adjust placement; portrait More contains skills, run and interact.',
+    '热区至少 44px，间距至少 8px。窄屏自动避让；竖屏的“更多”收纳技能、奔跑和交互。',
+    '熱區至少 44px，間距至少 8px。窄螢幕自動避讓；直向的「更多」收納技能、奔跑和互動。'],
   'settings.autoHit':['Auto-hit aim assist','辅助攻击瞄准','輔助攻擊瞄準'],
   'settings.autoHitHint':['When you attack, face the nearest visible enemy in range. Off by default; works with touch, keyboard and controller.',
     '攻击时自动朝向范围内最近的可见敌人。默认关闭，支持触控、键盘和手柄。',

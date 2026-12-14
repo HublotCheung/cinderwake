@@ -55,7 +55,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T6.2 Dynamic lighting
 - [x] T6.3 Audio
 - [x] T6.4 Mobile auto-hit
-- [ ] T6.5 Touch layout
+- [x] T6.5 Touch layout
 - [ ] T6.6 Quality presets and runtime pools
 - [ ] T6.7 Device verification matrix
 - [ ] T7.1 Balance tables and simulation
@@ -76,6 +76,16 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T6.5: shared pure touch defaults and pixel-space packing guarantee 44px targets
+  and 8px gaps on supported mobile viewports. Narrow-screen packing preserves
+  requested slider settings; old sub-44px settings migrate to 44px.
+  Portrait More exposes skills, run and interaction. Pointer capture, independent
+  release and resize reset remain intact. HUD actions also use 44px targets.
+  Pure tests include five surfaces and every control at 150px in the same spot.
+  Browser tests cover 844×390, 390×844, 768×1024 and 667×375, fresh skill
+  activation from the drawer, custom settings persistence and reset.
+  Native multi-touch aiming and full combat UI/skill regression pass.
 
 - T6.4: optional aim assistance faces the nearest living, visible enemy when a
   player initiates an attack (and when its windup completes). It never attacks

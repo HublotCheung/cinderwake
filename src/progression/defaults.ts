@@ -1,5 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { freshMeta } from './meta';
+import { defaultLayout } from '../input/touchLayout';
 import type { SaveData } from './saveTypes';
 export function defaults(): SaveData {
   return {
@@ -35,17 +36,7 @@ export function defaults(): SaveData {
     settings: {
       touchMode: 'auto',
       autoHit: false,
-      touchLayout: {
-        stick: { x: 15, y: 74, size: 112 },
-        jump: { x: 88, y: 72, size: 66 },
-        attack: { x: 76, y: 82, size: 58 },
-        interact: { x: 88, y: 46, size: 48 },
-        run: { x: 38, y: 83, size: 46 },
-        roll: { x: 64, y: 83, size: 50 },
-        guard: { x: 76, y: 54, size: 46 },
-        skill1: { x: 50, y: 64, size: 42 },
-        skill2: { x: 60, y: 49, size: 42 },
-      },
+      touchLayout: defaultLayout(),
       music: 0.62,
       sfx: 0.75,
       shake: true,

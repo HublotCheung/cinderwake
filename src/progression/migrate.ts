@@ -160,7 +160,7 @@ export function migrateV1ToV2(raw: unknown): SaveData {
       const value = object(layout[key])[axis];
       if (typeof value === 'number' && Number.isFinite(value))
         s.settings.touchLayout[key][axis] = Math.max(
-          axis === 'size' ? 40 : 8,
+          axis === 'size' ? 44 : 8,
           Math.min(axis === 'size' ? 150 : 92, value),
         );
     }
