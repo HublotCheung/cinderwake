@@ -60,7 +60,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [ ] T6.7 Device verification matrix
 - [x] T7.1 Balance tables and simulation
 - [x] T7.2 Development-only debug panel
-- [ ] T7.3 Opt-in local telemetry
+- [x] T7.3 Opt-in local telemetry
 - [ ] T7.4 EA checklist and packaging assessment
 - [ ] English-first README and English/Chinese screenshots
 - [ ] Source push, Pages release and public smoke
@@ -76,6 +76,14 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T7.3: default-off local logging uses a strict allow-list and a 200-event
+  capacity for death points, 20-second stalled regions, item IDs and elapsed
+  times. It stores no seed strings, personal identifiers or timestamps.
+  Settings explain this in all three languages, support explicit JSON download
+  and erase, and delete the log when disabled. Pure sanitization/bounds tests
+  and actual browser death, opt-in stall, export, reload and clear pass.
+  Browser request capture contains only same-origin GETs, no telemetry uploads.
 
 - T7.1: authoritative runtime references export all balance data and 160 ideal
   weapon/chapter/cell budgets. Snapshot tests reject drift; monotonic HP/damage,

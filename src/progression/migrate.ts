@@ -152,7 +152,7 @@ export function migrateV1ToV2(raw: unknown): SaveData {
     s.settings.frameRate = settings.frameRate;
   if (settings.particles === 'off' || settings.particles === 'low' || settings.particles === 'full')
     s.settings.particles = settings.particles;
-  for (const key of ['shake', 'reducedMotion', 'scanlines', 'autoHit'] as const)
+  for (const key of ['shake', 'reducedMotion', 'scanlines', 'autoHit', 'localTelemetry'] as const)
     if (typeof settings[key] === 'boolean') s.settings[key] = settings[key];
   for (const key of ['music', 'sfx'] as const)
     s.settings[key] = number(settings[key], s.settings[key], 1);

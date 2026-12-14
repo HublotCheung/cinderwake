@@ -787,6 +787,7 @@ export class GameScene extends Phaser.Scene {
     this.hp = 0;
     this.emitHud();
     this.sfx('death');
+    bus.emit('game:death');
     this.shake(FX.death.shake, FX.death.shakeMs);
     this.cameras.main.flash(...FX.death.flash);
     this.player.body.enable = false;
@@ -953,6 +954,7 @@ export class GameScene extends Phaser.Scene {
   private emitHud(): void {
     this.runView?.sync();
     bus.emit('game:location', {
+      cell: this.runRequest?.cell ?? 0,
       chapter: this.levelIndex, area: this.area,
       x: this.player?.x ?? 0, y: this.player?.y ?? 0, active: true,
     });

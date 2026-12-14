@@ -56,6 +56,7 @@ export interface Settlement {
   cleared: boolean;
 }
 export interface Settings {
+  localTelemetry: boolean;
   quality: 'low' | 'medium' | 'high';
   frameRate: 30 | 60;
   particles: 'off' | 'low' | 'full';

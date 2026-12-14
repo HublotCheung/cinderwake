@@ -34,6 +34,7 @@ export function defaults(): SaveData {
       flawless: false,
     },
     settings: {
+      localTelemetry: false,
       quality: 'high',
       frameRate: 60,
       particles: 'full',

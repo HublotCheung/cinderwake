@@ -511,6 +511,13 @@ export class UI {
         this.persistSettings();
         this.rerender();
         break;
+      case 'toggleTelemetry':
+        state.settings.localTelemetry = !state.settings.localTelemetry;
+        this.persistSettings(); this.rerender(); break;
+      case 'telemetryClear':
+        bus.emit('command:telemetryClear'); break;
+      case 'telemetryExport':
+        bus.emit('command:telemetryExport'); break;
       case 'toggleMotion':
         state.settings.reducedMotion = !state.settings.reducedMotion;
         this.persistSettings();
@@ -875,6 +882,8 @@ export class UI {
           ${touchSettings()}
           ${this.toggleRow('settings.autoHit', 'settings.autoHitHint', 'toggleAutoHit', s.autoHit)}
           <div class="panel-section-title">${t('settings.data')}</div>
+          ${this.toggleRow('settings.telemetry', 'settings.telemetryHint', 'toggleTelemetry', s.localTelemetry)}
+          <div class="setting-row"><button class="btn" data-action="telemetryExport">${t('settings.telemetryExport')}</button><button class="btn" data-action="telemetryClear">${t('settings.telemetryClear')}</button></div>
           <div class="setting-row">
             <div class="setting-label">${t('settings.resetProgress')}</div>
             <div class="setting-control"><button class="btn is-danger" data-action="resetProgress">${t(

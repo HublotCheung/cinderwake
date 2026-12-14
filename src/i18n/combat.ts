@@ -1,6 +1,12 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string,string,string]> = {
+  'settings.telemetry':['Local playtest log','本地试玩记录','本機試玩記錄'],
+  'settings.telemetryHint':['Off by default. Stores up to 200 death points, stalled regions, equipped item IDs and elapsed times on this device. No automatic upload or personal identifiers. Turning off deletes the log.',
+    '默认关闭。仅在本机保存最多 200 条死亡点、停滞区段、装备编号及用时；不自动上传，不记录个人标识。关闭即删除记录。',
+    '預設關閉。僅在本機儲存最多 200 條死亡點、停滯區段、裝備編號及用時；不自動上傳，不記錄個人識別。關閉即刪除記錄。'],
+  'settings.telemetryExport':['Export local log','导出本地记录','匯出本機記錄'],
+  'settings.telemetryClear':['Clear local log','清除本地记录','清除本機記錄'],
   'debug.title':['Development tools','开发工具','開發工具'],
   'debug.god':['Invulnerability','无敌','無敵'],
   'debug.scroll':['Give Ember scroll','给予灼系卷轴','給予灼系卷軸'],

@@ -12,9 +12,11 @@ import { audio } from './game/audio';
 import { initControllers } from './game/controller';
 import { initTouch } from './game/touch';
 import { installFrameLimiter } from './entities/FrameLimiter';
+import { initLocalTelemetry } from './ui/LocalTelemetry';
 import './expedition.css';
 
 loadState();
+initLocalTelemetry();
 initI18n();
 document.body.classList.toggle('no-scanlines', !state.settings.scanlines);
 document.body.classList.toggle('reduced-motion', state.settings.reducedMotion);
