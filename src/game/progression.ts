@@ -1,4 +1,5 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
+import { DROP_CHANCE } from './config';
 import { state, saveState } from './state';
 import { bus } from './bus';
 import { totalExplored } from './exploration';
@@ -12,7 +13,7 @@ export const INVINCIBLE_SECONDS = 10;
 /** One mutually exclusive roll per defeated creature; no guaranteed power. */
 export function rollDrop(random: () => number): PowerKind | null {
   const roll = random();
-  return roll < 0.24 ? 'attack' : roll < 0.36 ? 'invincible' : null;
+  return roll < DROP_CHANCE.attack ? 'attack' : roll < DROP_CHANCE.attack + DROP_CHANCE.invincible ? 'invincible' : null;
 }
 export function discover(id: string): void {
   if (state.journal.discovered.includes(id)) return;

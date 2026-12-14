@@ -15,6 +15,8 @@ import {
   MAX_FALL,
   RUN_SPEED,
   WALK_SPEED,
+  MOVE,
+  COMBAT,
 } from './config';
 import type { GameScene } from './scenes/GameScene';
 
@@ -49,11 +51,11 @@ export class Player {
     this.sprite.setOrigin(0.5, 1);
     this.sprite.setDepth(10);
     this.body = this.sprite.body as Phaser.Physics.Arcade.Body;
-    this.body.setSize(12, 22);
-    this.body.setOffset(10, 18);
+    this.body.setSize(MOVE.bodyWidth, MOVE.bodyHeight);
+    this.body.setOffset(MOVE.bodyOffsetX, MOVE.bodyOffsetY);
     this.body.setAllowGravity(false);
     this.body.setCollideWorldBounds(true);
-    this.body.setMaxVelocity(400, MAX_FALL + 200);
+    this.body.setMaxVelocity(MOVE.bodyMaxX, MAX_FALL + MOVE.bodyMaxYMargin);
     this.sprite.play('rook-idle');
   }
 
@@ -72,7 +74,7 @@ export class Player {
   setPosition(x: number, y: number): void {
     this.scene.clearPlatformDrop();
     this.crouching = false;
-    this.body.setSize(12, 22, false).setOffset(10, 18);
+    this.body.setSize(MOVE.bodyWidth, MOVE.bodyHeight, false).setOffset(MOVE.bodyOffsetX, MOVE.bodyOffsetY);
     this.sprite.setPosition(x, y);
     this.body.reset(x, y);
     this.coyote = 0;
@@ -90,11 +92,11 @@ export class Player {
     this.active = true;
   }
 
-  bounce(strength = 290): void {
+  bounce(strength: number = MOVE.bounceSpeed): void {
     this.body.setVelocityY(-strength);
     this.pounding = false;
     this.coyote = 0;
-    this.jumpLock = 0.1;
+    this.jumpLock = MOVE.jumpLock;
     this.jumpCutApplied = false;
     this.jumpHeld = false;
     this.scene.squash(this.sprite, 1.18, 0.82);
@@ -120,7 +122,7 @@ export class Player {
         this.coyote = 0;
         if (onGroundNow && this.scene.dropThroughPlatform()) {
           onGroundNow = false;
-          this.jumpLock = 0.08;
+          this.jumpLock = MOVE.dropLock;
           this.onGround = this.wasOnGround = false;
           this.landTimer = 0;
         }
@@ -137,14 +139,14 @@ export class Player {
       const wantsCrouch = input.down && onGroundNow;
       const headBlocked = this.crouching && !this.scene.canStand(this.x, this.y);
       this.crouching = wantsCrouch || headBlocked;
-      body.setSize(12, this.crouching ? 12 : 22, false);
-      body.setOffset(10, this.crouching ? 28 : 18);
+      body.setSize(MOVE.bodyWidth, this.crouching ? MOVE.crouchHeight : MOVE.bodyHeight, false);
+      body.setOffset(MOVE.bodyOffsetX, this.crouching ? MOVE.crouchOffsetY : MOVE.bodyOffsetY);
       const canJump = this.jumpBuffer > 0 && this.coyote > 0 && !headBlocked;
       if (canJump) {
         this.jumpBuffer = 0;
         this.coyote = 0;
         body.setVelocityY(JUMP_VELOCITY);
-        this.jumpLock = 0.1;
+        this.jumpLock = MOVE.jumpLock;
         this.scene.sfx('jump');
         this.scene.dust(this.sprite.x, this.sprite.y, 4, 0.7);
         this.scene.squash(this.sprite, 0.84, 1.14);
@@ -152,20 +154,20 @@ export class Player {
       }
 
       // variable height
-      if (input.jumpReleased && body.velocity.y < -60 && !this.jumpCutApplied) {
+      if (input.jumpReleased && body.velocity.y < MOVE.jumpCutThreshold && !this.jumpCutApplied) {
         body.setVelocityY(body.velocity.y * JUMP_CUT);
         this.jumpCutApplied = true;
       }
 
       const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
       if (dir !== 0) this.facing = dir;
-      const target = dir * (this.crouching ? 58 : input.run ? RUN_SPEED : WALK_SPEED);
+      const target = dir * (this.crouching ? MOVE.crouchSpeed : input.run ? RUN_SPEED : WALK_SPEED);
       const current = body.velocity.x;
       let accel: number;
       if (dir === 0) {
         accel = onGroundNow ? GROUND_DECEL : AIR_DECEL;
       } else if (Math.sign(current) !== 0 && Math.sign(current) !== dir && onGroundNow) {
-        accel = GROUND_DECEL * 1.2;
+        accel = GROUND_DECEL * MOVE.turnDecelMultiplier;
       } else {
         accel = onGroundNow ? GROUND_ACCEL : AIR_ACCEL;
       }
@@ -173,14 +175,14 @@ export class Player {
       let next = current;
       if (next < target) next = Math.min(target, next + maxDelta);
       else if (next > target) next = Math.max(target, next - maxDelta);
-      if (this.pounding) next *= 0.4;
+      if (this.pounding) next *= MOVE.poundHorizontalMultiplier;
       body.setVelocityX(next);
 
       // gravity
       let gravity = body.velocity.y < 0 ? GRAVITY_RISE : GRAVITY_FALL;
-      if (this.jumpHeld && Math.abs(body.velocity.y) < 118) gravity *= GRAVITY_APEX;
-      if (this.pounding) gravity = GRAVITY_FALL * 1.3;
-      body.setVelocityY(Math.min(body.velocity.y + gravity * dt, MAX_FALL + 40));
+      if (this.jumpHeld && Math.abs(body.velocity.y) < MOVE.apexThreshold) gravity *= GRAVITY_APEX;
+      if (this.pounding) gravity = GRAVITY_FALL * MOVE.poundGravityMultiplier;
+      body.setVelocityY(Math.min(body.velocity.y + gravity * dt, MAX_FALL + MOVE.fallMargin));
     }
 
     // landing
@@ -264,7 +266,7 @@ export class Player {
 
   hurtKnockback(fromX: number): void {
     const dir = this.sprite.x < fromX ? -1 : 1;
-    this.body.setVelocity(dir * 170, -220);
-    this.invuln = 1.35;
+    this.body.setVelocity(dir * COMBAT.knockbackX, COMBAT.knockbackY);
+    this.invuln = COMBAT.hurtIframes;
   }
 }

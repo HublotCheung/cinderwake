@@ -97,3 +97,8 @@ Each implementation commit records its commands and outcome here.
   preserve short taps. `test:input`, build, core, browser, drop and expedition
   pass, including all four bosses and native multi-touch. Controlled expedition
   fixtures sample the adapter before stepping pickups; seal QA uses real E.
+- T1.2 baseline: named movement, collision, damage, stomp, boss HP, drop and touch
+  configuration with fixed snapshots; `test:config`, core and build pass.
+  Campaign's existing 1.4s scene override is retained alongside Player's 1.35s.
+  Enemy/Boss timing and remaining scene constants move with T1.3/T1.4/T1.6;
+  T1.2 remains open until those extractions finish.

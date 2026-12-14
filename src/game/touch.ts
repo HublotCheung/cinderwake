@@ -3,6 +3,7 @@ import { bus } from './bus';
 import { state, saveState } from './state';
 import { t, onLangChange } from '../i18n/runtime';
 import { touchAdapter } from '../input/touch';
+import { TOUCH } from './config';
 
 export const touchState = { left: false, right: false, down: false, jump: false, run: false, attack: false, interact: false };
 export type Control = 'stick' | 'jump' | 'attack' | 'interact' | 'run';
@@ -36,11 +37,11 @@ export function initTouch(): void {
     const id = pointers.get(event.pointerId);
     if (id !== 'stick') return;
     const el = root.querySelector<HTMLElement>('[data-control="stick"]')!, r = el.getBoundingClientRect();
-    const dx = Math.max(-1, Math.min(1, (event.clientX - r.x - r.width / 2) / (r.width * .35)));
-    const dy = Math.max(-1, Math.min(1, (event.clientY - r.y - r.height / 2) / (r.height * .35)));
-    touchState.left = dx < -.22; touchState.right = dx > .22; touchState.down = dy > .5;
+    const dx = Math.max(-1, Math.min(1, (event.clientX - r.x - r.width / 2) / (r.width * TOUCH.stickRadius)));
+    const dy = Math.max(-1, Math.min(1, (event.clientY - r.y - r.height / 2) / (r.height * TOUCH.stickRadius)));
+    touchState.left = dx < -TOUCH.stickDeadzone; touchState.right = dx > TOUCH.stickDeadzone; touchState.down = dy > TOUCH.downThreshold;
     touchAdapter.record(touchState);
-    el.querySelector<HTMLElement>('.stick-knob')!.style.transform = `translate(${dx * 24}px,${dy * 24}px)`;
+    el.querySelector<HTMLElement>('.stick-knob')!.style.transform = `translate(${dx * TOUCH.knobTravel}px,${dy * TOUCH.knobTravel}px)`;
   };
   root.addEventListener('pointerdown', event => {
     const el = (event.target as HTMLElement).closest<HTMLElement>('[data-control]');

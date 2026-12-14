@@ -1,6 +1,7 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
 import type { GameScene } from './scenes/GameScene';
+import { BOSS_HP_BY_CHAPTER, BOSS_COMBAT } from './config';
 
 type BossState = 'sleep' | 'intro' | 'idle' | 'walk' | 'windup' | 'slam' | 'recover' | 'volley' | 'dashwindup' | 'charge' | 'summon' | 'hurt' | 'dead';
 
@@ -26,7 +27,7 @@ export class Boss {
 
   constructor(scene: GameScene, x: number, feetY: number, arenaX1: number, arenaX2: number) {
     this.scene = scene;
-    this.maxHp = [12, 16, 18, 24][scene.levelIndex];
+    this.maxHp = BOSS_HP_BY_CHAPTER[scene.levelIndex];
     this.hp = this.maxHp;
     this.floorY = feetY;
     this.arenaX1 = arenaX1;
@@ -223,18 +224,18 @@ export class Boss {
   /** Returns true if the hit connected. */
   tryShot(): boolean {
     if (this.dead || !this.awake) return false;
-    this.damage(1);
+    this.damage(BOSS_COMBAT.shotDamage);
     return true;
   }
 
   tryStomp(player: Phaser.Physics.Arcade.Sprite, playerBottom: number, vy: number): boolean {
     if (this.dead || !this.awake || this.invuln > 0) return false;
     if (vy <= 0) return false;
-    if (playerBottom > this.sprite.y - 48) return false;
-    const horiz = Math.abs(player.x - this.sprite.x) < 44;
+    if (playerBottom > this.sprite.y - BOSS_COMBAT.stompTopOffset) return false;
+    const horiz = Math.abs(player.x - this.sprite.x) < BOSS_COMBAT.stompHalfWidth;
     if (!horiz) return false;
-    this.invuln = 0.18;
-    this.damage(3);
+    this.invuln = BOSS_COMBAT.stompIframes;
+    this.damage(BOSS_COMBAT.stompDamage);
     return true;
   }
 

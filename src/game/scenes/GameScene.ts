@@ -11,6 +11,10 @@ import {
   TILE,
   VIEW_H,
   VIEW_W,
+  COMBAT,
+  MOVE,
+  STOMP,
+  SIMULATION,
 } from '../config';
 import { LEVELS, LevelData, EntitySpawn } from '../levels';
 import { LevelThemeId, THEMES, Theme } from '../../art/palette';
@@ -1364,12 +1368,12 @@ export class GameScene extends Phaser.Scene {
     const enemy = this.enemies.find((e) => e.sprite === spr);
     if (!enemy || !enemy.alive) return;
     if (this.shieldTime > 0) { this.defeatEnemy(enemy, false); return; }
-    const stomp = this.player.body.velocity.y > 40 && this.player.body.bottom < enemy.body.top + 12;
+    const stomp = this.player.body.velocity.y > STOMP.minVelocity && this.player.body.bottom < enemy.body.top + STOMP.topTolerance;
     if (stomp) {
       this.defeatEnemy(enemy, true);
-      this.player.bounce(315);
+      this.player.bounce(MOVE.stompBounce);
       this.squash(this.player.sprite, 1.16, 0.86);
-      this.hitstop(38);
+      this.hitstop(COMBAT.stompHitstopMs);
     } else {
       this.hurt(1, enemy.sprite.x);
     }
@@ -1379,8 +1383,8 @@ export class GameScene extends Phaser.Scene {
     if (!enemy.alive) return;
     if (enemy.kind === 'guardian') {
       if (stomped && this.elapsed < (enemy.hitUntil ?? 0)) return;
-      enemy.hp = (enemy.hp ?? 3) - 1;
-      enemy.hitUntil = this.elapsed + .18;
+      enemy.hp = (enemy.hp ?? COMBAT.guardianHp) - 1;
+      enemy.hitUntil = this.elapsed + COMBAT.guardianStompIframes;
       this.ringFx(enemy.sprite.x, enemy.sprite.y - 20, 0xc8e9d4, .5);
       this.sfx('bossHit');
       if (enemy.hp > 0) return;
@@ -1436,7 +1440,7 @@ export class GameScene extends Phaser.Scene {
       return;
     }
     this.player.hurtKnockback(fromX);
-    this.player.invuln = 1.4;
+    this.player.invuln = COMBAT.campaignHurtIframes;
     this.squash(this.player.sprite, 1.2, 0.85);
   }
 
@@ -1466,7 +1470,7 @@ export class GameScene extends Phaser.Scene {
     this.dead = false;
     this.player.sprite.setTexture('rook-idle0');
     this.player.setPosition(this.respawnPos.x, this.respawnPos.y);
-    this.player.invuln = 1.6;
+    this.player.invuln = COMBAT.respawnIframes;
     this.hp = this.maxHp;
     this.cameras.main.fadeIn(320, 0, 0, 0);
     this.ringFx(this.player.x, this.player.y - 10, 0xffc27a, 0.8);
@@ -1476,13 +1480,13 @@ export class GameScene extends Phaser.Scene {
   // ---------------- update ----------------
 
   update(time: number, delta: number): void {
-    const dt = Math.min(delta, 50) / 1000;
+    const dt = Math.min(delta, SIMULATION.maxDeltaMs) / 1000;
 
     if (this.scene.isPaused()) return;
     const input = this.readInput();
     this.pendingInput = queueInput(this.pendingInput, input);
     this.accumulator += dt;
-    const step = 1 / 60;
+    const step = SIMULATION.stepSeconds;
     while (this.accumulator >= step) {
       this.accumulator -= step;
       if (!this.dead && !this.levelComplete) {
