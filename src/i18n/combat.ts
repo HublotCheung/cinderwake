@@ -1,6 +1,10 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string,string,string]> = {
+  'settings.autoHit':['Auto-hit aim assist','辅助攻击瞄准','輔助攻擊瞄準'],
+  'settings.autoHitHint':['When you attack, face the nearest visible enemy in range. Off by default; works with touch, keyboard and controller.',
+    '攻击时自动朝向范围内最近的可见敌人。默认关闭，支持触控、键盘和手柄。',
+    '攻擊時自動朝向範圍內最近的可見敵人。預設關閉，支援觸控、鍵盤和手把。'],
   'combat.title':['Equipment & mutations','装备与变异','裝備與變異'],
   'combat.hint':['Attack: J / C · Skills: U / I, LT / RT · Select your active weapon below.',
     '攻击：J / C · 技能：U / I、LT / RT · 在下方选择当前武器。',

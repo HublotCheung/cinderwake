@@ -8,7 +8,8 @@ import { canEquipMutation } from '../../combat/modifiers';
 import { weaponScaling, addScroll, SCHOOLS, type School } from '../../combat/scrolls';
 import type { PlayerCombat } from './PlayerCombat';
 import { TimeScaler } from '../../core/time-scale';
-import { COMBAT, DEPTH, PROJECTILES } from '../../game/config';
+import { COMBAT, DEPTH, PROJECTILES, AUTO_HIT } from '../../game/config';
+import { nearestTarget } from '../../combat/targeting';
 import { bus } from '../../game/bus';
 import { state } from '../../game/state';
 import type { InputState } from '../../input/types';
@@ -16,6 +17,7 @@ import { blockedByShield } from '../../combat/affixes';
 import { ENCOUNTER } from '../../combat/enemies';
 
 export interface CombatPorts {
+  solid(x: number, y: number): boolean;
   enemies(): EnemyView[];
   shots(): Phaser.Physics.Arcade.Group;
   damage(enemy: EnemyView, stomped: boolean, info?: DamageInfo): void;
@@ -81,11 +83,12 @@ export class CombatView {
         input.attackHeld || input.attackPressed ? c.loadout[c.activeSlot] : null;
       if (id) {
         const def=weapon(id);
-        c.attack.begin(def,now,c.modifiers(s.hp,s.maxHp,def.weaponClass).recovery);
+        if(c.attack.begin(def,now,c.modifiers(s.hp,s.maxHp,def.weaponClass).recovery)) this.assist(def);
       }
     }
     const activated=c.attack.update(now);
     if (activated) {
+      this.assist(activated);
       if (activated.weaponClass==='ranged') this.projectile(activated);
       else {
         this.active={def:activated,until:now+activated.activeMs,facing:p.facing,hit:new Set()};
@@ -114,6 +117,22 @@ export class CombatView {
     const p=this.scene.player,dx=body.center.x-p.x;
     return Math.abs(body.center.y-p.body.center.y)<def.range/2 &&
       Math.abs(dx)<def.range+body.halfWidth && (def.weaponClass==='skill'||dx*facing>=-body.halfWidth);
+  }
+  private assist(def: WeaponDef): void {
+    if(!state.settings.autoHit || def.weaponClass==='skill') return;
+    const s=this.scene,p=s.player;
+    const targets=this.ports.enemies().map(e=>({x:e.body.center.x,y:e.body.center.y,alive:e.alive}));
+    if(s.boss) targets.push({x:s.boss.body.center.x,y:s.boss.body.center.y,alive:s.boss.awake&&!s.boss.dead});
+    const origin={x:p.x,y:p.body.center.y};
+    const target=nearestTarget(origin,targets,Math.min(def.range,AUTO_HIT.maxRange),AUTO_HIT.vertical,t=>{
+      const steps=Math.ceil(Math.hypot(t.x-origin.x,t.y-origin.y)/AUTO_HIT.rayStep);
+      for(let i=1;i<steps;i++) if(this.ports.solid(origin.x+(t.x-origin.x)*i/steps,origin.y+(t.y-origin.y)*i/steps)) return false;
+      return true;
+    });
+    if(target && target.x!==p.x) {
+      p.facing=Math.sign(target.x-p.x);
+      p.sprite.setFlipX(p.facing<0);
+    }
   }
   private info(def: WeaponDef, bleeding: boolean): DamageInfo {
     const s=this.scene,c=s.player.combat;

@@ -57,6 +57,7 @@ export interface Settlement {
 }
 export interface Settings {
   touchMode: 'auto' | 'on' | 'off';
+  autoHit: boolean;
   touchLayout: Record<
     'stick' | 'jump' | 'attack' | 'interact' | 'run' | 'roll' | 'guard' | 'skill1' | 'skill2',
     { x: number; y: number; size: number }

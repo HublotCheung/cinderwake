@@ -108,6 +108,8 @@ export const LIGHTING = {
   backgroundTint: 0xa3acb2, farAlpha: 0.8, nearAlpha: 0.78,
 } as const;
 
+export const AUTO_HIT = { maxRange: 220, vertical: 20, rayStep: 8 } as const;
+
 export const PROJECTILES = {
   cullMargin: 40,
   spit: { offsetX: 10, offsetY: 14, body: 8, gravity: [460, 280, 190, 520],

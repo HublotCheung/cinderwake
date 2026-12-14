@@ -418,6 +418,7 @@ export class GameScene extends Phaser.Scene {
     this.buildEntities();
     new LightingView(this, this.playerGlow);
     this.combatView = new CombatView(this, { enemies: () => this.enemies, shots: () => this.playerShots,
+      solid: this.solidAtPixel.bind(this),
       damage: this.defeatEnemy.bind(this), hud: this.emitHud.bind(this), build: this.expedition?.combat });
     this.buildFx();
     this.runeView = new RuneView(this, this.expedition?.taken);

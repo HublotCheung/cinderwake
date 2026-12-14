@@ -54,7 +54,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T6.1 Animation density
 - [x] T6.2 Dynamic lighting
 - [x] T6.3 Audio
-- [ ] T6.4 Mobile auto-hit
+- [x] T6.4 Mobile auto-hit
 - [ ] T6.5 Touch layout
 - [ ] T6.6 Quality presets and runtime pools
 - [ ] T6.7 Device verification matrix
@@ -76,6 +76,15 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T6.4: optional aim assistance faces the nearest living, visible enemy when a
+  player initiates an attack (and when its windup completes). It never attacks
+  without input, never moves the player, respects solid terrain and caps ranged
+  acquisition at 220px with a 20px vertical tolerance. It also supports keyboard
+  and controller. Defaults off, migrates defensively and persists through the
+  three-language Settings UI. Pure filtering/migration tests and native
+  simultaneous joystick/attack tests at 844×390 pass: a target behind the
+  player is missed with assistance off and hit with it on after a real reload.
 
 - T6.1–T6.3: eight run frames, six attack poses keyed to windup/active/recovery,
   and three hurt frames now drive the player. Each new enemy has six distinct

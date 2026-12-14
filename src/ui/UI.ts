@@ -497,6 +497,11 @@ export class UI {
         this.persistSettings();
         this.rerender();
         break;
+      case 'toggleAutoHit':
+        state.settings.autoHit = !state.settings.autoHit;
+        this.persistSettings();
+        this.rerender();
+        break;
       case 'toggleMotion':
         state.settings.reducedMotion = !state.settings.reducedMotion;
         this.persistSettings();
@@ -858,6 +863,7 @@ export class UI {
         </div>
         <div class="panel-section">
           ${touchSettings()}
+          ${this.toggleRow('settings.autoHit', 'settings.autoHitHint', 'toggleAutoHit', s.autoHit)}
           <div class="panel-section-title">${t('settings.data')}</div>
           <div class="setting-row">
             <div class="setting-label">${t('settings.resetProgress')}</div>

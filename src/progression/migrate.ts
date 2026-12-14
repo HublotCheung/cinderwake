@@ -146,7 +146,7 @@ export function migrateV1ToV2(raw: unknown): SaveData {
     s.journal[key] = chapters(j[key]);
   s.journal.flawless = j.flawless === true;
   const settings = object(p.settings);
-  for (const key of ['shake', 'reducedMotion', 'scanlines'] as const)
+  for (const key of ['shake', 'reducedMotion', 'scanlines', 'autoHit'] as const)
     if (typeof settings[key] === 'boolean') s.settings[key] = settings[key];
   for (const key of ['music', 'sfx'] as const)
     s.settings[key] = number(settings[key], s.settings[key], 1);

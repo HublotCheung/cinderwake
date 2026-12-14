@@ -34,6 +34,7 @@ export function defaults(): SaveData {
     },
     settings: {
       touchMode: 'auto',
+      autoHit: false,
       touchLayout: {
         stick: { x: 15, y: 74, size: 112 },
         jump: { x: 88, y: 72, size: 66 },

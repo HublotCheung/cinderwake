@@ -46,6 +46,8 @@
     "test:core": "node scripts/core-tests.cjs",
     "test:audio": "node scripts/audio-tests.cjs",
     "test:presentation": "node scripts/presentation-tests.cjs",
+    "test:targeting": "node scripts/targeting-tests.cjs",
+    "test:targeting-browser": "node scripts/targeting-browser-tests.cjs",
     "test:traversal": "node scripts/traversal-tests.cjs",
     "test:expedition": "node scripts/expedition-tests.cjs",
     "test:drop": "node scripts/drop-tests.cjs",
