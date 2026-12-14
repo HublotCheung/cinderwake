@@ -56,7 +56,7 @@ export function restoreRun(raw: unknown): RunSnapshot | null {
   const phases: RunPhase[] = ['ready', 'inChapter', 'rest', 'boss', 'cleared'];
   if (typeof v.seed !== 'string' || !v.seed.trim() || !phases.includes(v.phase as RunPhase))
     return null;
-  const r = startRun(v.seed, integer(v.chapter, 0, 3));
+  const r = startRun(v.seed, integer(v.chapter, 0, 3), integer(v.difficultyCell, 0, 4));
   if (
     typeof v.rngState === 'number' &&
     Number.isInteger(v.rngState) &&

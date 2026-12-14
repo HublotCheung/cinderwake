@@ -11,7 +11,7 @@ export class BossView {
   body: Phaser.Physics.Arcade.Body;
   readonly brain: BossFsm;
   constructor(readonly scene: GameScene, x: number, feetY: number, arenaX1: number, arenaX2: number) {
-    this.brain = new BossFsm(scene.levelIndex, x, feetY, arenaX1, arenaX2, () => scene.rng.next());
+    this.brain = new BossFsm(scene.levelIndex, x, feetY, arenaX1, arenaX2, () => scene.rng.next(), scene.runRequest?.mode === 'seeded' ? scene.runRequest.cell : 0);
     this.sprite = scene.physics.add.sprite(x, feetY, `warden-${scene.levelIndex}-0`);
     this.sprite.setOrigin(.5, 1).setDepth(DEPTH.boss).play(`warden-${scene.levelIndex}-idle`);
     this.body = this.sprite.body as Phaser.Physics.Arcade.Body;

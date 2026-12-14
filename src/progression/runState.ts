@@ -4,6 +4,7 @@ import { DEFAULT_LOADOUT } from '../combat/loadout';
 import { freshScrolls } from '../combat/scrolls';
 import { CAMPAIGN } from '../game/config';
 import { META, STARTER_POOL } from './meta';
+import { clampCell } from './difficulty';
 import type { RunPhase, RunSnapshot, SaveData, SceneSnapshot, Settlement } from './saveTypes';
 type Event = 'enter' | 'rest' | 'boss' | 'clear' | 'die' | 'next';
 const transitions: Record<RunPhase, Partial<Record<Event, RunPhase>>> = {
@@ -15,8 +16,9 @@ const transitions: Record<RunPhase, Partial<Record<Event, RunPhase>>> = {
   dead: {},
 };
 const clone = <T>(value: T): T => JSON.parse(JSON.stringify(value)) as T;
-export function startRun(seed: string, chapter = 0): RunSnapshot {
+export function startRun(seed: string, chapter = 0, cell = 0): RunSnapshot {
   return {
+    difficultyCell: clampCell(cell),
     seed: seed.trim().slice(0, 64) || 'cinderwake',
     phase: 'ready',
     chapter: Math.max(0, Math.min(3, Math.floor(chapter))),

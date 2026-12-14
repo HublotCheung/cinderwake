@@ -3,6 +3,7 @@ import { Fsm } from '../../core/fsm';
 import { computeDamage } from '../../combat/damage';
 import { BOSS_HP_BY_CHAPTER, BOSS_COMBAT } from '../../game/config';
 import { BOSS_TIMING as T, choosePattern, bossPhase, type BossState } from './bossPatterns';
+import { rulesForCell } from '../../progression/difficulty';
 export type BossEvent =
   | { kind: 'state'; state: BossState; releasedVolley: boolean }
   | { kind: 'intro' | 'launch' | 'impact' | 'volley' | 'summon' | 'cue' | 'dashCue' | 'roar' | 'dead' }
@@ -33,9 +34,9 @@ export class BossFsm {
   private chargeDir = 1;
   private events: BossEvent[] = [];
   constructor(readonly chapter: number, x: number, readonly floorY: number,
-    readonly arenaX1: number, readonly arenaX2: number, private readonly random: () => number) {
+    readonly arenaX1: number, readonly arenaX2: number, private readonly random: () => number, readonly cell = 0) {
     this.x = x; this.y = floorY;
-    this.maxHp = BOSS_HP_BY_CHAPTER[chapter]; this.hp = this.maxHp;
+    this.maxHp = BOSS_HP_BY_CHAPTER[chapter] * rulesForCell(cell).hp; this.hp = this.maxHp;
   }
   get state() { return this.fsm.state; }
   get awake() { return this.state !== 'sleep'; }

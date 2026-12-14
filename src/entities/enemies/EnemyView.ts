@@ -6,6 +6,7 @@ import { ENEMY_CONFIG, ENEMY_MOTION as M, type EnemyKind, type EnemyConfig } fro
 import { ENCOUNTER } from '../../combat/enemies';
 import type { AffixId } from '../../combat/affixes';
 import { t } from '../../i18n/runtime';
+import { scaleEnemy } from '../../progression/difficulty';
 
 export class EnemyView {
   sprite: Phaser.Physics.Arcade.Sprite;
@@ -18,6 +19,7 @@ export class EnemyView {
   echo?: string;
   shielded = false;
   summoned = false;
+  difficultyCell = 0;
   readonly children: EnemyView[] = [];
   readonly cue: Phaser.GameObjects.Graphics;
   config: EnemyConfig;
@@ -71,6 +73,8 @@ export class EnemyView {
     if (this.children.filter(e=>e.alive).length >= ENCOUNTER.summonCap) return null;
     const child = new EnemyView(this.scene,this.group,'crawler',this.chapter,
       (this.sprite.x + this.dir * ENCOUNTER.summonOffset - TILE/2)/TILE,this.sprite.y/TILE-1,random);
+    child.difficultyCell = this.difficultyCell;
+    child.configure(scaleEnemy(child.config, this.difficultyCell));
     child.summoned = true; this.children.push(child);
     return child;
   }

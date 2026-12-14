@@ -48,7 +48,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T5.1 Expanded theme enemy pools
 - [x] T5.2 Elite affixes
 - [x] T5.3 Windup cues
-- [ ] T5.4 Difficulty cells 0–4
+- [x] T5.4 Difficulty cells 0–4
 - [ ] T5.5 Cursed chests
 - [ ] T5.6 Boss difficulty regression
 - [ ] T6.1 Animation density
@@ -77,6 +77,17 @@ Unchecked tasks are not completed or advertised as shipped.
 
 Each implementation commit records its commands and outcome here.
 
+- T5.4: five immutable difficulty rows scale enemy/Boss HP by
+  1/1.2/1.45/1.75/2.1 and damage by 1/1.15/1.3/1.5/1.75.
+  Generated healing points retain 100/75/50/25/0 percent (rounded up,
+  checkpoints first); cell 4 has no map healing. Geometry, scroll guarantees
+  and guaranteed weapon caches remain deterministic. Elite chance is
+  12/18/25/32/40 percent; cells 3–4 use two distinct affixes. Cells 2–4 add
+  one/one/two Boss volley projectiles. Summons inherit difficulty and grant
+  no farmable rewards. Stronger regular attacks retain or extend their warnings.
+  Difficulty is chosen in the trilingual expedition menu, frozen into the
+  run snapshot, and retained on resume/restart/next chapter/share links.
+  Old runs default to cell 0. Fixed campaign values remain unchanged.
 - T5.1–T5.3: each procedural theme now samples eight enemy types, including
   the existing guardian charge plus explosive vessels, shield sentinels,
   bounded summoners and ground-spike engines. Shared pure configuration drives

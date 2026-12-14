@@ -12,7 +12,7 @@ import { CAMPAIGN, TILE } from '../../game/config';
 const SAVE_INTERVAL = 3;
 export function savedExpedition(request: LevelRequest | undefined, chapter: number): Expedition | undefined {
   const r = state.runState;
-  if (request?.mode !== 'seeded' || !r || r.seed !== request.seed || r.chapter !== chapter) return;
+  if (request?.mode !== 'seeded' || !r || r.seed !== request.seed || r.chapter !== chapter || r.difficultyCell !== (request.cell ?? 0)) return;
   const scene = r.scenes[`${chapter}:main`];
   return {
     taken: scene?.taken ?? [], defeated: scene?.defeated ?? [], vaults: scene?.vaults ?? [],

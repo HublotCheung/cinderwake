@@ -2,10 +2,14 @@
 import { hashSeed } from '../core/rng';
 import { CHAPTER_MAPS, type Area, type Room } from '../game/submaps';
 import { generateLevel, type GuaranteeReport } from './guarantee';
+import { Rng } from '../core/rng';
+import { validate } from './guarantee';
+import { healingPointCount } from '../progression/difficulty';
 
 export interface LevelRequest {
   mode: 'fixed' | 'seeded';
   seed: string;
+  cell?: number;
 }
 export interface LevelBlueprint {
   room: Room;
@@ -30,10 +34,24 @@ export class FixedLevelProvider implements LevelProvider {
   }
 }
 export class SeededLevelProvider implements LevelProvider {
-  constructor(readonly seedText: string) {}
+  constructor(
+    readonly seedText: string,
+    readonly cell = 0,
+  ) {}
   get(chapter: number, _area: Area = 'main'): LevelBlueprint {
     const seed = hashSeed(`${this.seedText}:${chapter}`);
     const blueprint = generateLevel(seed, chapter);
+    const healing = blueprint.level.entities.filter(
+      (e) => e.type === 'heart' || e.type === 'checkpoint',
+    );
+    // Keep checkpoint healing first; the cell never changes route geometry.
+    healing.sort((a, b) => Number(b.type === 'checkpoint') - Number(a.type === 'checkpoint'));
+    const removed = new Set(healing.slice(healingPointCount(healing.length, this.cell)));
+    blueprint.level.entities = blueprint.level.entities.filter((e) => !removed.has(e));
+    blueprint.report = {
+      ...validate(blueprint.level, new Rng(seed)),
+      rerolls: blueprint.report.rerolls,
+    };
     return {
       room: { ...blueprint.level, area: 'main', passages: [] },
       seed,
@@ -51,7 +69,7 @@ export function levelBlueprint(
 ): LevelBlueprint {
   const provider: LevelProvider =
     request?.mode === 'seeded'
-      ? new SeededLevelProvider(request.seed.trim().slice(0, 64))
+      ? new SeededLevelProvider(request.seed.trim().slice(0, 64), request.cell)
       : new FixedLevelProvider();
   return provider.get(chapter, area);
 }

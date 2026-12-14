@@ -377,14 +377,15 @@ export class UI {
         break;
       case 'seeded': {
         const params = new URLSearchParams(location.search);
-        this.showScreen('runSetup', { seed: params.get('seed') ?? '', chapter: Number(params.get('chapter') ?? 0) });
+        this.showScreen('runSetup', { seed: params.get('seed') ?? '', chapter: Number(params.get('chapter') ?? 0), cell: Number(params.get('cell') ?? state.metaProgression.difficultyCell) });
         break;
       }
       case 'beginRun': {
         const seed = this.screens.querySelector<HTMLInputElement>('#run-seed')?.value.trim().slice(0, 64) || Date.now().toString(36);
         const index = Number(this.screens.querySelector<HTMLSelectElement>('#run-chapter')?.value ?? 0);
         if (!Number.isInteger(index) || index < 0 || index >= state.unlocked) break;
-        bus.emit('command:start', { index, request: { mode: 'seeded', seed } });
+        const cell = Number(this.screens.querySelector<HTMLSelectElement>('#run-cell')?.value ?? 0);
+        bus.emit('command:start', { index, request: { mode: 'seeded', seed, cell } });
         break;
       }
       case 'copySeed': {
@@ -392,6 +393,7 @@ export class UI {
         const url = new URL(location.href);
         url.searchParams.set('seed', this.run.seed);
         url.searchParams.set('chapter', String(this.run.chapter));
+        url.searchParams.set('cell', String(this.run.cell ?? 0));
         if (!navigator.clipboard) { this.toast(t('run.copyFailed'), false); break; }
         void navigator.clipboard?.writeText(url.href).then(
           () => this.toast(t('run.copied'), true),
@@ -465,7 +467,7 @@ export class UI {
       }
       case 'replay': {
         const idx = Number(this.current?.data.index ?? 0);
-        if (this.run?.mode === 'seeded') { bus.emit('command:start', { index: idx, request: { mode: 'seeded', seed: this.run.seed } }); break; }
+        if (this.run?.mode === 'seeded') { bus.emit('command:start', { index: idx, request: { mode: 'seeded', seed: this.run.seed, cell: this.run.cell } }); break; }
         this.beginLevel(idx);
         break;
       }
@@ -675,7 +677,7 @@ export class UI {
       case 'furnace': return furnacePanel();
       case 'settlement': return settlementPanel();
       case 'runSetup':
-        return runPanel(String(data.seed ?? ''), Number(data.chapter ?? 0), state.unlocked);
+        return runPanel(String(data.seed ?? ''), Number(data.chapter ?? 0), state.unlocked, Number(data.cell ?? state.metaProgression.difficultyCell));
       case 'atlas':
         return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1), (data.area ?? 'main') as Area, this.location);
       case 'journal':

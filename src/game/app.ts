@@ -6,6 +6,7 @@ import type { LevelRequest } from '../level/provider';
 import { state, saveState } from './state';
 import { startRun, RunState } from '../progression/runState';
 import { unlock, unlockRune, upgradeFlask } from '../progression/meta';
+import { clampCell } from '../progression/difficulty';
 
 let game: Phaser.Game | null = null;
 let activeRequest: LevelRequest | undefined;
@@ -28,7 +29,7 @@ export function setGame(g: Phaser.Game): void {
           if (next.send('next')) state.runState = next.snapshot();
         }
         const run = state.runState!;
-        startLevel(run.chapter, { mode: 'seeded', seed: run.seed }, true);
+        startLevel(run.chapter, { mode: 'seeded', seed: run.seed, cell: run.difficultyCell }, true);
       }
     }),
     bus.on('command:purchase', payload => {
@@ -80,8 +81,11 @@ export function startLevel(index: number, request?: LevelRequest, resume = false
   if (!game) return;
   getGameScene()?.runView?.sync(true);
   activeRequest = request?.mode === 'seeded' && typeof request.seed === 'string'
-    ? { mode: 'seeded', seed: request.seed.trim().slice(0, 64) || Date.now().toString(36) } : undefined;
-  if (activeRequest && !resume) state.runState = startRun(activeRequest.seed, index);
+    ? { mode: 'seeded', seed: request.seed.trim().slice(0, 64) || Date.now().toString(36), cell: clampCell(request.cell ?? 0) } : undefined;
+  if (activeRequest && !resume) {
+    state.runState = startRun(activeRequest.seed, index, activeRequest.cell);
+    state.metaProgression.difficultyCell = activeRequest.cell!;
+  }
   saveState();
   bus.emit('level:start', { index });
   const title = game.scene.getScene('Title');

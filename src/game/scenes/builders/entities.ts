@@ -8,7 +8,8 @@ import { EntitySpawn } from '../../levels';
 import { state } from '../../state';
 import { fragmentId } from '../../submaps';
 import { Rng, hashSeed } from '../../../core/rng';
-import { applyAffixes, AFFIX_IDS, ELITE } from '../../../combat/affixes';
+import { applyAffixes, AFFIX_IDS } from '../../../combat/affixes';
+import { rulesForCell, scaleEnemy } from '../../../progression/difficulty';
 
 import type { GameScene } from '../GameScene';
 import type { Pickup } from '../types';
@@ -130,9 +131,12 @@ export function buildEntities(this: EntitiesContext): void {
       enemy.spawnId ??= e.id;
       // Stable spawn-local RNG keeps affixes identical after saved-run reload.
       const rng=new Rng(hashSeed(e.id ?? `${this.levelIndex}:${e.type}:${e.x}:${e.y}`));
-      const affixes = this.runRequest?.mode==='seeded' && (enemy.kind==='guardian' || rng.chance(ELITE.chance))
-        ? [rng.pick(AFFIX_IDS)] : [];
-      enemy.configure(applyAffixes(enemy.config,affixes,rng),affixes);
+      const seeded = this.runRequest?.mode === 'seeded', cell = seeded ? this.runRequest?.cell ?? 0 : 0;
+      const rules = rulesForCell(cell);
+      const affixes = seeded && (enemy.kind==='guardian' || rng.chance(rules.eliteChance))
+        ? rng.shuffle([...AFFIX_IDS]).slice(0, rules.affixes) : [];
+      enemy.difficultyCell = cell;
+      enemy.configure(applyAffixes(seeded ? scaleEnemy(enemy.config, cell) : enemy.config,affixes,rng),affixes);
     }
   }
 
@@ -403,7 +407,7 @@ export function spawnBoss(this: EntitiesContext, e: EntitySpawn): void {
       this.hitstop(55);
       this.ringFx(this.player.x, this.player.y, 0xffd9a3);
     } else if (this.player.invuln <= 0) {
-      this.hurt(1, this.boss.sprite.x);
+      this.hurt(rulesForCell(this.boss.brain.cell).damage, this.boss.sprite.x);
     }
   });
 }

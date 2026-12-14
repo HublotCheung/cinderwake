@@ -6,6 +6,7 @@ import * as pickups from './builders/pickups';
 import * as simulation from './builders/simulation';
 import * as world from './builders/world';
 import Phaser from 'phaser';
+import { rulesForCell, scaleEnemy } from '../../progression/difficulty';
 import { THEMES,Theme } from '../../art/palette';
 import { computeDamage, type DamageInfo } from '../../combat/damage';
 import { CombatView } from '../../entities/player/CombatView';
@@ -254,7 +255,7 @@ export class GameScene extends Phaser.Scene {
   combatView!: CombatView;
   runView?: RunView;
   runeView!: RuneView;
-  private runRequest?: LevelRequest;
+  runRequest?: LevelRequest;
   bossStarted = false;
   bossDefeated = false;
 
@@ -336,7 +337,7 @@ export class GameScene extends Phaser.Scene {
     const blueprint = levelBlueprint(this.levelIndex, this.area, data.request);
     this.level = blueprint.room; this.area = this.level.area;
     if (blueprint.mode === 'seeded') this.rng = new Rng(blueprint.seed);
-    bus.emit('game:blueprint', { mode: blueprint.mode, seed: blueprint.seedText, chapter: this.levelIndex, fallback: blueprint.fallback });
+    bus.emit('game:blueprint', { mode: blueprint.mode, seed: blueprint.seedText, chapter: this.levelIndex, fallback: blueprint.fallback, cell: data.request?.cell ?? 0 });
     this.expedition = data.expedition ?? null;
     this.arrival = data.entry ?? '';
     this.travelling = false;
@@ -681,7 +682,7 @@ export class GameScene extends Phaser.Scene {
     const cfg = PROJECTILES.shockwave, fx = FX.shockwaveDust;
     for (const dir of [-1, 1]) {
       const spr = this.physics.add.sprite(x, feetY - cfg.offsetY, 'fx-ember');
-      this.projectileGroup.add(spr);
+      this.projectileGroup.add(spr); spr.setData('damage', rulesForCell(this.boss?.brain.cell ?? 0).damage);
       spr.setTint(cfg.tint).setScale(cfg.scale).setDepth(DEPTH.projectile).setBlendMode(Phaser.BlendModes.ADD);
       const body = spr.body as Phaser.Physics.Arcade.Body;
       body.setAllowGravity(false);
@@ -703,12 +704,13 @@ export class GameScene extends Phaser.Scene {
 
   bossVolley(x: number, y: number, count: number): void {
     const cfg = PROJECTILES.volley;
+    count += rulesForCell(this.boss?.brain.cell ?? 0).extraVolley;
     const px = this.player.sprite.x;
     const py = this.player.sprite.y - cfg.targetY;
     for (let i = 0; i < count; i++) {
       const spread = (i - (count - 1) / 2) * cfg.spacing;
       const proj = this.physics.add.sprite(x, y - cfg.offsetY, 'spit');
-      this.projectileGroup.add(proj);
+      this.projectileGroup.add(proj); proj.setData('damage', rulesForCell(this.boss?.brain.cell ?? 0).damage);
       proj.setScale(cfg.scale).setDepth(DEPTH.projectile);
       proj.setTint(cfg.tint);
       const body = proj.body as Phaser.Physics.Arcade.Body;
@@ -731,7 +733,7 @@ export class GameScene extends Phaser.Scene {
     if (this.enemies.filter(e => e.alive && e.sprite.x > arena.x1 * TILE).length >= cfg.maxAlive) return;
     const spawnX = this.player.sprite.x < (arena.x1 + arena.x2) / 2 * TILE ? arena.x1 + cfg.edgeTiles : arena.x2 - cfg.edgeTiles;
     const enemy = new Enemy(this, this.enemyGroup, 'crawler', this.levelIndex, spawnX - cfg.tileOffset, arena.floor - cfg.floorTiles, () => 0);
-    enemy.body.setCollideWorldBounds(false);
+    enemy.body.setCollideWorldBounds(false); enemy.summoned = true; enemy.configure(scaleEnemy(enemy.config, this.boss?.brain.cell ?? 0));
     this.enemies.push(enemy);
     const spr = enemy.sprite;
     this.sparks(spr.x, spr.y - FX.summon.sparkY, FX.summon.sparks, FX.emberTint);
