@@ -1,0 +1,24 @@
+{
+  "base": "https://hublotcheung.github.io/cinderwake/",
+  "version": "5.1",
+  "expectedScript": "./assets/index-DdISGEgK.js",
+  "expectedStyle": "./assets/index-B-bnUNpJ.css",
+  "languages": [
+    "en",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "checks": [
+    "exact asset",
+    "native jump/drop",
+    "story",
+    "atlas/codex",
+    "seeded relay",
+    "build access",
+    "flask count",
+    "branch entrances",
+    "settings"
+  ],
+  "runtimeErrors": [],
+  "copyright": "Hublot_Cheung"
+}

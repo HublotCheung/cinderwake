@@ -72,7 +72,8 @@ Phone images use 390 × 844 browser touch emulation; the new build/flask buttons
 are checked at 44px height. This is not physical-device certification.
 See the [before/after player audit](docs/PLAYER-EXPERIENCE-AUDIT.md),
 [5.1 release notes](docs/UPGRADE-5.1.md) and
-[recorded native evidence](docs/player-experience-evidence.json).
+[recorded native evidence](docs/player-experience-evidence.json) and
+[published three-language verification](docs/public-release-evidence-5.1.json).
 
 ## Features introduced in 5.0
 

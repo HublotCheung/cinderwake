@@ -41,7 +41,7 @@ teleports or invulnerability were used for these baseline entry captures.
 - [x] Implement a carried flask, charges, healing input and defensive save migration.
 - [x] Verify ordinary native entry, pickups, allocation, attacks, restoration, travel and death/rebirth.
 - [x] Capture reviewed English/Chinese gameplay and build screenshots.
-- [ ] Update English-first README, source, existing Pages and public smoke evidence.
+- [x] Update English-first README, source, existing Pages and public smoke evidence.
 
 ## Acceptance limits
 
@@ -95,6 +95,17 @@ certification and optional cloud service are not reported as complete.
 - [x] Pure-layer Prettier checks and Git whitespace checks.
 - [x] Generated map cache/arena regression and 390×844 mobile HUD checks.
 - [x] Final complete 19-suite browser pass and reviewed desktop recaptures.
-- [ ] Source push, existing Pages publication and exact-asset public smoke.
+- [x] Source push, existing Pages publication and exact-asset public smoke.
 
-Published revision and public proof will be recorded after those last checks.
+Gameplay source revision: `bab3d53190995033edf2e0da254c56b9de7bb191`.
+Existing Pages publication: `e8eb6ac5bea8d2a30af5c9c9c40498c1fed72e2a`;
+GitHub reports that publication built successfully. The initial public check
+still saw the 5.0 first action during propagation and was not counted as a pass.
+After propagation, the public index returned the exact 5.1 JavaScript and CSS.
+The final public smoke passed in English, Simplified and Traditional Chinese
+with zero runtime/console errors. It verified exact assets, native jump/drop,
+story, atlas/codex, seeded relay restoration, build access, flask count, branch
+entrances and settings. Its conditional chapter/submap/cell setup is explicit
+in `scripts/public-smoke.cjs`; native title-to-branch evidence remains separate.
+See [public release proof](public-release-evidence-5.1.json).
+The final documentation commit adds this evidence without changing runtime assets.

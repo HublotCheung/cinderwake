@@ -26,7 +26,7 @@
       "attribution": "Hublot_Cheung"
     },
     "README.md": {
-      "sha256": "c878d99dd734f961092b214ac41f95a24f2d21b5dcfd2e3544e126113773e977",
+      "sha256": "7a5fbac9278b4e09ff5ec6bd15622ceb8bbb4c77e91643b4490a55884c7fcaed",
       "attribution": "Hublot_Cheung"
     },
     "balance/README.md": {
@@ -46,7 +46,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/PLAYER-EXPERIENCE-AUDIT.md": {
-      "sha256": "64cb22842944981ab4f752ce5eb6f2e00d56f4baaa320d0a821bd117d8d109fa",
+      "sha256": "cda9ab2172d91b5a9e74b199fbb409c1093648ae69fcfcd00da1db53f625b518",
       "attribution": "Hublot_Cheung"
     },
     "docs/QA-DEVICE-MATRIX.md": {
@@ -74,7 +74,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/UPGRADE-5.1.md": {
-      "sha256": "634e687987d3e203eac63cedcbff57658a82a6c01db5776b2dca6baf94e64a40",
+      "sha256": "e00d91b53b36920a91c1cf9892260a60a1e008f0e1a5e7a24badc36dfc8bfa54",
       "attribution": "Hublot_Cheung"
     },
     "docs/ci-workflow.yml": {
@@ -83,6 +83,10 @@
     },
     "docs/player-experience-evidence.json": {
       "sha256": "5a852776c0e9006f7463809ddc4fe43f95194f0af29253c961a8fa8fa1d3143d",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/public-release-evidence-5.1.json": {
+      "sha256": "62b8fd2bfeb3590fbe3cb45d74b61fdc30e6da14892ea1a77e6e64d068b6edf8",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/achievements-en.png": {

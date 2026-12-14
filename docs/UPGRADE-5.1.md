@@ -43,7 +43,12 @@ tests cover conditional mechanics with controlled encounters.
 branch layouts, cell-4 healing removal, room rhythm, separate snapshots and
 old/depleted/malformed flask saves. The release runs the full unit and browser
 suite, build, lint, formatting, provenance and published three-language smoke.
-Actual completion results are in the player audit.
+Final results: 23 unit/static suites and 19 browser suites passed. Thirty new
+English/Chinese captures and six baseline captures are included. Existing
+GitHub Pages serves the exact 5.1 assets; its three-language gameplay smoke
+passed with zero runtime/console errors. See the
+[player audit](PLAYER-EXPERIENCE-AUDIT.md) and
+[public evidence](public-release-evidence-5.1.json) for revisions and limits.
 
 `node scripts/capture-v51-mobile.cjs` checks 44px build/flask buttons and native
 HUD menu clicks at 390×844 with browser touch emulation, and captures English
