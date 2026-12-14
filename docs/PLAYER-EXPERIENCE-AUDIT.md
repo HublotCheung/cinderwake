@@ -97,15 +97,17 @@ certification and optional cloud service are not reported as complete.
 - [x] Final complete 19-suite browser pass and reviewed desktop recaptures.
 - [x] Source push, existing Pages publication and exact-asset public smoke.
 
-Gameplay source revision: `bab3d53190995033edf2e0da254c56b9de7bb191`.
-Existing Pages publication: `e8eb6ac5bea8d2a30af5c9c9c40498c1fed72e2a`;
+Gameplay source revision: `2df2f50a5f62b828e0c7fe05e453beca4341fc93`.
+Existing Pages publication: `994bb755afdbed238e6d2bfdd971aca08ac2d9d8`;
 GitHub reports that publication built successfully. The initial public check
 still saw the 5.0 first action during propagation and was not counted as a pass.
-After propagation, the public index returned the exact 5.1 JavaScript and CSS.
+After propagation, the public index returned the exact JavaScript and CSS.
 The final public smoke passed in English, Simplified and Traditional Chinese
 with zero runtime/console errors. It verified exact assets, native jump/drop,
 story, atlas/codex, seeded relay restoration, build access, flask count, branch
 entrances and settings. Its conditional chapter/submap/cell setup is explicit
 in `scripts/public-smoke.cjs`; native title-to-branch evidence remains separate.
-See [public release proof](public-release-evidence-5.1.json).
+The touch follow-up (`test:touch-layout-browser`) drags the joystick in the
+in-field editor, sets opacity to 40%, resumes play and confirms both values
+survive a reload. See [public release proof](public-release-evidence-5.1.json).
 The final documentation commit adds this evidence without changing runtime assets.
