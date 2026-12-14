@@ -3,11 +3,11 @@ import { LEVELS } from '../game/levels';
 import { CHAPTER_MAPS, AREAS, type Area, fragmentId } from '../game/submaps';
 import { state } from '../game/state';
 import { regionKey, explored, totalExplored, ROOM_REGIONS, CELL_W, CELL_H } from '../game/exploration';
-import { getGameScene } from '../game/app';
+import type { GameLocation } from '../game/events';
 import { t } from '../i18n/runtime';
 
-export function renderAtlas(chapter: number, zoom: number, area: Area = 'main'): string {
-  const level = CHAPTER_MAPS[chapter][area], game = getGameScene();
+export function renderAtlas(chapter: number, zoom: number, area: Area = 'main', game?: GameLocation): string {
+  const level = CHAPTER_MAPS[chapter][area];
   const seen = new Set(state.exploration);
   const has = (x: number, y: number) => seen.has(regionKey(chapter, x, y, area));
   const name = (a: Area) => t(a === 'main' ? 'area.main' : `area.${chapter}.${a}`);
@@ -21,7 +21,7 @@ export function renderAtlas(chapter: number, zoom: number, area: Area = 'main'):
       const p=positions[i], visited=state.journal.rooms.includes(`${chapter}:${a}`);
       map += `<g data-area-node="${a}"><rect x="${p.x-125}" y="${p.y-32}" width="250" height="64" rx="8" fill="${area===a?'#304448':'#15242c'}" stroke="${visited?colors[chapter]:'#3c515b'}"/>
         <text x="${p.x}" y="${p.y-5}" text-anchor="middle" fill="${visited?'#eedabc':'#8a9b9d'}" font-size="15">${name(a)}</text>
-        <text x="${p.x}" y="${p.y+17}" text-anchor="middle" fill="#a2bdbc" font-size="11">${t(`area.${a}`)} ${game?.levelIndex===chapter && game.area===a?' · ●':''}</text></g>`;
+        <text x="${p.x}" y="${p.y+17}" text-anchor="middle" fill="#a2bdbc" font-size="11">${t(`area.${a}`)} ${game?.chapter===chapter && game.area===a && game.active?' · ●':''}</text></g>`;
     });
     map=`<svg data-detail="connections" role="img" aria-label="${t('map.overview')}" viewBox="0 0 640 325" style="width:100%;min-width:480px">${map}</svg>`;
   } else {
@@ -50,13 +50,13 @@ export function renderAtlas(chapter: number, zoom: number, area: Area = 'main'):
       for(const v of level.vaults) for(const s of v.switches) if(has(s.x,s.y))
         markers+=`<circle cx="${s.x*5}" cy="${s.y*5}" r="2.5" fill="#e2c386"><title>${t('collect.switch')}</title></circle>`;
     }
-    if(game?.player && game.levelIndex===chapter && game.area===area && (game.scene.isActive()||game.scene.isPaused()))
-      markers+=`<circle data-map-player cx="${game.player.x/16*5}" cy="${(game.player.y-10)/16*5}" r="3" fill="#fff5da" stroke="#d49b57" stroke-width="1.5"/>`;
+    if(game?.active && game.chapter===chapter && game.area===area)
+      markers+=`<circle data-map-player cx="${game.x/16*5}" cy="${(game.y-10)/16*5}" r="3" fill="#fff5da" stroke="#d49b57" stroke-width="1.5"/>`;
     map=`<svg data-detail="${zoom>=2?'mechanisms':'terrain'}" role="img" aria-label="${name(area)}" viewBox="-8 -8 ${level.width*5+16} ${level.height*5+16}" style="width:${zoom*75}%;min-width:${area==='main'?680:400}px">${fog}${terrain}${markers}</svg>`;
   }
   return `<div class="panel-screen"><div class="panel atlas-panel">
     <div class="panel-head"><div><div class="kicker">${t('map.kicker')} · Hublot_Cheung</div><h2>${t('map.title')}</h2></div><button class="close-btn" data-action="back" aria-label="${t('common.back')}">×</button></div>
-    <nav class="atlas-chapters">${LEVELS.map((l,i)=>`<button class="btn ${chapter===i?'is-primary':''}" data-action="atlasChapter" data-index="${i}" ${i>=state.unlocked&&i!==game?.levelIndex?'disabled':''}>0${i+1} · ${t(`level.${i+1}.name`)} <span>${explored(i)}%</span></button>`).join('')}</nav>
+    <nav class="atlas-chapters">${LEVELS.map((l,i)=>`<button class="btn ${chapter===i?'is-primary':''}" data-action="atlasChapter" data-index="${i}" ${i>=state.unlocked&&i!==game?.chapter?'disabled':''}>0${i+1} · ${t(`level.${i+1}.name`)} <span>${explored(i)}%</span></button>`).join('')}</nav>
     <nav class="atlas-areas">${AREAS.map(a=>`<button class="btn ${a===area?'is-primary':''}" data-action="atlasArea" data-area="${a}">${name(a)}</button>`).join('')}</nav>
     <div class="atlas-heading"><div><span class="kicker">${t(zoom===1?'map.overview':zoom<2?'map.detail':'map.survey')}</span><p>${t('map.hint')}</p></div><div class="atlas-percent">${explored(chapter)}<small>%</small><span>${t('map.explored')}</span></div></div>
     <div class="atlas-scroll" tabindex="0" role="region" aria-label="${t('map.pan')}">${map}</div>

@@ -23,7 +23,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T1.3 Enemy brain and view
 - [x] T1.4 Boss FSM and view
 - [x] T1.5 Damage pipeline
-- [ ] T1.6 Scene builders and event-driven UI
+- [x] T1.6 Scene builders and event-driven UI
 - [ ] T2.1 Prioritized invulnerability
 - [ ] T2.2 Roll
 - [ ] T2.3 Parry and charm slot
@@ -114,3 +114,14 @@ Each implementation commit records its commands and outcome here.
   enemies and bosses. Absolute simulation-time iframe expiry, powerup priority,
   critical multiplier, nonnegative damage and lethal clamping are unit tested.
   `test:damage`, `test:boss`, build and expedition pass.
+- T1.6: split world construction, entity factories, effects, pickup interactions
+  and fixed-step systems into five typed view modules. GameScene is 1,086 lines,
+  down 50.4% from the 2,188-line baseline. Live view ports preserve deferred
+  callback state and keep scene fields private. UI navigation and portrait
+  requests use bus commands; atlas receives serializable location snapshots,
+  including a final snapshot on pause and inactive state on shutdown.
+  `test:architecture` enforces scene size, UI isolation and pure-layer boundaries.
+  Build, lint (0 errors; legacy unused-symbol warnings), core, foundation, input,
+  config, enemy, boss, damage, audio, browser, drop, expedition, traversal and
+  dedicated `test:ui-events` pass. Traversal uses real keyboard climbs through
+  both 15-tier submaps and real projectiles against a three-health guardian.

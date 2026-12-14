@@ -7,6 +7,35 @@ let game: Phaser.Game | null = null;
 
 export function setGame(g: Phaser.Game): void {
   game = g;
+  const unbind = [
+    bus.on('command:start', (payload) => {
+      const index = (payload as { index?: unknown })?.index;
+      if (typeof index === 'number' && Number.isInteger(index)) startLevel(index);
+    }),
+    bus.on('command:pause', () => pauseGame()),
+    bus.on('command:resume', () => resumeGame()),
+    bus.on('command:restart', () => restartCurrentLevel()),
+    bus.on('command:title', () => showTitle()),
+    bus.on('command:portrait', (payload) => {
+      const { canvas, key } = payload as { canvas: HTMLCanvasElement; key: string };
+      if (!g.textures.exists(key)) return;
+      const source = g.textures.get(key).getSourceImage() as HTMLCanvasElement;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+      ctx.imageSmoothingEnabled = false;
+      const scale = Math.min(2, 72 / source.width, 64 / source.height);
+      const width = Math.round(source.width * scale),
+        height = Math.round(source.height * scale);
+      ctx.drawImage(
+        source,
+        Math.round((78 - width) / 2),
+        Math.round((66 - height) / 2),
+        width,
+        height,
+      );
+    }),
+  ];
+  g.events.once(Phaser.Core.Events.DESTROY, () => unbind.forEach((off) => off()));
   // Expose for QA / debug only.
   (window as unknown as { __CINDERWAKE__: { game: Phaser.Game } }).__CINDERWAKE__ = { game: g };
 }

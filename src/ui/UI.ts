@@ -1,12 +1,5 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { audio } from '../game/audio';
-import {
-  pauseGame,
-  restartCurrentLevel,
-  resumeGame,
-  showTitle as navigateTitle,
-  startLevel,
-} from '../game/app';
 import { bus } from '../game/bus';
 import { resetProgress, saveState, state, totalCleared } from '../game/state';
 import { formatTime, getLang, onLangChange, setLang, t } from '../i18n/runtime';
@@ -15,10 +8,16 @@ import { LEVELS } from '../game/levels';
 import { ACHIEVEMENTS, CODEX_IDS, countCollected } from '../game/progression';
 import { padState } from '../game/controller';
 import { renderAtlas } from './Atlas';
-import { getGameScene } from '../game/app';
 import { touchSettings, changeTouch, defaultLayout } from '../game/touch';
 import { collectibleTexture } from '../art/collectibles';
 import { type Area } from '../game/submaps';
+import type { GameLocation } from '../game/events';
+
+const pauseGame = () => bus.emit('command:pause');
+const resumeGame = () => bus.emit('command:resume');
+const restartCurrentLevel = () => bus.emit('command:restart');
+const navigateTitle = () => bus.emit('command:title');
+const startLevel = (index: number) => bus.emit('command:start', { index });
 
 type ScreenName =
   | 'title'
@@ -86,6 +85,7 @@ export class UI {
   private actTimer: number | null = null;
   private pauseAt = 0;
   private powers: HTMLElement;
+  private location: GameLocation = { chapter: 0, area: 'main', x: 0, y: 0, active: false };
 
   constructor() {
     this.screens = document.getElementById('screens')!;
@@ -152,6 +152,9 @@ export class UI {
   }
 
   private bindBus(): void {
+    bus.on('game:location', payload => {
+      this.location = payload as GameLocation;
+    });
     bus.on('achievement', payload => this.toast(t('journal.earned', { name: t(`achievement.${(payload as { id: string }).id}.name`) }), true, 3800));
     bus.on('controller:action', payload => this.controllerAction((payload as { action: string }).action));
     bus.on('controller:change', payload => {
@@ -279,11 +282,8 @@ export class UI {
       const name = this.current?.name;
       if (!name) {
         if (event.code === 'Escape' || event.code === 'KeyP') {
-          const gs = window.__CINDERWAKE__?.game?.scene?.getScene('Game');
-          if (gs?.scene?.isActive() && !gs.scene.isPaused()) {
-            event.preventDefault();
-            pauseGame();
-          }
+          event.preventDefault();
+          pauseGame();
         }
         return;
       }
@@ -595,15 +595,8 @@ export class UI {
     this.screens.innerHTML = '';
     this.screens.appendChild(el);
     el.querySelectorAll<HTMLCanvasElement>('canvas[data-texture]').forEach(canvas => {
-      const textures = window.__CINDERWAKE__?.game?.textures;
       const key = canvas.dataset.texture!;
-      if (!textures?.exists(key)) return;
-      const source = textures.get(key).getSourceImage() as HTMLCanvasElement;
-      const ctx = canvas.getContext('2d')!;
-      ctx.imageSmoothingEnabled = false;
-      const scale = Math.min(2, 72 / source.width, 64 / source.height);
-      const width = Math.round(source.width * scale), height = Math.round(source.height * scale);
-      ctx.drawImage(source, Math.round((78 - width) / 2), Math.round((66 - height) / 2), width, height);
+      bus.emit('command:portrait', { canvas, key });
     });
     requestAnimationFrame(() => {
       el.classList.add('is-active');
@@ -623,7 +616,7 @@ export class UI {
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
       case 'atlas':
-        return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1), (data.area ?? 'main') as Area);
+        return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1), (data.area ?? 'main') as Area, this.location);
       case 'journal':
         return this.renderJournal(data);
       case 'briefing':
@@ -1130,7 +1123,7 @@ export class UI {
   private openAtlas(): void {
     let back = this.current?.name === 'pause' ? 'pause' : 'title';
     if (!this.current) { pauseGame(); back = 'pause'; }
-    this.showScreen('atlas', { back, chapter: getGameScene()?.levelIndex ?? 0, area: getGameScene()?.area ?? 'main', zoom: 1 });
+    this.showScreen('atlas', { back, ...this.location, zoom: 1 });
   }
 
   private renderBriefing(index: number): string {
