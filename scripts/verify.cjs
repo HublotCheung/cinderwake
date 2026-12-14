@@ -40,7 +40,7 @@ const scene = () => window.__CINDERWAKE__.game.scene.getScene('Game');
     await page.click('[data-tab="achievements"]');
     check('17 achievement entries', await page.locator('.journal-card').count() === 17);
     await page.click('[data-tab="codex"]');
-    check('15 codex entries', await page.locator('.journal-card').count() === 15);
+    check('19 codex entries', await page.locator('.journal-card').count() === 19);
     await page.click('.close-btn');
     await start();
     await page.evaluate(() => {

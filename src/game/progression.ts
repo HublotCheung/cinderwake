@@ -4,7 +4,7 @@ import { state, saveState } from './state';
 import { bus } from './bus';
 import { totalExplored } from './exploration';
 
-export const CODEX_IDS = ['rook', 'crawler', 'drone', 'spitter', 'guardian', 'boss0', 'boss1', 'boss2', 'boss3', 'shard', 'memory', 'heart', 'relic', 'attack', 'invincible'];
+export const CODEX_IDS = ['rook', 'crawler', 'drone', 'spitter', 'guardian', 'bomber', 'shield', 'summoner', 'spiker', 'boss0', 'boss1', 'boss2', 'boss3', 'shard', 'memory', 'heart', 'relic', 'attack', 'invincible'];
 export const ACHIEVEMENTS = ['first-light', 'scavenger', 'archivist', 'collector', 'hunter', 'spark', 'aegis', 'relay', 'unbroken', 'dawn', 'echo-hunter', 'echo-master', 'wayfarer', 'cartographer', 'untouched', 'courier', 'full-accord'];
 export type PowerKind = 'attack' | 'invincible';
 export const ATTACK_AMMO = 1; // acquired capability; never consumed

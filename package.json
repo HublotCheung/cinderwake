@@ -16,6 +16,8 @@
     "test:input": "node scripts/input-tests.cjs",
     "test:config": "node scripts/config-snapshot-tests.cjs",
     "test:enemy": "node scripts/enemy-brain-tests.cjs",
+    "test:enemy-browser": "node scripts/enemy-browser-tests.cjs",
+    "test:difficulty": "node scripts/difficulty-affix-tests.cjs",
     "test:boss": "node scripts/boss-fsm-tests.cjs",
     "test:damage": "node scripts/damage-tests.cjs",
     "test:combat": "node scripts/combat-tests.cjs",

@@ -20,9 +20,10 @@ function reward(view: DefenseView): void {
 }
 export function parryEnemy(view: DefenseView, enemy: EnemyView): boolean {
   if (enemy.brain.stunned(view.player.now)) return true;
-  if (enemy.kind !== 'guardian' || enemy.brain.fsm.state !== 'active') return false;
+  if (enemy.brain.fsm.state !== 'active') return false;
   if (!view.player.combat.parry(view.player.now)) return false;
   enemy.brain.addStun(COMBAT.parry.stunAmount, view.player.now);
+  enemy.breakShield();
   enemy.body.setVelocity(0, 0);
   reward(view);
   return true;

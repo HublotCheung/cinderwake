@@ -2,7 +2,7 @@
 import { Fsm } from '../../core/fsm';
 import { accumulateStun } from '../../combat/parry';
 import { COMBAT } from '../../game/config';
-import { ENEMY_CONFIG, ENEMY_MOTION as M, type EnemyKind } from './types';
+import { ENEMY_CONFIG, ENEMY_MOTION as M, type EnemyKind, type EnemyConfig } from './types';
 type Phase = 'idle' | 'windup' | 'active' | 'recover' | 'stun';
 export interface EnemySense {
   x: number; y: number; playerX: number; playerY: number; playerDead: boolean;
@@ -11,7 +11,7 @@ export interface EnemySense {
 }
 export interface EnemyIntent {
   vx?: number; vy?: number; flip: boolean; windup: boolean;
-  beganAttack: boolean; fire: boolean;
+  beganAttack: boolean; fire: boolean; activate?: boolean;
 }
 /** Pure movement and attack decisions; engine contacts arrive as observations. */
 export class EnemyBrain {
@@ -29,6 +29,8 @@ export class EnemyBrain {
   private attackTime = 0;
   private stunUntil = 0;
   private stunValue = 0;
+  targetX = 0;
+  targetY = 0;
   stunned(now: number): boolean { return now < this.stunUntil; }
   addStun(amount: number, now: number): void {
     const result = accumulateStun(this.stunValue, amount, COMBAT.parry.stunThreshold);
@@ -44,6 +46,7 @@ export class EnemyBrain {
     readonly kind: EnemyKind, readonly chapter: number,
     readonly baseX: number, readonly baseY: number,
     readonly phase: number, private readonly random: () => number,
+    public config: EnemyConfig = ENEMY_CONFIG[kind],
   ) {
     this.dir = kind === 'drone' ? 1 : -1;
     this.shootTimer = kind === 'guardian' ? M.guardianInitial + phase * M.guardianOrdinalDelay
@@ -65,18 +68,24 @@ export class EnemyBrain {
       const t = s.nowMs * M.droneTimeScale + this.phase;
       out.vx = (this.baseX + Math.sin(t) * M.droneX[this.chapter] - s.x) * M.followGain;
       out.vy = (this.baseY + Math.sin(t * M.droneYFrequency[this.chapter]) * M.droneY[this.chapter] - s.y) * M.followGain;
-    } else {
-      const cfg = ENEMY_CONFIG[this.kind];
+    }
+    {
+      const cfg = this.config;
       this.shootTimer -= dt;
       const distance = Math.hypot(s.x - s.playerX, s.y - s.playerY);
-      const inRange = distance < (this.kind === 'guardian' ? M.guardianRange : M.spitterRange);
+      const inRange = distance < cfg.range;
       if (this.fsm.state === 'recover' && this.shootTimer <= 0) this.fsm.send('idle');
       if (this.shootTimer <= 0 && this.fsm.state === 'idle') {
-        if (inRange && (this.kind === 'guardian' || !s.playerDead)) {
+        if (inRange && !s.playerDead) {
           this.fsm.send('windup');
           this.attackTime = 0;
-          this.shootTimer = this.kind === 'guardian' ? M.guardianCycle : M.spitterCooldown[this.chapter] + this.random() * M.spitterVariance;
+          this.shootTimer = this.kind === 'spitter'
+            ? M.spitterCooldown[this.chapter] + this.random() * M.spitterVariance +
+              (cfg.recoverMs - ENEMY_CONFIG.spitter.recoverMs + cfg.windupMs - ENEMY_CONFIG.spitter.windupMs) / 1000
+            : (cfg.windupMs + cfg.activeMs + cfg.recoverMs) / 1000;
           this.dir = s.playerX < s.x ? -1 : 1;
+          this.targetX = s.playerX;
+          this.targetY = s.playerY;
           out.beganAttack = true;
         } else if (this.kind === 'spitter') this.shootTimer = M.spitterRetry;
       }
@@ -85,7 +94,8 @@ export class EnemyBrain {
       if (!out.beganAttack || this.kind === 'guardian') this.attackTime += dt;
       if (this.fsm.state === 'windup' && this.attackTime >= cfg.windupMs / 1000) {
         this.fsm.send('active');
-        out.fire = this.kind === 'spitter';
+        out.activate = true;
+        out.fire = cfg.attack === 'projectile';
       }
       if (this.fsm.state === 'active' && this.attackTime >= (cfg.windupMs + cfg.activeMs) / 1000) this.fsm.send('recover');
       this.charging = this.fsm.state === 'windup' || this.fsm.state === 'active'
@@ -95,6 +105,16 @@ export class EnemyBrain {
         out.vx = this.fsm.state === 'active' ? this.dir * cfg.speed : (this.baseX - s.x) * M.guardianReturnGain;
         out.vy = (this.baseY + Math.sin(s.elapsed * 2 + this.phase) * M.guardianBobHeight - s.y) * M.followGain;
         out.flip = this.dir < 0;
+      } else if (this.fsm.state === 'windup' || this.fsm.state === 'recover') {
+        out.vx = 0;
+        if (cfg.flying) out.vy = 0;
+      } else if (this.fsm.state === 'active' && cfg.attack === 'charge') {
+        out.vx = this.dir * cfg.speed;
+        out.flip = this.dir < 0;
+        if (cfg.flying) out.vy = (this.targetY - s.y) * M.followGain;
+      } else if (this.kind === 'bomber') {
+        out.vx = inRange ? 0 : this.dir * cfg.speed;
+        if (s.blockedLeft || s.blockedRight || s.ledge || s.hazard) this.dir *= -1;
       }
     }
     return out;

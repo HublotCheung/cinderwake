@@ -64,7 +64,7 @@ export function updatePickups(this: PickupsContext): void {
   for (const enemy of this.enemies)
     if (
       enemy.alive &&
-      enemy.kind === 'guardian' &&
+      enemy.config.hp > 1 &&
       Math.abs(enemy.sprite.x - this.player.x) < 180
     ) {
       enemy.drawHealth(this.clueArt);

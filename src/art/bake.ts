@@ -48,6 +48,7 @@ import { makeRelicTexture } from './relics';
 import { drawWarden, WARDEN_W, WARDEN_H, WARDEN_MOODS } from './wardens';
 import { chapterFauna } from './fauna';
 import { drawArtifact, drawGuardian } from './collectibles';
+import { drawSpecial, SPECIAL_KINDS } from './special-enemies';
 
 const THEME_IDS: LevelThemeId[] = ['rust', 'rail', 'marsh', 'spire'];
 
@@ -177,6 +178,15 @@ export async function bakeAll(
       spit.height = 10;
       drawSpit(spit.getContext('2d')!);
       addCanvas(scene, 'spit', spit);
+      for (let chapter = 0; chapter < 4; chapter++) for (const kind of SPECIAL_KINDS) {
+        for (let f = 0; f < 6; f++) {
+          const c = document.createElement('canvas'); c.width = 32; c.height = 32;
+          drawSpecial(c.getContext('2d')!, kind, chapter, f);
+          addCanvas(scene, `${kind}-${chapter}-${f}`, c);
+        }
+        scene.anims.create({key:`${kind}-${chapter}-idle`,
+          frames:Array.from({length:6},(_,f)=>({key:`${kind}-${chapter}-${f}`})),frameRate:8,repeat:-1});
+      }
       for (let chapter = 0; chapter < 4; chapter++) for (const kind of ['crawler', 'drone', 'spitter']) {
         const count = kind === 'crawler' ? 6 : 4;
         for (let f = 0; f < count; f++) {

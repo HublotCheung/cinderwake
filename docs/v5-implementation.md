@@ -45,9 +45,9 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T4.4 Death settlement
 - [x] T4.5 Save migration
 - [x] T4.6 Furnace and settlement UI
-- [ ] T5.1 Expanded theme enemy pools
-- [ ] T5.2 Elite affixes
-- [ ] T5.3 Windup cues
+- [x] T5.1 Expanded theme enemy pools
+- [x] T5.2 Elite affixes
+- [x] T5.3 Windup cues
 - [ ] T5.4 Difficulty cells 0–4
 - [ ] T5.5 Cursed chests
 - [ ] T5.6 Boss difficulty regression
@@ -76,6 +76,37 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T5.1–T5.3: each procedural theme now samples eight enemy types, including
+  the existing guardian charge plus explosive vessels, shield sentinels,
+  bounded summoners and ground-spike engines. Shared pure configuration drives
+  all attack states. Every attack has a visible warning; stronger attacks receive
+  longer windows. Crawler/drone contact now damages only during the active
+  attack, after the cue. Spikes lock their target when the warning starts.
+  Bombs can be escaped, rolled through or parried; killing during windup disarms
+  them. Summoners cap living children at two and children grant no kill/loot
+  rewards. New silhouettes are generated locally in all four theme palettes.
+- Five pure elite modifiers provide rage, thorns, haste, parry wards and doubled
+  shard rewards. Duplicate IDs do not stack twice; shared base data stays
+  immutable. Generated guardians are guaranteed elite templates, other
+  expedition enemies currently have a 12% elite chance (cell scaling follows in
+  T5.4). Spawn-local seeds preserve affixes on restart/reload. Wards block direct
+  damage until a parry or reflected projectile breaks them; ordinary shield
+  armor also permits a heavy strike. Blocked weapon hits show the shield cue
+  without false damage numbers. Nearby multi-HP enemies show health pips.
+  The codex now has 19 entries with complete EN/zh-CN/zh-TW explanations.
+- Verification: expanded `test:enemy` covers all eight attack timings,
+  target locks, stuns and population across 100 seeds per theme.
+  `test:difficulty` currently covers all five affixes and shield rules.
+  `test:enemy-browser` checks native keyboard parry, warded blasts, movement
+  evasion, summon limits, armor break, thorns and bounty. Its screenshot waits
+  for the camera fade to finish. Full campaign/four-boss, combat, defense,
+  progression lifecycle and seeded-level browser tests pass. The seed restart
+  signature now includes enemy configs/affixes. The guaranteed-cache fixture
+  explicitly chooses the ground-floor crate rather than an optional rune cache.
+  Pure 1,000-seed guarantees, core, build, configuration snapshots, architecture,
+  formatting and lint pass (0 errors, 8 existing warnings). Difficulty cells,
+  cursed chests and boss scaling remain open.
 
 - T3.7: every generated reward room now marks optional Vine/Ram routes.
   Hold Jump beside the vine to climb the eight-tile wall; roll into the cracked

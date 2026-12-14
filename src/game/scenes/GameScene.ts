@@ -123,6 +123,7 @@ export class GameScene extends Phaser.Scene {
   private bindEntities(): void {
     const host = this;
     this.entitiesContext = {
+      get runRequest() { return host.runRequest; },
       engine: this,
       createBoss: (x, y, x1, x2) => new Boss(this, x, y, x1, x2),
       get add() { return host.add; }, set add(value: Phaser.Scene['add']) { host.add = value; },
@@ -557,7 +558,7 @@ export class GameScene extends Phaser.Scene {
       const proj = obj as Phaser.Physics.Arcade.Sprite;
       if (!proj.active) return;
       if (parryProjectile(this, proj, this.projectileGroup, this.playerShots)) return;
-      this.hurt(1, proj.x);
+      this.hurt(proj.getData('damage') ?? 1, proj.x);
       this.burst(proj.x, proj.y, FX.projectileHitCount, FX.emberTint);
       proj.destroy();
     });

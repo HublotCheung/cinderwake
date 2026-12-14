@@ -7,12 +7,15 @@ import { DEPTH, TILE } from '../../config';
 import { EntitySpawn } from '../../levels';
 import { state } from '../../state';
 import { fragmentId } from '../../submaps';
+import { Rng, hashSeed } from '../../../core/rng';
+import { applyAffixes, AFFIX_IDS, ELITE } from '../../../combat/affixes';
 
 import type { GameScene } from '../GameScene';
 import type { Pickup } from '../types';
 
 /** Explicit live view port; no cached scene snapshots or engine globals. */
 export interface EntitiesContext {
+  runRequest: GameScene['runRequest'];
   engine: Phaser.Scene;
   createBoss: (x: number, y: number, x1: number, x2: number) => Boss;
   add: Phaser.Scene['add'];
@@ -67,6 +70,14 @@ export function buildEntities(this: EntitiesContext): void {
     if (e.type !== 'memory' && this.expedition?.defeated.includes(e.id!)) continue;
     const enemyCount = this.enemies.length;
     switch (e.type) {
+      case 'guardian':
+      case 'bomber':
+      case 'shield':
+      case 'summoner':
+      case 'spiker':
+        this.enemies.push(new Enemy(this.engine, this.enemyGroup, e.type,
+          this.levelIndex, e.x, e.y, () => this.rng.next()));
+        break;
       case 'crawler':
         this.spawnCrawler(e);
         break;
@@ -114,7 +125,15 @@ export function buildEntities(this: EntitiesContext): void {
       default:
         break;
     }
-    if (this.enemies.length > enemyCount) this.enemies[this.enemies.length - 1].spawnId ??= e.id;
+    if (this.enemies.length > enemyCount) {
+      const enemy=this.enemies[this.enemies.length-1];
+      enemy.spawnId ??= e.id;
+      // Stable spawn-local RNG keeps affixes identical after saved-run reload.
+      const rng=new Rng(hashSeed(e.id ?? `${this.levelIndex}:${e.type}:${e.x}:${e.y}`));
+      const affixes = this.runRequest?.mode==='seeded' && (enemy.kind==='guardian' || rng.chance(ELITE.chance))
+        ? [rng.pick(AFFIX_IDS)] : [];
+      enemy.configure(applyAffixes(enemy.config,affixes,rng),affixes);
+    }
   }
 
   // hazard + spike geometry

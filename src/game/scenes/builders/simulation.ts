@@ -3,6 +3,8 @@ import Phaser from 'phaser';
 import { computeDamage, isStomp, type DamageInfo } from '../../../combat/damage';
 import { EnemyView as Enemy } from '../../../entities/enemies/EnemyView';
 import { ENEMY_MOTION } from '../../../entities/enemies/types';
+import { ENCOUNTER } from '../../../combat/enemies';
+import { blockedByShield } from '../../../combat/affixes';
 import { COMBAT, DEPTH, MOVE, PROJECTILES, WORLD_INTERACTION, TILE } from '../../config';
 import { checkAchievements, discover, recordKill, rollDrop } from '../../progression';
 import { state } from '../../state';
@@ -105,6 +107,23 @@ export function updateEnemies(this: SimulationContext, dt: number): void {
       this.sparks(enemy.sprite.x, enemy.sprite.y - 24, 2, 0xcbe9d5);
     if (enemy.kind === 'spitter' && intent.beganAttack) this.sfx('pound');
     if (intent.fire) this.spitterShoot(enemy);
+    if (intent.activate) {
+      const cfg=enemy.config;
+      if(cfg.attack==='blast') {
+        this.ringFx(enemy.sprite.x,enemy.body.center.y,ENCOUNTER.cueTint,ENCOUNTER.blastRadius / TILE);
+        if(Math.hypot(this.player.x-enemy.sprite.x,this.player.body.center.y-enemy.body.center.y)<ENCOUNTER.blastRadius && !parryEnemy(this,enemy))
+          this.hurt(cfg.contactDamage,enemy.sprite.x);
+        enemy.retire();
+      } else if(cfg.attack==='summon') {
+        const child=enemy.summon(()=>this.rng.next());
+        if(child) this.enemies.push(child);
+      }
+    }
+    if(enemy.kind==='spiker' && enemy.brain.fsm.state==='active' &&
+      Math.abs(this.player.x-enemy.brain.targetX)<ENCOUNTER.spikeWidth/2 &&
+      this.player.body.bottom>enemy.brain.targetY-ENCOUNTER.spikeHeight &&
+      this.player.body.top<enemy.brain.targetY && !parryEnemy(this,enemy))
+        this.hurt(enemy.config.contactDamage,enemy.brain.targetX);
   }
 }
 
@@ -113,6 +132,7 @@ export function spitterShoot(this: SimulationContext, enemy: Enemy): void {
   const sx = enemy.sprite.x + (enemy.sprite.flipX ? -cfg.offsetX : cfg.offsetX);
   const sy = enemy.sprite.y - cfg.offsetY;
   const proj = this.physics.add.sprite(sx, sy, 'spit');
+  proj.setData('damage',enemy.config.contactDamage);
   this.projectileGroup.add(proj);
   proj.setDepth(DEPTH.projectile);
   const body = proj.body as Phaser.Physics.Arcade.Body;
@@ -239,12 +259,19 @@ export function onEnemyOverlap(this: SimulationContext, spr: Phaser.Physics.Arca
     this.squash(this.player.sprite, 1.16, 0.86);
     this.hitstop(COMBAT.stompHitstopMs);
   } else {
-    this.hurt(1, enemy.sprite.x);
+    if (enemy.brain.fsm.state === 'active') this.hurt(enemy.config.contactDamage, enemy.sprite.x);
   }
 }
 
 export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: boolean, info?: DamageInfo): void {
   if (!enemy.alive) return;
+  if (enemy.shielded) {
+    if (blockedByShield(true,enemy.config,info?.amount ?? 1,ENCOUNTER.shieldBreakDamage)) {
+      this.ringFx(enemy.sprite.x,enemy.body.center.y,ENCOUNTER.shieldTint,.5);
+      return;
+    }
+    enemy.breakShield();
+  }
   const damage = computeDamage(
     {
       hp: enemy.hp,
@@ -257,16 +284,22 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
   );
   if (!damage.dealt) return;
   enemy.hp -= damage.dealt;
+  if(enemy.config.thorns && Math.hypot(enemy.sprite.x-this.player.x,enemy.sprite.y-this.player.y)<ENCOUNTER.blastRadius)
+    this.hurt(enemy.config.thorns,enemy.sprite.x);
   if (enemy.kind === 'guardian') {
     enemy.hitUntil = this.elapsed + COMBAT.guardianStompIframes;
     this.ringFx(enemy.sprite.x, enemy.sprite.y - 20, 0xc8e9d4, 0.5);
     this.sfx('bossHit');
     if (!damage.died) return;
-    if (!state.journal.elites.includes(enemy.echo!)) state.journal.elites.push(enemy.echo!);
-    this.spawnPickup('fragment', (enemy.baseX - 8) / TILE, (enemy.baseY - 16) / TILE, enemy.echo);
+    if (enemy.echo) {
+      if (!state.journal.elites.includes(enemy.echo)) state.journal.elites.push(enemy.echo);
+      this.spawnPickup('fragment', (enemy.baseX - 8) / TILE, (enemy.baseY - 16) / TILE, enemy.echo);
+    }
   }
   if (!damage.died) return;
   enemy.alive = false;
+  enemy.cue.clear();
+  if(enemy.summoned) { enemy.retire(); return; }
   if (this.shieldTime > 0) state.journal.shieldKills++;
   if (this.attackAmmo && this.player.crouching) state.journal.crouchKills++;
   recordKill(enemy.kind);
@@ -294,7 +327,7 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
     enemy.sprite.destroy();
   }
   const reward = enemy.kind === 'drone' ? WORLD_INTERACTION.droneShards : WORLD_INTERACTION.enemyShards;
-  this.shards += reward;
+  this.shards += reward * (enemy.config.dropMultiplier ?? 1);
   const drop = rollDrop(() => this.rng.next());
   if (drop) this.spawnPickup(drop, (x - 8) / TILE, (y - 26) / TILE);
   this.emitHud();

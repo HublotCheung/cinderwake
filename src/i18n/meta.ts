@@ -1,6 +1,23 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string, string, string]> = {
+  'affix.rage': ['Enraged', '暴怒', '暴怒'],
+  'affix.thorns': ['Thorns', '荆棘', '荊棘'],
+  'affix.haste': ['Haste', '急速', '急速'],
+  'affix.ward': ['Parry ward', '招架破罩', '招架破罩'],
+  'affix.bounty': ['Bounty', '富藏', '富藏'],
+  'codex.bomber.name': ['Ember vessel', '爆烬囊', '爆燼囊'],
+  'codex.bomber.body': ['The glowing circle marks its blast. Leave the circle or roll through the explosion. Killing it during windup disarms it.',
+    '亮圈标出爆炸范围。离开圈内或翻滚躲过爆炸，前摇时击杀可阻止引爆。', '亮圈標出爆炸範圍。離開圈內或翻滾躲過爆炸，前搖時擊殺可阻止引爆。'],
+  'codex.shield.name': ['Plate sentinel', '盾壳哨兵', '盾殼哨兵'],
+  'codex.shield.body': ['Its cyan shield blocks light hits. Parry the charge or land a heavy strike to break it.',
+    '青色护盾阻挡轻击。招架冲锋或使用重击破盾。', '青色護盾阻擋輕擊。招架衝鋒或使用重擊破盾。'],
+  'codex.summoner.name': ['Echo caller', '回响召唤者', '迴響召喚者'],
+  'codex.summoner.body': ['The raised staff calls up to two scrappers. Summoned creatures grant no loot; silence their caller first.',
+    '举杖后召唤至多两只爬虫，召唤物不掉落奖励，优先击败召唤者。', '舉杖後召喚至多兩隻爬蟲，召喚物不掉落獎勵，優先擊敗召喚者。'],
+  'codex.spiker.name': ['Briar engine', '棘刺机', '棘刺機'],
+  'codex.spiker.body': ['A ground ring locks onto your position before spikes rise. Move away after the warning; the target never follows you.',
+    '地面圆环先锁定你的位置，再升起尖刺。预警后移动即可躲避，目标点不会追踪。', '地面圓環先鎖定你的位置，再升起尖刺。預警後移動即可躲避，目標點不會追蹤。'],
   'furnace.title': ['The lantern furnace', '灯炉', '燈爐'],
   'furnace.kicker': ['Carry a little light forward', '留下一点光，继续前行', '留下一點光，繼續前行'],
   'furnace.ember': ['Permanent embers', '永久余烬', '永久餘燼'],

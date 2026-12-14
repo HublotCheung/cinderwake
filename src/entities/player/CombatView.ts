@@ -12,6 +12,8 @@ import { COMBAT, DEPTH, PROJECTILES } from '../../game/config';
 import { bus } from '../../game/bus';
 import { state } from '../../game/state';
 import type { InputState } from '../../input/types';
+import { blockedByShield } from '../../combat/affixes';
+import { ENCOUNTER } from '../../combat/enemies';
 
 export interface CombatPorts {
   enemies(): EnemyView[];
@@ -120,6 +122,10 @@ export class CombatView {
   }
   private strike(enemy: EnemyView, def: WeaponDef): void {
     const info=this.info(def,!!enemy.sprite.getData('bleeding'));
+    if(blockedByShield(enemy.shielded,enemy.config,info.amount,ENCOUNTER.shieldBreakDamage)) {
+      this.ports.damage(enemy,false,info);
+      return;
+    }
     this.feedback(enemy.sprite,def,!!info.crit,info.amount);
     if(def.element==='rot') enemy.sprite.setData('bleeding',true);
     if(def.element==='frost') enemy.brain.addStun(COMBAT.parry.stunAmount,this.scene.player.now);
@@ -128,9 +134,10 @@ export class CombatView {
       COMBAT.weapon.knockbackY,this.scene.player.now+COMBAT.weapon.knockbackMs);
   }
   hitShot(shot: Phaser.Physics.Arcade.Sprite, enemy: EnemyView): void {
+    if(shot.getData('reflected')) enemy.breakShield();
     const id=shot.getData('weapon') as string | undefined;
     if(id) this.strike(enemy,weapon(id));
-    else this.ports.damage(enemy,false);
+    else this.ports.damage(enemy,false,{amount:shot.getData('damage') ?? 1,sourceX:shot.x,sourceY:shot.y});
     shot.destroy();
   }
   private projectile(def: WeaponDef): void {

@@ -3,6 +3,7 @@ import type { LevelData } from '../game/levels';
 import type { Rng } from '../core/rng';
 import { checkChunk, type Chunk, type Port } from './chunk';
 import { connected, type RunGraph } from './graph';
+import { THEME_ENEMIES } from '../combat/enemies';
 
 interface Placement {
   chunk: Chunk;
@@ -97,7 +98,16 @@ export function assemble(graph: RunGraph, library: readonly Chunk[], rng: Rng): 
         level.tiles[offset] = c.tiles[y * c.width + x];
       }
     level.entities.push(
-      ...c.entities.map((e, n) => ({ ...e, x: e.x + p.x, y: e.y + p.y, id: prefix + (e.id ?? n) })),
+      ...c.entities.map((e, n) => ({
+        ...e,
+        type:
+          c.tags.includes('combat') && (e.type === 'crawler' || e.type === 'spitter')
+            ? rng.pick(THEME_ENEMIES[graph.chapter].filter((kind) => kind !== 'drone'))
+            : e.type,
+        x: e.x + p.x,
+        y: e.y + p.y,
+        id: prefix + (e.id ?? n),
+      })),
     );
     level.decor.push(...c.decor.map((e) => ({ ...e, x: e.x + p.x, y: e.y + p.y })));
     level.runeGates!.push(

@@ -11,7 +11,8 @@ const assert = require('node:assert/strict');
   const errors = []; page.on('pageerror', e => errors.push(e.message));
   const signature = () => page.evaluate(() => {
     const s = window.__CINDERWAKE__.game.scene.getScene('Game');
-    return { tiles: Array.from(s.level.tiles), entities: s.level.entities, seed: s.rng.seed, width: s.level.width };
+    return { tiles: Array.from(s.level.tiles), entities: s.level.entities, seed: s.rng.seed, width: s.level.width,
+      enemies:s.enemies.filter(e=>!e.summoned).map(e=>({id:e.spawnId,kind:e.kind,affixes:e.affixes,config:e.config})) };
   });
   async function ready() {
     await page.waitForFunction(() => {
@@ -63,7 +64,8 @@ const assert = require('node:assert/strict');
     // A teal cache is opened through the existing Down+Jump ground-pound action.
     await page.evaluate(() => {
       const s = window.__CINDERWAKE__.game.scene.getScene('Game');
-      const c = s.crateGroup.getChildren().find(c => c.getData('weaponCache'));
+      // Pick the guaranteed ground-floor cache, not the optional upper rune cache.
+      const c = s.crateGroup.getChildren().find(c => c.getData('weaponCache') && c.y >= s.level.spawn.y * 16);
       window.qaCache = c;
       s.player.combat.loadout.primary = 'qa-before';
       s.player.combat.loadout.secondary = 'qa-before';

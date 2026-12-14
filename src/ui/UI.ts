@@ -1239,7 +1239,7 @@ export class UI {
       summary = t('journal.count', { n: CODEX_IDS.filter(id => state.journal.discovered.includes(id)).length, total: CODEX_IDS.length });
       body = `<div class="journal-grid">${CODEX_IDS.map(id => {
         const found = state.journal.discovered.includes(id);
-        const texture = id === 'guardian' ? 'guardian-0-0' : id.startsWith('boss') ? `warden-${id.slice(4)}-0` : id === 'rook' ? 'rook-idle0' : ['relic', 'attack', 'invincible'].includes(id) ? `power-${id}` : `${id}-0`;
+        const texture = ['guardian','bomber','shield','summoner','spiker'].includes(id) ? `${id}-0-0` : id.startsWith('boss') ? `warden-${id.slice(4)}-0` : id === 'rook' ? 'rook-idle0' : ['relic', 'attack', 'invincible'].includes(id) ? `power-${id}` : `${id}-0`;
         return entry(found ? t(`codex.${id}.name`) : '???', t(`codex.${id}.body`), found, id.startsWith('boss') ? '♜' : '✧', texture);
       }).join('')}</div>`;
     }
