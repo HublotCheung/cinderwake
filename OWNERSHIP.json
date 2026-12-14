@@ -210,7 +210,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "941535247c85622d85a4840b8b24b1d1984e342be61bffd561aa3a56a0a8da0d",
+      "sha256": "ee40d5cc1bce56cd0d8e322cbdef58812c624e9ef25ada63cf74fc3a6186ecc0",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {
@@ -230,7 +230,7 @@
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "2f9f0c478b43ab96ff45014dba997c7d6778fb6661216a14092567553da6cfcb",
+      "sha256": "5cf069953c63fbee3236175b3ee0c2c413b01089f66aac2f39cd31b1b7ce5d71",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -259,6 +259,10 @@
     },
     "scripts/expedition-tests.cjs": {
       "sha256": "b49182d53f7b0217d7f5fc82a2bcd5142bd732308b29c02940ff1539e80bf4f3",
+      "attribution": "Hublot_Cheung"
+    },
+    "scripts/fsm-tests.cjs": {
+      "sha256": "2b7621567b53bddf43fe4b761c716b36680f4f39dbc6e37092724fe07c9c31d8",
       "attribution": "Hublot_Cheung"
     },
     "scripts/lint-tests.cjs": {
@@ -343,6 +347,10 @@
     },
     "src/art/wardens.ts": {
       "sha256": "b53fbefd8df77bd68c5ae99c9c410eca5b5888f4ade1bd1028abb5ac303b0dbd",
+      "attribution": "Hublot_Cheung"
+    },
+    "src/core/fsm.ts": {
+      "sha256": "9ceff54dfbed39119b87ba0eeba0f405ee89bc137003749db903e2a69f89b549",
       "attribution": "Hublot_Cheung"
     },
     "src/core/rng.ts": {

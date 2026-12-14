@@ -16,7 +16,7 @@ Unchecked tasks are not completed or advertised as shipped.
 
 - [ ] T0.1 Lint, formatting and CI
 - [x] T0.2 Seeded RNG
-- [ ] T0.3 Generic FSM
+- [x] T0.3 Generic FSM
 - [ ] T0.4 Object pool and TimeScaler
 - [ ] T1.1 Unified input edges
 - [ ] T1.2 Numeric configuration and snapshots
@@ -87,3 +87,5 @@ Each implementation commit records its commands and outcome here.
   drops, enemy timing and boss selection. Cosmetic tween/audio randomness stays
   separate. Browser fixtures now inject the owned RNG without changing their
   behavioral assertions. `test:rng`, `test:core`, build and browser checks pass.
+- T0.3: pure typed FSM with callback ordering, illegal-event rejection and
+  reentrancy protection. `test:fsm`, `test:core` and build pass.

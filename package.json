@@ -11,6 +11,7 @@
     "lint": "eslint src",
     "test:lint": "node scripts/lint-tests.cjs",
     "test:rng": "node scripts/rng-tests.cjs",
+    "test:fsm": "node scripts/fsm-tests.cjs",
     "format:check": "prettier --check 'src/{core,combat,level,progression,input}/**/*.ts' eslint.config.js --ignore-unknown --no-error-on-unmatched-pattern",
     "dev": "vite --host 0.0.0.0",
     "build": "tsc --noEmit && vite build",
