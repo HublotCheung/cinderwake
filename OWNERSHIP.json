@@ -66,7 +66,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/UPGRADE-5.0.md": {
-      "sha256": "624cbf82a63b2adf81f92405ee3767aa111a64078289ba29d44ffc53ca763925",
+      "sha256": "80f34f5f1a57bf846dc81ad799b0fb3b55a1d686e78b129024c2e4ab1b6494de",
       "attribution": "Hublot_Cheung"
     },
     "docs/ci-workflow.yml": {
@@ -274,7 +274,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {
-      "sha256": "ae73de2b04a8350f31d670defaffd0303f1f679b1f81cc000c64d3441958c9f8",
+      "sha256": "f8781d11080774db5738d6489c33d8241a29472641fca121a8ce65b9f3e14c89",
       "attribution": "Hublot_Cheung"
     },
     "eslint.config.js": {

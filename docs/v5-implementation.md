@@ -63,7 +63,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T7.3 Opt-in local telemetry
 - [x] T7.4 EA checklist and packaging assessment
 - [x] English-first README and English/Chinese screenshots
-- [ ] Source push, Pages release and public smoke
+- [x] Source push, Pages release and public smoke
 
 ## Known external limits
 
@@ -77,6 +77,13 @@ Unchecked tasks are not completed or advertised as shipped.
 
 Each implementation commit records its commands and outcome here.
 
+- Published 2026-12-14: source release `d2e722a` pushed to `main`; Pages
+  artifact commit `977693356ce207c8c2e165ca98d1b6a87d0bb768` reached `built`
+  with no build error. Public smoke at
+  `https://hublotcheung.github.io/cinderwake/` passes all three languages
+  against `./assets/index-Boar3g81.js`, with zero browser/runtime console
+  errors. It checks actual keyboard jump/drop, passage travel, illustrated
+  journal/atlas, live language switching and seeded cell-4 Settings.
 - Release 5.0: all 22 pure/static suites pass. The 18 browser suites have
   individual release evidence; the campaign suite was repeated after the
   external-destruction pool fix, including all four moving Bosses, physical

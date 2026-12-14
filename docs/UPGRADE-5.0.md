@@ -50,6 +50,9 @@ combat, four Bosses, cell/curse state, run reloads, drops, audio and UI.
 Documentation screenshots show rendered game states; some encounters and
 equipment inventories are deliberately staged for documentation.
 
+- [x] Source release pushed to GitHub and existing Pages build completed.
+- [x] Public English/Simplified/Traditional smoke passes the exact 5.0 asset,
+  with zero runtime errors, including keyboard jump/drop and seeded cell 4.
 - [x] Pure logic, source structure and migration checks implemented.
 - [x] Lint, format and watermarked production build available locally.
 - [x] Runtime and bilingual screenshot capture scripts available.
