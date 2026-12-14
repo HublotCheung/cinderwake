@@ -56,7 +56,7 @@ Unchecked tasks are not completed or advertised as shipped.
 - [x] T6.3 Audio
 - [x] T6.4 Mobile auto-hit
 - [x] T6.5 Touch layout
-- [ ] T6.6 Quality presets and runtime pools
+- [x] T6.6 Quality presets and runtime pools
 - [ ] T6.7 Device verification matrix
 - [ ] T7.1 Balance tables and simulation
 - [ ] T7.2 Development-only debug panel
@@ -76,6 +76,21 @@ Unchecked tasks are not completed or advertised as shipped.
 ## Verification evidence
 
 Each implementation commit records its commands and outcome here.
+
+- T6.6: persistent three-language high/medium/low quality, 30/60 FPS limits,
+  full/low/off particle density and scanline settings now control the runtime.
+  Fractional render budgets are retained; the gameplay accumulator remains
+  60 Hz. On the local headless host, the 30 FPS test measured 29.99 FPS and
+  0.9998 simulated seconds per wall second (not a physical-device rating).
+  Scene-local pools reuse projectile and enemy sprites plus collection/ring
+  images. Phaser emitters reuse particles with bounded capacities.
+  Generation-checked expiry prevents old timers from releasing a new lease;
+  reflected shots retain ownership and rejoin the physics world.
+  A 1,000-lease probe, moving reused body, six collection cycles (251 display
+  objects, 50 retained pooled objects, zero live leases), shutdown cleanup and
+  native settings persistence pass. Defense, enemy and combat browser suites,
+  pure/core/config/architecture, lint (0 errors, 8 existing warnings) and build
+  pass. Physical device rows remain NOT RUN.
 
 - T6.5: shared pure touch defaults and pixel-space packing guarantee 44px targets
   and 8px gaps on supported mobile viewports. Narrow-screen packing preserves

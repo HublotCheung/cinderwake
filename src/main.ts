@@ -11,6 +11,7 @@ import { setGame, startLevel } from './game/app';
 import { audio } from './game/audio';
 import { initControllers } from './game/controller';
 import { initTouch } from './game/touch';
+import { installFrameLimiter } from './entities/FrameLimiter';
 import './expedition.css';
 
 loadState();
@@ -50,6 +51,8 @@ const config: Phaser.Types.Core.GameConfig = {
     },
   },
   audio: { noAudio: true },
+  fps: { smoothStep: false },
+  callbacks: { postBoot: installFrameLimiter },
   input: { gamepad: true },
   scene: [BootScene, TitleScene, GameScene],
 };

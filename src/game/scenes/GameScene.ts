@@ -1,5 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Pickup, Expedition, Checkpoint, Crumble } from './types';
+import { releaseSprite, runtimePools } from '../../entities/RuntimePools';
 import * as effects from './builders/effects';
 import * as entities from './builders/entities';
 import * as pickups from './builders/pickups';
@@ -47,6 +48,7 @@ import { levelBlueprint, type LevelRequest } from '../../level/provider';
 import { resetTouch,touchState } from '../touch';
 
 export class GameScene extends Phaser.Scene {
+  get pools() { return runtimePools(this); }
   private simulationContext!: simulation.SimulationContext;
   private bindSimulation(): void {
     const host = this;
@@ -177,6 +179,7 @@ export class GameScene extends Phaser.Scene {
   private bindEffects(): void {
     const host = this;
     this.effectsContext = {
+      engine: this,
       get add() { return host.add; }, set add(value: Phaser.Scene['add']) { host.add = value; },
       get children() { return host.children; }, set children(value: Phaser.Scene['children']) { host.children = value; },
       get debrisEmitter() { return host.debrisEmitter; }, set debrisEmitter(value: GameScene['debrisEmitter']) { host.debrisEmitter = value; },
@@ -564,17 +567,17 @@ export class GameScene extends Phaser.Scene {
       if (parryProjectile(this, proj, this.projectileGroup, this.playerShots)) return;
       this.hurt(proj.getData('damage') ?? 1, proj.x);
       this.burst(proj.x, proj.y, FX.projectileHitCount, FX.emberTint);
-      proj.destroy();
+      releaseSprite(proj);
     });
     this.physics.add.collider(this.projectileGroup, this.tileLayer, (obj) => {
       const proj = obj as Phaser.Physics.Arcade.Sprite;
       this.sparks(proj.x, proj.y, FX.projectileWallCount, FX.emberTint);
-      proj.destroy();
+      releaseSprite(proj);
     });
     this.physics.add.collider(this.playerShots, this.tileLayer, (obj) => {
       const shot = obj as Phaser.Physics.Arcade.Sprite;
       this.sparks(shot.x, shot.y, FX.projectileHitCount, FX.boltTint);
-      shot.destroy();
+      releaseSprite(shot);
     });
     this.physics.add.overlap(this.playerShots, this.enemyGroup, (obj, target) => {
       const shot = obj as Phaser.Physics.Arcade.Sprite;

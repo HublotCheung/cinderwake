@@ -7,6 +7,7 @@ import { ENCOUNTER } from '../../combat/enemies';
 import type { AffixId } from '../../combat/affixes';
 import { t } from '../../i18n/runtime';
 import { scaleEnemy } from '../../progression/difficulty';
+import { runtimePools, releaseSprite } from '../RuntimePools';
 
 export class EnemyView {
   sprite: Phaser.Physics.Arcade.Sprite;
@@ -33,6 +34,7 @@ export class EnemyView {
       affixes.map(id=>t(`affix.${id}`)).join(' · '),{fontSize:'9px',color:'#ffe4aa'}).setOrigin(.5,1).setDepth(DEPTH.enemy+1);
   }
   private knockbackUntil = 0;
+  private retired = false;
   private knockbackX = 0;
   knockback(vx: number, vy: number, until: number): void {
     this.knockbackX = vx; this.knockbackUntil = until; this.body.setVelocity(vx, vy);
@@ -44,11 +46,9 @@ export class EnemyView {
     this.config = cfg;
     this.shielded = kind === 'shield';
     this.cue = scene.add.graphics().setDepth(DEPTH.enemy + 1);
-    this.sprite = scene.physics.add.sprite(x * TILE + TILE / 2,
-      (y + 1) * TILE - (kind === 'drone' ? M.droneSpawnOffset : 0), `${kind}-${chapter}-0`);
-    group.add(this.sprite);
+    this.sprite = runtimePools(scene).sprite(group, x * TILE + TILE / 2,
+      (y + 1) * TILE - (kind === 'drone' ? M.droneSpawnOffset : 0), `${kind}-${chapter}-0`, 'enemy');
     this.sprite.setOrigin(.5, 1).setDepth(DEPTH.enemy);
-    this.sprite.once('destroy', () => {this.cue.destroy();this.eliteLabel?.destroy();});
     this.sprite.play(kind === 'guardian' ? `guardian-${chapter}` : `${kind}-${chapter}-${kind === 'crawler' ? 'walk' : kind === 'drone' ? 'hover' : 'idle'}`);
     this.body = this.sprite.body as Phaser.Physics.Arcade.Body;
     this.body.setSize(cfg.body[0], cfg.body[1]).setOffset(cfg.body[2], cfg.body[3]);
@@ -68,14 +68,20 @@ export class EnemyView {
   get shootTimer() { return this.brain.shootTimer; }
   get charging() { return this.brain.charging; }
   breakShield(): void { this.shielded = false; }
-  retire(): void { this.alive = false; this.body.enable = false; this.sprite.destroy(); }
+  retire(): void {
+    if (this.retired) return;
+    this.retired = true; this.alive = false; this.cue.destroy(); this.eliteLabel?.destroy();
+    releaseSprite(this.sprite);
+  }
   summon(random: () => number): EnemyView | null {
     if (this.children.filter(e=>e.alive).length >= ENCOUNTER.summonCap) return null;
     const child = new EnemyView(this.scene,this.group,'crawler',this.chapter,
       (this.sprite.x + this.dir * ENCOUNTER.summonOffset - TILE/2)/TILE,this.sprite.y/TILE-1,random);
     child.difficultyCell = this.difficultyCell;
     child.configure(scaleEnemy(child.config, this.difficultyCell));
-    child.summoned = true; this.children.push(child);
+    child.summoned = true;
+    for (let i=this.children.length-1;i>=0;i--) if(!this.children[i].alive) this.children.splice(i,1);
+    this.children.push(child);
     return child;
   }
   update(dt: number, sense: EnemySense) {

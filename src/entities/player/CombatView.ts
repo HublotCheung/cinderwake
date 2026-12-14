@@ -15,6 +15,7 @@ import { state } from '../../game/state';
 import type { InputState } from '../../input/types';
 import { blockedByShield } from '../../combat/affixes';
 import { ENCOUNTER } from '../../combat/enemies';
+import { runtimePools, releaseSprite } from '../RuntimePools';
 
 export interface CombatPorts {
   solid(x: number, y: number): boolean;
@@ -158,19 +159,18 @@ export class CombatView {
     const id=shot.getData('weapon') as string | undefined;
     if(id) this.strike(enemy,weapon(id));
     else this.ports.damage(enemy,false,{amount:shot.getData('damage') ?? 1,sourceX:shot.x,sourceY:shot.y});
-    shot.destroy();
+    releaseSprite(shot);
   }
   private projectile(def: WeaponDef): void {
     const s=this.scene,p=s.player,cfg=PROJECTILES.bolt;
-    const shot=s.physics.add.sprite(p.x+p.facing*cfg.offsetX,p.y-(p.crouching?cfg.crouchY:cfg.standingY),'power-bolt');
-    this.ports.shots().add(shot);
+    const shot=runtimePools(s).sprite(this.ports.shots(),p.x+p.facing*cfg.offsetX,p.y-(p.crouching?cfg.crouchY:cfg.standingY),'power-bolt');
     shot.setDepth(DEPTH.projectile).setFlipX(p.facing<0).setData('weapon',def.id);
     const info=this.info(def,false);
     shot.setData('damage',info.amount*(info.crit?COMBAT.criticalMultiplier:1)).setData('hitstop',def.hitstopMs);
     (shot.body as Phaser.Physics.Arcade.Body).setAllowGravity(false).setSize(cfg.width,cfg.height)
       .setOffset(cfg.bodyX,cfg.bodyY).setVelocityX(p.facing*def.speed);
     shot.setTint(def.element==='frost'?COMBAT.weapon.tint:def.element==='rot'?0xb6d986:COMBAT.weapon.critTint);
-    s.time.delayedCall(Math.min(COMBAT.weapon.boltLifetimeMs,def.range/def.speed*1000),()=>{if(shot.active)shot.destroy();});
+    runtimePools(s).expire(shot,Math.min(COMBAT.weapon.boltLifetimeMs,def.range/def.speed*1000));
     state.journal.shots++;
     s.sfx('shard');
   }

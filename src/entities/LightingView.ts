@@ -3,6 +3,7 @@ import Phaser from 'phaser';
 import type { GameScene } from '../game/scenes/GameScene';
 import { LIGHTING, DEPTH, TILE } from '../game/config';
 import { state } from '../game/state';
+import { QUALITY } from '../core/performance';
 
 /** Bounded additive light sprites preserve pixel silhouettes on WebGL and Canvas. */
 export class LightingView {
@@ -25,7 +26,7 @@ export class LightingView {
     if(!reduced) this.clock+=delta;
     const cam=this.scene.cameras.main.worldView;
     this.lights.forEach((light,i)=>{
-      light.setVisible(cam.contains(light.x,light.y));
+      light.setVisible(i < QUALITY[state.settings.quality].lights && cam.contains(light.x,light.y));
       light.setAlpha(LIGHTING.lampAlpha*(reduced?1:1+Math.sin(this.clock/LIGHTING.periodMs+i)*LIGHTING.pulse));
     });
     this.playerGlow.setScale(LIGHTING.playerScale*(reduced?1:1+Math.sin(this.clock/LIGHTING.periodMs)*LIGHTING.pulse));

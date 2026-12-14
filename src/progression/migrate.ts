@@ -146,6 +146,12 @@ export function migrateV1ToV2(raw: unknown): SaveData {
     s.journal[key] = chapters(j[key]);
   s.journal.flawless = j.flawless === true;
   const settings = object(p.settings);
+  if (settings.quality === 'low' || settings.quality === 'medium' || settings.quality === 'high')
+    s.settings.quality = settings.quality;
+  if (settings.frameRate === 30 || settings.frameRate === 60)
+    s.settings.frameRate = settings.frameRate;
+  if (settings.particles === 'off' || settings.particles === 'low' || settings.particles === 'full')
+    s.settings.particles = settings.particles;
   for (const key of ['shake', 'reducedMotion', 'scanlines', 'autoHit'] as const)
     if (typeof settings[key] === 'boolean') s.settings[key] = settings[key];
   for (const key of ['music', 'sfx'] as const)

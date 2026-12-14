@@ -56,6 +56,9 @@ export interface Settlement {
   cleared: boolean;
 }
 export interface Settings {
+  quality: 'low' | 'medium' | 'high';
+  frameRate: 30 | 60;
+  particles: 'off' | 'low' | 'full';
   touchMode: 'auto' | 'on' | 'off';
   autoHit: boolean;
   touchLayout: Record<

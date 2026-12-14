@@ -1,6 +1,14 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import type { Dict, Lang } from './index';
 const rows: Record<string, [string,string,string]> = {
+  'settings.quality':['Visual quality','画质','畫質'],
+  'settings.frameRate':['Frame rate limit','帧率上限','幀率上限'],
+  'settings.particles':['Particle density','粒子密度','粒子密度'],
+  'settings.value.high':['High','高','高'],
+  'settings.value.medium':['Medium','中','中'],
+  'settings.value.low':['Low','低','低'],
+  'settings.value.full':['Full','完整','完整'],
+  'settings.value.off':['Off','关闭','關閉'],
   'touch.more':['More','更多','更多'],
   'touch.spacing':['Controls keep 44px targets and 8px gaps. Narrow screens adjust placement; portrait More contains skills, run and interact.',
     '热区至少 44px，间距至少 8px。窄屏自动避让；竖屏的“更多”收纳技能、奔跑和交互。',

@@ -1,5 +1,7 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
+import { runtimePools } from '../../../entities/RuntimePools';
+import { QUALITY, particleCount, MAX_PARTICLES } from '../../../core/performance';
 import { t } from '../../../i18n/runtime';
 import { DEPTH, VIEW_H, VIEW_W } from '../../config';
 import { state } from '../../state';
@@ -8,6 +10,7 @@ import type { GameScene } from '../GameScene';
 
 /** Explicit live view port; no cached scene snapshots or engine globals. */
 export interface EffectsContext {
+  engine: Phaser.Scene;
   add: Phaser.Scene['add'];
   children: Phaser.Scene['children'];
   debrisEmitter: GameScene['debrisEmitter'];
@@ -135,19 +138,23 @@ export function buildAmbience(this: EffectsContext): void {
 
 export function applyMotionSettings(this: EffectsContext): void {
   for (const child of this.children.list) {
-    if (
-      child instanceof Phaser.GameObjects.Particles.ParticleEmitter &&
-      child.depth >= DEPTH.ambient - 1
-    ) {
-      child.setVisible(!state.settings.reducedMotion);
-      if (state.settings.reducedMotion) child.stop();
-      else child.start();
+    if (child instanceof Phaser.GameObjects.Particles.ParticleEmitter) {
+      child.maxParticles = MAX_PARTICLES;
+      if(child.getData('baseFrequency') === undefined) child.setData('baseFrequency',child.frequency);
+      const ambient = child.depth >= DEPTH.ambient - 1;
+      const enabled = state.settings.particles !== 'off' && (!ambient || (!state.settings.reducedMotion && QUALITY[state.settings.quality].ambient));
+      child.setVisible(enabled);
+      if(!enabled) { child.stop(); child.killAll(); }
+      else if(ambient) {
+        child.setFrequency(child.getData('baseFrequency') / (QUALITY[state.settings.quality].particles * (state.settings.particles === 'low' ? .5 : 1)));
+        child.start();
+      }
     }
   }
 }
 
 export function dust(this: EffectsContext, x: number, y: number, count: number, _scale = 1): void {
-  if (state.settings.reducedMotion) count = Math.ceil(count / 2);
+  count = particleCount(count,state.settings);
   this.dustEmitter.explode(count, x, y);
 }
 
@@ -158,7 +165,7 @@ export function sparks(
   count: number,
   color = 0xffd9a3,
 ): void {
-  if (state.settings.reducedMotion) count = Math.ceil(count / 2);
+  count = particleCount(count,state.settings);
   this.sparkEmitter.setParticleTint(color);
   this.sparkEmitter.explode(count, x, y);
 }
@@ -180,8 +187,8 @@ export function ringFx(
   tint: number,
   scale = 0.7,
 ): void {
-  const img = this.add
-    .image(x, y, 'fx-ring')
+  const pool = runtimePools(this.engine);
+  const img = pool.image(x, y, 'fx-ring')
     .setDepth(DEPTH.fx)
     .setTint(tint)
     .setBlendMode(Phaser.BlendModes.ADD)
@@ -192,7 +199,7 @@ export function ringFx(
     alpha: 0,
     duration: 380,
     ease: 'Quad.easeOut',
-    onComplete: () => img.destroy(),
+    onComplete: () => pool.release(img),
   });
 }
 
@@ -222,7 +229,8 @@ export function hitstop(this: EffectsContext, ms: number): void {
 }
 
 export function poundTrail(this: EffectsContext, on: boolean): void {
-  if (on) {
+  if (on && state.settings.particles !== 'off') {
+    this.poundEmitter.setFrequency(26 / (QUALITY[state.settings.quality].particles * (state.settings.particles === 'low' ? .5 : 1) * (state.settings.reducedMotion ? .5 : 1)));
     this.poundEmitter.startFollow(this.player.sprite, 0, -18);
     this.poundEmitter.start();
   } else {
@@ -239,14 +247,14 @@ export function collectionFx(
   texture = '',
 ): void {
   const reduced = state.settings.reducedMotion;
+  const pool = runtimePools(this.engine);
   const color = kind === 'memory' ? 0x9fe5d8 : kind === 'relic' ? 0xa9c9ff : 0xffd384;
-  const count = reduced ? 5 : kind === 'seal' ? 24 : 16;
+  const count = particleCount(kind === 'seal' ? 24 : 16,state.settings);
   for (let i = 0; i < count; i++) {
     const angle = (i / count) * Math.PI * 2;
     const texture =
       kind === 'memory' ? 'fx-glow-sm' : kind === 'relic' ? 'fx-debris-0' : 'fx-spark';
-    const img = this.add
-      .image(x, y, texture)
+    const img = pool.image(x, y, texture)
       .setTint(color)
       .setDepth(35)
       .setScale(kind === 'memory' ? 0.18 : 1);
@@ -259,13 +267,12 @@ export function collectionFx(
       alpha: 0,
       duration: reduced ? 350 : 950 + i * 22,
       ease: 'Cubic.easeOut',
-      onComplete: () => img.destroy(),
+      onComplete: () => pool.release(img),
     });
   }
   this.ringFx(x, y, color, kind === 'seal' ? 2 : 1);
   if (kind === 'seal' || kind === 'relic' || kind === 'memory') {
-    const emblem = this.add
-      .image(x, y, texture || `artifact-seal-${this.levelIndex}`)
+    const emblem = pool.image(x, y, texture || `artifact-seal-${this.levelIndex}`)
       .setDepth(36)
       .setScale(0.8);
     this.tweens.add({
@@ -283,14 +290,13 @@ export function collectionFx(
           alpha: 0,
           delay: 250,
           duration: 550,
-          onComplete: () => emblem.destroy(),
+          onComplete: () => pool.release(emblem),
         });
       },
     });
-    for (let i = 0; i < (reduced ? 3 : 12); i++) {
+    for (let i = 0; i < particleCount(12,state.settings); i++) {
       const angle = (i * Math.PI * 2) / 12;
-      const mote = this.add
-        .image(x + Math.cos(angle) * 50, y + Math.sin(angle) * 30, 'fx-glow-sm')
+      const mote = pool.image(x + Math.cos(angle) * 50, y + Math.sin(angle) * 30, 'fx-glow-sm')
         .setTint(color)
         .setScale(0.18)
         .setDepth(35);
@@ -303,7 +309,7 @@ export function collectionFx(
         delay: 300 + i * 25,
         duration: 700,
         ease: 'Sine.easeIn',
-        onComplete: () => mote.destroy(),
+        onComplete: () => pool.release(mote),
       });
     }
     if (kind === 'seal')

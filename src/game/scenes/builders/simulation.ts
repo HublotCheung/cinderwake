@@ -1,5 +1,7 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
+import { runtimePools, releaseSprite } from '../../../entities/RuntimePools';
+import { particleCount } from '../../../core/performance';
 import { computeDamage, isStomp, type DamageInfo } from '../../../combat/damage';
 import { EnemyView as Enemy } from '../../../entities/enemies/EnemyView';
 import { ENEMY_MOTION } from '../../../entities/enemies/types';
@@ -74,6 +76,7 @@ export function updateMovingPlatforms(this: SimulationContext): void {
 }
 
 export function updateEnemies(this: SimulationContext, dt: number): void {
+  this.enemies = this.enemies.filter(enemy => enemy.alive || !enemy.summoned);
   for (const enemy of this.enemies) {
     if (!enemy.alive) continue;
     const b = enemy.body;
@@ -131,9 +134,8 @@ export function spitterShoot(this: SimulationContext, enemy: Enemy): void {
   const cfg = PROJECTILES.spit;
   const sx = enemy.sprite.x + (enemy.sprite.flipX ? -cfg.offsetX : cfg.offsetX);
   const sy = enemy.sprite.y - cfg.offsetY;
-  const proj = this.physics.add.sprite(sx, sy, 'spit');
+  const proj = runtimePools(this.physics.scene).sprite(this.projectileGroup,sx,sy,'spit');
   proj.setData('damage',enemy.config.contactDamage);
-  this.projectileGroup.add(proj);
   proj.setDepth(DEPTH.projectile);
   const body = proj.body as Phaser.Physics.Arcade.Body;
   body.setSize(cfg.body, cfg.body);
@@ -143,9 +145,7 @@ export function spitterShoot(this: SimulationContext, enemy: Enemy): void {
   const vx = Phaser.Math.Clamp(dx * cfg.aimScale, -cfg.maxSpeedX, cfg.maxSpeedX);
   body.setVelocity(vx, this.levelIndex === cfg.marshChapter ? cfg.marshSpeedY : cfg.speedY);
   proj.setTint(cfg.tint[this.levelIndex]);
-  this.time.delayedCall(cfg.lifetimeMs, () => {
-    if (proj.active) proj.destroy();
-  });
+  runtimePools(this.physics.scene).expire(proj,cfg.lifetimeMs);
   this.sparks(sx, sy, 5, 0xffb066);
   this.sfx('bossHit');
 }
@@ -159,7 +159,7 @@ export function updateProjectiles(this: SimulationContext, _dt: number): void {
       spr.x < -PROJECTILES.cullMargin ||
       spr.x > this.level.width * TILE + PROJECTILES.cullMargin
     ) {
-      spr.destroy();
+      releaseSprite(spr);
     }
   }
 }
@@ -184,7 +184,7 @@ export function updateCrumble(this: SimulationContext, dt: number): void {
           c.sprite.setY(baseY);
         },
       });
-      this.debrisEmitter.explode(8, c.sprite.x + 16, c.sprite.y + 4);
+      this.debrisEmitter.explode(particleCount(8,state.settings), c.sprite.x + 16, c.sprite.y + 4);
       this.dust(c.sprite.x + 16, c.sprite.y + 6, 4, 0.8);
       this.sfx('crate');
       this.time.delayedCall(WORLD_INTERACTION.crumble.respawnMs, () => {
@@ -221,7 +221,7 @@ export function breakCrate(this: SimulationContext, spr: Phaser.Physics.Arcade.S
     bus.emit('toast', { key: 'run.weapon', vars: { weapon: t(reward.nameKey) }, teal: true });
   }
   this.sfx('crate');
-  this.debrisEmitter.explode(10, spr.x, spr.y - 8);
+  this.debrisEmitter.explode(particleCount(10,state.settings), spr.x, spr.y - 8);
   this.dust(spr.x, spr.y, 4, 0.8);
   this.shake(0.003, 80);
   this.ringFx(spr.x, spr.y - 8, 0xd9a05e, 0.4);
@@ -245,7 +245,7 @@ export function hitCapsule(this: SimulationContext, spr: Phaser.Physics.Arcade.S
 }
 
 export function onEnemyOverlap(this: SimulationContext, spr: Phaser.Physics.Arcade.Sprite): void {
-  const enemy = this.enemies.find((e) => e.sprite === spr);
+  const enemy = this.enemies.find((e) => e.sprite === spr && e.alive);
   if (!enemy || !enemy.alive) return;
   if (parryEnemy(this, enemy)) return;
   if (this.shieldTime > 0) {
@@ -317,14 +317,14 @@ export function defeatEnemy(this: SimulationContext, enemy: Enemy, stomped: bool
       alpha: 0,
       delay: 280,
       duration: 220,
-      onComplete: () => enemy.sprite.destroy(),
+      onComplete: () => enemy.retire(),
     });
-    this.debrisEmitter.explode(6, x, y - 4);
+    this.debrisEmitter.explode(particleCount(6,state.settings), x, y - 4);
   } else {
     this.sparks(x, y - 8, state.settings.reducedMotion ? 6 : 18, 0xffb066);
     this.ringFx(x, y - 8, 0xffc27a, 0.5);
     this.dust(x, y - 6, 6, 0.8);
-    enemy.sprite.destroy();
+    enemy.retire();
   }
   const reward = enemy.kind === 'drone' ? WORLD_INTERACTION.droneShards : WORLD_INTERACTION.enemyShards;
   this.shards += reward * (enemy.config.dropMultiplier ?? 1);
@@ -354,15 +354,14 @@ export function updatePowers(this: SimulationContext, dt: number, firing: boolea
     if (state.journal.shots === 1) checkAchievements();
     const x = this.player.x + this.player.facing * cfg.offsetX;
     const y = this.player.y - (this.player.crouching ? cfg.crouchY : cfg.standingY);
-    const shot = this.physics.add.sprite(x, y, 'power-bolt').setDepth(DEPTH.projectile);
-    this.playerShots.add(shot);
+    const shot = runtimePools(this.physics.scene).sprite(this.playerShots,x,y,'power-bolt').setDepth(DEPTH.projectile);
     shot.setFlipX(this.player.facing < 0);
     const body = shot.body as Phaser.Physics.Arcade.Body;
     body.setAllowGravity(false).setSize(cfg.width, cfg.height).setOffset(cfg.bodyX, cfg.bodyY);
     body.setVelocityX(this.player.facing * cfg.speed);
     this.sparks(x, y, state.settings.reducedMotion ? 2 : 5, 0xffd391);
     this.sfx('shard');
-    this.time.delayedCall(cfg.lifetimeMs, () => shot.active && shot.destroy());
+    runtimePools(this.physics.scene).expire(shot,cfg.lifetimeMs);
     this.emitHud();
   }
   for (const enemy of this.enemies) {

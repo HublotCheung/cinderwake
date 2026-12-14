@@ -34,6 +34,9 @@ export function defaults(): SaveData {
       flawless: false,
     },
     settings: {
+      quality: 'high',
+      frameRate: 60,
+      particles: 'full',
       touchMode: 'auto',
       autoHit: false,
       touchLayout: defaultLayout(),

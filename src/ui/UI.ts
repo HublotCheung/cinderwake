@@ -497,6 +497,15 @@ export class UI {
         this.persistSettings();
         this.rerender();
         break;
+      case 'quality':
+        state.settings.quality = state.settings.quality === 'high' ? 'medium' : state.settings.quality === 'medium' ? 'low' : 'high';
+        this.persistSettings(); this.rerender(); break;
+      case 'frameRate':
+        state.settings.frameRate = state.settings.frameRate === 60 ? 30 : 60;
+        this.persistSettings(); this.rerender(); break;
+      case 'particles':
+        state.settings.particles = state.settings.particles === 'full' ? 'low' : state.settings.particles === 'low' ? 'off' : 'full';
+        this.persistSettings(); this.rerender(); break;
       case 'toggleAutoHit':
         state.settings.autoHit = !state.settings.autoHit;
         this.persistSettings();
@@ -853,6 +862,7 @@ export class UI {
         </div>
         <div class="panel-section">
           <div class="panel-section-title">${t('settings.visuals')}</div>
+          ${(['quality','frameRate','particles'] as const).map(key=>`<div class="setting-row"><div class="setting-label">${t(`settings.${key}`)}</div><div class="setting-control"><button class="btn" data-action="${key}">${key==='frameRate'?s[key]:t(`settings.value.${s[key]}`)}</button></div></div>`).join('')}
           ${this.toggleRow('settings.shake', 'settings.shakeHint', 'toggleShake', s.shake)}
           ${this.toggleRow('settings.reducedMotion', 'settings.motionHint', 'toggleMotion', s.reducedMotion)}
           ${this.toggleRow('settings.scanlines', 'settings.motionHint', 'toggleScanlines', s.scanlines)}

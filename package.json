@@ -45,6 +45,8 @@
     "test:browser": "node scripts/verify.cjs",
     "test:core": "node scripts/core-tests.cjs",
     "test:audio": "node scripts/audio-tests.cjs",
+    "test:performance": "node scripts/performance-tests.cjs",
+    "test:performance-browser": "node scripts/performance-browser-tests.cjs",
     "test:presentation": "node scripts/presentation-tests.cjs",
     "test:targeting": "node scripts/targeting-tests.cjs",
     "test:targeting-browser": "node scripts/targeting-browser-tests.cjs",

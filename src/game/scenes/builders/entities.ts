@@ -1,5 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import Phaser from 'phaser';
+import { releaseSprite } from '../../../entities/RuntimePools';
 import { collectibleTexture } from '../../../art/collectibles';
 import { EnemyView as Enemy } from '../../../entities/enemies/EnemyView';
 import { Boss } from '../../Boss';
@@ -392,7 +393,7 @@ export function spawnBoss(this: EntitiesContext, e: EntitySpawn): void {
       this.hitstop(shot.getData('hitstop') ?? 35);
     }
     else this.sparks(shot.x, shot.y, 3, 0x8bb1b9);
-    shot.destroy();
+    releaseSprite(shot);
   });
   this.physics.add.overlap(this.player.sprite, this.boss.sprite, () => {
     if (!this.boss || this.boss.dead) return;

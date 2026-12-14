@@ -4,6 +4,7 @@ import { COMBAT } from '../../game/config';
 import { bus } from '../../game/bus';
 import type { Player } from '../../game/Player';
 import type { EnemyView } from '../enemies/EnemyView';
+import { runtimePools } from '../RuntimePools';
 
 interface DefenseView {
   player: Player;
@@ -35,6 +36,8 @@ export function parryProjectile(view: DefenseView, projectile: Phaser.Physics.Ar
   const speed = Math.max(COMBAT.roll.speed, Math.abs(body.velocity.x)) * COMBAT.parry.reflectMultiplier;
   hostile.remove(projectile, false, false);
   friendly.add(projectile);
+  projectile.scene.physics.world.add(body);
+  runtimePools(projectile.scene).track(friendly);
   body.setAllowGravity(false).setVelocity(view.player.facing * speed, 0);
   projectile.setTint(COMBAT.parry.tint).setData('reflected', true);
   reward(view);

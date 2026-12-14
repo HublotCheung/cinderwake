@@ -31,6 +31,10 @@ export class ObjectPool<T> {
   }
 
   /** Available objects; active leases are excluded. */
+  discard(item: T): void {
+    this.checkedOut.delete(item);
+  }
+
   get size(): number {
     return this.free.length;
   }
