@@ -706,7 +706,7 @@ export class UI {
             <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
             <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 4.0</span>
+            <span>${t('common.version')} 4.1</span>
             <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>
@@ -717,6 +717,7 @@ export class UI {
           <span><span class="key-cap">SPACE</span>${t('controls.jump')}</span>
           <span><span class="key-cap">SHIFT</span>${t('controls.run')}</span>
           <span><span class="key-cap">↓</span>${t('controls.pound')}</span>
+          <span><span class="key-cap">↓ + SPACE</span>${t('controls.drop')}</span>
           <span><span class="key-cap">ESC</span>${t('controls.pause')}</span>
           <span><span class="key-cap">J / C</span>${t('controls.attack')}</span>
         </div>

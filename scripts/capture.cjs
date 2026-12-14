@@ -28,6 +28,12 @@ fs.mkdirSync(directory, { recursive: true });
       await page.reload();
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await capture(`title-${lang}`);
+      if(process.env.CAPTURE_UI_ONLY==='1'){
+        await page.click('[data-action="settings"]');
+        await page.locator('.screen-settings.is-active').waitFor();
+        await capture(`settings-${lang}`);
+        continue;
+      }
       for (let chapter = 0; chapter < 4; chapter++) {
         await page.evaluate(chapter => window.__CINDERWAKE__.startLevel(chapter), chapter);
         await page.waitForFunction(chapter => {

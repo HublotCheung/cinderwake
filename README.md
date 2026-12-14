@@ -1,7 +1,7 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**4.0 — Echoes Above, Archives Below · 天穹回声，地下档案**
+**4.1 — Drop Through the Wasteland · 向下探索荒原**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
@@ -10,6 +10,22 @@ An original pixel-art wasteland platformer by **Hublot_Cheung**.
 ![English title — © Hublot_Cheung](docs/screenshots/title-en.png)
 
 `Phaser 3` · `TypeScript` · `Vite` · keyboard · standard-mapped controllers · mobile multi-touch
+
+## New in 4.1: drop through platforms
+
+Hold **`S` or `↓` and press `Space`** to drop through any fixed, horizontal/vertical moving, or crumble platform. Controller players use **down + Jump**; touch players pull the joystick down and tap **Jump**. Release Jump and press it again to descend another layer.
+
+Only the platform currently supporting Auren is ignored until the character clears it. Lower platforms still catch you, solid terrain stays solid, and hazards/creatures remain active. Holding the chord does not repeatedly drop or queue an upward jump; ordinary jumps and crouching remain available.
+
+These screenshots show actual keyboard-controlled drops from a fixed platform, using controlled starting positions.
+
+| English · before dropping | English · downward traversal |
+| --- | --- |
+| ![On the platform — © Hublot_Cheung](docs/screenshots/drop-ready-en.png) | ![Drop through platform — © Hublot_Cheung](docs/screenshots/drop-through-en.png) |
+
+| 简体中文 · 下跳前 | 简体中文 · 向下穿过平台 |
+| --- | --- |
+| ![平台上站立 — © Hublot_Cheung](docs/screenshots/drop-ready-zh-CN.png) | ![组合键下跳 — © Hublot_Cheung](docs/screenshots/drop-through-zh-CN.png) |
 
 ## One ember. Four promises.
 
@@ -77,6 +93,7 @@ Stomping creatures has a **24%** chance to drop unlimited shooting and a **12%**
 | Run | `Shift` / `X` | East face / right shoulder / Run |
 | Fire acquired power | `J` / `C` | West face / left shoulder / Fire |
 | Crouch | Hold `↓` / `S` on ground | Stick down / D-pad down / joystick down |
+| Drop through platform | Hold `S` / `↓` + press `Space` | Down + Jump / joystick down + Jump |
 | Passage, lamp, seal; hold to restore relic | `E` | North face button / Interact |
 | Map | `Q` | Pause → Atlas / HUD map |
 | Pause | `Esc` / `P` | Menu / + / Options / HUD pause |
@@ -126,6 +143,7 @@ npm run test:browser     # movement, powers, controllers, four bosses, UI
 npm run test:audio       # music switching and wet/dry bus isolation
 npm run test:expedition  # fragments, passages, relics, mobile input and fit
 npm run test:traversal   # keyboard staircase climbs and real guardian shots
+npm run test:drop        # both chords, moving/crumble/stacked platforms, ground
 npm run screenshots     # bilingual documentation screenshots
 npm run watermark      # PNG metadata and ownership manifests
 npm run deploy          # requires authorized GitHub repository credentials
@@ -135,7 +153,7 @@ Set `CHROME_PATH` to your Chrome executable and `GAME_URL` to another test targe
 
 Verification includes controlled combat/collection scenarios, real keyboard traversal and Chrome multi-touch emulation at **844 × 390, 390 × 844, 768 × 1024 and 667 × 375**. This is not an unassisted full-game clear, real-phone performance certification, or physical-controller certification.
 
-See [4.0 implementation and verification](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md).
+See [4.1 implementation and verification](docs/UPGRADE-4.1.md), [4.0](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md).
 
 ## Design references
 
@@ -149,7 +167,9 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 4.0》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+**《烬醒 4.1》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+
+**新增平台下跳：按住 `S` 或 `↓`，再按空格。** 固定、横向/纵向移动及碎裂平台均支持；手柄使用方向下 + 跳跃，手机使用摇杆下推 + 跳跃。只穿过当前脚下平台，下方平台仍能正常接住角色，实体地面保持碰撞。持续按住不会连续穿层，松开跳跃再按可继续下跳。
 
 - **17 项成就**：新增全碎片、精英讨伐、全部场景、80% 探索、四 Boss 战无伤与三章速通等挑战；提高碎片、击杀和能力类目标。旧成就保留。
 - **手机触控**：虚拟摇杆及跳跃、攻击、交互、奔跑四个按键支持多点触控；设置中逐个调整大小与横纵位置，预览、保存和恢复默认。摇杆向下可下蹲。

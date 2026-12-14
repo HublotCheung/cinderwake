@@ -1,8 +1,10 @@
 // © 2026 Hublot_Cheung · English / 简体中文 / 繁體中文. Non-commercial only.
 import type { Dict, Lang } from './index';
 const copy: Record<string, [string,string,string]> = {
+  'controls.drop': ['Drop through platform', '向下穿过平台', '向下穿過平臺'],
+  'controls.hint': ['← → / A D move · Space jump · S / ↓ + Space drop through platform · Shift run · ↓ crouch · J / C shoot · E interact · Q map · Tab journal · Esc pause', '← → / A D 移动 · 空格跳跃 · S / ↓ + 空格下跳平台 · Shift 奔跑 · ↓ 下蹲 · J / C 射击 · E 互动 · Q 地图 · Tab 手记 · Esc 暂停', '← → / A D 移動 · 空白鍵跳躍 · S / ↓ + 空白鍵下跳平臺 · Shift 奔跑 · ↓ 蹲下 · J / C 射擊 · E 互動 · Q 地圖 · Tab 手記 · Esc 暫停'],
   'touch.title': ['TOUCH LAYOUT', '触屏布局', '觸控配置'],
-  'touch.hint': ['Adjust each control independently. Positions use the control area shown below; your layout is saved on this device. Joystick down crouches. Hold » to run.', '可分别调整每个控件，位置对应下方操作区预览，设置保存在本机。摇杆下推为下蹲，按住 » 奔跑。', '可分別調整每個控件，位置對應下方操作區預覽，設定儲存在本機。搖桿下推為蹲下，按住 » 奔跑。'],
+  'touch.hint': ['Adjust each control independently. Positions use the control area shown below; your layout is saved on this device. Joystick down crouches; down + Jump drops through a platform. Hold » to run.', '可分别调整每个控件，位置对应下方操作区预览，设置保存在本机。摇杆下推为下蹲，下推 + 跳跃可下跳平台，按住 » 奔跑。', '可分別調整每個控件，位置對應下方操作區預覽，設定儲存在本機。搖桿下推為蹲下，下推 + 跳躍可下跳平臺，按住 » 奔跑。'],
   'touch.mode': ['Touch controls', '触屏控制', '觸控操作'],
   'touch.auto': ['Automatic', '自动', '自動'], 'touch.on': ['Always on','始终显示','持續顯示'], 'touch.off': ['Off','关闭','關閉'],
   'touch.stick': ['Joystick','摇杆','搖桿'], 'touch.jump': ['Jump','跳跃','跳躍'],
@@ -63,6 +65,11 @@ const challenges: [string,[string,string,string],[string,string,string]][] = [
   ['full-accord',['Nothing left behind','一个也不落下','一個也不落下'],['Restore all 12 memories, recover 8 relics and 4 seals, and visit every region.','复原 12 份记忆，找回 8 件遗物与 4 枚印记，并到访所有区域。','復原 12 份記憶，找回 8 件遺物與 4 枚印記，並到訪所有區域。']],
 ];
 export function applyExpedition(dicts: Record<Lang,Dict>): void {
+  (['en','zh-CN','zh-TW'] as Lang[]).forEach((lang,i)=>dicts[lang]['controls.gamepad'] += [
+    ' Down + Jump: drop through a platform.',
+    ' 方向下 + 跳跃：向下穿过平台。',
+    ' 方向下 + 跳躍：向下穿過平臺。',
+  ][i]);
   names.forEach((v,i) => copy[`memory.${i}.name`] = v);
   challenges.forEach(([id,name,body]) => {copy[`achievement.${id}.name`]=name;copy[`achievement.${id}.body`]=body;});
   for(const [key,values] of Object.entries(copy)) (['en','zh-CN','zh-TW'] as Lang[]).forEach((lang,i)=>dicts[lang][key]=values[i]);

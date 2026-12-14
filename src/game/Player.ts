@@ -25,6 +25,7 @@ export interface InputState {
   jumpDown: boolean;
   jumpPressed: boolean;
   jumpReleased: boolean;
+  dropPressed?: boolean;
   run: boolean;
   attack?: boolean;
 }
@@ -78,6 +79,7 @@ export class Player {
   }
 
   setPosition(x: number, y: number): void {
+    this.scene.clearPlatformDrop();
     this.crouching = false;
     this.body.setSize(12, 22, false).setOffset(10, 18);
     this.sprite.setPosition(x, y);
@@ -114,14 +116,24 @@ export class Player {
     this.jumpLock = Math.max(0, this.jumpLock - dt);
 
     if (!frozen) {
-      const onGroundNow = this.jumpLock <= 0 && (body.blocked.down || body.touching.down);
+      let onGroundNow = this.jumpLock <= 0 && (body.blocked.down || body.touching.down);
       if (onGroundNow) {
         this.coyote = COYOTE_TIME;
       } else {
         this.coyote = Math.max(0, this.coyote - dt);
       }
 
-      if (input.jumpPressed) {
+      if (input.dropPressed || (input.jumpPressed && input.down)) {
+        this.jumpBuffer = 0;
+        this.jumpHeld = false;
+        this.coyote = 0;
+        if (onGroundNow && this.scene.dropThroughPlatform()) {
+          onGroundNow = false;
+          this.jumpLock = 0.08;
+          this.onGround = this.wasOnGround = false;
+          this.landTimer = 0;
+        }
+      } else if (input.jumpPressed) {
         this.jumpBuffer = JUMP_BUFFER;
         this.jumpHeld = true;
         this.jumpCutApplied = false;

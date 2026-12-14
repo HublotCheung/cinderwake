@@ -48,11 +48,14 @@ for (const file of buildFiles.filter(file => file.endsWith('.css'))) {
   if (!css.includes(owner)) fs.writeFileSync(file, `/*! ${notice} */\n${css}`);
 }
 function manifest(files) {
-  const missing = files.filter(file => !fs.readFileSync(file).includes(Buffer.from(owner)));
+  // Preserve the pre-existing externally managed profile workflow byte-for-byte.
+  // Its author attribution and content hash remain recorded in this manifest.
+  const manifestOnly = '.github/workflows/hublot-project-profile-notify.yml';
+  const missing = files.filter(file => file !== manifestOnly && !fs.readFileSync(file).includes(Buffer.from(owner)));
   if (missing.length) throw new Error(`Missing owner watermark: ${missing.join(', ')}`);
   return {
     owner, copyright: notice, license: 'LICENSE', thirdParty: 'Dependency copyrights and licenses are unchanged.',
-    files: Object.fromEntries([...new Set(files)].sort().map(file => [file, { sha256: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'), attribution: owner }])),
+    files: Object.fromEntries([...new Set(files)].sort().map(file => [file, { sha256: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex'), attribution: owner, ...(file === manifestOnly ? { watermark: 'Recorded in OWNERSHIP.json; existing workflow content preserved' } : {}) }])),
   };
 }
 fs.writeFileSync('OWNERSHIP.json', `${JSON.stringify(manifest(sourceFiles), null, 2)}\n`);

@@ -141,6 +141,7 @@ export class GameScene extends Phaser.Scene {
   private enemyGroup!: Phaser.Physics.Arcade.Group;
   private projectileGroup!: Phaser.Physics.Arcade.Group;
   private movingPlatforms: Phaser.GameObjects.TileSprite[] = [];
+  private droppedPlatforms = new Set<Phaser.Physics.Arcade.Body | Phaser.Physics.Arcade.StaticBody>();
   private platformGlows: Phaser.GameObjects.Image[] = [];
   private movingRanges: { minX: number; maxX: number; minY: number; maxY: number; horizontal: boolean }[] = [];
   private hazardZones: Phaser.GameObjects.Zone[] = [];
@@ -204,6 +205,7 @@ export class GameScene extends Phaser.Scene {
     this.oneWayObjects = [];
     this.crumbleObjects = [];
     this.movingPlatforms = [];
+    this.droppedPlatforms.clear();
     this.platformGlows = [];
     this.movingRanges = [];
     this.hazardZones = [];
@@ -292,7 +294,10 @@ export class GameScene extends Phaser.Scene {
     const jumpCodes = ['Space', 'KeyZ', 'KeyK', 'KeyW', 'ArrowUp'];
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.repeat) return;
-      if (jumpCodes.includes(event.code)) this.pendingInput.jumpPressed = true;
+      if (jumpCodes.includes(event.code)) {
+        this.pendingInput.jumpPressed = true;
+        if (this.keys.down.isDown || this.keys.s.isDown || padState.down || touchState.down) this.pendingInput.dropPressed = true;
+      }
       if (event.code === 'KeyJ' || event.code === 'KeyC') this.pendingInput.attack = true;
       if (event.code === 'KeyE') this.interactQueued = true;
       if (event.code === 'ArrowDown' || event.code === 'KeyS') this.pendingInput.down = true;
@@ -605,16 +610,17 @@ export class GameScene extends Phaser.Scene {
     }
     this.physics.add.collider(this.player.sprite, this.tileLayer);
     if (this.oneWayObjects.length) {
-      this.physics.add.collider(this.player.sprite, this.oneWayObjects);
+      this.physics.add.collider(this.player.sprite, this.oneWayObjects, undefined, (_player, platform) => !this.droppedPlatforms.has((platform as Phaser.GameObjects.TileSprite).body as Phaser.Physics.Arcade.StaticBody));
     }
     if (this.movingPlatforms.length) {
-      this.physics.add.collider(this.player.sprite, this.movingPlatforms);
+      this.physics.add.collider(this.player.sprite, this.movingPlatforms, undefined, (_player, platform) => !this.droppedPlatforms.has((platform as Phaser.GameObjects.TileSprite).body as Phaser.Physics.Arcade.Body));
     }
     if (this.crumbleObjects.length) {
       this.physics.add.collider(
         this.player.sprite,
         this.crumbleObjects.map((c) => c.sprite),
         (_p, obj) => this.touchCrumble(obj as Phaser.GameObjects.Image),
+        (_p, obj) => !this.droppedPlatforms.has((obj as Phaser.GameObjects.Image).body as Phaser.Physics.Arcade.StaticBody),
       );
     }
 
@@ -1503,6 +1509,7 @@ export class GameScene extends Phaser.Scene {
       ...input, jumpPressed: input.jumpPressed || this.pendingInput.jumpPressed,
       jumpReleased: input.jumpReleased || this.pendingInput.jumpReleased,
       down: input.down,
+      dropPressed: input.dropPressed || this.pendingInput.dropPressed,
       attack: input.attack || this.pendingInput.attack,
     };
     this.accumulator += dt;
@@ -1512,6 +1519,11 @@ export class GameScene extends Phaser.Scene {
       if (!this.dead && !this.levelComplete) {
       this.elapsed += step;
       this.updateMovingPlatforms();
+      for (const platform of this.droppedPlatforms) {
+        const body = this.player.body;
+        if (!platform.enable || body.top >= platform.bottom + 1 ||
+          (body.bottom > platform.bottom && (body.right <= platform.left || body.left >= platform.right))) this.droppedPlatforms.delete(platform);
+      }
       this.player.update(step, this.pendingInput, this.frozen);
       this.updatePowers(step, !!this.pendingInput.attack);
       this.updateEnemies(step);
@@ -1523,6 +1535,7 @@ export class GameScene extends Phaser.Scene {
       this.physics.world.postUpdate();
       this.pendingInput.jumpPressed = false;
       this.pendingInput.jumpReleased = false;
+      this.pendingInput.dropPressed = false;
       this.pendingInput.attack = false;
       if (!this.dead && !this.levelComplete) {
       this.updatePickups();
@@ -2060,6 +2073,29 @@ export class GameScene extends Phaser.Scene {
     return !this.tileLayer.getTilesWithinWorldXY(x - 6, feet - 23, 12, 11).some(tile => tile.collides);
   }
 
+  clearPlatformDrop(): void {
+    this.droppedPlatforms.clear();
+  }
+
+  dropThroughPlatform(): boolean {
+    const body = this.player.body;
+    const platforms = [
+      ...this.oneWayObjects.map(p => p.body as Phaser.Physics.Arcade.StaticBody),
+      ...this.movingPlatforms.map(p => p.body as Phaser.Physics.Arcade.Body),
+      ...this.crumbleObjects.map(p => p.body),
+    ].filter(p => p.enable && !this.droppedPlatforms.has(p) &&
+      body.right > p.left && body.left < p.right && Math.abs(body.bottom - p.top) <= 5);
+    if (!platforms.length) return false;
+    // Ignore only the supporting surfaces until the entire player clears them.
+    // Lower platforms, terrain, hazards and enemy collisions stay active.
+    platforms.forEach(p => this.droppedPlatforms.add(p));
+    body.blocked.down = false;
+    body.touching.down = false;
+    body.setVelocityY(Math.max(110, ...platforms.map(p => 'velocity' in p ? p.velocity.y + 90 : 110)));
+    this.dust(this.player.x, this.player.y, 4, 0.6);
+    return true;
+  }
+
   private areaName(area: Area): string {
     return t(area === 'main' ? 'area.main' : `area.${this.levelIndex}.${area}`);
   }
@@ -2139,6 +2175,7 @@ export class GameScene extends Phaser.Scene {
       this.input.keyboard?.resetKeys();
       this.pendingInput.jumpPressed = false;
       this.pendingInput.jumpReleased = false;
+      this.pendingInput.dropPressed = false;
       this.pendingInput.down = false;
       this.pendingInput.attack = false;
       this.interactQueued = false;
