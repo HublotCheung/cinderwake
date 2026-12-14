@@ -36,6 +36,14 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
       if(reused!==oldSprite)throw Error('enemy sprite not reused');
       p.release(reused);
       const after=p.stats;
+      // Phaser group.clear(true,true) and external engine destruction must
+      // invalidate leases instead of leaving destroyed sprites in free lists.
+      const external=g.physics.add.group();
+      const doomed=p.sprite(external,100,100,'spit');
+      p.expire(doomed,50);external.clear(true,true);
+      const replacement=p.sprite(external,100,100,'spit');
+      if(replacement===doomed)throw Error('destroyed sprite reused');
+      p.release(replacement);
       return {initial,after};
     });
     assert(reuse.after.reused>=1000);

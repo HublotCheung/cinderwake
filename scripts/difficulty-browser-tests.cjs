@@ -70,7 +70,16 @@ const assert=require('node:assert/strict');
       assert.equal(result.shots.length,cell===0?3:cell===2?4:5);
       assert(result.shots.every(d=>d===[1,1.15,1.3,1.5,1.75][cell]));
       await page.keyboard.down('j');
-      await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').boss.dead,null,{timeout:60000});
+      try {
+        await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').boss.dead,null,{timeout:60000});
+      } catch(error) {
+        console.error('BOSS MATRIX STATE',await page.evaluate(()=>{
+          const s=window.__CINDERWAKE__.game.scene.getScene('Game');
+          return {chapter:s.levelIndex,cell:s.runRequest.cell,hp:s.boss.hp,awake:s.boss.awake,
+            player:{x:s.player.x,y:s.player.y,hp:s.hp,active:s.player.active},boss:{x:s.boss.sprite.x,y:s.boss.sprite.y},
+            attack:s.player.combat.attack.fsm.state,pools:s.pools.stats};
+        }),errors);throw error;
+      }
       await page.keyboard.up('j');
       console.log(`PASS chapter ${chapter+1} cell ${cell}: boss HP/volley, native parry, roll and blade defeat`);
     }

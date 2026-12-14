@@ -33,7 +33,12 @@ export class RuntimePools {
     if (!pool) {
       pool = new ObjectPool<Item>(() => {
         const item = key === 'effect' ? this.scene.add.image(0, 0, texture) : this.scene.physics.add.sprite(0, 0, texture);
-        this.created++; this.all.add(item); owners.set(item, this); return item;
+        this.created++; this.all.add(item); owners.set(item, this);
+        item.once('destroy', () => {
+          this.pools.get(key)?.discard(item);
+          this.leases.delete(item); this.all.delete(item); owners.delete(item);
+        });
+        return item;
       }, item => { item.setActive(false).setVisible(false); });
       this.pools.set(key, pool);
     }

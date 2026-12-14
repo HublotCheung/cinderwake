@@ -33,6 +33,8 @@ export class ObjectPool<T> {
   /** Available objects; active leases are excluded. */
   discard(item: T): void {
     this.checkedOut.delete(item);
+    const index = this.free.indexOf(item);
+    if (index >= 0) this.free.splice(index, 1);
   }
 
   get size(): number {
