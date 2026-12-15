@@ -1,0 +1,25 @@
+{
+  "copyright": "© 2026 Hublot_Cheung · Non-commercial study and collaboration only.",
+  "base": "http://localhost:4173/",
+  "expectedScript": "./assets/index-DxyMFbaw.js",
+  "viewports": [
+    "844x390",
+    "390x844",
+    "768x1024",
+    "667x375"
+  ],
+  "checks": [
+    "44px targets / 8px gaps",
+    "portrait skill drawer and real skill tap",
+    "draft drag/size/opacity isolation",
+    "Save and reload persistence",
+    "Cancel preset/opacity",
+    "Escape discards reset",
+    "left/right presets",
+    "settings preview drag/resize",
+    "paused return to settings",
+    "title settings editor"
+  ],
+  "runtimeErrors": [],
+  "device": "Chrome mobile touch emulation; physical phones not tested"
+}

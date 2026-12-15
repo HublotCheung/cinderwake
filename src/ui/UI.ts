@@ -384,6 +384,9 @@ export class UI {
         state.settings.touchOpacity = defaultTouchOpacity;
         this.persistSettings(); this.rerender();
         break;
+      case 'editTouch':
+        this.beginTouchEdit();
+        break;
       case 'atlasArea':
         this.showScreen('atlas', { ...this.current?.data, area: el.dataset.area, zoom: 1.5 });
         break;
@@ -610,12 +613,20 @@ export class UI {
 
   /** Freeze the field, dismiss the pause surface and arrange touch controls directly. */
   private beginTouchEdit(): void {
-    if (this.current || !this.hud.classList.contains('is-visible')) return;
-    pauseGame();
+    if (isTouchEditing()) return;
+    const previous = this.current;
+    if (previous && previous.name !== 'settings') return;
+    if (!previous && !this.hud.classList.contains('is-visible')) return;
+    const hudVisible = this.hud.classList.contains('is-visible');
+    if (!previous) pauseGame();
     this.screens.innerHTML = '';
     this.current = null;
     this.hud.classList.add('is-visible');
-    enterTouchEdit(() => resumeGame());
+    enterTouchEdit(() => {
+      this.hud.classList.toggle('is-visible', hudVisible);
+      if (previous) this.showScreen(previous.name, previous.data);
+      else resumeGame();
+    });
   }
 
   private toggleMute(): void {
@@ -1219,6 +1230,10 @@ export class UI {
   }
 
   private controllerAction(action: string): void {
+    if (isTouchEditing()) {
+      if (action === 'back' || action === 'pause') endTouchEdit();
+      return;
+    }
     if (!this.current) {
       if (action === 'heal') bus.emit('command:heal');
       if (action === 'build') { pauseGame(); bus.emit('experience:build'); }

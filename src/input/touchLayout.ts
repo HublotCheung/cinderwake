@@ -44,6 +44,15 @@ export const defaultLayout = (): Record<Control, Placement> => ({
   skill1: { x: 50, y: 64, size: 44 },
   skill2: { x: 60, y: 49, size: 44 },
 });
+/** Mirror positions, keeping control identities and independent sizes intact. */
+export function presetLayout(hand: 'right' | 'left'): Record<Control, Placement> {
+  const layout = defaultLayout();
+  if (hand === 'left')
+    Object.values(layout).forEach((p) => {
+      p.x = 100 - p.x;
+    });
+  return layout;
+}
 export type ResolvedControl = Control | 'more';
 /** Preserve requested placement where possible; resolve overlaps in screen pixels.
  * Requested settings remain intact when a narrow screen needs smaller controls. */

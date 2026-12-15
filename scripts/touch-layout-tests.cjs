@@ -1,6 +1,12 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 const assert=require('node:assert/strict'),load=require('./pure-loader.cjs')();
-const {resolveTouchLayout,defaultLayout,clampTouchOpacity,movePlacement,TOUCH_LAYOUT}=load('src/input/touchLayout.ts');
+const {resolveTouchLayout,defaultLayout,presetLayout,clampTouchOpacity,movePlacement,TOUCH_LAYOUT}=load('src/input/touchLayout.ts');
+const right=presetLayout('right'),left=presetLayout('left');
+for(const id of Object.keys(right)) {
+  assert.equal(left[id].x,100-right[id].x);
+  assert.equal(left[id].y,right[id].y);assert.equal(left[id].size,right[id].size);
+}
+left.stick.x=50;assert.equal(presetLayout('left').stick.x,85,'presets must be independent copies');
 assert.equal(clampTouchOpacity(0.05),TOUCH_LAYOUT.minOpacity);
 assert.equal(clampTouchOpacity(4),TOUCH_LAYOUT.maxOpacity);
 assert.equal(clampTouchOpacity(Number.NaN),TOUCH_LAYOUT.defaultOpacity);

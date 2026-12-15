@@ -37,9 +37,10 @@ to expeditions.
   permanent unlocks and return directly to play. Room signs expose combat,
   traversal, reward, forge and rest beats; repeated patrol rooms are separated.
 - **Arrange the touch HUD:** tap the new **✥** HUD button to pause and drag any
-  joystick or button directly on the field, away from the action. The same bar
-  sets control opacity from 30–100% so the scene stays readable. Layout and
-  opacity save on the device and remain editable from Settings.
+  joystick or button directly on the field. Select a button to resize it, choose
+  a right/left hand preset, and preview opacity from 30–100%. **Save** applies
+  the draft locally; **Cancel / Esc** discards it. Settings also offers a
+  draggable preview and direct access to the editor.
 - **Read the equipment:** original pixel silhouettes appear in hand and on
   weapon/mutation cards. Blade arcs, thorn thrusts, maul impacts, skill rays,
   frost arrows and rot orbs differ visibly. Scrolls, caches and cursed chests
@@ -189,7 +190,9 @@ Legacy unlocks are not revoked; the revised thresholds govern new unlocks.
 
 ## Mobile controls and display
 
-Touch controls appear automatically on touch devices, or can be forced on/off in Settings. Tap **✥ in the HUD** to pause and drag any control directly over the live field; the same bar adjusts control **opacity from 30% to 100%** so buttons do not hide the action. Settings keeps the **independent size, horizontal and vertical sliders**, a preview and reset. Layout and opacity persist locally.
+Touch controls appear automatically on touch devices, or can be forced on/off in Settings. Tap **✥ in the HUD**, or **Adjust controls in Settings**, to open the layout editor. Drag any control from its current displayed position, tap it or select it from the list, and adjust its **44–150px diameter**. **Right hand / Left hand** presets mirror the arrangement. **30–100% opacity** previews immediately, including while editing. **Save** persists the draft; **Cancel / Esc** discards all changes, including preset/reset/opacity edits. Returning from Settings keeps the game paused.
+
+The Settings preview supports dragging and selecting controls with a selected-diameter slider. These direct settings save immediately; exact per-control coordinates remain under **Advanced coordinates**. Small screens adapt button size and spacing without overwriting your requested layout. The editing workflow follows steel-frontier, with CINDERWAKE's nine controls and portrait control area.
 
 Multi-touch supports moving and jumping/firing together. Pull the joystick down to crouch. Pointer capture and cancel handling release held input when pausing, switching scenes or losing focus. HUD buttons open pause, journal and map.
 
@@ -248,6 +251,14 @@ Actual rendered game views. Combat, journal and collection captures use staged Q
 | Portrait gameplay | Independent control layout |
 | --- | --- |
 | ![Portrait — © Hublot_Cheung](docs/screenshots/mobile-portrait-en.png) | ![Touch settings — © Hublot_Cheung](docs/screenshots/touch-layout-en.png) |
+
+| English · layout editor in landscape | 简体中文 · 横屏布局编辑 |
+|---|---|
+| ![Landscape editor — © Hublot_Cheung](docs/screenshots/v51-touch-edit-landscape-en.png) | ![横屏布局编辑 — © Hublot_Cheung](docs/screenshots/v51-touch-edit-landscape-zh-CN.png) |
+
+| English · draggable settings preview | 简体中文 · 可拖动预览 |
+|---|---|
+| ![Draggable preview — © Hublot_Cheung](docs/screenshots/v51-touch-settings-en.png) | ![可拖动预览 — © Hublot_Cheung](docs/screenshots/v51-touch-settings-zh-CN.png) |
 
 ## Run, verify & publish
 

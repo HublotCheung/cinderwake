@@ -19,8 +19,10 @@ body.touch-enabled:has(#hud.is-visible):not(:has(#screens .is-active)) #touch-co
 .touch-control { position:absolute; transform:translate(-50%,-50%); border:1px solid #d9c9a85e; border-radius:50%; background:#101b2299; color:#f6ddac; touch-action:none; user-select:none; -webkit-user-select:none; pointer-events:auto; backdrop-filter:blur(3px); opacity:var(--touch-opacity); transition:opacity 140ms ease, border-color 140ms ease; }
 .touch-control.held { background:#7c684ac9; border-color:#ffe3a9; opacity:1; }
 .touch-control > span { font-size:24px; }.touch-control small { display:block;font-size:9px; }
-body.touch-editing .touch-control { opacity:1; border-style:dashed; border-color:#d9c9a888; cursor:grab; }
-body.touch-editing .touch-control.dragging { cursor:grabbing; border-color:#ffe3a9; background:#7c684ac9; transform:translate(-50%,-50%) scale(1.06); }
+body.touch-editing #touch-controls { display:block; }
+body.touch-editing .touch-control { border-style:dashed; border-color:#d9c9a888; cursor:grab; }
+body.touch-editing .touch-control.is-selected { outline:2px solid #ffe3a9; outline-offset:3px; }
+body.touch-editing .touch-control.dragging { cursor:grabbing; border-color:#ffe3a9; background:#7c684ac9; }
 body.touch-editing .touch-control::after { content:''; position:absolute; inset:6px; border-radius:50%; border:1px dotted #f6ddac44; pointer-events:none; }
 .touch-layout-trigger { display:none; }
 body.touch-enabled .touch-layout-trigger { display:grid; }
@@ -36,6 +38,9 @@ body.touch-editing #touch-edit-bar { display:block; }
 .touch-edit-opacity input { flex:1; min-width:90px; accent-color:#c8a86a; }
 .touch-edit-opacity output { color:#a5c8c1; font-size:10px; min-width:34px; }
 .touch-edit-actions { display:flex; gap:8px; }
+.touch-edit-actions { flex-wrap:wrap; }
+.touch-edit-selection { display:flex; align-items:center; gap:8px; flex:1 1 190px; }
+.touch-edit-selection select { min-height:44px; max-width:150px; background:#152027; color:#ffe3a9; border:1px solid #d9c9a85e; }
 .touch-edit-btn { min-height:44px; padding:0 14px; border:1px solid #ffffff22; background:#152027; color:#e8dcc4; font:11px var(--font-mono); cursor:pointer; white-space:nowrap; }
 .touch-edit-btn.is-primary { border-color:#d9c9a888; background:#7c684a; color:#fff3d9; }
 body.touch-editing .hud-actions .icon-btn:not(.touch-layout-trigger),
@@ -52,7 +57,18 @@ body.touch-editing .touch-layout-trigger { display:none; }
 .touch-settings legend { font-size:12px; color:#dfc493; }.touch-settings label { font-size:11px;display:block; }
 .touch-settings input { display:block;width:100%; }.touch-settings output { color:#a5c8c1; font-size:10px; }
 .touch-preview { position:relative; margin:16px 0;aspect-ratio:16/9;background:linear-gradient(160deg,#17272d,#302a20);border:1px solid #526465; }
-.touch-preview span { position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid #d2ba88;border-radius:50%;background:#152027b0;font-size:8px; }
+.touch-preview { width:100%; min-height:260px; }
+.touch-preview button { position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px solid #d2ba88;border-radius:50%;background:#152027b0;color:#f6ddac;font-size:9px;touch-action:none;user-select:none;opacity:var(--touch-opacity);cursor:grab; }
+.touch-preview button[aria-pressed=true] { outline:2px solid #ffe3a9; outline-offset:2px; }
+.touch-settings summary { min-height:44px; display:flex; align-items:center; cursor:pointer; color:#dfc493; }
+@media(max-height:500px) and (orientation:landscape) {
+  #touch-edit-bar { width:min(760px,calc(100% - 20px)); }
+  .touch-edit-copy small { display:none; }
+  .touch-edit-copy { flex:0 1 140px; min-width:120px; }
+  .touch-edit-panel { gap:4px 10px; padding:6px 8px; }
+  .touch-edit-actions { width:100%; justify-content:flex-end; gap:6px; }
+  .touch-edit-btn { padding:0 10px; }
+}
 .atlas-areas { display:flex;gap:8px;flex-wrap:wrap;margin:14px 0; }.atlas-scroll svg { max-width:none; }.atlas-scroll { touch-action:pan-x pan-y; }
 .atlas-scroll { height:clamp(200px,30vh,300px); }
 .atlas-scroll svg[data-detail="connections"] { height:100%;min-height:0; }

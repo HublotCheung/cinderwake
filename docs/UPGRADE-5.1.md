@@ -28,9 +28,14 @@ Active curses cannot be escaped through another map.
 
 The touch HUD now has an in-field editor. Tap **✥** in the HUD to pause play and
 drag any joystick or button to a new position without leaving the game view. The
-editor bar also sets opacity from **30% to 100%** so the controls stop covering
-the action. Both values save locally; Settings keeps the size/position sliders,
-the preview and reset.
+editor bar selects a control to resize from **44–150px**, provides mirrored
+**right/left hand presets**, and previews opacity from **30% to 100%**.
+Following steel-frontier's workflow, edits remain a draft until **Save**;
+**Cancel / Esc** discards position, size, opacity, preset and reset changes.
+Drag starts at the displayed center, avoiding jumps after responsive packing.
+Settings adds a draggable/selectable preview, selected-diameter slider and
+editor entry; returning to Settings keeps play paused. Direct Settings changes
+save immediately, with individual coordinate sliders under an advanced foldout.
 
 ## Verification
 
@@ -59,6 +64,10 @@ passed with zero runtime/console errors. See the
 `node scripts/capture-v51-mobile.cjs` checks 44px build/flask buttons and native
 HUD menu clicks at 390×844 with browser touch emulation, and captures English
 and Chinese portrait gameplay/build views.
+The touch follow-up also captures portrait/landscape editors and draggable
+Settings previews. `test:touch-layout-browser` verifies four viewport layouts,
+skill taps, draft isolation, resizing, opacity preview, Save/reload, Cancel/Esc,
+both hand presets, preview dragging and the paused return to Settings.
 
 ## Limits
 
@@ -77,5 +86,8 @@ credentials retain the limitations in the existing device/packaging documents.
 展示使用明确标注的条件测试。报告不会将支持算法或测试摆位称作新玩法或自然通关。
 
 触屏 HUD 新增画内编辑：点 HUD 的 ✥ 暂停后可直接拖动摇杆和任意按键，同一
-工具条把透明度调到 30%–100%，避免按键盖住战斗画面。位置与透明度保存在本机，
-设置页仍保留尺寸/坐标滑杆、预览与恢复默认。
+工具条可选中按键调整 44–150px 直径、切换左右手预设，并实时预览 30%–100%
+透明度。参考 steel-frontier，位置、大小与透明度仅在点“保存”后写入本机；
+“取消”或 Esc 放弃本次全部修改。拖动从按键实际显示位置开始，避免适配后跳动。
+设置页支持拖动／点选预览与选中按键尺寸滑杆，可进入完整编辑器；返回时仍暂停。
+高级坐标设置可展开，设置页直接操作即时保存。

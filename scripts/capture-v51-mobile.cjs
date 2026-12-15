@@ -24,11 +24,26 @@ const assert=require('node:assert/strict');
       await page.locator('#touch-edit-bar:not([hidden])').waitFor();
       await page.waitForTimeout(450);
       await page.screenshot({path:`docs/screenshots/v51-touch-edit-${lang}.png`});
+      await page.setViewportSize({width:844,height:390});
+      await page.waitForFunction(()=>document.querySelector('#touch-controls')?.dataset.viewport==='844x390');
+      await page.screenshot({path:`docs/screenshots/v51-touch-edit-landscape-${lang}.png`});
+      await page.setViewportSize({width:390,height:844});
+      await page.waitForFunction(()=>document.querySelector('#touch-controls')?.dataset.viewport==='390x844');
       await page.locator('[data-touch-edit-done]').tap();
       await page.waitForFunction(()=>!window.__CINDERWAKE__.game.scene.getScene('Game').scene.isPaused());
       await page.click('.hud-powers [data-action=build]');
       await page.locator('.screen-pause.is-active').waitFor();await page.waitForTimeout(450);
       await page.screenshot({path:`docs/screenshots/v51-mobile-build-${lang}.png`});
+      await page.click('.btn[data-action=settings]');
+      await page.waitForFunction(()=>{const el=document.querySelector('.screen-settings.is-active');return el&&Number(getComputedStyle(el).opacity)>=0.99;});
+      await page.locator('.touch-preview').scrollIntoViewIfNeeded();
+      const previewBounds=await page.locator('.touch-preview').evaluate(el=>{
+        const r=el.getBoundingClientRect();
+        return {x:r.x,width:r.width,buttons:[...el.querySelectorAll('button')].map(b=>{const c=b.getBoundingClientRect();return {x:c.x-r.x,y:c.y-r.y,width:c.width,height:c.height};}),height:r.height};
+      });
+      assert(previewBounds.x>=0&&previewBounds.x+previewBounds.width<=390,'preview must fit the phone width');
+      for(const r of previewBounds.buttons) assert(r.x>=0&&r.y>=0&&r.x+r.width<=previewBounds.width&&r.y+r.height<=previewBounds.height,'preview controls stay within the preview');
+      await page.screenshot({path:`docs/screenshots/v51-touch-settings-${lang}.png`});
       assert.deepEqual(errors,[]);await page.close();
       console.log(`PASS ${lang}: 390×844 touch emulation, 44px build/flask controls, native HUD build click, no runtime errors`);
     }

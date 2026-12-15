@@ -97,8 +97,8 @@ certification and optional cloud service are not reported as complete.
 - [x] Final complete 19-suite browser pass and reviewed desktop recaptures.
 - [x] Source push, existing Pages publication and exact-asset public smoke.
 
-Gameplay source revision: `2df2f50a5f62b828e0c7fe05e453beca4341fc93`.
-Existing Pages publication: `994bb755afdbed238e6d2bfdd971aca08ac2d9d8`;
+Original 5.1 gameplay source revision: `2df2f50a5f62b828e0c7fe05e453beca4341fc93`.
+Original 5.1 Pages publication: `994bb755afdbed238e6d2bfdd971aca08ac2d9d8`;
 GitHub reports that publication built successfully. The initial public check
 still saw the 5.0 first action during propagation and was not counted as a pass.
 After propagation, the public index returned the exact JavaScript and CSS.
@@ -111,3 +111,21 @@ The touch follow-up (`test:touch-layout-browser`) drags the joystick in the
 in-field editor, sets opacity to 40%, resumes play and confirms both values
 survive a reload. See [public release proof](public-release-evidence-5.1.json).
 The final documentation commit adds this evidence without changing runtime assets.
+
+## steel-frontier layout follow-up
+
+The layout editor now uses a draft with explicit Save/Cancel, selectable
+44–150px diameters and mirrored right/left hand presets. Opacity previews during
+editing; dragging starts at the rendered position. Settings supports dragging
+and selecting preview buttons, with coordinates folded under advanced settings.
+Opening the editor from Settings returns there without resuming play.
+
+Focused verification passed the production build, ESLint (zero errors; eight
+existing warnings), pure-layer formatting, touch-layout/input unit tests and
+UI-event browser checks. The touch browser test covers four mobile viewports,
+real skill input, draft isolation, Save/reload, Cancel/Esc, presets and settings
+drag/resize. English and Simplified Chinese portrait/landscape editor and
+Settings captures were visually reviewed. See
+[touch layout evidence](touch-layout-evidence.json) for the tested URL and exact
+runtime asset. The earlier full-suite counts above describe the original 5.1
+release; this focused follow-up did not rerun unrelated gameplay suites.
