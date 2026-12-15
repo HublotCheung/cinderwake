@@ -129,3 +129,12 @@ Settings captures were visually reviewed. See
 [touch layout evidence](touch-layout-evidence.json) for the tested URL and exact
 runtime asset. The earlier full-suite counts above describe the original 5.1
 release; this focused follow-up did not rerun unrelated gameplay suites.
+
+Follow-up gameplay source: `df40f31629141a65f6f53f03eac499de175ea466`.
+Pages publication: `e5ca33ac9add53a7de2f55678ea587ec12936b32`;
+GitHub's deployment completed successfully. After propagation, both the exact
+three-language gameplay smoke and the touch editor browser test passed against
+the public URL, with zero runtime errors. Tested assets:
+`index-DxyMFbaw.js` and `index-CUfLc1SG.css`. The public touch test repeated
+Save/reload, Cancel/Esc, presets, preview drag/resize and paused Settings return.
+The evidence-only follow-up commit does not alter these runtime assets.
