@@ -46,7 +46,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/PLAYER-EXPERIENCE-AUDIT.md": {
-      "sha256": "c17e0ca7a2ba50b1a339b6ad95fde9b21b027842ff227606a288f038c108e02c",
+      "sha256": "f4b39c9976f9ca9aec7fee45025b7869c47ad16461e425f06454175cbb9e3eea",
       "attribution": "Hublot_Cheung"
     },
     "docs/QA-DEVICE-MATRIX.md": {
@@ -86,7 +86,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/public-release-evidence-5.1.json": {
-      "sha256": "96dbcff8443d693fedf9a5e7783dfe844f2c7648e339c7d86949f92b7f9d0f1c",
+      "sha256": "021bef600f8e3ef18241109537ba080c48eade6a3a488120dcc99efefb2eb602",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/achievements-en.png": {
@@ -458,7 +458,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/touch-layout-evidence.json": {
-      "sha256": "13857af053db15a2a0b94808e5c312e4602813ca1c3ae0b2b07ecbb6534493d0",
+      "sha256": "9254fa1f8ab405c6f91c51990e624b2897cf0893416645eabfede7e28ba4943f",
       "attribution": "Hublot_Cheung"
     },
     "docs/v5-implementation.md": {

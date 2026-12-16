@@ -161,3 +161,12 @@ Save/reload and Cancel/Esc. At 390×844, native Chrome touch events verify movin
 the joystick, resizing a button and interrupting a resize with touchCancel.
 English/Chinese portrait and landscape editor/Settings screenshots were reviewed.
 This is browser touch emulation; physical phones remain untested.
+
+Direct manipulation source: `92df12c5c19234d1774d6514d8c065aa536e5cc8`.
+Pages publication: `ecc4ac37125dc5fa6e5e07f76fb2c74c77ff4a77` (successful
+GitHub workflow `49702478705`). Public touch verification repeated joystick
+movement, gold-handle resizing, native portrait touch/touchCancel, diameter
+limits, slider removal and reload persistence. The three-language gameplay smoke
+also passed. Both tests loaded the exact `index-AMW2r6GX.js` build with
+`index-Clm61oT1.css` and reported zero runtime errors. The evidence-only commit
+does not change the published runtime.
