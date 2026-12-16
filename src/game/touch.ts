@@ -9,6 +9,7 @@ import {
   TOUCH_LAYOUT,
   clampTouchOpacity,
   movePlacement,
+  resizePlacement,
   defaultLayout,
   presetLayout,
   type Control,
@@ -39,7 +40,7 @@ export function initTouch(): void {
   bar.hidden = true;
   app.append(bar);
   const pointers = new Map<number, Control>();
-  const drags = new Map<number, { id: Control; startX: number; startY: number; placement: Placement; moved: boolean }>();
+  const drags = new Map<number, { id: Control; startX: number; startY: number; placement: Placement; resize: boolean; original: Placement }>();
   let expanded = false;
   let surface = { left: 0, top: 0, width: 1, height: 1 };
   let doneEdit: (() => void) | null = null;
@@ -51,7 +52,7 @@ export function initTouch(): void {
     bar.innerHTML = `<div class="touch-edit-panel" role="group" aria-label="${t('touch.edit')}">
       <div class="touch-edit-copy"><strong>${t('touch.edit')}</strong><small>${t('touch.editHint')}</small></div>
       <label class="touch-edit-selection"><span>${t('touch.selected')}</span><select data-touch-selected>${(Object.keys(draft) as Control[]).map(id => `<option value="${id}" ${selected === id ? 'selected' : ''}>${t(`touch.${id}`)}</option>`).join('')}</select></label>
-      <label class="touch-edit-opacity"><span>${t('touch.size')}</span><input type="range" min="${TOUCH_LAYOUT.minSize}" max="${TOUCH_LAYOUT.maxSize}" value="${draft[selected].size}" data-touch-size><output>${draft[selected].size}px</output></label>
+      <div class="touch-edit-dimensions"><span>${t('touch.size')}</span><output data-touch-size-output>${draft[selected].size}px</output><small>${t('touch.resizeHint')}</small></div>
       <label class="touch-edit-opacity"><span>${t('touch.opacity')}</span><input type="range" min="${Math.round(TOUCH_LAYOUT.minOpacity * 100)}" max="${Math.round(TOUCH_LAYOUT.maxOpacity * 100)}" step="2" value="${opacity}" data-touch-opacity><output>${opacity}%</output></label>
       <div class="touch-edit-actions"><button type="button" class="touch-edit-btn" data-touch-preset="right">${t('touch.rightHand')}</button><button type="button" class="touch-edit-btn" data-touch-preset="left">${t('touch.leftHand')}</button><button type="button" class="touch-edit-btn" data-touch-edit-reset>${t('touch.editReset')}</button><button type="button" class="touch-edit-btn" data-touch-edit-cancel>${t('touch.cancel')}</button><button type="button" class="touch-edit-btn is-primary" data-touch-edit-done>${t('touch.save')}</button></div>
     </div>`;
@@ -69,7 +70,7 @@ export function initTouch(): void {
     root.classList.toggle('is-editing',editing);
     root.innerHTML = (Object.keys(layout) as ResolvedControl[]).filter(id => !editing || id !== 'more').map(id => {
       const raw = layout[id]!,p={...raw,x:raw.x+left,y:raw.y+top};
-      return `<button class="touch-control touch-${id}${editing&&id===selected?' is-selected':''}" ${id==='more'?`data-touch-more aria-expanded="${expanded}"`:`data-control="${id}"${editing?` aria-pressed="${id===selected}"`:''}`} aria-label="${t(`touch.${id}`)}" style="left:${p.x}px;top:${p.y}px;width:${p.size}px;height:${p.size}px">${id === 'stick' ? '<span class="stick-knob"></span><span class="stick-axis">↔<br>⌄</span>' : `<span>${({ jump: '↑', attack: '✦', interact: '◇', run: '»', roll: '↻', guard: '◈', skill1: 'Ⅰ', skill2: 'Ⅱ', more:expanded?'−':'+' })[id]}</span><small>${t(`touch.${id}`)}</small>`}</button>`;
+      return `<button class="touch-control touch-${id}${editing&&id===selected?' is-selected':''}" ${id==='more'?`data-touch-more aria-expanded="${expanded}"`:`data-control="${id}"${editing?` aria-pressed="${id===selected}"`:''}`} aria-label="${t(`touch.${id}`)}" style="left:${p.x}px;top:${p.y}px;width:${p.size}px;height:${p.size}px">${id === 'stick' ? '<span class="stick-knob"></span><span class="stick-axis">↔<br>⌄</span>' : `<span>${({ jump: '↑', attack: '✦', interact: '◇', run: '»', roll: '↻', guard: '◈', skill1: 'Ⅰ', skill2: 'Ⅱ', more:expanded?'−':'+' })[id]}</span><small>${t(`touch.${id}`)}</small>`}</button>${editing&&id!=='more'?resizeHandle(id,draft[id].size,Math.max(22,Math.min(root.clientWidth-22,p.x+p.size*.35)),Math.max(22,Math.min(root.clientHeight-22,p.y+p.size*.35)),'touch',id===selected):''}`;
     }).join('');
     root.dataset.viewport = `${innerWidth}x${innerHeight}`;
   };
@@ -120,7 +121,17 @@ export function initTouch(): void {
       event.preventDefault();
       const dx = ((event.clientX - drag.startX) / surface.width) * 100;
       const dy = ((event.clientY - drag.startY) / surface.height) * 100;
-      if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) drag.moved = true;
+      if (drag.resize) {
+        const next = resizePlacement(drag.placement,event.clientX-drag.startX,event.clientY-drag.startY);
+        draft[drag.id].size = next.size;
+        const el = root.querySelector<HTMLElement>(`[data-control="${drag.id}"]`)!;
+        el.style.width = el.style.height = `${next.size}px`;
+        const handle = root.querySelector<HTMLElement>(`[data-touch-resize="${drag.id}"]`)!;
+        positionLiveHandle(handle,el);
+        handle.setAttribute('aria-valuenow',String(next.size));
+        bar.querySelector('[data-touch-size-output]')!.textContent = `${next.size}px`;
+        return;
+      }
       const next = movePlacement(drag.placement, dx, dy);
       draft[drag.id].x = next.x;
       draft[drag.id].y = next.y;
@@ -128,6 +139,8 @@ export function initTouch(): void {
       if (el) {
         el.style.left = `${(next.x / 100) * surface.width + surface.left}px`;
         el.style.top = `${(next.y / 100) * surface.height + surface.top}px`;
+        const handle = root.querySelector<HTMLElement>(`[data-touch-resize="${drag.id}"]`)!;
+        positionLiveHandle(handle,el);
       }
       return;
     }
@@ -140,14 +153,19 @@ export function initTouch(): void {
     touchAdapter.record(touchState);
     el.querySelector<HTMLElement>('.stick-knob')!.style.transform = `translate(${dx * TOUCH.knobTravel}px,${dy * TOUCH.knobTravel}px)`;
   };
+  function positionLiveHandle(handle: HTMLElement,el: HTMLElement): void {
+    handle.style.left=`${Math.max(22,Math.min(root.clientWidth-22,parseFloat(el.style.left)+parseFloat(el.style.width)*.35))}px`;
+    handle.style.top=`${Math.max(22,Math.min(root.clientHeight-22,parseFloat(el.style.top)+parseFloat(el.style.height)*.35))}px`;
+  }
   root.addEventListener('pointerdown', event => {
     if (editing) {
-      const el = (event.target as HTMLElement).closest<HTMLElement>('[data-control]');
+      const handle = (event.target as HTMLElement).closest<HTMLElement>('[data-touch-resize]');
+      const el = handle ? root.querySelector<HTMLElement>(`[data-control="${handle.dataset.touchResize}"]`) : (event.target as HTMLElement).closest<HTMLElement>('[data-control]');
       if (!el) return;
       event.preventDefault();
       const id = el.dataset.control as Control;
       if ([...drags.values()].some(d => d.id === id)) return;
-      el.setPointerCapture(event.pointerId);
+      (handle || el).setPointerCapture(event.pointerId);
       selected = id;
       root.querySelectorAll('[data-control]').forEach(button => {
         const active = (button as HTMLElement).dataset.control === id;
@@ -155,10 +173,11 @@ export function initTouch(): void {
         button.setAttribute('aria-pressed', String(active));
       });
       renderEditor();
+      root.querySelectorAll<HTMLElement>('[data-touch-resize]').forEach(h => { const active=h.dataset.touchResize===id; h.hidden=!active; h.tabIndex=active?0:-1; });
       el.classList.add('dragging');
       // Start at the rendered center, preserving the finger's grab offset after responsive packing.
       const placement = { ...draft[id], x: (parseFloat(el.style.left)-surface.left)/surface.width*100, y: (parseFloat(el.style.top)-surface.top)/surface.height*100 };
-      drags.set(event.pointerId, { id, startX: event.clientX, startY: event.clientY, placement, moved: false });
+      drags.set(event.pointerId, { id, startX: event.clientX, startY: event.clientY, placement, resize: !!handle, original:{...draft[id]} });
       return;
     }
     if((event.target as HTMLElement).closest('[data-touch-more]')) {
@@ -179,8 +198,9 @@ export function initTouch(): void {
     const drag = drags.get(event.pointerId);
     if (drag) {
       drags.delete(event.pointerId);
+      if(event.type!=='pointerup') draft[drag.id]={...drag.original};
       root.querySelector(`[data-control="${drag.id}"]`)?.classList.remove('dragging');
-      if (drag.moved && drags.size === 0) render();
+      if (drags.size === 0) render();
       return;
     }
     const id = pointers.get(event.pointerId); if (!id) return;
@@ -198,16 +218,7 @@ export function initTouch(): void {
     const input = event.target as HTMLInputElement;
     if (input.hasAttribute('data-touch-selected')) {
       selected = input.value as Control;
-      const slider = bar.querySelector<HTMLInputElement>('[data-touch-size]');
-      if (slider) {
-        slider.value = String(draft[selected].size);
-        if (slider.nextElementSibling) slider.nextElementSibling.textContent = `${slider.value}px`;
-      }
-      render(); return;
-    }
-    if (input.hasAttribute('data-touch-size')) {
-      draft[selected].size = Number(input.value);
-      if (input.nextElementSibling) input.nextElementSibling.textContent = `${input.value}px`;
+      bar.querySelector('[data-touch-size-output]')!.textContent = `${draft[selected].size}px`;
       render(); return;
     }
     if (!input.hasAttribute('data-touch-opacity')) return;
@@ -241,44 +252,70 @@ export function initTouch(): void {
         const active = (el as HTMLElement).dataset.control === selected;
         el.classList.toggle('is-selected', active); el.setAttribute('aria-pressed', String(active));
       });
+      root.querySelectorAll<HTMLElement>('[data-touch-resize]').forEach(h => { const active=h.dataset.touchResize===selected; h.hidden=!active; h.tabIndex=active?0:-1; });
       renderEditor();
     }
   });
+  root.addEventListener('keydown',event => {
+    const handle = (event.target as HTMLElement).closest<HTMLElement>('[data-touch-resize]');
+    if (!editing || !handle || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const id = handle.dataset.touchResize as Control;
+    draft[id] = resizePlacement(draft[id],['ArrowRight','ArrowUp'].includes(event.key)?4:-4,0);
+    render(); renderEditor(); root.querySelector<HTMLElement>(`[data-touch-resize="${id}"]`)?.focus();
+  });
   const screens = document.getElementById('screens')!;
-  let previewDrag: { pointer: number; id: Control; el: HTMLElement; startX: number; startY: number; placement: Placement; width: number; height: number } | null = null;
+  let previewDrag: { pointer: number; id: Control; el: HTMLElement; startX: number; startY: number; placement: Placement; width: number; height: number; resize: boolean; original: Placement } | null = null;
   screens.addEventListener('pointerdown', event => {
-    const el = (event.target as HTMLElement).closest<HTMLElement>('[data-preview]');
+    const handle = (event.target as HTMLElement).closest<HTMLElement>('[data-preview-resize]');
+    const el = handle ? screens.querySelector<HTMLElement>(`[data-preview="${handle.dataset.previewResize}"]`) : (event.target as HTMLElement).closest<HTMLElement>('[data-preview]');
     if (!el || previewDrag) return;
     event.preventDefault();
     const id = el.dataset.preview as Control, rect = el.parentElement!.getBoundingClientRect();
     selectPreview(id);
-    el.setPointerCapture(event.pointerId);
+    (handle || el).setPointerCapture(event.pointerId);
     const rendered = el.getBoundingClientRect();
     const placement = { ...state.settings.touchLayout[id], x:(rendered.x+rendered.width/2-rect.x)/rect.width*100, y:(rendered.y+rendered.height/2-rect.y)/rect.height*100 };
-    previewDrag = { pointer: event.pointerId, id, el, startX: event.clientX, startY: event.clientY, placement, width: rect.width, height: rect.height };
+    previewDrag = { pointer: event.pointerId, id, el, startX: event.clientX, startY: event.clientY, placement, width: rect.width, height: rect.height, resize: !!handle, original:{...state.settings.touchLayout[id]} };
   });
   screens.addEventListener('pointermove', event => {
     if (!previewDrag || previewDrag.pointer !== event.pointerId) return;
     event.preventDefault();
-    const d = previewDrag, p = movePlacement(d.placement,(event.clientX-d.startX)/d.width*100,(event.clientY-d.startY)/d.height*100);
+    const d = previewDrag, p = d.resize ? resizePlacement(d.placement,event.clientX-d.startX,event.clientY-d.startY,PREVIEW_SCALE) : movePlacement(d.placement,(event.clientX-d.startX)/d.width*100,(event.clientY-d.startY)/d.height*100);
     setPreviewPosition(d.el,p);
+    positionPreviewHandle(d.id,d.el,p.size);
+    updatePreviewInfo(d.id,p);
   });
   const releasePreview = (event: PointerEvent) => {
     if (!previewDrag || previewDrag.pointer !== event.pointerId) return;
     const d = previewDrag; previewDrag = null;
     if (event.type === 'pointerup' && Math.hypot(event.clientX-d.startX,event.clientY-d.startY)>2) {
-      Object.assign(state.settings.touchLayout[d.id], movePlacement(d.placement,(event.clientX-d.startX)/d.width*100,(event.clientY-d.startY)/d.height*100));
+      if (d.resize) state.settings.touchLayout[d.id].size=resizePlacement(d.original,event.clientX-d.startX,event.clientY-d.startY,PREVIEW_SCALE).size;
+      else Object.assign(state.settings.touchLayout[d.id], movePlacement(d.placement,(event.clientX-d.startX)/d.width*100,(event.clientY-d.startY)/d.height*100));
       saveState(); bus.emit('settings:changed');
     }
-    refreshPreview(d.id);
+    refreshPreview();
   };
   for (const name of ['pointerup','pointercancel','lostpointercapture']) screens.addEventListener(name,releasePreview as EventListener);
   screens.addEventListener('click', event => {
     const el = (event.target as HTMLElement).closest<HTMLElement>('[data-preview]');
     if (el) selectPreview(el.dataset.preview as Control);
   });
+  screens.addEventListener('keydown',event => {
+    const handle=(event.target as HTMLElement).closest<HTMLElement>('[data-preview-resize]');
+    if (!handle || !['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+    event.preventDefault();
+    const id=handle.dataset.previewResize as Control;
+    state.settings.touchLayout[id]=resizePlacement(state.settings.touchLayout[id],['ArrowRight','ArrowUp'].includes(event.key)?4:-4,0);
+    saveState(); bus.emit('settings:changed'); refreshPreview();
+  });
+  let lastPreview: Element | null = null;
+  new MutationObserver(() => {
+    const preview=screens.querySelector('.touch-preview');
+    if(preview!==lastPreview) {lastPreview=preview; if(preview) requestAnimationFrame(()=>refreshPreview());}
+  }).observe(screens,{childList:true,subtree:true});
   window.addEventListener('blur', resetTouch);
-  window.addEventListener('resize', () => { drags.clear(); previewDrag = null; if (editing) renderEditor(); render(); });
+  window.addEventListener('resize', () => { drags.clear(); previewDrag = null; if (editing) renderEditor(); render(); refreshPreview(); });
   document.addEventListener('visibilitychange', resetTouch);
   new MutationObserver(() => { if (document.getElementById('screens')!.childElementCount) resetTouch(); }).observe(document.getElementById('screens')!, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
   bus.on('settings:changed', sync); onLangChange(() => { render(); if (editing) renderEditor(); }); sync();
@@ -293,47 +330,63 @@ export function touchSettings(): string {
     <button class="btn" data-action="editTouch">${t('touch.edit')} · ${t('touch.save')} / ${t('touch.cancel')}</button>
     <p>${t('touch.previewHint')}</p>
     <div class="touch-preview" aria-label="${t('touch.preview')}" style="--touch-opacity:${s.touchOpacity}">${(Object.keys(s.touchLayout) as Control[]).map(id => {
-      const p = s.touchLayout[id], size = Math.max(44,p.size/2);
-      return `<button type="button" data-preview="${id}" aria-label="${t(`touch.${id}`)}" aria-pressed="${id === 'stick'}" style="left:${previewCoordinate(p.x,size)};top:${previewCoordinate(p.y,size)};width:${size}px;height:${size}px">${id === 'stick' ? '✥' : t(`touch.${id}`)}</button>`;
+      const p = s.touchLayout[id], size = previewSize(p.size);
+      return `<button type="button" data-preview="${id}" aria-label="${t(`touch.${id}`)}" aria-pressed="${id === 'stick'}" style="left:${previewCoordinate(p.x,size)};top:${previewCoordinate(p.y,size)};width:${size}px;height:${size}px">${id === 'stick' ? '✥' : t(`touch.${id}`)}</button>${resizeHandle(id,p.size,0,0,'preview',id==='stick')}`;
     }).join('')}</div>
-    <label>${t('touch.selected')} <select data-touch-preview-selected>${(Object.keys(s.touchLayout) as Control[]).map(id => `<option value="${id}">${t(`touch.${id}`)}</option>`).join('')}</select></label>
-    <label>${t('touch.size')} <input type="range" min="${TOUCH_LAYOUT.minSize}" max="${TOUCH_LAYOUT.maxSize}" value="${s.touchLayout.stick.size}" data-touch="stick" data-axis="size" data-preview-size><output>${s.touchLayout.stick.size}px</output></label>
-    <details><summary>${t('touch.advanced')}</summary>${(Object.keys(s.touchLayout) as Control[]).map(id => `<fieldset><legend>${t(`touch.${id}`)}</legend>${(['size', 'x', 'y'] as const).map(axis => `<label>${t(`touch.${axis}`)} <input type="range" min="${axis === 'size' ? TOUCH_LAYOUT.minSize : TOUCH_LAYOUT.minPercent}" max="${axis === 'size' ? TOUCH_LAYOUT.maxSize : TOUCH_LAYOUT.maxPercent}" value="${s.touchLayout[id][axis]}" data-touch="${id}" data-axis="${axis}"><output>${s.touchLayout[id][axis]}${axis === 'size' ? 'px' : '%'}</output></label>`).join('')}</fieldset>`).join('')}</details>
+    <div class="touch-preview-info" aria-live="polite"><strong data-preview-name>${t('touch.stick')}</strong><output data-preview-dimensions>${s.touchLayout.stick.size}px</output><small>${t('touch.resizeHint')}</small></div>
     <button class="btn" data-action="resetTouch">${t('touch.reset')}</button></div>`;
 }
 function selectPreview(id: Control): void {
-  const select = document.querySelector<HTMLSelectElement>('[data-touch-preview-selected]');
-  if (select) select.value = id;
-  const size = document.querySelector<HTMLInputElement>('[data-preview-size]');
-  if (size) size.dataset.touch = id;
   document.querySelectorAll<HTMLElement>('[data-preview]').forEach(el => el.setAttribute('aria-pressed',String(el.dataset.preview===id)));
-  refreshPreview(id);
+  document.querySelectorAll<HTMLElement>('[data-preview-resize]').forEach(el => { const active=el.dataset.previewResize===id; el.hidden=!active; el.tabIndex=active?0:-1; });
+  const el=document.querySelector<HTMLElement>(`[data-preview="${id}"]`);
+  if(el) positionPreviewHandle(id,el,state.settings.touchLayout[id].size);
+  updatePreviewInfo(id,state.settings.touchLayout[id]);
+}
+const PREVIEW_SCALE = 0.6;
+const previewSize = (size: number): number => TOUCH_LAYOUT.minSize+(size-TOUCH_LAYOUT.minSize)*PREVIEW_SCALE;
+function resizeHandle(id: Control,size: number,x: number,y: number,kind: 'touch' | 'preview',active: boolean): string {
+  return `<span class="touch-resize-handle" data-${kind}-resize="${id}" role="slider" aria-label="${t('touch.resize', {name:t(`touch.${id}`)})}" aria-valuemin="${TOUCH_LAYOUT.minSize}" aria-valuemax="${TOUCH_LAYOUT.maxSize}" aria-valuenow="${size}" tabindex="${active?0:-1}" ${active?'':'hidden'} style="left:${x}px;top:${y}px"><span aria-hidden="true">⤡</span></span>`;
 }
 const previewCoordinate = (percent: number,size: number): string => `clamp(${size/2+2}px, ${percent}%, calc(100% - ${size/2+2}px))`;
 function setPreviewPosition(el: HTMLElement,p: Placement): void {
-  const size = Math.max(44,p.size/2);
+  const size = previewSize(p.size);
   Object.assign(el.style,{left:previewCoordinate(p.x,size),top:previewCoordinate(p.y,size),width:`${size}px`,height:`${size}px`});
 }
-function refreshPreview(id: Control): void {
-  const p = state.settings.touchLayout[id], preview = document.querySelector<HTMLElement>(`[data-preview="${id}"]`);
-  if (preview) setPreviewPosition(preview,p);
-  document.querySelectorAll<HTMLInputElement>(`[data-touch="${id}"]`).forEach(input => {
-    const axis = input.dataset.axis as keyof Placement; input.value = String(p[axis]);
-    if (input.nextElementSibling) input.nextElementSibling.textContent = `${p[axis]}${axis==='size'?'px':'%'}`;
+function positionPreviewHandle(id: Control,el: HTMLElement,size: number): void {
+  const handle=document.querySelector<HTMLElement>(`[data-preview-resize="${id}"]`),r=el.getBoundingClientRect(),parent=el.parentElement!.getBoundingClientRect();
+  if(handle) {
+    handle.style.left=`${Math.max(22,Math.min(parent.width-22,r.x-parent.x+r.width*.85))}px`;
+    handle.style.top=`${Math.max(22,Math.min(parent.height-22,r.y-parent.y+r.height*.85))}px`;
+    handle.setAttribute('aria-valuenow',String(size));
+  }
+}
+function updatePreviewInfo(id: Control,p: Placement): void {
+  const name=document.querySelector('[data-preview-name]'),dimensions=document.querySelector('[data-preview-dimensions]');
+  if(name) name.textContent=t(`touch.${id}`);
+  if(dimensions) dimensions.textContent=`${p.size}px`;
+}
+function refreshPreview(): void {
+  const preview=document.querySelector<HTMLElement>('.touch-preview');
+  if(!preview || preview.clientWidth<240 || preview.clientHeight<240) return;
+  const saved=state.settings.touchLayout,scaled=structuredClone(saved);
+  Object.values(scaled).forEach(p=>{p.size=previewSize(p.size);});
+  const layout=resolveTouchLayout(scaled,preview.clientWidth,preview.clientHeight,false,true,false);
+  (Object.keys(saved) as Control[]).forEach(id=>{
+    const el=preview.querySelector<HTMLElement>(`[data-preview="${id}"]`),p=layout[id]!;
+    if(el) {
+      Object.assign(el.style,{left:`${p.x}px`,top:`${p.y}px`,width:`${p.size}px`,height:`${p.size}px`});
+      positionPreviewHandle(id,el,saved[id].size);
+      if(el.getAttribute('aria-pressed')==='true') updatePreviewInfo(id,saved[id]);
+    }
   });
 }
 export function changeTouch(input: HTMLInputElement): boolean {
-  if (input.hasAttribute('data-touch-preview-selected')) { selectPreview(input.value as Control); return true; }
   if (input.hasAttribute('data-touch-mode')) state.settings.touchMode = input.value as 'auto' | 'on' | 'off';
   else if (input.hasAttribute('data-touch-opacity')) {
     state.settings.touchOpacity = clampTouchOpacity(Number(input.value) / 100);
     if (input.nextElementSibling) input.nextElementSibling.textContent = `${input.value}%`;
     document.querySelector<HTMLElement>('.touch-preview')?.style.setProperty('--touch-opacity', String(state.settings.touchOpacity));
-  } else if (input.dataset.touch) {
-    const id = input.dataset.touch as Control, axis = input.dataset.axis as keyof Placement;
-    state.settings.touchLayout[id][axis] = Number(input.value);
-    if (input.nextElementSibling) input.nextElementSibling.textContent = `${input.value}${axis === 'size' ? 'px' : '%'}`;
-    refreshPreview(id);
   } else return false;
   saveState(); bus.emit('settings:changed'); return true;
 }

@@ -112,7 +112,7 @@ in-field editor, sets opacity to 40%, resumes play and confirms both values
 survive a reload. See [public release proof](public-release-evidence-5.1.json).
 The final documentation commit adds this evidence without changing runtime assets.
 
-## steel-frontier layout follow-up
+## Previous steel-frontier layout follow-up
 
 The layout editor now uses a draft with explicit Save/Cancel, selectable
 44–150px diameters and mirrored right/left hand presets. Opacity previews during
@@ -138,3 +138,26 @@ the public URL, with zero runtime errors. Tested assets:
 `index-DxyMFbaw.js` and `index-CUfLc1SG.css`. The public touch test repeated
 Save/reload, Cancel/Esc, presets, preview drag/resize and paused Settings return.
 The evidence-only follow-up commit does not alter these runtime assets.
+
+## Direct drag / resize follow-up
+
+The user's correction replaces size/position sliders with manipulation of the
+controls themselves. Settings lets players drag any joystick/button to position
+it, tap to select it, and drag its gold corner handle to resize. A live name and
+diameter readout provides feedback. The full in-field editor uses the same
+handles and retains Save/Cancel. Coordinate forms and size sliders are removed;
+opacity remains independently adjustable.
+
+Handles have 44px touch targets, clamp requested diameter to 44–150px and support
+arrow keys. The Settings control area fits portrait width and resolves overlaps.
+Pointer capture keeps gestures active beyond the selected button; canceled
+touches restore the pending preview without changing saved settings. Settings
+commits on release; resizing preserves the requested position.
+
+Build, lint (zero errors; eight existing warnings), formatting, layout unit and
+input regression checks passed. Browser verification includes four gameplay
+viewports, handle resizing, lower/upper size limits, no position/size sliders,
+Save/reload and Cancel/Esc. At 390×844, native Chrome touch events verify moving
+the joystick, resizing a button and interrupting a resize with touchCancel.
+English/Chinese portrait and landscape editor/Settings screenshots were reviewed.
+This is browser touch emulation; physical phones remain untested.

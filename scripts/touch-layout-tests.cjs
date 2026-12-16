@@ -1,6 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 const assert=require('node:assert/strict'),load=require('./pure-loader.cjs')();
-const {resolveTouchLayout,defaultLayout,presetLayout,clampTouchOpacity,movePlacement,TOUCH_LAYOUT}=load('src/input/touchLayout.ts');
+const {resolveTouchLayout,defaultLayout,presetLayout,clampTouchOpacity,movePlacement,resizePlacement,TOUCH_LAYOUT}=load('src/input/touchLayout.ts');
 const right=presetLayout('right'),left=presetLayout('left');
 for(const id of Object.keys(right)) {
   assert.equal(left[id].x,100-right[id].x);
@@ -11,6 +11,12 @@ assert.equal(clampTouchOpacity(0.05),TOUCH_LAYOUT.minOpacity);
 assert.equal(clampTouchOpacity(4),TOUCH_LAYOUT.maxOpacity);
 assert.equal(clampTouchOpacity(Number.NaN),TOUCH_LAYOUT.defaultOpacity);
 const origin=defaultLayout().stick;
+assert.equal(resizePlacement(origin,20,10).size,142);
+assert.equal(resizePlacement(origin,-100,-100).size,44);
+assert.equal(resizePlacement(origin,100,100).size,150);
+assert.equal(resizePlacement(origin,Number.NaN,Number.NaN).size,112);
+assert.equal(resizePlacement(origin,6,6,0.6).size,132);
+assert.equal(resizePlacement(origin,20,10).x,origin.x);
 const moved=movePlacement(origin,120,-120);
 assert.equal(moved.x,TOUCH_LAYOUT.maxPercent);assert.equal(moved.y,TOUCH_LAYOUT.minPercent);assert.equal(moved.size,origin.size);
 const still=movePlacement(origin,0,0);

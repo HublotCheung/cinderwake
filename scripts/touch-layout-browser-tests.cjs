@@ -11,6 +11,12 @@ const fs=require('node:fs');
     assert.equal(await page.locator('script[type=module]').getAttribute('src'),expectedScript,'verify the tested runtime matches the build');
     const boot=()=>page.waitForFunction(()=>document.querySelector('#boot')?.style.display==='none');
     await boot();
+    const dragBy=async(locator,dx,dy)=>{
+      await locator.scrollIntoViewIfNeeded();
+      const box=await locator.boundingBox(); assert(box,'drag target is visible');
+      await page.mouse.move(box.x+box.width/2,box.y+box.height/2);
+      await page.mouse.down(); await page.mouse.move(box.x+box.width/2+dx,box.y+box.height/2+dy,{steps:8}); await page.mouse.up();
+    };
     await page.evaluate(()=>window.__CINDERWAKE__.startLevel(0));
     await page.waitForFunction(()=>window.__CINDERWAKE__.game.scene.getScene('Game').player?.onGround);
     await page.locator('.act-card-layer.is-active').waitFor({state:'detached'});
@@ -58,8 +64,10 @@ const fs=require('node:fs');
     assert.deepEqual(afterDrag,beforeDrag,'draft must not mutate saved settings');
     const movedBox=await page.locator('[data-control=stick]').boundingBox();
     assert(movedBox.x>stickBox.x+30&&movedBox.y<stickBox.y-15,'drag preview must move');
-    await page.locator('[data-touch-size]').fill('100');
-    assert.equal(await page.locator('[data-touch-size]').inputValue(),'100');
+    assert.equal(await page.locator('#touch-edit-bar input[type=range]:not([data-touch-opacity])').count(),0,'editor has no position or size sliders');
+    await dragBy(page.locator('[data-touch-resize=stick]'),-6,-6);
+    assert.equal(await page.locator('[data-touch-size-output]').innerText(),'100px');
+    assert.deepEqual(await page.evaluate(()=>({...window.__CINDERWAKE__.state.settings.touchLayout.stick})),beforeDrag,'handle resize stays in draft');
     await page.locator('[data-touch-opacity]').fill('40');
     await page.waitForFunction(()=>Math.abs(Number(getComputedStyle(document.querySelector('[data-control=attack]')).opacity)-0.4)<0.03);
     assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchOpacity),0.72,'opacity stays draft until Save');
@@ -97,11 +105,58 @@ const fs=require('node:fs');
     await page.mouse.down();await page.mouse.move(previewBox.x+previewBox.width/2+25,previewBox.y+previewBox.height/2-20,{steps:4});await page.mouse.up();
     assert(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.x)>previewSetting.x,'settings preview drag saves');
     assert(previewBefore);
-    await page.locator('[data-preview-size]').fill('80');
+    assert.equal(await page.locator('.touch-settings input[type=range]:not([data-touch-opacity])').count(),0,'settings has no size/position sliders');
+    assert.equal(await page.locator('.touch-settings fieldset').count(),0,'legacy coordinate controls are removed');
+    await dragBy(page.locator('[data-preview-resize=skill1]'),12,9.6);
     assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),80);
-    await page.locator('.touch-settings summary').click();
-    await page.locator('fieldset [data-touch=skill1][data-axis=size]').fill('80');
-    await page.locator('[data-touch=skill1][data-axis=x]').fill('82');
+    await page.locator('[data-preview=stick]').tap();
+    const beforeResize=await page.evaluate(()=>({...window.__CINDERWAKE__.state.settings.touchLayout.stick}));
+    await dragBy(page.locator('[data-preview-resize=stick]'),6,6);
+    const resizedStick=await page.evaluate(()=>({...window.__CINDERWAKE__.state.settings.touchLayout.stick}));
+    assert.equal(resizedStick.size,beforeResize.size+20);
+    assert.equal(resizedStick.x,beforeResize.x,'resize must not move the joystick');
+    await dragBy(page.locator('[data-preview-resize=stick]'),-6,-6);
+    assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.stick.size),beforeResize.size);
+    await page.locator('[data-preview=skill1]').tap();
+    await dragBy(page.locator('[data-preview-resize=skill1]'),150,100);
+    assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),150);
+    await dragBy(page.locator('[data-preview-resize=skill1]'),-150,-100);
+    assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),44);
+    await dragBy(page.locator('[data-preview-resize=skill1]'),12,9.6);
+    assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),80);
+    await page.locator('[data-preview-resize=skill1]').focus();
+    await page.keyboard.press('ArrowRight');assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),84);
+    await page.keyboard.press('ArrowLeft');assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),80);
+    await page.setViewportSize({width:390,height:844});
+    await page.waitForFunction(()=>document.querySelector('#touch-controls')?.dataset.viewport==='390x844');
+    await page.locator('.touch-preview').scrollIntoViewIfNeeded();
+    const previewRects=await page.locator('.touch-preview button').evaluateAll(buttons=>buttons.map(b=>{
+      const r=b.getBoundingClientRect(),parent=b.parentElement.getBoundingClientRect();
+      return {x:r.x-parent.x,y:r.y-parent.y,w:r.width,h:r.height,parentW:parent.width,parentH:parent.height};
+    }));
+    for(let i=0;i<previewRects.length;i++) {
+      const r=previewRects[i];assert(r.w>=44&&r.x>=0&&r.y>=0&&r.x+r.w<=r.parentW&&r.y+r.h<=r.parentH);
+      for(let j=0;j<i;j++) {const q=previewRects[j];assert(r.x+r.w+7.8<=q.x||q.x+q.w+7.8<=r.x||r.y+r.h+7.8<=q.y||q.y+q.h+7.8<=r.y,'settings preview must keep controls apart');}
+    }
+    const cdp=await page.context().newCDPSession(page);
+    const touchDragBy=async(locator,dx,dy,cancel=false)=>{
+      await locator.scrollIntoViewIfNeeded();const b=await locator.boundingBox();assert(b);
+      const x=b.x+b.width/2,y=b.y+b.height/2;
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y,id:7}]});
+      for(let step=1;step<=6;step++) await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x+dx*step/6,y:y+dy*step/6,id:7}]});
+      await cdp.send('Input.dispatchTouchEvent',{type:cancel?'touchCancel':'touchEnd',touchPoints:[]});
+    };
+    const beforeTouch=await page.evaluate(()=>({...window.__CINDERWAKE__.state.settings.touchLayout.stick}));
+    await touchDragBy(page.locator('[data-preview=stick]'),20,-24);
+    assert.notDeepEqual(await page.evaluate(()=>({...window.__CINDERWAKE__.state.settings.touchLayout.stick})),beforeTouch,'native touch moves joystick in settings');
+    const beforeCancel=await page.evaluate(()=>JSON.stringify(window.__CINDERWAKE__.state.settings.touchLayout.stick));
+    await touchDragBy(page.locator('[data-preview-resize=stick]'),6,6,true);
+    assert.equal(await page.evaluate(()=>JSON.stringify(window.__CINDERWAKE__.state.settings.touchLayout.stick)),beforeCancel,'touch cancel discards pending resize');
+    await page.locator('[data-preview=skill1]').tap();
+    await touchDragBy(page.locator('[data-preview-resize=skill1]'),6,6);
+    assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),100,'native touch handle resizes');
+    await touchDragBy(page.locator('[data-preview-resize=skill1]'),-6,-6);
+    assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),80);
     await page.reload();await boot();
     assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.skill1.size),80);
     assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.touchOpacity),0.4);
@@ -120,9 +175,9 @@ const fs=require('node:fs');
       copyright:'© 2026 Hublot_Cheung · Non-commercial study and collaboration only.',
       base:process.env.GAME_URL||'http://localhost:4173/',expectedScript,
       viewports:['844x390','390x844','768x1024','667x375'],
-      checks:['44px targets / 8px gaps','portrait skill drawer and real skill tap','draft drag/size/opacity isolation','Save and reload persistence','Cancel preset/opacity','Escape discards reset','left/right presets','settings preview drag/resize','paused return to settings','title settings editor'],
+      checks:['44px targets / 8px gaps','portrait skill drawer and real skill tap','draft move/handle resize/opacity isolation','Save and reload persistence','Cancel preset/opacity','Escape discards reset','left/right presets','settings button and joystick drag/handle resize','44–150px limits','keyboard resize handle','no position or size sliders','portrait native touch drag and resize','touchCancel discards pending resize','settings preview bounds / gaps','paused return to settings','title settings editor'],
       runtimeErrors:errors,device:'Chrome mobile touch emulation; physical phones not tested'
     },null,2)+'\n');
-    console.log('PASS four mobile viewports, skill tap, draft drag/resize/opacity, Save/reload, Cancel/Escape, mirrored presets, settings drag and paused return');
+    console.log('PASS four mobile viewports, skill tap, direct button/joystick drag and handle resize, native portrait touch/touchCancel, 44–150px limits, no position/size sliders, Save/reload, Cancel/Escape, presets and paused Settings return');
   }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

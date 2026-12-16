@@ -37,8 +37,8 @@ to expeditions.
   permanent unlocks and return directly to play. Room signs expose combat,
   traversal, reward, forge and rest beats; repeated patrol rooms are separated.
 - **Arrange the touch HUD:** tap the new **✥** HUD button to pause and drag any
-  joystick or button directly on the field. Select a button to resize it, choose
-  a right/left hand preset, and preview opacity from 30–100%. **Save** applies
+  joystick or button directly on the field. Select it and drag its gold handle
+  to resize, choose a right/left hand preset, and preview opacity from 30–100%. **Save** applies
   the draft locally; **Cancel / Esc** discards it. Settings also offers a
   draggable preview and direct access to the editor.
 - **Read the equipment:** original pixel silhouettes appear in hand and on
@@ -190,9 +190,9 @@ Legacy unlocks are not revoked; the revised thresholds govern new unlocks.
 
 ## Mobile controls and display
 
-Touch controls appear automatically on touch devices, or can be forced on/off in Settings. Tap **✥ in the HUD**, or **Adjust controls in Settings**, to open the layout editor. Drag any control from its current displayed position, tap it or select it from the list, and adjust its **44–150px diameter**. **Right hand / Left hand** presets mirror the arrangement. **30–100% opacity** previews immediately, including while editing. **Save** persists the draft; **Cancel / Esc** discards all changes, including preset/reset/opacity edits. Returning from Settings keeps the game paused.
+Touch controls appear automatically on touch devices, or can be forced on/off in Settings. In the **Settings control area**, drag the joystick or any button to move it; tap it and drag its **gold corner handle** to change its **44–150px diameter**. The selected control's name and diameter update live. Changes save on release; canceled touches discard the pending change. Position and diameter are adjusted directly on the controls.
 
-The Settings preview supports dragging and selecting controls with a selected-diameter slider. These direct settings save immediately; exact per-control coordinates remain under **Advanced coordinates**. Small screens adapt button size and spacing without overwriting your requested layout. The editing workflow follows steel-frontier, with CINDERWAKE's nine controls and portrait control area.
+Tap **✥ in the HUD**, or **Adjust controls in Settings**, for the full editor, which uses the same drag and gold-handle gestures. **Right hand / Left hand** presets mirror the arrangement; **30–100% opacity** previews immediately. **Save** persists the draft; **Cancel / Esc** discards it. Returning from Settings keeps the game paused. Small screens adapt spacing without overwriting requested dimensions. Both editors have removed position/diameter sliders and coordinate forms. Focus a gold handle and use arrow keys for accessible resizing.
 
 Multi-touch supports moving and jumping/firing together. Pull the joystick down to crouch. Pointer capture and cancel handling release held input when pausing, switching scenes or losing focus. HUD buttons open pause, journal and map.
 
@@ -342,10 +342,10 @@ Public references informed pacing and interaction principles; their assets and g
 - 保留四章专属音乐、主题 Boss、多语言、无限射击能力、限时无敌、下蹲射击和标准映射手柄支持。
 
 参考 steel-frontier 优化触屏布局：游玩中点 **✥** 或从设置页进入编辑器，
-拖动按键调整位置，点选后调整 **44–150px** 直径，切换左右手预设，
+拖动按键调整位置，点选后拖动**金色缩放手柄**调整 **44–150px** 直径，切换左右手预设，
 实时预览 **30%–100%** 透明度。点“保存”才写入本机，“取消”或 Esc 放弃全部
-草稿修改。设置页也可拖动预览、选择按键调整尺寸，高级坐标可展开；这些直接
-设置即时保存。从设置进入编辑器后返回，游戏仍保持暂停。
+草稿修改。设置页直接拖动摇杆／按键改位置，点选后拖动金色手柄改大小，松手保存；
+位置和大小滑杆及高级坐标表单已移除。从设置进入完整编辑器后返回，游戏仍保持暂停。
 
 测试已覆盖 Chrome 手机尺寸与原生多点触控模拟；实体手机、USB/蓝牙手柄仍需实机体验验证。
 

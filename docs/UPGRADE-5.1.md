@@ -33,9 +33,12 @@ editor bar selects a control to resize from **44–150px**, provides mirrored
 Following steel-frontier's workflow, edits remain a draft until **Save**;
 **Cancel / Esc** discards position, size, opacity, preset and reset changes.
 Drag starts at the displayed center, avoiding jumps after responsive packing.
-Settings adds a draggable/selectable preview, selected-diameter slider and
-editor entry; returning to Settings keeps play paused. Direct Settings changes
-save immediately, with individual coordinate sliders under an advanced foldout.
+Settings supports dragging the joystick/buttons to move them and dragging a
+selected control's gold handle to resize it. The live editor uses the same
+gesture. Position/diameter sliders and the coordinate foldout have been removed.
+Settings saves on release and discards canceled touches; the full editor retains
+Save/Cancel. Resize handles support arrow keys. Returning to Settings keeps play
+paused.
 
 ## Verification
 
@@ -89,5 +92,6 @@ credentials retain the limitations in the existing device/packaging documents.
 工具条可选中按键调整 44–150px 直径、切换左右手预设，并实时预览 30%–100%
 透明度。参考 steel-frontier，位置、大小与透明度仅在点“保存”后写入本机；
 “取消”或 Esc 放弃本次全部修改。拖动从按键实际显示位置开始，避免适配后跳动。
-设置页支持拖动／点选预览与选中按键尺寸滑杆，可进入完整编辑器；返回时仍暂停。
-高级坐标设置可展开，设置页直接操作即时保存。
+设置页直接拖动摇杆和按键调整位置，点选后拖动金色手柄缩放；画内编辑器使用
+相同手势。位置／大小滑杆和高级坐标表单已移除。设置页松手保存，取消触摸
+丢弃当前修改；完整编辑器保留保存／取消，返回设置时仍保持暂停。

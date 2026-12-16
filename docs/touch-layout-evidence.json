@@ -1,7 +1,7 @@
 {
   "copyright": "© 2026 Hublot_Cheung · Non-commercial study and collaboration only.",
-  "base": "https://hublotcheung.github.io/cinderwake/?lang=en",
-  "expectedScript": "./assets/index-DxyMFbaw.js",
+  "base": "http://localhost:4173/",
+  "expectedScript": "./assets/index-AMW2r6GX.js",
   "viewports": [
     "844x390",
     "390x844",
@@ -11,12 +11,18 @@
   "checks": [
     "44px targets / 8px gaps",
     "portrait skill drawer and real skill tap",
-    "draft drag/size/opacity isolation",
+    "draft move/handle resize/opacity isolation",
     "Save and reload persistence",
     "Cancel preset/opacity",
     "Escape discards reset",
     "left/right presets",
-    "settings preview drag/resize",
+    "settings button and joystick drag/handle resize",
+    "44–150px limits",
+    "keyboard resize handle",
+    "no position or size sliders",
+    "portrait native touch drag and resize",
+    "touchCancel discards pending resize",
+    "settings preview bounds / gaps",
     "paused return to settings",
     "title settings editor"
   ],

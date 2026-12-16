@@ -33,6 +33,16 @@ export function movePlacement(start: Placement, dxPercent: number, dyPercent: nu
     y: clamp(start.y + (Number.isFinite(dyPercent) ? dyPercent : 0)),
   };
 }
+/** A diagonal corner drag changes diameter; preview scale keeps finger motion proportional. */
+export function resizePlacement(start: Placement, dx: number, dy: number, scale = 1): Placement {
+  const delta = (Number.isFinite(dx) ? dx : 0) + (Number.isFinite(dy) ? dy : 0);
+  return {
+    ...start,
+    size: Math.round(
+      Math.max(TOUCH_LAYOUT.minSize, Math.min(TOUCH_LAYOUT.maxSize, start.size + delta / scale)),
+    ),
+  };
+}
 export const defaultLayout = (): Record<Control, Placement> => ({
   stick: { x: 15, y: 74, size: 112 },
   jump: { x: 88, y: 72, size: 66 },
