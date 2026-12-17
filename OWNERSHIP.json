@@ -20,20 +20,2116 @@
       "sha256": "4fe9ed5a01a365e12771b7134d0efbc2a1a8de577f1e99d340de73ca4514d50f",
       "attribution": "Hublot_Cheung"
     },
+    "dist/art/cinderwake/README.md": {
+      "sha256": "de1d7638789ed4175cfec304d74cf60da495462b17773bda828c4eb5b5cd0b85",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/art-manifest.json": {
+      "sha256": "aa41b94d26ebd3a1eb6626deb48a828bcd2b3f67a70b1ca7d199fca7c26657db",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/boss-charge.png": {
+      "sha256": "bc7100df24e8430349b658087be939ff25a5d645f98cb64647e8ee45aab185df",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/boss-dead.png": {
+      "sha256": "d94c3de543d246708184cedfd3bfe5c2e1641dcf894a20c3471a161420e9859a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/boss-hurt.png": {
+      "sha256": "9691ab64e066e6486fc946b68416ea1740245e0aeb84a7cf64e472e82e850f48",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/boss-idle-0.png": {
+      "sha256": "9691ab64e066e6486fc946b68416ea1740245e0aeb84a7cf64e472e82e850f48",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/boss-idle-1.png": {
+      "sha256": "8bc9d071e1fade03a87add04a3c5f31408cbf417b5c4f4494320a7f75f339b21",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/boss-slam.png": {
+      "sha256": "3582509d0ecc37119d6505c35355b86970fe9b0cfb23ff4c85e6e3beaed44d05",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-0.png": {
+      "sha256": "c2433bf5f21dbb7121de7e22f64916d31634a5dddddebe4ccab5925bcb162fc6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-attack-0.png": {
+      "sha256": "cfc0f837c053f9ff2ae384964989aaaf77e4355d255bc8978015a2a9cf0bdbc5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-attack-1.png": {
+      "sha256": "38d6087ea2be9d020916e4397f536f52650e53bd3923dce467e279af08609bc3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-attack-2.png": {
+      "sha256": "cfc0f837c053f9ff2ae384964989aaaf77e4355d255bc8978015a2a9cf0bdbc5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-attack-3.png": {
+      "sha256": "26d183dc33804667c75fd60a7fe9e3467ccf3be69af6e0781d8e81625eb2beff",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-dead-0.png": {
+      "sha256": "81d36483d147d7a941a03d6eb34ea3aecfa721eef4c3f9e3c082f346d3210acb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-dead-1.png": {
+      "sha256": "81d36483d147d7a941a03d6eb34ea3aecfa721eef4c3f9e3c082f346d3210acb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-dead-2.png": {
+      "sha256": "81d36483d147d7a941a03d6eb34ea3aecfa721eef4c3f9e3c082f346d3210acb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-dead-3.png": {
+      "sha256": "81d36483d147d7a941a03d6eb34ea3aecfa721eef4c3f9e3c082f346d3210acb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-idle-0.png": {
+      "sha256": "c2433bf5f21dbb7121de7e22f64916d31634a5dddddebe4ccab5925bcb162fc6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-idle-1.png": {
+      "sha256": "c60aca3f350ea77c93713be0909e1022cf4247468ac597aa0cadfe669d60a645",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-idle-2.png": {
+      "sha256": "c2433bf5f21dbb7121de7e22f64916d31634a5dddddebe4ccab5925bcb162fc6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-idle-3.png": {
+      "sha256": "4042d9afab65f6a0320e9d9952b76e03a51261fb2a4bbc98a2af3260742f358a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-recover-0.png": {
+      "sha256": "6aabc2c718e6aa68dff9b6af5482232938b3cfadf6c49d0e153ca06bae816074",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-recover-1.png": {
+      "sha256": "6aabc2c718e6aa68dff9b6af5482232938b3cfadf6c49d0e153ca06bae816074",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-recover-2.png": {
+      "sha256": "6aabc2c718e6aa68dff9b6af5482232938b3cfadf6c49d0e153ca06bae816074",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-recover-3.png": {
+      "sha256": "6aabc2c718e6aa68dff9b6af5482232938b3cfadf6c49d0e153ca06bae816074",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-walk-0.png": {
+      "sha256": "c2433bf5f21dbb7121de7e22f64916d31634a5dddddebe4ccab5925bcb162fc6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-walk-1.png": {
+      "sha256": "8edcdc79cf023e7e11f076474b0124b561bc4af5118bd03dd2620bd660e951a3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-walk-2.png": {
+      "sha256": "c2433bf5f21dbb7121de7e22f64916d31634a5dddddebe4ccab5925bcb162fc6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-walk-3.png": {
+      "sha256": "ab45e2669e0903e2ff460e5c80eb4a78f3d88fa7b207bebecdf5fc025df6593a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-windup-0.png": {
+      "sha256": "458065d9e13022de303dd1b0b1e4dd0b2675aacb943c080998afa62e46d1a07b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-windup-1.png": {
+      "sha256": "ecd616cb328ea0d84fd1c4c4284de00a82ca6060b97e5514a83f0a01f43d6bb0",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-windup-2.png": {
+      "sha256": "458065d9e13022de303dd1b0b1e4dd0b2675aacb943c080998afa62e46d1a07b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-0-windup-3.png": {
+      "sha256": "8cdfcddc1569e798fd9efbac5abeaf6bf2bcf1a81f40f04ccefdbba7b598f456",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-0.png": {
+      "sha256": "889b809948346aa06e3e6242d06dc10ab710a75b53b6de496c4aff0162aa0108",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-attack-0.png": {
+      "sha256": "104cef447e827c756ccd7fd365e9f76eeafefc0d558b0a838b7d4648f92ecc66",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-attack-1.png": {
+      "sha256": "8d82266762c0ca872d6d60081f0572de409654c1200f88cf1b1797a9707d71b9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-attack-2.png": {
+      "sha256": "104cef447e827c756ccd7fd365e9f76eeafefc0d558b0a838b7d4648f92ecc66",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-attack-3.png": {
+      "sha256": "541930ed163fbb256c7e57fc7611e6bdd36fc6dfcf20ce6d023c96285f03cd44",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-dead-0.png": {
+      "sha256": "357e57b0fd289d28f55fce3f3d25b8a8b3b8260ff601045d210878c715e315bb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-dead-1.png": {
+      "sha256": "d489f1b1cb5af6664938d179f4cfb49bb6d2fc95cf8fecddd2dba8e6fa8b76dd",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-dead-2.png": {
+      "sha256": "357e57b0fd289d28f55fce3f3d25b8a8b3b8260ff601045d210878c715e315bb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-dead-3.png": {
+      "sha256": "cf08c452f336f0f48f23e694dbd5daf434c5fa1586c97f0a2b793632beddef06",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-idle-0.png": {
+      "sha256": "889b809948346aa06e3e6242d06dc10ab710a75b53b6de496c4aff0162aa0108",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-idle-1.png": {
+      "sha256": "891f7b6240e46f97e3379f240c2c52db8e0d5557686ab601d007204a93dcbddc",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-idle-2.png": {
+      "sha256": "889b809948346aa06e3e6242d06dc10ab710a75b53b6de496c4aff0162aa0108",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-idle-3.png": {
+      "sha256": "68bd7110fa05f78f10ebd3de83fc7a711288851c948f16db16d32ecd85197ab9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-recover-0.png": {
+      "sha256": "e74b5a14e359fc776037b8f470b5646d96f9be95a9ef2adcf7092d6221d64990",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-recover-1.png": {
+      "sha256": "403dd8cc95b053bc08be595cf7e3f274a94f508fab36b324b9e0c6174a8b6317",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-recover-2.png": {
+      "sha256": "e74b5a14e359fc776037b8f470b5646d96f9be95a9ef2adcf7092d6221d64990",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-recover-3.png": {
+      "sha256": "783c796495658f3c8bb6b61f1f96e2473424e1ad9424834c8878142811a9f6df",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-walk-0.png": {
+      "sha256": "889b809948346aa06e3e6242d06dc10ab710a75b53b6de496c4aff0162aa0108",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-walk-1.png": {
+      "sha256": "5febe3e7cc3be1fec64193db7a7e9e75f5fa3257f42c5775409a196c7475f5b7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-walk-2.png": {
+      "sha256": "889b809948346aa06e3e6242d06dc10ab710a75b53b6de496c4aff0162aa0108",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-walk-3.png": {
+      "sha256": "30e0c40b25920c4e1bfdb3be926328d8de922bf6299462d420229468e10e563a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-windup-0.png": {
+      "sha256": "ce4ff38d1babd0c53320225304695a6903c1f5e10ed9c98d16efb45ae0e37295",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-windup-1.png": {
+      "sha256": "2f17f92b5d97301f2f6631c935f489976d64480073ee1324416575661eac4f6b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-windup-2.png": {
+      "sha256": "3e815fd9b45c37cd94a895ce0c511e7199e7df02adab7814db97ab1db46d7e65",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-1-windup-3.png": {
+      "sha256": "ec3677ac497de1eb0c9a2c7c990884f3f40cf2b131c746d117feef2a6dde2ba0",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-0.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-attack-0.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-attack-1.png": {
+      "sha256": "e18fbfa5ffe7c6617eb625452dd51a5edfc344f6646710169a819212225ed332",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-attack-2.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-attack-3.png": {
+      "sha256": "46c69a37bcdd1f46407dbe3544421a76920f568c2fc8cf777284e6bcb6497a91",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-dead-0.png": {
+      "sha256": "bcdc05c9520bc04f9916bd49b3290a9ba8e50d34a45d3d1cf422d37a090fa974",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-dead-1.png": {
+      "sha256": "b554d353dcbda397b4a51e670195349a78ba6d38c69699412da8801ef7c96079",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-dead-2.png": {
+      "sha256": "bcdc05c9520bc04f9916bd49b3290a9ba8e50d34a45d3d1cf422d37a090fa974",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-dead-3.png": {
+      "sha256": "f27e1596f626dcbf79c9bc8ccda324497f8c0d5495e0e49962f4aa7c0e30a12f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-idle-0.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-idle-1.png": {
+      "sha256": "e18fbfa5ffe7c6617eb625452dd51a5edfc344f6646710169a819212225ed332",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-idle-2.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-idle-3.png": {
+      "sha256": "46c69a37bcdd1f46407dbe3544421a76920f568c2fc8cf777284e6bcb6497a91",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-recover-0.png": {
+      "sha256": "1f6702963342caa4c3226fca3cf2a06ba104140dcd596121f453334abd3ffcdf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-recover-1.png": {
+      "sha256": "0e8a61eed5b56a3a60787a2294d15c0da571b1407e6c9ad8392d8c5d637a0c89",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-recover-2.png": {
+      "sha256": "1f6702963342caa4c3226fca3cf2a06ba104140dcd596121f453334abd3ffcdf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-recover-3.png": {
+      "sha256": "6593e729614a866b7311c2b5a5e6eda13384539f6f833f9a77741634d9973555",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-walk-0.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-walk-1.png": {
+      "sha256": "e18fbfa5ffe7c6617eb625452dd51a5edfc344f6646710169a819212225ed332",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-walk-2.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-walk-3.png": {
+      "sha256": "46c69a37bcdd1f46407dbe3544421a76920f568c2fc8cf777284e6bcb6497a91",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-windup-0.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-windup-1.png": {
+      "sha256": "e18fbfa5ffe7c6617eb625452dd51a5edfc344f6646710169a819212225ed332",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-windup-2.png": {
+      "sha256": "91dac19e9f0f444e1776cf232bbffedd369c5b3057f1d07b3f8f3930fdc562d2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-2-windup-3.png": {
+      "sha256": "46c69a37bcdd1f46407dbe3544421a76920f568c2fc8cf777284e6bcb6497a91",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-0.png": {
+      "sha256": "c89ec9d67de4b2e96b64ad5da0dbc6b316483ffdb67360b614c3733aec8b29e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-attack-0.png": {
+      "sha256": "83fafcff7de9dda42bc20befbdae4a08c882d627e1a8402eba3556e8ef8fbe86",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-attack-1.png": {
+      "sha256": "e51d8d572d8b0e7d6b3ddebf824cd9639301c331aa05f13138224e4182e26a44",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-attack-2.png": {
+      "sha256": "68f51434eaab994d732fc6cfe627eb05ba3b707f11c6a35c92316df95c322d34",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-attack-3.png": {
+      "sha256": "b389224b58b26fcb775fb3aaed2392a480620b938102f438fab670aad1a45a15",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-dead-0.png": {
+      "sha256": "99da26cc798da82dee46e0d7547b16b1734a6905e654bde3584a3306c21c2cd1",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-dead-1.png": {
+      "sha256": "7d2e9909538827e4a2c7cebd83ea09ad2e2da679212d0cb7e78658c6537141ea",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-dead-2.png": {
+      "sha256": "0b7d9e123045897fccbea184aa05358d2c80630c13f172d13adca9b45fe07f05",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-dead-3.png": {
+      "sha256": "3011520cc422753400ac8f323bf0a5da6371469676f117c93ef1c0c15f66d410",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-idle-0.png": {
+      "sha256": "c89ec9d67de4b2e96b64ad5da0dbc6b316483ffdb67360b614c3733aec8b29e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-idle-1.png": {
+      "sha256": "2a72efef7c96bcd78fe5f6cfcc0ce5da37bb38d9d8a61d42fbfdb824f3778c11",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-idle-2.png": {
+      "sha256": "ce337c2d3d3dcba0c0f71efd2c9bb9aca712bf8a1652eee5beb3f0cbae42be17",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-idle-3.png": {
+      "sha256": "d07574872ddb556ea9e5515c774621a020abf91dc19449b18f391a7f6f42c8a8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-recover-0.png": {
+      "sha256": "b0110af8a8ca6808a19f402b7940c25beee4f65ef2ecf3699d930b753825bede",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-recover-1.png": {
+      "sha256": "082b1544afcb4160f9d011f31383969a3dae176fda03bf6976a6fd5afad354ed",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-recover-2.png": {
+      "sha256": "9472a0cebdb2912104ef4257d9bd9dc4ba905861e004621bb84a0084952840e0",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-recover-3.png": {
+      "sha256": "7dded13d096192ae6165edebf3d32769b184af9135b3ee59651b14ef297074bd",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-walk-0.png": {
+      "sha256": "c89ec9d67de4b2e96b64ad5da0dbc6b316483ffdb67360b614c3733aec8b29e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-walk-1.png": {
+      "sha256": "2a72efef7c96bcd78fe5f6cfcc0ce5da37bb38d9d8a61d42fbfdb824f3778c11",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-walk-2.png": {
+      "sha256": "ce337c2d3d3dcba0c0f71efd2c9bb9aca712bf8a1652eee5beb3f0cbae42be17",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-walk-3.png": {
+      "sha256": "d07574872ddb556ea9e5515c774621a020abf91dc19449b18f391a7f6f42c8a8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-windup-0.png": {
+      "sha256": "7a54ef6187cc085f0794800b9266ebff10c90be41d64884efbe24d57917ba51b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-windup-1.png": {
+      "sha256": "0c01394a0e41be6aceede3ac218c85df3f971a8b7f0757476eb5d14d4469627c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-windup-2.png": {
+      "sha256": "3adfdfd5078e607569e0350f986022a9146df5720e54e4b0efe83be4ce732fb5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/bosses/warden-3-windup-3.png": {
+      "sha256": "8a1751081c347ba08084482f5aea99702d4d7ba614870bb70adba51afe7b2f11",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-0-0.png": {
+      "sha256": "f284c33cf5f4a99fbd8e40264d3f9c9877b7f0322b9f80b131782743f1574d6b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-0-1.png": {
+      "sha256": "ccfa9785893f3dbdda43300910058c92179395ffd381630c5c31f801b227a3e6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-0-2.png": {
+      "sha256": "47ba9936db61be667ab2f7c7eb372b58064e291f83b50d0100b785c95ef741a8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-0-3.png": {
+      "sha256": "beb5b78bcc8a70431d4c9bb08233f4089edb2138943dbf1d3393a2793b0b6164",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-0-4.png": {
+      "sha256": "41a1e5d1e3aba3953d0aeb4e4523562d03564f6908afa2309b291acb8a832df5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-0-5.png": {
+      "sha256": "7a782748bf35725195bfe50bcfb07a5e4a103c0221527399b98e159cc87f762a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-1-0.png": {
+      "sha256": "636914a7b287c124665bc8a7a257c89c8855c1d169c6d2283a224a5d2699a818",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-1-1.png": {
+      "sha256": "68375ddedb1707d05c52ec605c8ef276bade604f9f7b2706fa84bcb97e252297",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-1-2.png": {
+      "sha256": "6c2be62f5aa1bd40916fcb6cd17a89cc4de9f798901478a76e356d947fa66842",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-1-3.png": {
+      "sha256": "750b2f43ab489bf9e77fe1d22a23a9b82dc70a81aee685c42855e4d87754dfd5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-1-4.png": {
+      "sha256": "483bd50ee86ed442813a8354e439f94846492c806aeebf4ba3aa892ca2e2fe51",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-1-5.png": {
+      "sha256": "e66d00c75a6a84eb189060355d18079353a0bfafbaccaabd798818b03291e70e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-2-0.png": {
+      "sha256": "31c0ef4fff696f2a56506bb41991c67d7f9e2364cf72dc7bbfa2f9752592808f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-2-1.png": {
+      "sha256": "75a0fe38e0f9a08bd40bcfe6a23865327b851216f26acfb4442a00c0c8cb718a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-2-2.png": {
+      "sha256": "27883e58210e33c9f0488c0645f9072d76632084fd4a8f97803dc1f4ddd44709",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-2-3.png": {
+      "sha256": "39147057ce3c75f24e8b4525bdea587ff864e917ebc8a98301e3da1c903de510",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-2-4.png": {
+      "sha256": "cb76a1222fdcf40e4a29bcee04774ba1a418b7d29d99c52b7b4f3d17c41efb36",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-2-5.png": {
+      "sha256": "d4facf68eda818c011491128cb9966895ac626f08aa142875c6fc6c03fbaf51b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-3-0.png": {
+      "sha256": "0b605f7f3ab55347a7698e05cb0ced589086c23fc8d05d18b68f7a5f06b27413",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-3-1.png": {
+      "sha256": "acd0710959436d825fa90de68a1de25fee36a47808387ae71c150314a916fb4b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-3-2.png": {
+      "sha256": "ef73d8dfaa89c1e369e07002ec02743a456116056e70cea5f4c1b3f4df542799",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-3-3.png": {
+      "sha256": "6cdab64bc1d1ff983332e98a265b10e5d4b738f057a21c7aed5d277a52758426",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-3-4.png": {
+      "sha256": "77c9135d65e63db0f79c0a214eb2a079565a8d2bd29b99e441d2dffcf9d7af65",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/bomber-3-5.png": {
+      "sha256": "3956eea3e3a62f42f383da39ae8e43b4a76dbfa24ae477821fec5a2b6a564e11",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-0-0.png": {
+      "sha256": "9b8d4c8005c1882ffd1ff2f07762b4503c37d95e44f08ce00b45ea1d0426d8f6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-0-1.png": {
+      "sha256": "a2356b08612994382369a6cba110eeec4c3a80f358be635abb41f6bdd9a97428",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-0-2.png": {
+      "sha256": "a2356b08612994382369a6cba110eeec4c3a80f358be635abb41f6bdd9a97428",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-0-3.png": {
+      "sha256": "9b8d4c8005c1882ffd1ff2f07762b4503c37d95e44f08ce00b45ea1d0426d8f6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-0-4.png": {
+      "sha256": "fd2340d31ec721ad75afc1c2344a488fdaeb4e0da7531dfd65e736d25ef993ff",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-0-5.png": {
+      "sha256": "fd2340d31ec721ad75afc1c2344a488fdaeb4e0da7531dfd65e736d25ef993ff",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-0.png": {
+      "sha256": "9b8d4c8005c1882ffd1ff2f07762b4503c37d95e44f08ce00b45ea1d0426d8f6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-1-0.png": {
+      "sha256": "c1c7c074d01b98ac16e32beabfbae5443f005265aaa39fa95495477ee724df84",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-1-1.png": {
+      "sha256": "7a3f7b757de2a3853cd61c7cc71c247fc0135c5a4fd12a80f99d9ccb7cc913bc",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-1-2.png": {
+      "sha256": "7a3f7b757de2a3853cd61c7cc71c247fc0135c5a4fd12a80f99d9ccb7cc913bc",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-1-3.png": {
+      "sha256": "c1c7c074d01b98ac16e32beabfbae5443f005265aaa39fa95495477ee724df84",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-1-4.png": {
+      "sha256": "1013586ca8dcc034d554675e68f76ca7d56f155408db734e8c97a1d6ce8f808a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-1-5.png": {
+      "sha256": "1013586ca8dcc034d554675e68f76ca7d56f155408db734e8c97a1d6ce8f808a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-1.png": {
+      "sha256": "a2356b08612994382369a6cba110eeec4c3a80f358be635abb41f6bdd9a97428",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-2-0.png": {
+      "sha256": "03878223603688f70860c489ddae831fe415d9f6371f00e8127458e71d7daf06",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-2-1.png": {
+      "sha256": "d2d004d69c07a435a79f170b975ede9f422099e487c71d7f69566d8175f8d9f3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-2-2.png": {
+      "sha256": "d2d004d69c07a435a79f170b975ede9f422099e487c71d7f69566d8175f8d9f3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-2-3.png": {
+      "sha256": "03878223603688f70860c489ddae831fe415d9f6371f00e8127458e71d7daf06",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-2-4.png": {
+      "sha256": "dbc82a8885b84b43567a48b1576e9308217141de8b0900877e336765ba8eacf7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-2-5.png": {
+      "sha256": "dbc82a8885b84b43567a48b1576e9308217141de8b0900877e336765ba8eacf7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-2.png": {
+      "sha256": "a2356b08612994382369a6cba110eeec4c3a80f358be635abb41f6bdd9a97428",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-3-0.png": {
+      "sha256": "0d03b050aa4fd91b34a7633bcffccec9055fde1d7e5afb114562c2a65e353d95",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-3-1.png": {
+      "sha256": "45a6235999e1e024b6ec598a55675b0e684c52da38ec760aefaf9913091e864c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-3-2.png": {
+      "sha256": "45a6235999e1e024b6ec598a55675b0e684c52da38ec760aefaf9913091e864c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-3-3.png": {
+      "sha256": "0d03b050aa4fd91b34a7633bcffccec9055fde1d7e5afb114562c2a65e353d95",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-3-4.png": {
+      "sha256": "968c45cbd7dcad3852556bd655006947282f0b1046d774a36269f6ceeceda1a1",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-3-5.png": {
+      "sha256": "968c45cbd7dcad3852556bd655006947282f0b1046d774a36269f6ceeceda1a1",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-3.png": {
+      "sha256": "9b8d4c8005c1882ffd1ff2f07762b4503c37d95e44f08ce00b45ea1d0426d8f6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-4.png": {
+      "sha256": "fd2340d31ec721ad75afc1c2344a488fdaeb4e0da7531dfd65e736d25ef993ff",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-5.png": {
+      "sha256": "fd2340d31ec721ad75afc1c2344a488fdaeb4e0da7531dfd65e736d25ef993ff",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/crawler-squash.png": {
+      "sha256": "9b8d4c8005c1882ffd1ff2f07762b4503c37d95e44f08ce00b45ea1d0426d8f6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-0-0.png": {
+      "sha256": "0bbb0490521ac3f07dc11524937260f20c6c0aa0da3d74dd9f5868d6106cd515",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-0-1.png": {
+      "sha256": "e3da0b23946a08e4a7f47ba60e8748dc9618b13f3ca601141fd9579ceafa2ea2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-0-2.png": {
+      "sha256": "90ef32503da56addc4a32c245b5b840d185f925b8051bf302b891f27b9b5a45f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-0-3.png": {
+      "sha256": "db34ac203d903ff2f237341f9fb53a0d37ba755dbc197b1b73549fd7d022b99f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-0.png": {
+      "sha256": "0bbb0490521ac3f07dc11524937260f20c6c0aa0da3d74dd9f5868d6106cd515",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-1-0.png": {
+      "sha256": "46c2655bd3ded15a961ddc3abab8525607f2b0305a67c54e2093176846c17a6d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-1-1.png": {
+      "sha256": "fce3f8f1bbba49646951582e6f2ccfeb75fd6aaf3582de821250a514e66bad64",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-1-2.png": {
+      "sha256": "6e86de7b02e5dcedb20f1c5bedf0806a393bb4518f747cc652f6e48d9fea5412",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-1-3.png": {
+      "sha256": "1f1561fe1bacca50b0843ae4f70b0bb5840801fd20a7d3f78af982e6763ad872",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-1.png": {
+      "sha256": "e3da0b23946a08e4a7f47ba60e8748dc9618b13f3ca601141fd9579ceafa2ea2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-2-0.png": {
+      "sha256": "0dcb624d7ee1c46be98f2e212021064f04ad657b019caf703650822473e25ce5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-2-1.png": {
+      "sha256": "2d781d0338882bc6d261ad2a4ab8703c69542d59b6c98e59d36f0a96095d5072",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-2-2.png": {
+      "sha256": "05157532593e006a62b20c434d235c9fb0e863c95b6eb3ba97c8d5eac12e8faf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-2-3.png": {
+      "sha256": "ada046a59e8587f6904c0ef50bf5f7201c9be9330705dbe3861784e224f875e6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-2.png": {
+      "sha256": "90ef32503da56addc4a32c245b5b840d185f925b8051bf302b891f27b9b5a45f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-3-0.png": {
+      "sha256": "0f3907aa86c422a46c999dcb733ed601c7e1fcea7b53e1f40516a262af6c8496",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-3-1.png": {
+      "sha256": "21c4977c491163dab16c22f2070b1a134316dfee3596f7d2031faeaf128f96a5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-3-2.png": {
+      "sha256": "0c1897915a08c23ed37cb6e392f7505a4b35df062d3033157ebeca45bf1ef043",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-3-3.png": {
+      "sha256": "76563c6af5a781b5260de3be339f348b3daf4b8e95a723f85815e83ba7f30f29",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/drone-3.png": {
+      "sha256": "db34ac203d903ff2f237341f9fb53a0d37ba755dbc197b1b73549fd7d022b99f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-0-0.png": {
+      "sha256": "c221aabb84d706ca74976838e2b516709b1d6eab98911a64b4bced3474f8b4bd",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-0-1.png": {
+      "sha256": "4a69c079bbb51df3a2f81b319bf06f4adad4ccff90b9c4351aee74786070cfbe",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-0-2.png": {
+      "sha256": "bc8e7e68ed5e329afa9235ac777ead67b0fbcadbbb04d44143dad190d174e4e9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-0-3.png": {
+      "sha256": "cf3a7de54f147f8178a89d2302715f29b8a614ac09eb1c21cdcf7dadb6cff036",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-1-0.png": {
+      "sha256": "530ea55744c09f9a1aba0d6eefc2e1e73777f78f92700da9dd79603aaab71734",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-1-1.png": {
+      "sha256": "dbb210ba318c86bcd95365affb747ff8776d0673b2801dfcf0f1cff901c65492",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-1-2.png": {
+      "sha256": "2fa782788ae8f49e9e3777fe483cf34366e90eb66303687ed7db77cc282a2ea9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-1-3.png": {
+      "sha256": "31e77c1bf4d2081c1c48984436ef329f7540a65c6c177cd98b60dd16f5720e39",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-2-0.png": {
+      "sha256": "aa5d48ddc349ffce5e80d9df5ead6dfe8995530909c232adc857cbc1d6b0ea3e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-2-1.png": {
+      "sha256": "fd8159678e2967ee0d3733ea39b327cba1ea6925f2b4948d6dacb8bf4c355bd5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-2-2.png": {
+      "sha256": "8ad08ba87b063d618b77a2d3c76854f1c86b9a248b3a3ec616f84287b43195a6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-2-3.png": {
+      "sha256": "3a6990077971394e856a442d6de66db2fd56c213866438e07f8ed06101d5693a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-3-0.png": {
+      "sha256": "0c317480ebdf6e91b62adb01435a7321eb6d83ee280a324f6ccc40ca178463a1",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-3-1.png": {
+      "sha256": "fcebba48c0d99543a3c2c4dd4118d68740a4bb5631891b707e7f9e8c2399f717",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-3-2.png": {
+      "sha256": "f4f152f325ca7291507c288f6d4baf361486bcc54444faf5054eb95b96c675d8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/guardian-3-3.png": {
+      "sha256": "cab96379eb33ef5b2a69b6195f9e09022a7d71a4ca07f48bc80ecb64d4853953",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-0-0.png": {
+      "sha256": "fca8ec89f14129d843510b713d0af5f0a56cd5cf628a5c4cd52944de1e622b92",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-0-1.png": {
+      "sha256": "3369d19cfc2c91b67e24d42d9f02fb770e7c8ff84a47bd78f858472d943abf9b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-0-2.png": {
+      "sha256": "bac63b22677adec05df1ddfa3470fed3485c8ce1d3154c0442f259e388702513",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-0-3.png": {
+      "sha256": "65a0012e4dd074bdbe748d3a7188a60b0e7d2186e23cadb9b1ef3fb025cb4c41",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-0-4.png": {
+      "sha256": "681e27bf64d2c7c6f40f0fa292565a201354e80c62894fee1c07d77a279c80e2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-0-5.png": {
+      "sha256": "ed58e709c36da6c023687c72f09586ddac20909ee0a8071f2eed1a3ae90d64e2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-1-0.png": {
+      "sha256": "d5a9287cffdfed177c6a76355c5f0604113ad67d29f69ea542aa1fa7ca5388e9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-1-1.png": {
+      "sha256": "42ab5db9683687a631eb6b6931025325a7dcc33e3d30b923b38ff1b84fed7304",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-1-2.png": {
+      "sha256": "3e8fb393225ea3eafce35282e2f320f5310fc2890994831f55b5012d2f7fbf70",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-1-3.png": {
+      "sha256": "e9b08aac31e26b1c9aa08958e8118920c8189f715f60327fcc24adbb679c0a8f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-1-4.png": {
+      "sha256": "dd20bf686048bbb98715a8b48f19a24a5a7d37ffbd3530c24363e42c6ae5738d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-1-5.png": {
+      "sha256": "15357bb8ea66bac562445c0200205b2e85c982185d1711c232ddb6a3465fd035",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-2-0.png": {
+      "sha256": "6f6783469198bb41e7648b73577ecb9a26d6fc3e84f96305f416b638db71aaca",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-2-1.png": {
+      "sha256": "a03f46e4f0209455c08b31094fc32e35f8e4eb0dd56a9182a1bbe97cc4ff4174",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-2-2.png": {
+      "sha256": "dc2cb936afed97b45ccbb11e9a42797ab584e94dc10857821e4a2ccf8bb9178a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-2-3.png": {
+      "sha256": "53d15621c5891b3643378fe25b1e6d0e022f3728b49bdbd324c0c2cbdff34b6a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-2-4.png": {
+      "sha256": "e7de1ed649327b696418e46d54b35326a14d369956c58ce12cc2bcf7f439eafa",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-2-5.png": {
+      "sha256": "363144381fa2e097d1b0dc4c85fc51cae39ab53972e049b168654db726818183",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-3-0.png": {
+      "sha256": "1591fde8fbf3850286ebb4b90b91beda67550c7e3a821e1a68ea6f4fd1ef2e13",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-3-1.png": {
+      "sha256": "79b2f087ca65ceb2eba50f4d9f9564da61f488bd906e17d0cb4e1fc479b48945",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-3-2.png": {
+      "sha256": "193a9b04df5bd8fd609bb2009a63e5128517dcda4c024d7299e7d962cc6d5418",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-3-3.png": {
+      "sha256": "f3fe454c5c4215dfd116c0697349b2e52e1913878e07d01cbb6b1507324f4e21",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-3-4.png": {
+      "sha256": "d08a956c8b4e8702b08a915088db0ab48e54df11473aca48ec20af5ff5316de6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/shield-3-5.png": {
+      "sha256": "ec5237d93ea081d548d977d40a4f9ae00bac42283c2d96c2dc64a80f0f4dfd6d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-0-0.png": {
+      "sha256": "30c66a9c8be3d873ac66f6dee32998987c202c3992615ef322d940c642177b08",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-0-1.png": {
+      "sha256": "69155e0179b161099982bca0ccedc13768f4609bb23dc864a3084de7e3e2a12b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-0-2.png": {
+      "sha256": "aa818ff1468fe62af72617e091f6bcd4c7fcd9b8e7a73fd85ff244f253d0ad67",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-0-3.png": {
+      "sha256": "8fb2d0b17d4024bfbebc2704143ecb843734d20648539564cb343addf3479ca0",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-0-4.png": {
+      "sha256": "b95e9abaddd9e4524f8ca31f3db8d25fa7db329e105d3eeaa8e0c11762915d79",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-0-5.png": {
+      "sha256": "1047709a27c9f41c6999e15dca9256986b6a3ad6f5c18e68850239cbaeafb87e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-1-0.png": {
+      "sha256": "0ba003785ebe4577a3f0225f8aa06b9b8307225d09adbfb3ec01640aa9f73200",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-1-1.png": {
+      "sha256": "949e2288a268ae9a9f61b20e6e804d7cf0f89bc0acf1bd2fabac879cd4729a7e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-1-2.png": {
+      "sha256": "6596adb09e7a2005b029f52dbce514d06b6f6f8ded282ad617a2e839da030077",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-1-3.png": {
+      "sha256": "8b9b190aa7974a801bae4a9114e4afdb8c4dc43828d35ab0dc036472d6377ca6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-1-4.png": {
+      "sha256": "2c0a8056588e7e28d0d585b05c2c99438b48f6264006e5ab1594bdc599ea0950",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-1-5.png": {
+      "sha256": "ee4ff9f4be688730879ae84409377a5ddebd4c4a1eafbe9066bdd7b7401c9265",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-2-0.png": {
+      "sha256": "13746e2d54b82ec0dab4b52b5c30d1ecadd89ea9e361f436f091fa98b8346c32",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-2-1.png": {
+      "sha256": "4ecdb45a21a0b4c600acdace361e21272fb9244a8323b16a26e95f3425651ce0",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-2-2.png": {
+      "sha256": "73dc7649608476fd4c98c0bcc0bca046bedb71418e42e8f9609fdb80121d2fe4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-2-3.png": {
+      "sha256": "caadb65b64b86026a5fb5f43f8f2ba40fadbdc03e945b6c61616ceb834af295a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-2-4.png": {
+      "sha256": "8e3bad651c560bd3d8a62589e79e6a8209ee9250bbbfbea47ed3ed19a7aa51c3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-2-5.png": {
+      "sha256": "6878462a71a3e478fa2dbb9b8885ecbb5a7edffb40a01026de8485246e5555ec",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-3-0.png": {
+      "sha256": "66a8ff68c0843c1de9f7f4a577e31dcaa5e13b93ac45ddb8931b4a5631076f19",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-3-1.png": {
+      "sha256": "33490cf64d9a3115273e74aba1737ff2dc1742f2ce082d12c47538e9238d4b13",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-3-2.png": {
+      "sha256": "4b09406b849893899b8a496e765efb94c937b2163150b20edee63ea98311cc49",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-3-3.png": {
+      "sha256": "e4e6c822ea9acd40104d5b67527a057d3eaebff5b8706460aa98166e1a4d876f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-3-4.png": {
+      "sha256": "b3f51a646d9c6f82673fe13390d703024e998021409c2f2e95d71749aa3484ea",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spiker-3-5.png": {
+      "sha256": "658eb8cbb7d61d86f414cba2026156bdc41771ac0c3d11b2f1fb52ec4a5c0bfa",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-0-0.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-0-1.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-0-2.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-0-3.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-0.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-1-0.png": {
+      "sha256": "fc2e7342abe2ed46aa6a1a3280ca04562131d902ef484b53cd35550854edf872",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-1-1.png": {
+      "sha256": "fc2e7342abe2ed46aa6a1a3280ca04562131d902ef484b53cd35550854edf872",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-1-2.png": {
+      "sha256": "fc2e7342abe2ed46aa6a1a3280ca04562131d902ef484b53cd35550854edf872",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-1-3.png": {
+      "sha256": "fc2e7342abe2ed46aa6a1a3280ca04562131d902ef484b53cd35550854edf872",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-1.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-2-0.png": {
+      "sha256": "f479568c6bd68165bde8c0bc44b5a62eb10f34dd7d563658a293e72fa08b08e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-2-1.png": {
+      "sha256": "f479568c6bd68165bde8c0bc44b5a62eb10f34dd7d563658a293e72fa08b08e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-2-2.png": {
+      "sha256": "f479568c6bd68165bde8c0bc44b5a62eb10f34dd7d563658a293e72fa08b08e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-2-3.png": {
+      "sha256": "f479568c6bd68165bde8c0bc44b5a62eb10f34dd7d563658a293e72fa08b08e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-2.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-3-0.png": {
+      "sha256": "e5a2210b3b7b1d0aff00d6a84dacc4a168e7c00a7ec623d2c853568f2cfcb353",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-3-1.png": {
+      "sha256": "e5a2210b3b7b1d0aff00d6a84dacc4a168e7c00a7ec623d2c853568f2cfcb353",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-3-2.png": {
+      "sha256": "e5a2210b3b7b1d0aff00d6a84dacc4a168e7c00a7ec623d2c853568f2cfcb353",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-3-3.png": {
+      "sha256": "e5a2210b3b7b1d0aff00d6a84dacc4a168e7c00a7ec623d2c853568f2cfcb353",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-3.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/spitter-charge.png": {
+      "sha256": "55d6e0dd62032f331fcbe50941592ae27954459e4156c4e3e2b081c813267e57",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-0-0.png": {
+      "sha256": "433c4e4c5109455204a1e7df2f2cea61eaba1edcb2c9640c5dff60295fe801ec",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-0-1.png": {
+      "sha256": "a4afb613183f5a1bcdaaf02afc0ed22a96c79299ab658cef9b2cb3e74e049848",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-0-2.png": {
+      "sha256": "5512be78c31edeef36b1440c06def32b05334a3ea07ab08bd534dbdf5c21dd2c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-0-3.png": {
+      "sha256": "97a99cac9b8bed999933c5e5d594ecbfc57392493be87acc95ae5d02cbbf6a8e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-0-4.png": {
+      "sha256": "e0e06f1e2df3b72bac3a4d3a117086ea02d2a8967920e03cbf0e50c1d54fa01c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-0-5.png": {
+      "sha256": "f0921265e6d1cb4033bb2838fb2b353a0bf81afd40e73b29d766650f335da427",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-1-0.png": {
+      "sha256": "51a8b290e8e21d42847a36ee573422ecce162aa34b69112778866f60c103f1bf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-1-1.png": {
+      "sha256": "34602510ad42aaed67aa38e6afb0f5da7533386a45b8fc855687dfe0b67bfa16",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-1-2.png": {
+      "sha256": "5d34e9e5dfc273a7ad63e627196f3760591a9ff67113af34a61c82b0430ee26a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-1-3.png": {
+      "sha256": "a7b703f5c8b104405b371a3be2692b1428a787bc7ec2592539230de0fc61d787",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-1-4.png": {
+      "sha256": "c11d9d0e20204d8234b91d6dab1c6a4a6a450129831824ea98ca773f6cb40c81",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-1-5.png": {
+      "sha256": "bd4e8a4825ae903a6cc1c349110f72f595faa373de85004c9dcd39c204dbf526",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-2-0.png": {
+      "sha256": "a45c693590c6bb86f71efaa2c5a18adc521a48ee818f088a47aeeb50e7ad0921",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-2-1.png": {
+      "sha256": "c68088b84d0d3745e82bffe359a547212967b432a0b57dde55dcb644113a1ca5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-2-2.png": {
+      "sha256": "01170193dc1900261702163e6b8641f1f4c426cf3d28047c652531dc4d520c1e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-2-3.png": {
+      "sha256": "70634b35a3f59bef777a8b015a7cad7171e8ae9229837ba9d4b3ed5c50f61510",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-2-4.png": {
+      "sha256": "baa8f70bda5d7bd8ad62984732bb51a0c5f533662ac23382ecff52e84f67e8a9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-2-5.png": {
+      "sha256": "7690f95b83fc49481c1df76e7d2216f5fb23a7f166339be6c11e6c970c817f39",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-3-0.png": {
+      "sha256": "a54cc6eaae6b36dd43c9a42ffddb056db9b02f523f0dda70e5e58088c9bf0a75",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-3-1.png": {
+      "sha256": "a04c3bfca04365bb57e92c49ed541bfa45d26b562a2cf8d0a8ac672fafe39e6b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-3-2.png": {
+      "sha256": "a19215bc8f21a8a61a045d8ed7a11724146d490bf2d5e61b0b9c81cd9019a4bd",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-3-3.png": {
+      "sha256": "93514cf28da0d8f325217ef8ff3239ea5ba588a80170458eb8f524102dad804e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-3-4.png": {
+      "sha256": "15056e5c4893457c2f17cf2fc237a71eea1a82a40e9bf7094589f4ce389b56c7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/enemies/summoner-3-5.png": {
+      "sha256": "54e0621157a8392831958e7bef71c39d2bfbfd3e455f579a6f303ab419bb78d9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/marsh/bg-far-marsh.png": {
+      "sha256": "bfdfbd40c22cc90fe2a1b31ff366249a8caa06055637281a194b9dd8698afbd6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/marsh/bg-fog-marsh.png": {
+      "sha256": "0d63895ee9896189eecfe92cbf8bd45ea0ae3772e5d4c5e5e0b31ece9fb7f25a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/marsh/bg-fore-marsh.png": {
+      "sha256": "7a6d1ac8040271414cbc45f5c567fa537a722e3ef92b4c3882aa0ed57530406a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/marsh/bg-mid-marsh.png": {
+      "sha256": "6f31f0ae9c467e679893652f9786c1aaa36ebdbeff4119819b339af59f619475",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/marsh/bg-near-marsh.png": {
+      "sha256": "24f9ba4da1a96333f272886fa4d5dee97784b9e8bac295b6913bdab5062b814d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/marsh/bg-sky-marsh.png": {
+      "sha256": "241fcf2db104fc56da4ce93d620c3ba694b89d06948fb8304414d6a55325d304",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rail/bg-far-rail.png": {
+      "sha256": "6d12036ec48a427f4d577fbe13655136d5d57ff0cfc036265b08b6d17d8c2182",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rail/bg-fog-rail.png": {
+      "sha256": "caa14e1797826a7d7b26cba248b077ec34947f36cd7df6e4badcc271cb360fd3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rail/bg-fore-rail.png": {
+      "sha256": "b23ac963f974a14ab5685f76a49433049840298c6b10de44c2825b52ddf4ec2b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rail/bg-mid-rail.png": {
+      "sha256": "4b59310f16f4efaa9a9d4c6931e4e01f4338f711bd381bba44bd07281c300847",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rail/bg-near-rail.png": {
+      "sha256": "abe70f334388161d7c58d49f35fc5b8b86ac3d74bb4153607b161f779a551930",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rail/bg-sky-rail.png": {
+      "sha256": "e50189765b9892dd80c2ffa88f1d230ed3eb5be7e50f5ae7770188835fac4137",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rust/bg-far-rust.png": {
+      "sha256": "679b72d6fb5ec7698ed952f349b18651187c0cac6c4caa3ae04f6f2cc475931c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rust/bg-fog-rust.png": {
+      "sha256": "829f3b8edae2cf5bc1608cbe0ae49445a7e323cdd64704f3c387e984a718f0e8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rust/bg-fore-rust.png": {
+      "sha256": "43343708654cc4e61a26b5eaba0583f9bf1440697c1b4d15a0cc022fed77ff20",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rust/bg-mid-rust.png": {
+      "sha256": "7fdba6da0b1c8dd7d45f44c97795572901d09783a00844bbf2a90fdcbf39934f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rust/bg-near-rust.png": {
+      "sha256": "961750c29899d803f1593c6b0b01e5749877c7fb40826b9758fe9993066344f9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/rust/bg-sky-rust.png": {
+      "sha256": "dd5a80e3410419f3370d66ec983f0682be14b468e23032ce79b6dba3d69aa03d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/spire/bg-far-spire.png": {
+      "sha256": "6071bb5c67485e89685271bb730feb753313e95a899ef5a45cfc2476bbc50261",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/spire/bg-fog-spire.png": {
+      "sha256": "bfcaf755e1c0bb08411927c1dce235cc8119e49a40aa2672075c1993354f0c79",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/spire/bg-fore-spire.png": {
+      "sha256": "fd26a4c7b726a9e359707eb46a95b07e6125b74b214f763701168837e8551246",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/spire/bg-mid-spire.png": {
+      "sha256": "d7f15fe5714eceb7cdc9e538794437c6ffd337f529ff0df58f025013069b6961",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/spire/bg-near-spire.png": {
+      "sha256": "78ef8227d9ef3cb9c6f50f52c416ddba714d927748499e83fbf13315a434375b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/spire/bg-sky-spire.png": {
+      "sha256": "d5ca8cf5b382ab70b7ebae5b93c9eab99fc4bd9793581a7b0902972164a5d12b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/backgrounds/title/bg-title.png": {
+      "sha256": "ceecd9d829133b5edc6c31b7b2a86d5a9b4451db9c45007fc6191337d44eb7bc",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/beacons/beacon-off.png": {
+      "sha256": "b3f5f47ff346e927e3c2aa066e251365ac18028a4d448893fb10da992dc20f5b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/beacons/beacon-on.png": {
+      "sha256": "ed5e6276b3c269c904342ad545b028880a6d23fdbaf1cf7a664ec3929bcb4676",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/marsh/hazard-marsh-0.png": {
+      "sha256": "1de8cbbeeaab26db31d56cc5fda7e8e443f70d6de103f14d6b876b86cef2fdf7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/marsh/hazard-marsh-1.png": {
+      "sha256": "a1bf75a3c27f8f42db59086773debffe361bb18bb0264e3606e134c59675fb77",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/marsh/hazard-marsh-2.png": {
+      "sha256": "f834db77799aa56ea69b9490ae0d4687ee206fa2556c72b0528f66d18e8912b7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/rail/hazard-rail-0.png": {
+      "sha256": "15f1e2289eeda9000cad8df7068cdd72cfcf133c51742200852831f59d60205d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/rail/hazard-rail-1.png": {
+      "sha256": "f932592fda2638130f690353d7e6d5632c8322bce79be5cc39f69af17a39c95f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/rail/hazard-rail-2.png": {
+      "sha256": "784840910f367f6392f4ddc53bc3558f48e8fff6e99d686e6e7c85afd11d2c07",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/rust/hazard-rust-0.png": {
+      "sha256": "f6dda50295ce29a7c13b6625c47f757289af2ef967d6f8fde93a0a2e35f5dcfe",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/rust/hazard-rust-1.png": {
+      "sha256": "ebadc312a33dee84d633289b6a90d4a311bd2daa8a5d0695acb130653b0ce71f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/rust/hazard-rust-2.png": {
+      "sha256": "03e061ff16944088d238b71702b48c3360f2920c40992e4cfde2dd68b5974a71",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/spire/hazard-spire-0.png": {
+      "sha256": "bca93ef3c5a307be963bc546cf973e832ea9bdace3ac735fbe9b6bb86b054d0e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/spire/hazard-spire-1.png": {
+      "sha256": "5eccd09b1acf0d78ec8af20bc4c6b8c0fe60743c331b9b2bf7ee3746dc1c7a15",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/hazards/spire/hazard-spire-2.png": {
+      "sha256": "97038167f6b2a6b77ebe7c887c659d34b98e4ba5ef4fb19b8564e648594f7739",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/lighting/marsh/ray-marsh.png": {
+      "sha256": "4bf1e5537daddf20456a381feb2eb2c080c5fdfa1a0a813268b1bc2de057cd69",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/lighting/rail/ray-rail.png": {
+      "sha256": "e3033e26259c15c25b4d90f52a1acf7f8655fa03c94536b8ceecfac7c7d308a2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/lighting/rust/ray-rust.png": {
+      "sha256": "076b532ed71276e206c35f4bb43d9a3dd682f1bcb7b14bb5ab3e04297c650f4a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/lighting/spire/ray-spire.png": {
+      "sha256": "3f0c7fc873542122e461f966e63f921e20fa5f5441fd1865a617ec9742d164b5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/npcs/forge-keeper.png": {
+      "sha256": "76a88d2dbef462025363fb6ba77ddce07973b4bf86e5fc2727413af2663f02db",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/platforms/crumble-0.png": {
+      "sha256": "1f8352aa3fa175da76af392a3f8661cfbf712b286f33c5652e3a7f19c6efeb98",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/platforms/crumble-1.png": {
+      "sha256": "9572b3b8d4caa4adca8a59ffd4b7f3f060cd75645601d3989ce334486663a415",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/platforms/crumble-2.png": {
+      "sha256": "8e6c175824c6a3d2e3485a275d7d956b852f919f311171586d6076c1cfbe4ed2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/platforms/platform-drift.png": {
+      "sha256": "435508bf2200febf9c8005184041e5898ceefabe035d4222e9bf8322a89b3448",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/platforms/platform-girder.png": {
+      "sha256": "ee09cb1f423a4919a09506e6f1df2d38d90cd94b592d618d893fa2d3d2817719",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-banner-0.png": {
+      "sha256": "07761aee8587ba84f62648e7407a6abcc36c04c5274bf0157f0b79a3334277e5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-barrel-0.png": {
+      "sha256": "b1308f28c14dc26d236e906beb02071cd81182b22c137006e9a296d3ee63134d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-chain-0.png": {
+      "sha256": "97309f0aa6e80b8c1b15ec5a34cd6593d74cb50da4eb606cb02200fca058cf88",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-fence-0.png": {
+      "sha256": "4239fef906876f9f90f5b548527fe6d997ce118ed92e8cba547fb47954dfd49a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-lamp-0.png": {
+      "sha256": "3df0ba230babc1637ad917223a3c81c846daa44aebb39ec88716a4ae6ee5afc7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-pipe-0.png": {
+      "sha256": "d0ea1a7637a3395c8425ca1038644ddbf239e384859a8883aa0988f1e35763fb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-rubble-0.png": {
+      "sha256": "1c1d52d6b11cdd7abecc1d90d85cf59030fc85766fa71779d47ead747434c63c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-rubble-1.png": {
+      "sha256": "58bb4a8982b9b7ac1bfa5f992970ae9208b8d64258b66bc1506abb7e29fea306",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-sign-0.png": {
+      "sha256": "027e340d4eaf0eb184cd907958bdbded7278beac9b24a6fd265873e2bf4e9b5e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-tree-0.png": {
+      "sha256": "8af3f55fba3e95dcd9b885bf674bbf4560ed4fbdb4fa28a48ce41a8a7430fe03",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/marsh/prop-marsh-tree-1.png": {
+      "sha256": "aa738303d07ee9bcc46c30dea36ec22135840d92c757a23313f87aa08c88ad5d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-banner-0.png": {
+      "sha256": "a3acf1f58469b8c22caddc963137521432fdcb9dd5cc49359dfef0c5c2b79fa4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-barrel-0.png": {
+      "sha256": "445c458694dad5062a9ad9177c0921b2936fd9862eede3bfc2d0ded905180195",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-chain-0.png": {
+      "sha256": "02ed78b8e2194668b1554d89e3066fb2243d6ce5ffc95f003b31c4b9463e9ce3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-fence-0.png": {
+      "sha256": "446c3136edc392cb9b849b39d8c8166a073b7d89f2662536a968477634ec68ce",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-lamp-0.png": {
+      "sha256": "6b53d5753ef687539a29092bf7cea21d01f7322eb216656292d96c5a5f79ceca",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-pipe-0.png": {
+      "sha256": "4831b810111ac203eb1a03f7bacd1428e24aaf4c8b577859b48aaf2d11435930",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-rubble-0.png": {
+      "sha256": "04a066b3a65c23f9972e809cbfaba336a9fbb325f90a454a7b90f4097ebf99d9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-rubble-1.png": {
+      "sha256": "f30292466d4a0e85edd694101dd2d7e55ac362894ef57d1c2651b709773d0f9e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-sign-0.png": {
+      "sha256": "7b018118d2f3959bd524efd73fa07c2781b770ea35c38745e2e12e16e2610740",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-tree-0.png": {
+      "sha256": "d3f5a5a18019bd9ac926ece294b740093ebd99b4ad32f5c4d61df8b69a818ab2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rail/prop-rail-tree-1.png": {
+      "sha256": "de63c31e2aed05ff5a94c362ed81255a3dcc0143ce33abc4250d0b63961f9da3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-banner-0.png": {
+      "sha256": "251a5a6dedef28cf16f8922feac28316e007b729478a9e9ed6318164802b3520",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-barrel-0.png": {
+      "sha256": "9b8cfbbca3e56019c10c0e60ec8f4c9b6154e7a20a69dfda404d846cdbb14996",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-chain-0.png": {
+      "sha256": "cfdc9a9ea3f00bbfea7542f6de14ae2e168f8825ca506a2c152f5d8b8e05041a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-fence-0.png": {
+      "sha256": "1135e9f99ed51a40d5cf3afb136a426a934cb5519a573f9c142027cf413cfdfa",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-lamp-0.png": {
+      "sha256": "5c160fbe95b4bfd342785170c4d06b6b7ea77077a2d9d641b5a0ef096cf34926",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-pipe-0.png": {
+      "sha256": "5de54b43beb5fe0bef2eb845b03b963dffc56542a9b86433b87a355d84df845a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-rubble-0.png": {
+      "sha256": "7bd3e7cbab68692389feef978087c405b768c7559917dd39f0b19095ba29174a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-rubble-1.png": {
+      "sha256": "0f3ea4df5c0386ea624cefd07d78933b73e13a9af8aeb33fa67bfc408fed685a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-sign-0.png": {
+      "sha256": "8a579996fd1b7d801795d28ad4055f4b96a35ce5e3e72ad4691c3284ccdba0ee",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-tree-0.png": {
+      "sha256": "957ad680769422722625e6c8eb54a592dadb7d6fa60ca57fc3dc4853c767fc23",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/rust/prop-rust-tree-1.png": {
+      "sha256": "f472492fa19bfa32eb67453df0ce70916471917a8c907702224c51cc65b75126",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-banner-0.png": {
+      "sha256": "487494176232f7bcc49c6cd3b462801309f558703942345860a425f046e68f6d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-barrel-0.png": {
+      "sha256": "453f1bdb3a72d3e85276740db398552e01580869f3988312f8d5085116ddbc1e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-chain-0.png": {
+      "sha256": "576569105eeb16df6852b9559813de496b8612531dbb6edf0420d7c10b1c9615",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-fence-0.png": {
+      "sha256": "a6a1963ec1f2e84c11ad13550c6696f1547c1d89ea94742ef95eae687d42de5d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-lamp-0.png": {
+      "sha256": "8abfb4ab064175cf7f66f3939fd0274076f806d7c6df5cb77c391af7462f2982",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-pipe-0.png": {
+      "sha256": "7f2068c1f1dfd28c821dfcb5fcdd460666283702c7890bcc069ddac3a1dc8812",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-rubble-0.png": {
+      "sha256": "07531fd02db3f81c6a9590c8ca05552d151491945cb538565501ec719756d203",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-rubble-1.png": {
+      "sha256": "117b507b45a0faed53d354dab2c485011ae4fb3ac9ebf4491251f22f66418ac4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-sign-0.png": {
+      "sha256": "160aa78f467da94e3fc70beebd8ddfc2271102b9407c35cb0d040c0b47d52086",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-tree-0.png": {
+      "sha256": "83f41c20862ed99ff5c3940fd865e1702d603d144e5a6b49077dec2747a33a54",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/props/spire/prop-spire-tree-1.png": {
+      "sha256": "87b58685e823a85ea11a89ee0a561eff5f06d7f828caf85e5f7ab44a28225161",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-0-false.png": {
+      "sha256": "797159e46ab7cc2fbe8dfcee983839ad8365d52ea41d863217bf2006f4dbcd3e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-0-true.png": {
+      "sha256": "efcced22068f18912efe951a7034ef40ffd7b8961ceedaa8934f984e7cc55e3e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-1-false.png": {
+      "sha256": "f24d89a022bf3268cdb925e708f8a1291c8a485d3560f275a00e215e4b6e7e58",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-1-true.png": {
+      "sha256": "3a69159e21f65ff0d2962614977c99786a8e11e57000f9249b9d99c9dc6e269c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-2-false.png": {
+      "sha256": "bc5143a9c44e86fe4b6cba58154b8b3da4e33c656c52bc156e7976fd9517ed4d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-2-true.png": {
+      "sha256": "7706e0e954b9d7360d1d438e8c9e1c9ef52d2eaab5b1699dbe9419343a798213",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-3-false.png": {
+      "sha256": "150d5629bab6352e9a23561b7e77deab371ab9c747fcc1ac944d06993f0a1196",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/relays/relay-3-true.png": {
+      "sha256": "3ce7bf4db40edb65e95c9af20c100f649129e25c359f7b6fcef7401fed0b8a42",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-0-false.png": {
+      "sha256": "aac86e079672e42ba3d47a3427557820acdb3cfe6039af54cb2d58ba38e40a47",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-0-true.png": {
+      "sha256": "ebf38baf43ae52edf1a80cd0367c967fee101266fb84bc201e7c7e46983ce13a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-1-false.png": {
+      "sha256": "36b138f2280e2a94dc53040904dbb439a21656581a4afe61445055912e6064e0",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-1-true.png": {
+      "sha256": "159ca677e651c3b9f6ea89710ddcc1068a228e0beeb73822d22bed5c512b5b36",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-2-false.png": {
+      "sha256": "911de85b3af2df8022397e062ffede8fb65734e32375ac446c2f89fb2f30a3a8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-2-true.png": {
+      "sha256": "80e05a5e0ed7a8f8d8f643ab18d728e9fd94df018b2895f6ce6f59f5101a6143",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-3-false.png": {
+      "sha256": "53853651b35fa71dae6ab64f1c9714948c6b7f3614d4b26777e3431ed2aa531f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/settlements/settlement-3-true.png": {
+      "sha256": "8d9cf941d63c70332aa3b32269e9f4d1e6b21485bf9b7a45034660f5b6004722",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/marsh/backwall-marsh.png": {
+      "sha256": "63c8147bcbd2b3677937fd41c45be598899dcff25bf99a724d671403d7647e78",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/marsh/tiles-marsh.png": {
+      "sha256": "f6e9e8dbcceef0a58d5005cc978b7aef3fef717051207a6f0514013545f2e30b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/rail/backwall-rail.png": {
+      "sha256": "b6bd188684fc2a41b257c377aee5299f6be326b252d6d4890c5b3d3db02921ef",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/rail/tiles-rail.png": {
+      "sha256": "7d54b48af1b12930b53bf61c71591465035abd8b88057eb167e0f127df49184f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/rust/backwall-rust.png": {
+      "sha256": "ed5935c34ccb5cde99001451f2d29a2d98e617aa56d8791dbd00f62b6b5fc0a4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/rust/tiles-rust.png": {
+      "sha256": "ffc357967e2d93921d27ee6bc6afde989d02d5e8d8f6f3dd3530100adf04ccdb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/spire/backwall-spire.png": {
+      "sha256": "e70cefae7452f414fc47e8ce27585d3c7377f5e1883d28e15378ed2fc370023f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/environment/tiles/spire/tiles-spire.png": {
+      "sha256": "bf4a9e2b35b9ba88230baa61446bc1dc32f884c4b6d566b61bb07f439694d234",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/debris/fx-debris-0.png": {
+      "sha256": "cc33b5be2b12988e52d3edb59dcae1355e9c9492440576584d3fd9f0df5ce5ea",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/debris/fx-debris-1.png": {
+      "sha256": "fc9a4935987ffbb4bbcb6592ea8cac1ee32182238c9e811d257dda6b7cb5154e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/debris/fx-debris-2.png": {
+      "sha256": "6cc17130f613acab43b2b09ca406f079a0071d61c420db3aad2679e57eb2e1d5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-ash.png": {
+      "sha256": "2d22323c6ef8a94afa407d9a10676ce8bea487615e4af93e1d5ebf0372e64a98",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-dust.png": {
+      "sha256": "71a1c89e6880e7b586e1f461f14007f251e99604c9442e307757f21d2bff4e0b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-ember.png": {
+      "sha256": "d02e58a95d0c315d10d4d4fa2924df1a1a68bf362e069abd3bbca1f4147ab8a8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-puff.png": {
+      "sha256": "1649d7024e2b93c6718d32e5d67d4dc20f88a13050e966c0dfab698ae3bb4905",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-ring.png": {
+      "sha256": "17d799071367d432382809c9912df7dabb22ecec3251c4b36d098a8a0b5af5d9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-slash.png": {
+      "sha256": "61766fc3abb4ec99128e87437abee53ccfc3746fdb9277001d9db4187d7554c4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-smoke.png": {
+      "sha256": "9fd0f83da75f36e9d16be3073a8278ebee6c04a04cd35ead561b3a4ffe246a06",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-spark.png": {
+      "sha256": "25950f75e3e20bc416fd46b70fa006fc2369c5fdabb69b0c678a5ef9f3d96807",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/fx-white.png": {
+      "sha256": "208c218ecf298e8f9bd46e82873032e144c2f367b0b6ba1f73e3cff174f97fa3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/glow/fx-glow-sm.png": {
+      "sha256": "3a329733f504303f031cae21ca5bd242d4b6e63f44e791f020fa215e72ef3957",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/fx/glow/fx-glow.png": {
+      "sha256": "7796fc42debaa9af3a10dbbe12d7b3e3f39a3d2316a00f2e5a2310cf9c4c8d9c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/hazards/spikes.png": {
+      "sha256": "42b525487d597db4f285749455a9f8c02f73714415313d14cdcd83bea48b6e95",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-0.png": {
+      "sha256": "6ee5aaae1994476cbe373fc0968a009e225ce5b9d3f430d19fb61f64f01d5588",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-1.png": {
+      "sha256": "c5929a29398e49517b57f1602520a48ee1dcba5ec73cecf5239deb183f050cfc",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-10.png": {
+      "sha256": "43952164a8ab73d326788cc4b83613bac5c6b8fec4a2c80cb40691221aecbbcd",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-11.png": {
+      "sha256": "0c3bc55507d51ac8f16f1538243d8e93d3126c7d0dbecdc331ed74a81b34cfe6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-2.png": {
+      "sha256": "15051ea9e7a3a9eb2be15ca0614a7c9c023d597c3ff72997b20635feb093fd29",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-3.png": {
+      "sha256": "2b16841e0bdd638f656589baefa163c3cb59d96095c8723dc0f9846cb63166e4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-4.png": {
+      "sha256": "3d4935b20f87c7843aeb7efc62f772d263b81752e588ab5af4141bda314b44ee",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-5.png": {
+      "sha256": "6a163c80ff0e5444517082be0b4de0d1103b3674f7e8462307bfb07f7ef2cfaa",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-6.png": {
+      "sha256": "d59aaa6f1cfaad8371f461ccb90c1745cb8e23d5b7a8e31a6a13fbf277132664",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-7.png": {
+      "sha256": "ff21fc6d7d381889ed7690516201840832b324aedbdb1b6bbdc087753defe0b5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-8.png": {
+      "sha256": "c20459cea85cf451b8ddce14d38446eea3a217c68a3d3ca6782bf05b1aed4c99",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/memory/artifact-memory-9.png": {
+      "sha256": "648af86d8fa1696cf5a699380c6a5425547488048dafb94bd957a0d9111a46af",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-0.png": {
+      "sha256": "fbfc2535e13a47e7b6bfcd36d4b392b5b5d15051d631b59326cc079c6bf6966b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-1.png": {
+      "sha256": "8c61da1a1b369185fc82ba6ee8bf6fee91d99a39836dfc357c86172592fe9c4c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-2.png": {
+      "sha256": "c89c354757614700f461758c28b7d8d3b18a25800b3cd334195397307d7fbdcf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-3.png": {
+      "sha256": "a9997b5fea982d2259a19d66b89dabc7e7c9e95dda76e759acf71af3bbf8d45b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-4.png": {
+      "sha256": "7ad287514df95165f8f2a65d7e762992972f121551c0add6c474ecf70f4b7469",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-5.png": {
+      "sha256": "586745db9e8476bfecfcf4b85c5e1bb10b2dae10744539a91e1b253a7893d500",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-6.png": {
+      "sha256": "e1baf5424a783eed793cd80278a8fd58013269cb6051522d16e0b774bb5153ad",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/relic/artifact-relic-7.png": {
+      "sha256": "0f9457ba852e1cd73959dee006faf36ad562d0b913a25766bbb4f8ca4074025e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/seal/artifact-seal-0.png": {
+      "sha256": "d209f83cd3b60f1eb2443300b13c95a89653c9335bfdb1f8537ebd257e181867",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/seal/artifact-seal-1.png": {
+      "sha256": "e79cdbe106e94794c7d774d6399b069ff98ca53468b6bcb4ed5ad8b07f019e21",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/seal/artifact-seal-2.png": {
+      "sha256": "1260a590606dbdca2f489f3410c821f78e76784fcc888932a50262bfb133f554",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/artifacts/seal/artifact-seal-3.png": {
+      "sha256": "d9058b6a18ec5ded6fad81ae90ebc3ac7f8b23f3d015f2ee5d495bd08ae10088",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/capsule-used/capsule-used-0.png": {
+      "sha256": "641367f696a6e2c85b96c73324997060c54352a49da583f957485593942cf52c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/capsule-used/capsule-used-1.png": {
+      "sha256": "641367f696a6e2c85b96c73324997060c54352a49da583f957485593942cf52c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/capsule/capsule-0.png": {
+      "sha256": "7dd482909e9aedf68fea416602ba4e90d9c8ed8c8dee90e46e5d26a14ebd2bb3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/capsule/capsule-1.png": {
+      "sha256": "7dd482909e9aedf68fea416602ba4e90d9c8ed8c8dee90e46e5d26a14ebd2bb3",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/crate-shards/crate-shard-0.png": {
+      "sha256": "b902ca9f91761dfd86e435b6f865d86b3e42129ff4367630fe7a7b90eb18fea5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/crate-shards/crate-shard-1.png": {
+      "sha256": "d846e634d2fe169fb8bb2023aa98b4d4757d49a4c1d217ec2e8747e86e8e7884",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/crate-shards/crate-shard-2.png": {
+      "sha256": "b902ca9f91761dfd86e435b6f865d86b3e42129ff4367630fe7a7b90eb18fea5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/crate/crate-0.png": {
+      "sha256": "baa43f6d2eb40878322758cf38468889c065fd43cf44b3a3c6eebc45ab5fddb4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/crate/crate-1.png": {
+      "sha256": "36dc936dbf505aa825693980b67ef7aa728b2d5adfc8e5a2110db275cfdf65bb",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/heart/heart-0.png": {
+      "sha256": "40967007421fb260ae71880211eedf0d55a6d394312902ebb579af5cf5c3e608",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/heart/heart-1.png": {
+      "sha256": "40967007421fb260ae71880211eedf0d55a6d394312902ebb579af5cf5c3e608",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/lanterns/lantern-off.png": {
+      "sha256": "09d5960ebec2a2de4e42f0b4bf255a7f80bddbe9ed7b801bca86ec286176ce3c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/lanterns/lantern-on.png": {
+      "sha256": "e4f1f1eaeba960a56675f7d8dadbad583ec620823d3d0fbf528798b20b335b04",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/memory/memory-0.png": {
+      "sha256": "f4970bb1728c188da117879fb3f3d92925906166d57fa23a9e3c0867f383382b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/memory/memory-1.png": {
+      "sha256": "6d86c8307960395df0a9b08684c688795814adca2d4f2b3ad4c334974f83b765",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/powers/power-attack.png": {
+      "sha256": "1b3f68753b97f3338a209d42a22da6fb40ec0f32796575ca2a5c4aa0e3870265",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/powers/power-bolt.png": {
+      "sha256": "0c754b1676e2c9481a385fd403c83e221cbe4408ad6c7c38a91f6467d985e39d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/powers/power-invincible.png": {
+      "sha256": "da6624ea8f47231c1a088f2adfab6dad095615904b4638f720fb6730b3a63f8d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/powers/power-relic.png": {
+      "sha256": "2b8a06d229eba01576c10c75643c6798d1425add91d65df4aec45fd13f75e2fa",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/powers/power-seal.png": {
+      "sha256": "6afe849c6eb2b3ac781d0583344ff9ebe97e04bf7d9684c4caa27c524f465ce1",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/shards/shard-0.png": {
+      "sha256": "4f7b5551519372f2b13873cc021ded8845ae3536d7e567f53ed2f3c2544801d7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/shards/shard-1.png": {
+      "sha256": "76fd2c16d50edb2acc5d5a522cc7a39ad56dd8fa2f2ebb2c395f21f710bf2540",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/shards/shard-2.png": {
+      "sha256": "4f7b5551519372f2b13873cc021ded8845ae3536d7e567f53ed2f3c2544801d7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/items/shards/shard-3.png": {
+      "sha256": "76fd2c16d50edb2acc5d5a522cc7a39ad56dd8fa2f2ebb2c395f21f710bf2540",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-crouch.png": {
+      "sha256": "345e18874ec68242492e47f62a80f69a552842fc5a9ca6864c93b4007ec7cfc9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-dead.png": {
+      "sha256": "38037e027c38f465220ef472559c9ab5261ed2fcd7ad2267e3a1f5b7543a37ef",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-fall0.png": {
+      "sha256": "c3d6d560967e5ada1487e3442f0c3a7216c1cbe06a5bf80725d8ebb7b5128ce5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-fall1.png": {
+      "sha256": "7d769112927f9ecc0ee0dc589691f927cf03ff6e26dc0f3896c100f1b981f33b",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-hurt.png": {
+      "sha256": "cefc7f233d719250bda819db2f400e5e9102a9321224ccbb1971d6553055b0de",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-hurt1.png": {
+      "sha256": "e6ef1bfac2a935eee06973316291e64004869960c0842f33444459f7f22e8952",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-hurt2.png": {
+      "sha256": "7b5dbe084b05b3e0c693b99850bcd03307ea8a4e1732dbeda1e3885c67e1ebe2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-idle0.png": {
+      "sha256": "210384286c8b8ed2bfea5bc423013ffe733172e2537bb897c41ea18efb176e87",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-idle1.png": {
+      "sha256": "c9232f460ce93e69af1235abe45be317209c5ab5249e37ec140e5f6741c829f7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-idle2.png": {
+      "sha256": "66086f543bedddb5ec8a91514dac0d41bd46e6a27143ba874dc48bcb91d4b3c7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-idle3.png": {
+      "sha256": "2e69037bd1762254bac256c4c20cb44ec788373020d0261a7176bc0b452b0d32",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-jump0.png": {
+      "sha256": "219831396720bb3f19b697423abd572f768c021add89f2a7f3c4bbbd9b46660f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-jump1.png": {
+      "sha256": "87ec46dc028b0a7e51ba20d4f687b8de25606ff01dbee9fd67b3957ef2770191",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-land.png": {
+      "sha256": "c5ebfa2a15600a4eccb9b2e13fb328c6f080e46e4557bf858cb926521b38e7a1",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-pound.png": {
+      "sha256": "205432869a4fd1b4083b6583c1f8e182c2ff248333adba4f814b01b8305b1af2",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-recover0.png": {
+      "sha256": "8b6cf6634b9468c6feaa9110f71c9e77647cf5d70523201675e6cc7375ae56ad",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-recover1.png": {
+      "sha256": "a00d08f90dd65642537308fe0f4d31cae41ad08fda3730057f5a8caf07090274",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-roll0.png": {
+      "sha256": "bfc602d1a33bcdcb1dcb8bb883c6e8d100d1d1f9e4f081a9e3827fa352b1e9b6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-roll1.png": {
+      "sha256": "f116cd747dcdef73ea6e5be7894c8fa88a5b20aaad4fa8da0b278d20ca99e117",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-roll2.png": {
+      "sha256": "259d95b2f0ed30db9f024c1b57a8e4764120dc6a7423954cf87a134b4358d81e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-roll3.png": {
+      "sha256": "d85bbaff45e96ac4af6f6d5f403032b13c2c4011cb789fc21fe3f7e2e3fcfccf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run0.png": {
+      "sha256": "b819a80e624564ccd6aaf36d3e75e1f48be827aa303337e2607b1b8b79753379",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run1.png": {
+      "sha256": "ca2d6df90362dc30879110b756371287bb8d4c848baf583a868a87d5aa6a3e3c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run2.png": {
+      "sha256": "91da28c9c5ef67f1654e90a47b0dc113baeef548ce377cde41f228f55b5535b6",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run3.png": {
+      "sha256": "e45e28f7a6d29af0477dd865b8173fc117ef91625e3189624131ab5ddf73e18c",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run4.png": {
+      "sha256": "4f36679d32c012fe36d2bcd8ef55492b6afb5df1149292c783c381fa160f9446",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run5.png": {
+      "sha256": "954503a46ce796335d5108cb58afb96f04e73a9b0901689bb28db79ab7c62f3a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run6.png": {
+      "sha256": "36f2f62baf18b1fdcc0994f418cf0ae3b853f338429e982e10a8b2609fcb33d9",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-run7.png": {
+      "sha256": "e97182a866a08138ec320b88aa7987ea4e769a4606ab14f0663cb5483ce91d20",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-strike0.png": {
+      "sha256": "164b31645e02774cbc457ab32df281fef647ed72f16e669206c32cdd71e7d887",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-strike1.png": {
+      "sha256": "c55f201da9c6798b4abc81dc69ae7de385dd282c0c0827abec1d861c628007ed",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-windup0.png": {
+      "sha256": "908abde6c87a4be5b7292dcd3388ad9df2a2a0aab2a11dc07aaab268885076bf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/player/rook-windup1.png": {
+      "sha256": "5e7fd9e121b04e93cfc3934eadc53e56ecbdeb64a42f346b0d71a6c63d8940cf",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/projectiles/spit.png": {
+      "sha256": "8b8e12dc34332d0da6c70754f21731daab07cf87cc5d76df2d9b368f41e3ef3a",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/accord/accord-cache.png": {
+      "sha256": "5b5132c245f2932069937e04e6adf796131cbaff3223d4ab4f74623a9623b1c7",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/accord/accord-curse.png": {
+      "sha256": "274b6d58b0860045b3a9b17864427fba9762e4336ea82c94fb82e9060e8c23c8",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/accord/accord-scroll.png": {
+      "sha256": "f1063cadfc62c3d52748bec4f83be562945e58e60562e82a97b2709b409d5159",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-cinderblade.png": {
+      "sha256": "81a7e733278280423b80ddc9fe3b0f4f662e58f98f1ca3a3226d262dff4fb699",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-emberwand.png": {
+      "sha256": "f2253e60064db4b8ecc8ef4a4b9907e645152baeeac69b77e517dfa372702d92",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-flare.png": {
+      "sha256": "f2253e60064db4b8ecc8ef4a4b9907e645152baeeac69b77e517dfa372702d92",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-frostbow.png": {
+      "sha256": "5df07dbcf1d3b82eeca97fa4285111d7866d510611d1d22d23c8fc1e4cb4b2b5",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-maul.png": {
+      "sha256": "31bb142f7212185dc697ade253fcebb1547be23562c77617b7f2e097a4105108",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-nova.png": {
+      "sha256": "0f995aa3023a2ef4456ffc8c11756d2a573d4b91a4e52e2ed29aec127b9e7c71",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-rotorb.png": {
+      "sha256": "56f27c488a59b53576e6ba97ed5abf30edc75d5c8feeadcb9f272855444823cc",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/equipment/equipment-thorn.png": {
+      "sha256": "8a4c4a27d58587926c7bda02fe8e7739a8477a01b1987d2f7e81751d5d1b1b7f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/mutations/mutation-bark.png": {
+      "sha256": "eb7d106466ca0c996d0feba1e138e6004cfda5842bf1c8976dd8b65a92c3c8d4",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/mutations/mutation-desperation.png": {
+      "sha256": "1e5aab2bdd289a474ff93d093b0de3ff823678bd7b20d310a7ed2343b216e758",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/mutations/mutation-focus.png": {
+      "sha256": "3ec56ecb9601e825d808fe12d728b7c5a80b55038c65d0517ea2297ac670189d",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/mutations/mutation-quake.png": {
+      "sha256": "4f5617bb239bab28659ca1c2590af4642d016b1145003f9bbacfa567ce33bb75",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/mutations/mutation-reprieve.png": {
+      "sha256": "19ec54d7d800c54fa7e6d870d7b3e8c95ed4499083353e222a1093df08705110",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/mutations/mutation-tempo.png": {
+      "sha256": "c4c88d6dd259f580f1cf247eb43b42ebc424f876568d854f9dd394d59237f33e",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/art/cinderwake/ui/portrait_auren.png": {
+      "sha256": "fd6b28a9d00b28d16afdb1218e61f95bc060a5491ea56fc88c5303eb9051db7d",
+      "attribution": "Hublot_Cheung"
+    },
     "dist/assets/favicon-9M03iAVM.svg": {
       "sha256": "d817b225b666e18ebc8cc63f8be4078f2acdf898ec5c8cafc00b5ec775693b0c",
       "attribution": "Hublot_Cheung"
     },
-    "dist/assets/index-AMW2r6GX.js": {
-      "sha256": "a0688aa695ea0518d432439551e3d7e55817048ccaa14fef95867f300c674d37",
+    "dist/assets/index-D88ffhld.css": {
+      "sha256": "335f5499c29520c88845cd330054e58389d87eddb6e629595746089c1846d3b4",
       "attribution": "Hublot_Cheung"
     },
-    "dist/assets/index-Clm61oT1.css": {
-      "sha256": "1477541bf4f2cefbb0d67376b98e99e521c7787a7f66efe22a66e00c4bdee37c",
+    "dist/assets/index-DYbK8Dms.js": {
+      "sha256": "e0aedd08a1b193a704136abc6730981f31a70f85e7ecaca13e09563f2558eece",
       "attribution": "Hublot_Cheung"
     },
     "dist/index.html": {
-      "sha256": "5c73da6be35a387dfce52681c4ba4a7b0479476f83006cd11834362075cb3296",
+      "sha256": "7191cfd5372e1990a4c02cb8030f3c9e25cd9d588bd969b625ce31090a74253e",
       "attribution": "Hublot_Cheung"
     }
   }
