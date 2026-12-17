@@ -35,7 +35,7 @@ and [recorded native evidence](docs/art-silhouette-evidence-5.2.1.json).
 
 | English · nearby prompt | 简体中文 · 靠近时显示提示 |
 | --- | --- |
-| ![Nearby passage prompt — © Hublot_Cheung](docs/screenshots/art-521-hint-en.png) | ![离开范围后提示背景隐藏 — © Hublot_Cheung](docs/screenshots/art-521-hint-zh-CN.png) |
+| ![Nearby passage prompt — © Hublot_Cheung](docs/screenshots/art-521-hint-en.png) | ![靠近通道时显示交互提示 — © Hublot_Cheung](docs/screenshots/art-521-hint-zh-CN.png) |
 
 | English · inventory cards | 简体中文 · 保留背包图标 |
 | --- | --- |

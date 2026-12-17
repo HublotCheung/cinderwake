@@ -30,7 +30,7 @@
       "attribution": "Hublot_Cheung"
     },
     "README.md": {
-      "sha256": "59fc80baba41c68a54615f038b1db4cf5df2063f1f42b97b065a32be9cac89da",
+      "sha256": "02b92181bd652bc6be8e64e90afc8caea24a4fe0df8c05485c772741af8fe9a9",
       "attribution": "Hublot_Cheung"
     },
     "balance/README.md": {
@@ -90,7 +90,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/UPGRADE-5.2.1.md": {
-      "sha256": "44b2be1474462942be1e0a102f69f8c65a84e6ca5082eb59d3fcc79d9c538b01",
+      "sha256": "69653825e27962308355c335a519684191a71264818824deb82293361ac39ed5",
       "attribution": "Hublot_Cheung"
     },
     "docs/UPGRADE-5.2.md": {
@@ -102,7 +102,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/accord-art-evidence.json": {
-      "sha256": "b39c3c46aef6c175abebb5d075475ed00a157f2a8586599f7fd23563ade0d6f9",
+      "sha256": "b3c58a9a653a01131cf445ad399cd0c043ad6ddbfbe2905740e091913b557295",
       "attribution": "Hublot_Cheung"
     },
     "docs/accord-curse-en.json": {
@@ -126,7 +126,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/art-silhouette-evidence-5.2.1.json": {
-      "sha256": "8a534e439262ece37b5e5d30d0227a8f411e5c51e87c826344a23452d7f79ff0",
+      "sha256": "8bc45c0e074e61727666194dbd33003843b37dd361061f5bbbf844ac6989d99a",
       "attribution": "Hublot_Cheung"
     },
     "docs/ci-workflow.yml": {
@@ -306,51 +306,51 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-entry-en.png": {
-      "sha256": "cb7b81d917752baf9550ad284c3c4705299afa6e89b71e90612f810019771abe",
+      "sha256": "f1d787457f895cbf2281cb4de0fff7e0399e602390b2b4f8cccb52e66bc5369f",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-entry-zh-CN.png": {
-      "sha256": "3a2adddf375f711e3c806d76ac28ed1ce3331a4a27c34f0798e1febdd9438e30",
+      "sha256": "9b205fce537e95f6d0ce0d4862e785c402e317b52c12a9814accd4a089f2d9c1",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-hint-en.png": {
-      "sha256": "10a89f2753f7d13c2de7de5a4992297cc8a536158a920d2c89a69f743d9402b8",
+      "sha256": "95c7713bae4d5e9bd92aee273956ad8c758e1de23f324362885f7142f1ebef2b",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-hint-zh-CN.png": {
-      "sha256": "2a70a94aad7eeba3ce9692b32fdd9d5714356529173cf265e2c8c0e6b2a74c4f",
+      "sha256": "02be8e1b3f94a3bf1a89f4b5a9bd9a36201c0d85c59e7f3d43404f37346d0532",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-inventory-en.png": {
-      "sha256": "f18e029d8a71cf32f7b0161ec37d716f9496903cd57461dd75ef8a1358e95341",
+      "sha256": "3d9288a561807236abcf6332c97f1a6e04fd2b4ad5463647c8549930951a470b",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-inventory-zh-CN.png": {
-      "sha256": "eb74142a18d3131773c0002251dc2ef447910347a2473e11d296990fb537924d",
+      "sha256": "2b96ef317f4eeddb7662d2cbf906b5b9c4135df9bdb757a3cddd3713768e0742",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-mobile-en.png": {
-      "sha256": "7382afc725df66eb9c33691a538349b69517f6d18579a1ebb1b5a0c650cc67f4",
+      "sha256": "3be1e9ac9c3f40b77575d8f20897874aaddc53464be03b8420848e0482ad21e9",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-mobile-zh-CN.png": {
-      "sha256": "0c40efa4d209984644315efa230457c45c0a1c3fd4c818ac9d21d0560934cce6",
+      "sha256": "bed88c8e4b491822a53a91c96cb47351da995b41aae19bd4c118309b8b0d7954",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-title-en.png": {
-      "sha256": "15945398c74bbbd2a76e5f7b9d3efea90922bd733812fbcb6284bde8962af93e",
+      "sha256": "2fb708767c20cb4b17bbb2fba8122c6da83dc309a2c8bed528487b5c73236bec",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-title-zh-CN.png": {
-      "sha256": "957672858fb370b6a04f45edcdae214d6fe98177a3071bd02fd8b83d77e23841",
+      "sha256": "02b54249623fcd1b23f34aa65e0bc9e971b6451c73fac6ffb4464eff9781eace",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-wand-en.png": {
-      "sha256": "7d622c6fc7817c012b83f1ac18901360f91c88751deec3c1a87f42bcd0b57bcf",
+      "sha256": "f2abe0d78e6477a8c857efa0ab6e8c2ea0d6fe804979b41bac4dcb9a784e96ed",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/art-521-wand-zh-CN.png": {
-      "sha256": "e57aa270fea3a8196b8a30cf00543324d4971a4cd7a18456ed58022df04be6b7",
+      "sha256": "1e933203098b1850f1a4950d963d6ce8c31dfead95574fd89ddd2660e4581c58",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/atlas-detail-en.png": {

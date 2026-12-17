@@ -53,6 +53,13 @@ dimensions and attribution. UI portraits never need to be regenerated.
   chapter/panel transitions and transient notifications to finish.
 
 Raw native observations: [art-silhouette-evidence-5.2.1.json](art-silhouette-evidence-5.2.1.json).
+GitHub Pages deployment: workflow run `50022367556` succeeded, publishing
+`index-D53MxpHT.js` from source commit `e654a94`. The served art manifest and
+transparent Cinderblade PNG match the release files byte-for-byte; all 556
+published PNGs pass the runtime loading audit.
+The complete `test:art-silhouettes` suite also passes against the public URL.
+The linked raw observations and all twelve current screenshots are from that
+published-version run.
 The README leads with current images; prior version sections retain historical
 screenshots. This patch does not repeat the earlier full four-chapter clear or
 claim physical-phone/controller certification. Mobile images are Chromium touch

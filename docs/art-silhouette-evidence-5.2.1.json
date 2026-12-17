@@ -1,7 +1,7 @@
 {
   "owner": "Hublot_Cheung",
   "version": "5.2.1",
-  "base": "http://localhost:4173/",
+  "base": "https://hublotcheung.github.io/cinderwake/",
   "method": "Fresh browser contexts; title menus and native keyboard only. Evaluation observes state and texture pixels; no game-state fixtures.",
   "languages": [
     {
@@ -399,7 +399,7 @@
         }
       ],
       "afterNativeSwapAndRoll": {
-        "x": 315.73333333333,
+        "x": 315.73333333333045,
         "facing": 1,
         "dead": false,
         "held": {
@@ -811,7 +811,7 @@
         }
       ],
       "afterNativeSwapAndRoll": {
-        "x": 315.73333333333045,
+        "x": 315.73333333333,
         "facing": 1,
         "dead": false,
         "held": {
@@ -857,7 +857,7 @@
       "flip": false,
       "originX": 0.5,
       "originY": 0.8,
-      "handOffsetX": 8,
+      "handOffsetX": 7.999999999999993,
       "handOffsetY": -13
     },
     {
@@ -877,7 +877,7 @@
       "flip": false,
       "originX": 0.5,
       "originY": 0.8,
-      "handOffsetX": 8,
+      "handOffsetX": 7.999999999999993,
       "handOffsetY": -13
     },
     {
