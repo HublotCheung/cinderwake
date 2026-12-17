@@ -25,6 +25,7 @@ export const keyboardBindings = {
   e: 'E',
   u: 'U',
   i: 'I',
+  v: 'V',
 };
 const jumpCodes = ['Space', 'KeyZ', 'KeyW', 'ArrowUp'];
 export class KeyboardAdapter {

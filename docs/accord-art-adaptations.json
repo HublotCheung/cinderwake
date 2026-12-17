@@ -1,0 +1,319 @@
+{
+  "owner": "Hublot_Cheung",
+  "source": "Uploaded cinderwake-art-kit, source revision 464d2f5",
+  "outputHashes": "OWNERSHIP.json (after watermark metadata)",
+  "changes": [
+    {
+      "key": "shield-0-0",
+      "file": "public/art/cinderwake/enemies/shield-0-0.png",
+      "sourceSha256": "048f9d213c9b138670a0e5f4fe0314806a19fc925ab9f1a7f3cb5a725397c716",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-0-1",
+      "file": "public/art/cinderwake/enemies/shield-0-1.png",
+      "sourceSha256": "048f9d213c9b138670a0e5f4fe0314806a19fc925ab9f1a7f3cb5a725397c716",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-0-2",
+      "file": "public/art/cinderwake/enemies/shield-0-2.png",
+      "sourceSha256": "048f9d213c9b138670a0e5f4fe0314806a19fc925ab9f1a7f3cb5a725397c716",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-0-3",
+      "file": "public/art/cinderwake/enemies/shield-0-3.png",
+      "sourceSha256": "048f9d213c9b138670a0e5f4fe0314806a19fc925ab9f1a7f3cb5a725397c716",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-0-4",
+      "file": "public/art/cinderwake/enemies/shield-0-4.png",
+      "sourceSha256": "048f9d213c9b138670a0e5f4fe0314806a19fc925ab9f1a7f3cb5a725397c716",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-0-5",
+      "file": "public/art/cinderwake/enemies/shield-0-5.png",
+      "sourceSha256": "048f9d213c9b138670a0e5f4fe0314806a19fc925ab9f1a7f3cb5a725397c716",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-1-0",
+      "file": "public/art/cinderwake/enemies/shield-1-0.png",
+      "sourceSha256": "9dd05e0515835251dac239cdcad6c1439ede420f8f7656de16953b9bacad9a4f",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-1-1",
+      "file": "public/art/cinderwake/enemies/shield-1-1.png",
+      "sourceSha256": "9dd05e0515835251dac239cdcad6c1439ede420f8f7656de16953b9bacad9a4f",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-1-2",
+      "file": "public/art/cinderwake/enemies/shield-1-2.png",
+      "sourceSha256": "9dd05e0515835251dac239cdcad6c1439ede420f8f7656de16953b9bacad9a4f",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-1-3",
+      "file": "public/art/cinderwake/enemies/shield-1-3.png",
+      "sourceSha256": "9dd05e0515835251dac239cdcad6c1439ede420f8f7656de16953b9bacad9a4f",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-1-4",
+      "file": "public/art/cinderwake/enemies/shield-1-4.png",
+      "sourceSha256": "9dd05e0515835251dac239cdcad6c1439ede420f8f7656de16953b9bacad9a4f",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-1-5",
+      "file": "public/art/cinderwake/enemies/shield-1-5.png",
+      "sourceSha256": "9dd05e0515835251dac239cdcad6c1439ede420f8f7656de16953b9bacad9a4f",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-2-0",
+      "file": "public/art/cinderwake/enemies/shield-2-0.png",
+      "sourceSha256": "599f91f0408c6d1834fedbbbea146a9588c6968db213b3e38e637725e84cd3c0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-2-1",
+      "file": "public/art/cinderwake/enemies/shield-2-1.png",
+      "sourceSha256": "599f91f0408c6d1834fedbbbea146a9588c6968db213b3e38e637725e84cd3c0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-2-2",
+      "file": "public/art/cinderwake/enemies/shield-2-2.png",
+      "sourceSha256": "599f91f0408c6d1834fedbbbea146a9588c6968db213b3e38e637725e84cd3c0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-2-3",
+      "file": "public/art/cinderwake/enemies/shield-2-3.png",
+      "sourceSha256": "599f91f0408c6d1834fedbbbea146a9588c6968db213b3e38e637725e84cd3c0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-2-4",
+      "file": "public/art/cinderwake/enemies/shield-2-4.png",
+      "sourceSha256": "599f91f0408c6d1834fedbbbea146a9588c6968db213b3e38e637725e84cd3c0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-2-5",
+      "file": "public/art/cinderwake/enemies/shield-2-5.png",
+      "sourceSha256": "599f91f0408c6d1834fedbbbea146a9588c6968db213b3e38e637725e84cd3c0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-3-0",
+      "file": "public/art/cinderwake/enemies/shield-3-0.png",
+      "sourceSha256": "e48f1cc7b3ae5cc54b270242e36ce83c51fd8c3de9ba8186ba5055faf0f83b48",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-3-1",
+      "file": "public/art/cinderwake/enemies/shield-3-1.png",
+      "sourceSha256": "e48f1cc7b3ae5cc54b270242e36ce83c51fd8c3de9ba8186ba5055faf0f83b48",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-3-2",
+      "file": "public/art/cinderwake/enemies/shield-3-2.png",
+      "sourceSha256": "e48f1cc7b3ae5cc54b270242e36ce83c51fd8c3de9ba8186ba5055faf0f83b48",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-3-3",
+      "file": "public/art/cinderwake/enemies/shield-3-3.png",
+      "sourceSha256": "e48f1cc7b3ae5cc54b270242e36ce83c51fd8c3de9ba8186ba5055faf0f83b48",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-3-4",
+      "file": "public/art/cinderwake/enemies/shield-3-4.png",
+      "sourceSha256": "e48f1cc7b3ae5cc54b270242e36ce83c51fd8c3de9ba8186ba5055faf0f83b48",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "shield-3-5",
+      "file": "public/art/cinderwake/enemies/shield-3-5.png",
+      "sourceSha256": "e48f1cc7b3ae5cc54b270242e36ce83c51fd8c3de9ba8186ba5055faf0f83b48",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-0-0",
+      "file": "public/art/cinderwake/enemies/spiker-0-0.png",
+      "sourceSha256": "50034cb50627a08bd285c7db618e716eaddb76afa8318106628e2262a52e9dc4",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-0-1",
+      "file": "public/art/cinderwake/enemies/spiker-0-1.png",
+      "sourceSha256": "a4800d4d5d1ea743d5f2a2857b24ae2022dcfd881cbd9ccec7bb4fc8396931d6",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-0-2",
+      "file": "public/art/cinderwake/enemies/spiker-0-2.png",
+      "sourceSha256": "a4800d4d5d1ea743d5f2a2857b24ae2022dcfd881cbd9ccec7bb4fc8396931d6",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-0-3",
+      "file": "public/art/cinderwake/enemies/spiker-0-3.png",
+      "sourceSha256": "50034cb50627a08bd285c7db618e716eaddb76afa8318106628e2262a52e9dc4",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-0-4",
+      "file": "public/art/cinderwake/enemies/spiker-0-4.png",
+      "sourceSha256": "01e261b8718040a206d95256c2e515edebcc6d5c159c7234f24ebfeaeba24b1e",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-0-5",
+      "file": "public/art/cinderwake/enemies/spiker-0-5.png",
+      "sourceSha256": "01e261b8718040a206d95256c2e515edebcc6d5c159c7234f24ebfeaeba24b1e",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-1-0",
+      "file": "public/art/cinderwake/enemies/spiker-1-0.png",
+      "sourceSha256": "fec2bbb10c7b6ed25700ae29c442bba1ed82eb88770d7565f19a007e4b6914ea",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-1-1",
+      "file": "public/art/cinderwake/enemies/spiker-1-1.png",
+      "sourceSha256": "b35fc8d6498bd69e3e81017333de6abbdd309304b3b93e53c20c733038b813db",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-1-2",
+      "file": "public/art/cinderwake/enemies/spiker-1-2.png",
+      "sourceSha256": "b35fc8d6498bd69e3e81017333de6abbdd309304b3b93e53c20c733038b813db",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-1-3",
+      "file": "public/art/cinderwake/enemies/spiker-1-3.png",
+      "sourceSha256": "fec2bbb10c7b6ed25700ae29c442bba1ed82eb88770d7565f19a007e4b6914ea",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-1-4",
+      "file": "public/art/cinderwake/enemies/spiker-1-4.png",
+      "sourceSha256": "0baea2804cc4e8b78e98c60956d348173872b54ca90baddffe0c2d3ba32e8224",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-1-5",
+      "file": "public/art/cinderwake/enemies/spiker-1-5.png",
+      "sourceSha256": "0baea2804cc4e8b78e98c60956d348173872b54ca90baddffe0c2d3ba32e8224",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-2-0",
+      "file": "public/art/cinderwake/enemies/spiker-2-0.png",
+      "sourceSha256": "30c67d1b3b7afa8662343ea798fb17127bce54d90178d56ba0ad98a4abeb9a0e",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-2-1",
+      "file": "public/art/cinderwake/enemies/spiker-2-1.png",
+      "sourceSha256": "f0e22a1961fcfd40040510195aae23b014c598f559ec4e269a263737cd27337a",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-2-2",
+      "file": "public/art/cinderwake/enemies/spiker-2-2.png",
+      "sourceSha256": "f0e22a1961fcfd40040510195aae23b014c598f559ec4e269a263737cd27337a",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-2-3",
+      "file": "public/art/cinderwake/enemies/spiker-2-3.png",
+      "sourceSha256": "30c67d1b3b7afa8662343ea798fb17127bce54d90178d56ba0ad98a4abeb9a0e",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-2-4",
+      "file": "public/art/cinderwake/enemies/spiker-2-4.png",
+      "sourceSha256": "640ffeccb0c659c4284f15139a5c03699710f32a7314d8b50c7c0d2e0e444db2",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-2-5",
+      "file": "public/art/cinderwake/enemies/spiker-2-5.png",
+      "sourceSha256": "640ffeccb0c659c4284f15139a5c03699710f32a7314d8b50c7c0d2e0e444db2",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-3-0",
+      "file": "public/art/cinderwake/enemies/spiker-3-0.png",
+      "sourceSha256": "b43b081aa2d6d0295b037381d4ee1084782b9d9ca23ecc8c45dd3b2dcf369707",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-3-1",
+      "file": "public/art/cinderwake/enemies/spiker-3-1.png",
+      "sourceSha256": "3012bdf1023813825ea9b39880ec2c6eb0ca9fa0d4a0b13c4d9008947501e2e0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-3-2",
+      "file": "public/art/cinderwake/enemies/spiker-3-2.png",
+      "sourceSha256": "3012bdf1023813825ea9b39880ec2c6eb0ca9fa0d4a0b13c4d9008947501e2e0",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-3-3",
+      "file": "public/art/cinderwake/enemies/spiker-3-3.png",
+      "sourceSha256": "b43b081aa2d6d0295b037381d4ee1084782b9d9ca23ecc8c45dd3b2dcf369707",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-3-4",
+      "file": "public/art/cinderwake/enemies/spiker-3-4.png",
+      "sourceSha256": "4c908e5066f19740d56b90a82fd4332e11153c55a66345763ea5db76a6f81968",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "spiker-3-5",
+      "file": "public/art/cinderwake/enemies/spiker-3-5.png",
+      "sourceSha256": "4c908e5066f19740d56b90a82fd4332e11153c55a66345763ea5db76a6f81968",
+      "reason": "Add a six-frame visor scan / pressure-lamp cycle to repeated source frames."
+    },
+    {
+      "key": "bg-sky-rust",
+      "file": "public/art/cinderwake/environment/backgrounds/rust/bg-sky-rust.png",
+      "sourceSha256": "12339d2b052047092e0e5562dcb75a725ceee46818b46ff3c28e73ae7c5553dd",
+      "reason": "Composite translucent sun glow over opaque row sky, removing black holes."
+    },
+    {
+      "key": "bg-sky-rail",
+      "file": "public/art/cinderwake/environment/backgrounds/rail/bg-sky-rail.png",
+      "sourceSha256": "e2b651b7b74fe19d54543512ff682d0e5f8cab489a98eca5d54f3fb88c615749",
+      "reason": "Composite translucent sun glow over opaque row sky, removing black holes."
+    },
+    {
+      "key": "bg-sky-marsh",
+      "file": "public/art/cinderwake/environment/backgrounds/marsh/bg-sky-marsh.png",
+      "sourceSha256": "408926c113aa79d88bd7f399b93c841f9d165379caae3fe70e28f3376424ad2e",
+      "reason": "Composite translucent sun glow over opaque row sky, removing black holes."
+    },
+    {
+      "key": "bg-sky-spire",
+      "file": "public/art/cinderwake/environment/backgrounds/spire/bg-sky-spire.png",
+      "sourceSha256": "e5b2a1e2b785ffee0b783c59522c944fd1795c4632b48e2bffa642145959ebff",
+      "reason": "Composite translucent sun glow over opaque row sky, removing black holes."
+    }
+  ]
+}

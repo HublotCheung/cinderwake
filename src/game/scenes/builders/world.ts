@@ -80,6 +80,7 @@ export function buildBackground(this: WorldContext): void {
     .setScrollFactor(0)
     .setDepth(DEPTH.foreground)
     .setAlpha(0.16);
+  this.bgFore.tilePositionY = 94;
 
   // a shaft of dead light in the distance
   if (this.theme.id !== 'rail') {

@@ -15,6 +15,8 @@ import type { GameLocation } from '../game/events';
 import { combatPanel, combatHud, type CombatHud } from './CombatPanel';
 import { runPanel, runLabel, type RunLabel } from './RunPanel';
 import { furnacePanel, settlementPanel } from './FurnacePanel';
+import { fieldOfferPanel } from './FieldOfferPanel';
+import type { FieldOffer } from '../entities/AccordJourney';
 
 const pauseGame = () => bus.emit('command:pause');
 const resumeGame = () => bus.emit('command:resume');
@@ -35,7 +37,7 @@ type ScreenName =
   | 'journal'
   | 'atlas'
   | 'ending'
-  | 'runSetup' | 'furnace' | 'settlement';
+  | 'runSetup' | 'furnace' | 'settlement' | 'fieldOffer';
 
 interface HudData {
   flasks?: number;
@@ -227,6 +229,8 @@ export class UI {
     });
     bus.on('experience:toast', payload => this.toast(String(payload), true, 4500));
     bus.on('experience:forge', () => this.showScreen('furnace', { back: 'pause' }));
+    bus.on('experience:offer', payload => this.showScreen('fieldOffer', { offer: payload }));
+    bus.on('experience:chosen', () => this.handleAction('resume', this.screens));
     bus.on('experience:build', () => requestAnimationFrame(() =>
       this.screens.querySelector('.combat-equipment')?.scrollIntoView({ block: 'start' })));
     bus.on('toast', (payload) => {
@@ -327,7 +331,7 @@ export class UI {
       const target = event.target as HTMLElement;
       const onButton = target instanceof HTMLButtonElement;
       if (event.code === 'Escape') {
-        if (name === 'pause') {
+        if (name === 'pause' || name === 'fieldOffer') {
           if (performance.now() - this.pauseAt < 180) return;
           this.handleAction('resume', target);
         } else if (name === 'settings') {
@@ -357,6 +361,12 @@ export class UI {
 
   private handleAction(action: string, el: HTMLElement): void {
     switch (action) {
+      case 'fieldChoice':
+        bus.emit('command:fieldChoice', el.dataset.id);
+        break;
+      case 'swap':
+        bus.emit('command:swap');
+        break;
       case 'furnace':
         this.showScreen('furnace');
         break;
@@ -701,10 +711,13 @@ export class UI {
     const d = this.lastHud;
     if (!d) return;
     const pips: string[] = [];
-    for (let i = 0; i < d.maxHp; i++) {
+    for (let i = 0; i < Math.min(d.maxHp, 8); i++) {
       pips.push(`<span class="pip ${i >= d.hp ? 'is-empty' : ''}"></span>`);
     }
-    this.hudPips.innerHTML = pips.join('');
+    // Large Bulwark builds must not push the rest of the mobile HUD offscreen.
+    this.hudPips.innerHTML = d.maxHp > 8 || !Number.isInteger(d.hp) ?
+      `<span class="health-value">HP ${Number(d.hp.toFixed(2))} / ${d.maxHp}</span>` : pips.join('');
+    this.hudPips.setAttribute('aria-label', `HP ${d.hp} / ${d.maxHp}`);
     this.hudShards.textContent = String(d.shards);
     this.hudFragments.textContent = `${d.fragments} / 3`;
     this.hudAct.textContent = t(`level.${d.index + 1}.act`);
@@ -747,6 +760,7 @@ export class UI {
 
   private renderScreen(name: ScreenName, data: Record<string, unknown>): string {
     switch (name) {
+      case 'fieldOffer': return fieldOfferPanel(data.offer as FieldOffer);
       case 'furnace': return furnacePanel(data.back === 'pause');
       case 'settlement': return settlementPanel();
       case 'runSetup':
@@ -838,7 +852,7 @@ export class UI {
             <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
             <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 5.1</span>
+            <span>${t('common.version')} 5.2</span>
             <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>

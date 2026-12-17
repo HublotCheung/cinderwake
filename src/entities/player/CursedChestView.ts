@@ -4,8 +4,7 @@ import type { GameScene } from '../../game/scenes/GameScene';
 import type { RunSnapshot } from '../../progression/saveTypes';
 import type { InputState } from '../../input/types';
 import { CURSE, CursedChallenge } from '../../progression/curse';
-import { dropPool } from '../../progression/meta';
-import { state } from '../../game/state';
+import { WEAPONS } from '../../combat/loadout';
 import { bus } from '../../game/bus';
 import { DEPTH, TILE } from '../../game/config';
 import { t } from '../../i18n/runtime';
@@ -86,12 +85,14 @@ export class CursedChestView {
   private resolve(): void {
     const c=this.challenge;if(!c)return;
     if(c.claim()) {
-      const pool=dropPool(state.metaProgression).filter(w=>w.weaponClass!=='skill');
+      const pool=WEAPONS.filter(w=>w.weaponClass!=='skill');
       const fresh=pool.filter(w=>!this.run.inventory.includes(w.id));
-      const reward=this.scene.rng.pick(fresh.length?fresh:pool);
-      if(!this.run.inventory.includes(reward.id))this.run.inventory.push(reward.id);
+      const reward=fresh.length ? this.scene.rng.pick(fresh) : null;
+      if(reward)this.run.inventory.push(reward.id);
+      else this.scene.shards+=8;
       this.scene.player.combat.unspentScrolls+=CURSE.rewardScrolls;
-      bus.emit('toast',{key:'curse.won',vars:{weapon:t(reward.nameKey),scrolls:CURSE.rewardScrolls},teal:true});
+      bus.emit('toast',{key:reward?'curse.won':'curse.wonShards',
+        vars:{weapon:reward?t(reward.nameKey):'',scrolls:CURSE.rewardScrolls},teal:true});
       this.scene.sfx('powerup');this.sync();
     } else if(c.data.phase==='failed' && this.status.getData('reported')!==c.data.id) {
       this.status.setData('reported',c.data.id);

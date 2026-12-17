@@ -114,8 +114,8 @@ const base = process.env.GAME_URL || 'http://localhost:4173/';
         const g=window.__CINDERWAKE__.game.scene.getScene('Game');
         const r=g.level.regions.find(r=>r.role==='shop'); g.player.setPosition((r.x+6)*16,256); g.player.body.setVelocity(0,0);
       });
-      await page.keyboard.press('e'); await page.locator('.screen-furnace.is-active').waitFor(); await shot('forge');
-      await page.click('.btn[data-action=resume].is-primary'); await active('main');
+      await page.keyboard.press('e'); await page.locator('.screen-fieldOffer.is-active').waitFor(); await shot('forge');
+      await page.click('.btn[data-action=resume]'); await active('main');
       await page.evaluate(() => {
         const g=window.__CINDERWAKE__.game.scene.getScene('Game'), chest=g.level.entities.find(e=>e.type==='cursed');
         g.player.setPosition((chest.x+.5)*16,(chest.y+1)*16);g.player.body.setVelocity(0,0);

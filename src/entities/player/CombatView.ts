@@ -60,7 +60,13 @@ export class CombatView {
       ports.hud();
       scene.runView?.sync(true);
     });
-    scene.events.once('shutdown', () => { unsub(); unbindParry(); this.scaler.clear(); this.restore(); });
+    const unbindSwap = bus.on('command:swap', () => {
+      if (scene.dead || scene.frozen || !scene.scene.isActive()) return;
+      const c = scene.player.combat;
+      c.activeSlot = c.activeSlot === 'primary' ? 'secondary' : 'primary';
+      ports.hud(); scene.runView?.sync(true);
+    });
+    scene.events.once('shutdown', () => { unsub(); unbindSwap(); unbindParry(); this.scaler.clear(); this.restore(); });
   }
   restore(): void {
     this.scene.time.timeScale = 1;

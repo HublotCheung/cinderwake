@@ -12,11 +12,13 @@ const rows: Record<string, [string, string, string]> = {
     '0–4：敌人更强、治疗点更少。2级增加首领弹幕，3级出现双词缀精英，4级移除地图治疗。等级随本次远征保存。',
     '0–4：敵人更強、治療點更少。2級增加首領彈幕，3級出現雙詞綴精英，4級移除地圖治療。等級隨本次遠征儲存。'],
   'run.start': ['Begin expedition', '开始远征', '開始遠征'],
-  'curse.offer': ['Interact: accept the curse\nDefeat {kills} foes in {seconds}s. One hit kills.\nReward: weapon + 2 scrolls.',
-    '互动键：接受诅咒\n{seconds}秒内击败{kills}名敌人，受击即死。\n奖励：武器 + 2张卷轴。',
-    '互動鍵：接受詛咒\n{seconds}秒內擊敗{kills}名敵人，受擊即死。\n獎勵：武器 + 2張卷軸。'],
-  'curse.started': ['Curse accepted. Any unblocked damage is fatal. Timeout forfeits the reward.',
-    '已接受诅咒。任何未抵挡的伤害都会致死，超时失去奖励。', '已接受詛咒。任何未抵擋的傷害都會致死，逾時失去獎勵。'],
+  'curse.wonShards': ['Curse lifted: 8 shards + {scrolls} scrolls. All weapons already carried.',
+    '诅咒解除：8 碎片 + {scrolls} 卷轴。已持有全部武器。', '詛咒解除：8 碎片 + {scrolls} 卷軸。已持有全部武器。'],
+  'curse.offer': ['Interact: accept the curse\nDefeat {kills} foes in {seconds}s. One hit kills.\nReward: new weapon (or 8 shards) + 2 scrolls.',
+    '互动键：接受诅咒\n{seconds}秒内击败{kills}名敌人，受击即死。\n奖励：新武器（或8碎片）+ 2张卷轴。',
+    '互動鍵：接受詛咒\n{seconds}秒內擊敗{kills}名敵人，受擊即死。\n獎勵：新武器（或8碎片）+ 2張卷軸。'],
+  'curse.started': ['Crouch + fire at the low crawlers, or use skills. Any unblocked hit is fatal; timeout forfeits the reward.',
+    '蹲下射击低矮爬行者，或使用技能。未抵挡的伤害致死，超时失去奖励。', '蹲下射擊低矮爬行者，或使用技能。未抵擋的傷害致死，逾時失去獎勵。'],
   'curse.active': ['CURSED · {kills}/{goal} · {seconds}s', '诅咒 · {kills}/{goal} · {seconds}秒', '詛咒 · {kills}/{goal} · {seconds}秒'],
   'curse.won': ['Curse lifted: {weapon} + {scrolls} scrolls. Equip at pause.',
     '诅咒解除：{weapon} + {scrolls}张卷轴。暂停后装备。', '詛咒解除：{weapon} + {scrolls}張卷軸。暫停後裝備。'],
@@ -26,6 +28,7 @@ const rows: Record<string, [string, string, string]> = {
   'run.copyFailed': ['Copy unavailable. Select the seed shown above.', '无法复制，请选择上方种子文本。', '無法複製，請選擇上方種子文字。'],
   'run.fallback': ['A verified fallback route is active.', '已启用经过验证的保底路线。', '已啟用經過驗證的保底路線。'],
   'run.weapon': ['Weapon cache: {weapon}', '武器补给：{weapon}', '武器補給：{weapon}'],
+  'run.salvaged': ['Owned equipment salvaged: +3 extra shards.', '已有装备回收：额外 +3 碎片。', '已有裝備回收：額外 +3 碎片。'],
 };
 export function applyRun(dicts: Record<Lang, Dict>): void {
   for (const [key, values] of Object.entries(rows)) {

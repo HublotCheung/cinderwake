@@ -216,9 +216,11 @@ export function breakCrate(this: SimulationContext, spr: Phaser.Physics.Arcade.S
   this.shards += WORLD_INTERACTION.crateShards;
   if (spr.getData('weaponCache')) {
     const reward = this.rng.pick((this.runView?.active ? dropPool(state.metaProgression) : WEAPONS).filter(w => w.weaponClass !== 'skill'));
-    equip(this.player.combat.loadout, reward.slot, reward.id);
-    if (this.runView?.active && state.runState && !state.runState.inventory.includes(reward.id)) state.runState.inventory.push(reward.id);
-    bus.emit('toast', { key: 'run.weapon', vars: { weapon: t(reward.nameKey) }, teal: true });
+    const duplicate = this.runView?.active && state.runState?.inventory.includes(reward.id);
+    if (!this.runView?.active) equip(this.player.combat.loadout, reward.slot, reward.id);
+    if (this.runView?.active && state.runState && !duplicate) state.runState.inventory.push(reward.id);
+    if (duplicate) this.shards += 3;
+    bus.emit('toast', { key: duplicate ? 'run.salvaged' : 'run.weapon', vars: { weapon: t(reward.nameKey) }, teal: true });
   }
   this.sfx('crate');
   this.debrisEmitter.explode(particleCount(10,state.settings), spr.x, spr.y - 8);

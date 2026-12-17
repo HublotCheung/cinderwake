@@ -58,7 +58,9 @@ button {
 #app {
   position: fixed;
   inset: 0;
-  overflow: hidden;
+  /* Scroll build/settings panels, never their fixed game-stage ancestor.
+     overflow:hidden still accepts scrollIntoView and can push health offscreen. */
+  overflow: clip;
   background: #050607;
 }
 

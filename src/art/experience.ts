@@ -47,6 +47,21 @@ export function bakeExperience(scene: Phaser.Scene): void {
     c.fillStyle='#233542'; c.fillRect(15,14,3,3);
     if(cursed){ c.fillStyle='#cb8daf'; c.fillRect(8,2,3,6); c.fillRect(22,2,3,6); }
   });
+  // Copper courier cases: crossed lock, lit lantern, open lid. Shapes also
+  // distinguish states for players who cannot distinguish amber and green.
+  for (const status of ['locked', 'ready', 'claimed']) paint(`route-cache-${status}`, c => {
+    const opened = status === 'claimed';
+    c.fillStyle = '#101c27'; c.fillRect(2, 13, 28, 18);
+    c.fillStyle = '#794e40'; c.fillRect(3, opened ? 5 : 10, 26, 6); c.fillRect(4, 17, 24, 11);
+    c.fillStyle = '#c99762'; c.fillRect(6, 11, 3, 19); c.fillRect(24, 11, 3, 19);
+    c.fillStyle = status === 'ready' ? '#a6e4c2' : '#e3a26a';
+    if (status === 'locked') {
+      for (let n = 0; n < 9; n++) { c.fillRect(12 + n, 16 + n, 2, 2); c.fillRect(20 - n, 16 + n, 2, 2); }
+    } else if (!opened) {
+      c.fillRect(13, 15, 7, 9); c.fillStyle = '#fff0bf'; c.fillRect(15, 17, 3, 5);
+      c.fillRect(15, 2, 2, 4); c.fillRect(9, 6, 3, 2); c.fillRect(21, 6, 3, 2);
+    } else { c.fillStyle = '#182630'; c.fillRect(10, 16, 13, 9); }
+  });
   for (const on of [false, true]) for (let chapter = 0; chapter < 4; chapter++) paint(`relay-${chapter}-${on}`, c => {
     c.fillStyle = '#202d38'; c.fillRect(6, 37, 52, 11); c.fillRect(14, 19, 36, 20);
     c.fillStyle = ['#895445', '#6b7e94', '#5c8067', '#7c6597'][chapter]; c.fillRect(10, 33, 44, 7);

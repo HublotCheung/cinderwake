@@ -2,6 +2,7 @@
 import Phaser from 'phaser';
 import { bakeAll } from '../../art/bake';
 import { bus } from '../bus';
+import { preloadCinderwakeArt } from '../../art/cinderwakeArt';
 
 export class BootScene extends Phaser.Scene {
   constructor() {
@@ -10,9 +11,11 @@ export class BootScene extends Phaser.Scene {
 
   create(): void {
     this.cameras.main.setBackgroundColor('#060708');
-    void bakeAll(this, (p, label) => {
+    void preloadCinderwakeArt(this).catch(error => {
+      console.warn('Using procedural artwork fallback', error);
+    }).then(() => bakeAll(this, (p, label) => {
       bus.emit('boot:progress', { p, label });
-    }).then(() => {
+    })).then(() => {
       bus.emit('boot:ready');
       this.scene.start('Title');
     });

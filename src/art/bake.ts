@@ -53,7 +53,7 @@ import { drawSpecial, SPECIAL_KINDS } from './special-enemies';
 const THEME_IDS: LevelThemeId[] = ['rust', 'rail', 'marsh', 'spire'];
 
 function addCanvas(scene: Phaser.Scene, key: string, canvas: HTMLCanvasElement): void {
-  if (scene.textures.exists(key)) scene.textures.remove(key);
+  if (scene.textures.exists(key)) return;
   scene.textures.addCanvas(key, canvas);
 }
 

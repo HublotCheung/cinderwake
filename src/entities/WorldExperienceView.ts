@@ -50,7 +50,7 @@ export class WorldExperienceView {
       text(this.forgeX, y - 53, local('E · Forge keeper', 'E · 守炉人', 'E · 守爐人'));
       for (const r of scene.level.regions ?? []) {
         const names: Record<string, [string,string,string]> = {
-          entry: ['DEPARTURE', '启程', '啟程'], combat: ['WATCH PATROL · attack / parry', '巡逻区 · 攻击 / 招架', '巡邏區 · 攻擊 / 招架'],
+          entry: ['DEPARTURE', '启程', '啟程'], combat: ['PATROL · gantry above / supplies ahead', '巡逻区 · 栈桥在上 / 补给在前', '巡邏區 · 棧橋在上 / 補給在前'],
           platforming: ['GANTRY · jump / drop', '栈桥 · 跳跃 / 下落', '棧橋 · 跳躍 / 下落'], reward: ['RUNE ALCOVE · optional', '符文密室 · 可选', '符文密室 · 可選'],
           shop: ['FIELD FORGE', '现场熔炉', '現場熔爐'], rest: ['REST · flask refill', '休息 · 补充药瓶', '休息 · 補充藥瓶'],
           boss: ['WARDEN', '守望者', '守望者'], exit: ['NEXT LANTERN', '下一盏灯', '下一盞燈'],
@@ -81,8 +81,13 @@ export class WorldExperienceView {
       }
     }
     if (near(this.forgeX)) {
-      s.interactionHint.setText(local('E · Forge · permanent unlocks', 'E · 熔炉 · 永久解锁', 'E · 熔爐 · 永久解鎖'));
-      if (pressed) { s.pauseGame(); bus.emit('experience:forge'); }
+      s.interactionHint.setText(s.runView?.active ?
+        local('E · Field forge · spend shards', 'E · 现场熔炉 · 消费碎片', 'E · 現場熔爐 · 消費碎片') :
+        local('E · Forge · permanent unlocks', 'E · 熔炉 · 永久解锁', 'E · 熔爐 · 永久解鎖'));
+      if (pressed) {
+        if (s.runView?.active) bus.emit('experience:fieldForge');
+        else { s.pauseGame(); bus.emit('experience:forge'); }
+      }
     }
   }
 }

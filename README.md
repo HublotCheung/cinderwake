@@ -1,17 +1,74 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**5.1 — The Living Accord · 灯网新生**
+**5.2 — The Playable Accord · 灯路成环**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 [**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-![English title — © Hublot_Cheung](docs/screenshots/v51-title-en.png)
+![English title — © Hublot_Cheung](docs/screenshots/accord-title-en.png)
 
 `Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
 
-## New in 5.1 — visible in play
+## New in 5.2 — a connected expedition
+
+**Restore a relay → clear its patrol → choose one supply → invest shards →
+defeat the warden and recover its seal → carry the build into the next chapter.**
+Death ends temporary growth; settlement Ember buys equipment for your next
+departure or runes that open optional routes.
+
+- **Earn a decision:** ground foes and a drone guard each green route case.
+  Gantries provide a firing line. Choose an unowned weapon, an immediate
+  active-school scroll, or HP/healing/shards. `V` or the HUD swaps weapons;
+  `B` opens your backpack and mutations.
+- **Spend the relay reward:** the field keeper takes current-run shards:
+  5 for two allocated scrolls, or 3 for full healing and one flask charge.
+  Choose one service per chapter. Cards preview school damage and HP changes,
+  including tied-school behavior. Permanent purchases belong to the camp furnace.
+- **Make exploration pay:** optional rune alcoves hold three scrolls and an
+  equipment cache; upper gantry landings hold traversal rewards. Owned cache
+  weapons become extra shards instead of replacing your active weapon.
+  Cursed challenges award an unowned temporary weapon, or shards when all are owned.
+- **Use the uploaded artwork:** 522 PNGs are loaded with original texture keys
+  and proportions. Adapted sky opacity and enemy animation cycles, plus new
+  locked/ready/claimed supply-case art, serve actual in-game states.
+- **Retain prior controls:** touch buttons and joystick still support direct
+  drag and gold-handle resize, with Save/Cancel and no coordinate sliders.
+
+| English · patrol reward | 简体中文 · 巡逻奖励 |
+| --- | --- |
+| ![Earned choice — © Hublot_Cheung](docs/screenshots/accord-choice-en.png) | ![战斗后的三选一 — © Hublot_Cheung](docs/screenshots/accord-choice-zh-CN.png) |
+
+| English · field forge | 简体中文 · 本局锻造 |
+| --- | --- |
+| ![Shard investment — © Hublot_Cheung](docs/screenshots/accord-forge-en.png) | ![强化效果预览 — © Hublot_Cheung](docs/screenshots/accord-forge-zh-CN.png) |
+
+| English · failure and retained Ember | 简体中文 · 永久解锁后的重试 |
+| --- | --- |
+| ![Native settlement — © Hublot_Cheung](docs/screenshots/accord-settlement-en.png) | ![出发背包中的永久装备 — © Hublot_Cheung](docs/screenshots/accord-retry-zh-CN.png) |
+
+| English · 390px reward panel | 简体中文 · 竖屏奖励面板 |
+| --- | --- |
+| ![Responsive choices — © Hublot_Cheung](docs/screenshots/accord-mobile-choice-en.png) | ![三项奖励均可触达 — © Hublot_Cheung](docs/screenshots/accord-mobile-choice-zh-CN.png) |
+
+| English · four-chapter victory | 简体中文 · 永久符文开启密室 |
+| --- | --- |
+| ![Native full completion — © Hublot_Cheung](docs/screenshots/accord-victory-en.png) | ![正常攀爬与翻滚后的奖励 — © Hublot_Cheung](docs/screenshots/accord-ram-zh-CN.png) |
+
+These captures use title/menu/HUD actions and keyboard play, with read-only
+state observation. Native evidence is separate from tests that inject conditions.
+See the [integration audit and remaining limits](docs/ACCORD-INTEGRATION.md).
+The [5.2 design](docs/DESIGN-5.2.md) and
+[release notes](docs/UPGRADE-5.2.md) describe implemented behavior.
+To repeat the representative route, enter seed **`accord-audit`**, chapter I,
+Ember cell 0. The original fixed campaign retains its story/exploration structure;
+the new patrol-choice economy belongs to seeded expeditions.
+Verification: 23 logic suites, 19 browser suites, native EN/CN full journeys,
+522 runtime PNGs and [published three-language checks](docs/public-release-evidence-5.2.json).
+Fixture tests and native evidence are identified separately in the audit.
+
+## Retained from 5.1
 
 **Start with Seeded expedition**, now the first title action. The fixed campaign
 remains available for its authored story route; permanent ember settlement belongs
@@ -33,8 +90,8 @@ to expeditions.
   three additional scrolls each. Each area saves its own pickups, enemies,
   vaults and position; returning and resuming preserve the Run. Cell 4 removes
   branch healing too. Active cursed challenges must finish before travel.
-- **Meet the forge keeper:** Interact at the marked shop room to purchase
-  permanent unlocks and return directly to play. Room signs expose combat,
+- **Meet the forge keeper:** Interact at the marked shop room for a current-run
+  service (updated in 5.2). Room signs expose combat,
   traversal, reward, forge and rest beats; repeated patrol rooms are separated.
 - **Arrange the touch HUD:** tap the new **✥** HUD button to pause and drag any
   joystick or button directly on the field. Select it and drag its gold handle
@@ -212,6 +269,7 @@ Stomping creatures has a **24%** chance to drop unlimited shooting and a **12%**
 | Parry with lantern charm | `F` | Left shoulder / Guard |
 | Skills I / II | `U` / `I` | LT / RT / Skills |
 | Equipment / scrolls / mutations | `B` | R3 / HUD build button |
+| Switch active weapon | `V` | HUD switch button / Equipment |
 | Carried expedition flask | `R` | L3 / HUD flask button |
 | Crouch | Hold `↓` / `S` on ground | Stick down / D-pad down / joystick down |
 | Drop through platform | Hold `S` / `↓` + press `Space` | Down + Jump / joystick down + Jump |
@@ -273,6 +331,9 @@ npm run test:browser-suite # complete 19-suite browser release regression
 npm run test:debug-browser # development-only tools; dev server must be running
 npm run test:browser     # movement, powers, controllers, four bosses, UI
 npm run test:audio       # music switching and wet/dry bus isolation
+npm run test:accord-native # title → reward → warden → death → purchase → retry → curse success
+npm run test:accord-full   # four chapters → victory → earned Vine/Ram exploration
+npm run test:accord-art    # all 522 uploaded PNGs loaded at their intended dimensions
 npm run test:expedition  # fragments, passages, relics, mobile input and fit
 npm run test:traversal   # keyboard staircase climbs and real guardian shots
 npm run test:drop        # both chords, moving/crumble/stacked platforms, ground
@@ -286,7 +347,7 @@ Set `CHROME_PATH` to your Chrome executable and `GAME_URL` to another test targe
 
 Verification includes controlled combat/collection scenarios, real keyboard traversal and Chrome multi-touch emulation at **844 × 390, 390 × 844, 768 × 1024 and 667 × 375**. This is not an unassisted full-game clear, real-phone performance certification, or physical-controller certification.
 
-See [5.1 player verification](docs/UPGRADE-5.1.md), [5.0](docs/UPGRADE-5.0.md), [4.1](docs/UPGRADE-4.1.md), [4.0](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md). The remote quality workflow remains a validated template because the connected credential lacks `workflow` scope. Physical device/controller certification remains open; see the [device matrix](docs/QA-DEVICE-MATRIX.md) and [native packaging assessment](docs/NATIVE-PACKAGING-ASSESSMENT.md).
+See [5.2 integration](docs/UPGRADE-5.2.md), [5.1 player verification](docs/UPGRADE-5.1.md), [5.0](docs/UPGRADE-5.0.md), [4.1](docs/UPGRADE-4.1.md), [4.0](docs/UPGRADE-4.0.md), [3.0](docs/UPGRADE-3.0.md) and [2.0](docs/UPGRADE-2.0.md). The remote quality workflow remains a validated template because the connected credential lacks `workflow` scope. Physical device/controller certification remains open; see the [device matrix](docs/QA-DEVICE-MATRIX.md) and [native packaging assessment](docs/NATIVE-PACKAGING-ASSESSMENT.md).
 
 ## Design references
 
@@ -300,13 +361,17 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 5.1》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+**《烬醒 5.2》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
 
-本次逐项核对GDD与5.0实际游玩：将种子远征置于首项，接入圣所/档案库并分别
-保存地图状态；新增 `B / R3 / HUD` 成长入口与 `R / L3 / HUD` 主动药瓶；
-灯网修复会点亮聚落并发放一次奖励，现场熔炉可购买永久解锁。武器持握、卷轴、
-变异、宝箱与四章聚落新增原创美术。真实按键验证了入口、成长、修复、支线及
-刷新续玩；条件测试和未完成项均在[体验审计](docs/PLAYER-EXPERIENCE-AUDIT.md)标明。
+本次将远征串成可重复的灯路流程：修复灯网取得碎片，清理巡逻后在绿灯补给箱
+三选一，用新装备或成长迎战下一处敌人，消耗本局碎片锻造或恢复，击败守望者并
+回收印记进入下一章。失败后结算余烬；永久解锁的武器进入下次出发背包，符文
+用于进入有实际卷轴奖励的密室。`V` 或 HUD 可直接切换武器。
+
+附件素材经过检查后实际接入；天空透明度、敌人动画和补给箱状态补充了适配美术。
+正常游玩证据、调试测试以及未完成项分别记录在
+[5.2 体验审计](docs/ACCORD-INTEGRATION.md)。本轮重点为种子远征，
+固定战役仍保留原有叙事与探索结构。
 
 | 中文 · 新版灯网修复 | 中文 · 新版成长界面 |
 | --- | --- |

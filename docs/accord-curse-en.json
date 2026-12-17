@@ -1,0 +1,392 @@
+{
+  "owner": "Hublot_Cheung",
+  "method": "Fresh title entry, native wand and nova combat; read-only observation.",
+  "evidence": [
+    {
+      "name": "entry",
+      "data": {
+        "x": 56,
+        "y": 255.99999999999997,
+        "ground": true,
+        "hp": 3,
+        "maxHp": 3,
+        "chapter": 0,
+        "area": "main",
+        "gates": [
+          {
+            "id": "1194812697:room-2:vine",
+            "kind": "vine",
+            "x": 62,
+            "y": 6,
+            "width": 2,
+            "height": 10
+          },
+          {
+            "id": "1194812697:room-2:ram",
+            "kind": "ram",
+            "x": 73,
+            "y": 4,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "id": "1194812697:room-5:vine",
+            "kind": "vine",
+            "x": 146,
+            "y": 6,
+            "width": 2,
+            "height": 10
+          },
+          {
+            "id": "1194812697:room-5:ram",
+            "kind": "ram",
+            "x": 157,
+            "y": 4,
+            "width": 1,
+            "height": 4
+          }
+        ],
+        "passages": [
+          {
+            "id": "upper",
+            "x": 6,
+            "y": 15,
+            "to": "upper",
+            "entry": "entry"
+          },
+          {
+            "id": "depths",
+            "x": 22,
+            "y": 15,
+            "to": "depths",
+            "entry": "entry"
+          }
+        ],
+        "dead": false,
+        "paused": false,
+        "shards": 0,
+        "frozen": false,
+        "keys": {
+          "j": false,
+          "v": false
+        },
+        "build": {
+          "loadout": {
+            "primary": "cinderblade",
+            "secondary": "emberwand",
+            "skill1": "flare",
+            "skill2": "nova",
+            "charm": "lantern"
+          },
+          "scrolls": {
+            "ember": 0,
+            "echo": 0,
+            "bulwark": 0,
+            "order": []
+          },
+          "mutations": [],
+          "unspentScrolls": 0,
+          "activeSlot": "primary",
+          "cooldowns": {}
+        },
+        "inventory": [
+          "cinderblade",
+          "emberwand",
+          "flare",
+          "nova"
+        ],
+        "kills": 0,
+        "flasks": 1,
+        "taken": [],
+        "regions": [
+          {
+            "x": 0,
+            "width": 28,
+            "role": "entry"
+          },
+          {
+            "x": 28,
+            "width": 28,
+            "role": "combat"
+          },
+          {
+            "x": 56,
+            "width": 28,
+            "role": "reward"
+          },
+          {
+            "x": 84,
+            "width": 28,
+            "role": "shop"
+          },
+          {
+            "x": 112,
+            "width": 28,
+            "role": "platforming"
+          },
+          {
+            "x": 140,
+            "width": 28,
+            "role": "reward"
+          },
+          {
+            "x": 168,
+            "width": 28,
+            "role": "platforming"
+          },
+          {
+            "x": 196,
+            "width": 28,
+            "role": "rest"
+          },
+          {
+            "x": 224,
+            "width": 28,
+            "role": "boss"
+          },
+          {
+            "x": 252,
+            "width": 28,
+            "role": "exit"
+          }
+        ],
+        "boss": {
+          "x": 3880,
+          "y": 256,
+          "hp": 12,
+          "dead": false,
+          "awake": false
+        },
+        "enemies": [
+          {
+            "x": 632,
+            "y": 255.99999999999997,
+            "baseX": 632,
+            "kind": "spiker",
+            "hp": 2
+          },
+          {
+            "x": 772.8307274440753,
+            "y": 198.7515054644703,
+            "baseX": 776,
+            "kind": "drone",
+            "hp": 1
+          }
+        ],
+        "seal": null,
+        "sealRecovered": false,
+        "settlement": null,
+        "meta": {
+          "ember": 0,
+          "unlockPool": [
+            "cinderblade",
+            "emberwand",
+            "flare",
+            "nova"
+          ],
+          "runes": [],
+          "flaskLevel": 0,
+          "difficultyCell": 0
+        }
+      }
+    },
+    {
+      "name": "native-curse-success",
+      "data": {
+        "x": 155.53333333333336,
+        "y": 256,
+        "ground": true,
+        "hp": 3,
+        "maxHp": 3,
+        "chapter": 0,
+        "area": "main",
+        "gates": [
+          {
+            "id": "1194812697:room-2:vine",
+            "kind": "vine",
+            "x": 62,
+            "y": 6,
+            "width": 2,
+            "height": 10
+          },
+          {
+            "id": "1194812697:room-2:ram",
+            "kind": "ram",
+            "x": 73,
+            "y": 4,
+            "width": 1,
+            "height": 4
+          },
+          {
+            "id": "1194812697:room-5:vine",
+            "kind": "vine",
+            "x": 146,
+            "y": 6,
+            "width": 2,
+            "height": 10
+          },
+          {
+            "id": "1194812697:room-5:ram",
+            "kind": "ram",
+            "x": 157,
+            "y": 4,
+            "width": 1,
+            "height": 4
+          }
+        ],
+        "passages": [
+          {
+            "id": "upper",
+            "x": 6,
+            "y": 15,
+            "to": "upper",
+            "entry": "entry"
+          },
+          {
+            "id": "depths",
+            "x": 22,
+            "y": 15,
+            "to": "depths",
+            "entry": "entry"
+          }
+        ],
+        "dead": false,
+        "paused": false,
+        "shards": 3,
+        "frozen": false,
+        "keys": {
+          "j": false,
+          "v": false
+        },
+        "build": {
+          "loadout": {
+            "primary": "cinderblade",
+            "secondary": "emberwand",
+            "skill1": "flare",
+            "skill2": "nova",
+            "charm": "lantern"
+          },
+          "scrolls": {
+            "ember": 0,
+            "echo": 0,
+            "bulwark": 0,
+            "order": []
+          },
+          "mutations": [],
+          "unspentScrolls": 3,
+          "activeSlot": "secondary",
+          "cooldowns": {
+            "nova": 9733.333333333332,
+            "emberwand": 2849.9999999999945
+          }
+        },
+        "inventory": [
+          "cinderblade",
+          "emberwand",
+          "flare",
+          "nova",
+          "maul"
+        ],
+        "kills": 3,
+        "flasks": 1,
+        "taken": [
+          "checkpoint:88:256",
+          "1194812697:room-0:rust-entry:1",
+          "1194812697:cursed"
+        ],
+        "regions": [
+          {
+            "x": 0,
+            "width": 28,
+            "role": "entry"
+          },
+          {
+            "x": 28,
+            "width": 28,
+            "role": "combat"
+          },
+          {
+            "x": 56,
+            "width": 28,
+            "role": "reward"
+          },
+          {
+            "x": 84,
+            "width": 28,
+            "role": "shop"
+          },
+          {
+            "x": 112,
+            "width": 28,
+            "role": "platforming"
+          },
+          {
+            "x": 140,
+            "width": 28,
+            "role": "reward"
+          },
+          {
+            "x": 168,
+            "width": 28,
+            "role": "platforming"
+          },
+          {
+            "x": 196,
+            "width": 28,
+            "role": "rest"
+          },
+          {
+            "x": 224,
+            "width": 28,
+            "role": "boss"
+          },
+          {
+            "x": 252,
+            "width": 28,
+            "role": "exit"
+          }
+        ],
+        "boss": {
+          "x": 3880,
+          "y": 256,
+          "hp": 12,
+          "dead": false,
+          "awake": false
+        },
+        "enemies": [
+          {
+            "x": 632,
+            "y": 256,
+            "baseX": 632,
+            "kind": "spiker",
+            "hp": 2
+          },
+          {
+            "x": 780.4651805008497,
+            "y": 198.41753841275508,
+            "baseX": 776,
+            "kind": "drone",
+            "hp": 1
+          }
+        ],
+        "seal": null,
+        "sealRecovered": false,
+        "settlement": null,
+        "meta": {
+          "ember": 0,
+          "unlockPool": [
+            "cinderblade",
+            "emberwand",
+            "flare",
+            "nova"
+          ],
+          "runes": [],
+          "flaskLevel": 0,
+          "difficultyCell": 0
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "missing": []
+}

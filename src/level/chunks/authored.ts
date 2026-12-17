@@ -36,21 +36,25 @@ export function authoredTheme(plan: ThemePlan): Chunk[] {
     const runeGates: RuneGate[] = [];
     if (tag === 'combat') {
       b.platform(8, 13, 6).platform(18, 13, 5);
-      b.e(plan.enemy, 11, 15).e('drone', 20, 10).line(8, 11, 3);
+      // Hover over the gantry at projectile height. The original y=10 required
+      // a second precision jump during weapon windup just to finish the room.
+      b.e(plan.enemy, 11, 15).e('drone', 20, 12).line(8, 11, 3);
       difficulty = 2;
     } else if (tag === 'platforming') {
       b.gap(plan.gap[0], plan.gap[1]);
       // A 3-tile gap has a low bypass and an optional higher switchback.
       b.platform(plan.gap[0] - 1, 16, plan.gap[1] + 2);
       for (const [x, y, width] of plan.landings) b.platform(x, y, width);
-      b.line(11, 8, 3).e('scroll', 20, 15);
+      b.line(11, 8, 3).e('scroll', plan.landings[1][0] + 2, plan.landings[1][1] - 1);
       difficulty = 2;
     } else if (tag === 'reward') {
       // Eight-tile rise exceeds the basic jump. A solid roof/back prevent
       // bypassing the inner ram gate; the entire ground-floor spine stays open.
       b.solid(8, 8, 17, 1).solid(8, 3, 17, 1).solid(24, 4, 1, 4);
       b.solid(8, 9, 1, 4);
-      b.e('scroll', 6, 15).e('scroll', 21, 15).e('scroll', 12, 7);
+      // The three scrolls belong to the rune detour, not the safe ground bypass.
+      // Keep entity ordinals stable so previously collected IDs remain collected.
+      b.e('scroll', 10, 7).e('scroll', 21, 7).e('scroll', 12, 7);
       b.e('crate', 21, 7, { variant: 1 });
       runeGates.push(
         { id: 'vine', kind: 'vine', x: 6, y: 6, width: 2, height: 10 },

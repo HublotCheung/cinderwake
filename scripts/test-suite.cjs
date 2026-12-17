@@ -11,7 +11,7 @@ const suites=mode==='browser'?[
 ];
 const directory=fs.mkdtempSync(path.join(os.tmpdir(),`cinderwake-${mode}-`));
 let passed=0;
-for(const name of suites){
+for(const name of suites.slice(process.env.TEST_FROM ? Math.max(0,suites.indexOf(process.env.TEST_FROM)) : 0)){
   const result=spawnSync('npm',['run',`test:${name}`],{encoding:'utf8',maxBuffer:20*1024*1024});
   const log=path.join(directory,`${name}.log`);
   fs.writeFileSync(log,(result.stdout||'')+(result.stderr||''));

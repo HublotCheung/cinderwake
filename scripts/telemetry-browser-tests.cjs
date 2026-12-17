@@ -35,7 +35,10 @@ const {chromium}=require('playwright-core'),assert=require('node:assert/strict')
     assert.equal(await page.evaluate(()=>localStorage.getItem('cinderwake.telemetry.v1')),null);
     await page.locator('[data-action="toggleTelemetry"]').first().click();
     assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.localTelemetry),false);
-    assert(requests.every(r=>r.method==='GET' && r.url.startsWith('http://localhost:4173/')),JSON.stringify(requests));
+    const origin=new URL(process.env.GAME_URL||'http://localhost:4173/').origin;
+    // Phaser decodes locally fetched PNGs through same-origin blob URLs.
+    const outbound=requests.filter(r=>r.method!=='GET' || new URL(r.url).origin!==origin);
+    assert.deepEqual(outbound,[],'No off-origin request or telemetry upload');
     assert.deepEqual(errors,[]);
     console.log('PASS default-off actual death, opt-in stall/death/build log, download, reload, erase and zero outbound telemetry');
   }finally{await browser.close();}

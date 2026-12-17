@@ -18,7 +18,11 @@ const assert=require('node:assert/strict');
       return {run:g.anims.get('rook-run').frames.length,
         hurt:g.anims.get('rook-hurt').frames.length,
         unique:['bomber','shield','summoner','spiker'].map(kind=>new Set(
-          Array.from({length:6},(_,i)=>g.textures.get(`${kind}-0-${i}`).getSourceImage().toDataURL())).size)};
+          Array.from({length:6},(_,i)=>{
+            const image=g.textures.get(`${kind}-0-${i}`).getSourceImage();
+            const canvas=document.createElement('canvas');canvas.width=image.width;canvas.height=image.height;
+            canvas.getContext('2d').drawImage(image,0,0);return canvas.toDataURL();
+          })).size)};
     });
     assert.equal(art.run,8);assert.equal(art.hurt,3);
     assert(art.unique.every(n=>n>=5),JSON.stringify(art));

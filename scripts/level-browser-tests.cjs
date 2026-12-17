@@ -67,8 +67,7 @@ const assert = require('node:assert/strict');
       // Pick the guaranteed ground-floor cache, not the optional upper rune cache.
       const c = s.crateGroup.getChildren().find(c => c.getData('weaponCache') && c.y >= s.level.spawn.y * 16);
       window.qaCache = c;
-      s.player.combat.loadout.primary = 'qa-before';
-      s.player.combat.loadout.secondary = 'qa-before';
+      window.qaCacheBefore = {loadout:JSON.stringify(s.player.combat.loadout),shards:s.shards};
       s.player.setPosition(c.x, c.y - 100); s.player.body.setVelocity(0, 0);
     });
     await page.keyboard.down('s');
@@ -76,10 +75,11 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => !window.qaCache.active);
     await page.keyboard.up('s');
     assert(await page.evaluate(() => {
-      const c = window.__CINDERWAKE__.game.scene.getScene('Game').player.combat;
-      return [c.loadout.primary, c.loadout.secondary].some(id => id !== 'qa-before');
+      const s = window.__CINDERWAKE__.game.scene.getScene('Game');
+      return JSON.stringify(s.player.combat.loadout)===window.qaCacheBefore.loadout &&
+        s.shards>=window.qaCacheBefore.shards+3;
     }));
-    console.log('PASS weapon cache opens through native pound and awards equipment');
+    console.log('PASS positioned cache fixture opens through native pound; duplicate salvages shards without replacing loadout');
     await page.locator('#btn-hud-pause').click();
     await page.locator('[data-action="quit"]').click();
     await begin('Another route', 0);

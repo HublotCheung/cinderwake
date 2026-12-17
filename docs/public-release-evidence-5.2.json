@@ -1,0 +1,25 @@
+{
+  "base": "https://hublotcheung.github.io/cinderwake/",
+  "version": "5.2",
+  "expectedScript": "./assets/index-DYbK8Dms.js",
+  "expectedStyle": "./assets/index-D88ffhld.css",
+  "languages": [
+    "en",
+    "zh-CN",
+    "zh-TW"
+  ],
+  "method": "Publication smoke: native menu and input checks plus explicit teleports, cell selection and traversal fixtures. Full native gameplay is recorded separately in accord-native and accord-full evidence.",
+  "checks": [
+    "exact asset",
+    "native jump/drop",
+    "story",
+    "atlas/codex",
+    "seeded relay",
+    "build access",
+    "flask count",
+    "branch entrances",
+    "settings"
+  ],
+  "runtimeErrors": [],
+  "copyright": "Hublot_Cheung"
+}

@@ -14,6 +14,7 @@ import { CombatView } from '../../entities/player/CombatView';
 import { LightingView } from '../../entities/LightingView';
 import { RunView, savedExpedition } from '../../entities/player/RunView';
 import { WorldExperienceView, local } from '../../entities/WorldExperienceView';
+import { AccordJourney } from '../../entities/AccordJourney';
 import { bakeExperience } from '../../art/experience';
 import { RuneView } from '../../entities/player/RuneView';
 import { parryProjectile } from '../../entities/player/defense';
@@ -263,6 +264,7 @@ export class GameScene extends Phaser.Scene {
   runeView!: RuneView;
   runRequest?: LevelRequest;
   private experience?: WorldExperienceView;
+  private journey?: AccordJourney;
   bossStarted = false;
   bossDefeated = false;
 
@@ -340,6 +342,7 @@ export class GameScene extends Phaser.Scene {
     this.levelIndex = Phaser.Math.Clamp(data?.levelIndex ?? 0, 0, LEVELS.length - 1);
     this.runView = undefined; this.runRequest = data.request;
     this.experience = undefined;
+    this.journey = undefined;
     this.area = data.area ?? 'main';
     data.expedition ??= savedExpedition(data.request, this.levelIndex, this.area);
     const blueprint = levelBlueprint(this.levelIndex, this.area, data.request);
@@ -448,6 +451,7 @@ export class GameScene extends Phaser.Scene {
     // Preserve taps that begin and end between rendered frames.
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.code === 'KeyR' && !event.repeat) this.runView?.heal();
+      if (event.code === 'KeyV' && !event.repeat) bus.emit('command:swap');
       if (event.code === 'KeyB' && !event.repeat) { this.pauseGame(); bus.emit('experience:build'); }
       this.keyboardAdapter.record(event.code, true, event.repeat,
         this.keys.down.isDown || this.keys.s.isDown || padState.down || touchState.down);
@@ -481,6 +485,7 @@ export class GameScene extends Phaser.Scene {
     this.runView = new RunView(this, this.runRequest, { pickups: () => this.pickups, enemies: () => this.enemies,
       vaults: () => this.vaultProgress, checkpoints: () => this.checkpoints, enemyGroup: () => this.enemyGroup }, !!this.arrival);
     this.experience = new WorldExperienceView(this);
+    this.journey = new AccordJourney(this, this.enemies);
   }
 
     private buildBackground(): void { return world.buildBackground.call(this.worldContext, ); }
@@ -1027,6 +1032,7 @@ export class GameScene extends Phaser.Scene {
     private drawPassages(pressed: boolean): void {
       pickups.drawPassages.call(this.pickupsContext, pressed);
       this.experience?.interact(pressed);
+      this.journey?.update(pressed);
     }
 
   private travel(gate: Passage): void {

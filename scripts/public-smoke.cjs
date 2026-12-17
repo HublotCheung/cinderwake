@@ -10,10 +10,11 @@ const expectedStyle = fs.readFileSync('dist/index.html', 'utf8').match(/<link[^>
   const page = await browser.newPage({ viewport: { width: 1365, height: 900 } });
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
+  page.on('response', r => { if(r.status()>=400) errors.push(`HTTP ${r.status()} ${r.url()}`); });
   page.on('console', message => { if (message.type() === 'error') errors.push(message.text()); });
   try {
     for (const lang of ['en', 'zh-CN', 'zh-TW']) {
-      const response = await page.goto(`${base}?lang=${lang}&release=5.1`);
+      const response = await page.goto(`${base}?lang=${lang}&release=5.2`);
       assert.equal(response.status(), 200);
       await page.waitForFunction(() => document.querySelector('#boot')?.style.display === 'none');
       await page.locator('.screen-title.is-active').waitFor();
@@ -21,7 +22,7 @@ const expectedStyle = fs.readFileSync('dist/index.html', 'utf8').match(/<link[^>
       assert.equal(await page.locator('script[type="module"]').getAttribute('src'), expectedScript);
       assert.equal(await page.locator('link[rel="stylesheet"]').getAttribute('href'), expectedStyle);
       assert.equal(await page.locator('html').getAttribute('lang'), lang);
-      assert((await page.locator('.title-rail').innerText()).includes('5.1'));
+      assert((await page.locator('.title-rail').innerText()).includes('5.2'));
       assert.equal(await page.locator('#cinderwake-dev-panel').count(),0);
       await page.click('[data-action="about"]');
       await page.locator('.screen-about.is-active').waitFor();
@@ -94,13 +95,14 @@ const expectedStyle = fs.readFileSync('dist/index.html', 'utf8').match(/<link[^>
       for(const action of ['quality','frameRate','particles','toggleTelemetry','toggleAutoHit'])
         assert(await page.locator(`[data-action="${action}"]`).count()>0);
       assert.equal(await page.evaluate(()=>window.__CINDERWAKE__.state.settings.localTelemetry),false);
-      console.log(`PASS public ${lang}: exact 5.1 build, story, jump, drop, atlas, 19-entry journal, language, submap, seeded cell 4 and performance/telemetry controls`);
+      console.log(`PASS public ${lang}: exact 5.2 build, story, jump, drop, atlas, 19-entry journal, language, submap, seeded cell 4 and performance/telemetry controls`);
     }
     assert.deepEqual(errors, []);
-    const evidence = { base, version:'5.1', expectedScript, expectedStyle, languages:['en','zh-CN','zh-TW'],
+    const evidence = { base, version:'5.2', expectedScript, expectedStyle, languages:['en','zh-CN','zh-TW'],
+      method:'Publication smoke: native menu and input checks plus explicit teleports, cell selection and traversal fixtures. Full native gameplay is recorded separately in accord-native and accord-full evidence.',
       checks:['exact asset','native jump/drop','story','atlas/codex','seeded relay','build access','flask count','branch entrances','settings'],
       runtimeErrors: errors, copyright: 'Hublot_Cheung' };
-    fs.writeFileSync('docs/public-release-evidence-5.1.json',JSON.stringify(evidence,null,2)+'\n');
+    fs.writeFileSync('docs/public-release-evidence-5.2.json',JSON.stringify(evidence,null,2)+'\n');
     console.log(JSON.stringify(evidence, null, 2));
   } finally { await browser.close(); }
 })().catch(error => { console.error(error); process.exitCode = 1; });

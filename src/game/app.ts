@@ -84,6 +84,8 @@ export function startLevel(index: number, request?: LevelRequest, resume = false
     ? { mode: 'seeded', seed: request.seed.trim().slice(0, 64) || Date.now().toString(36), cell: clampCell(request.cell ?? 0) } : undefined;
   if (activeRequest && !resume) {
     state.runState = startRun(activeRequest.seed, index, activeRequest.cell);
+    // Purchased weapon knowledge is useful at departure, even before a lucky cache.
+    state.runState.inventory = [...state.metaProgression.unlockPool];
     state.runState.flasks = 1 + state.metaProgression.flaskLevel;
     state.metaProgression.difficultyCell = activeRequest.cell!;
   }

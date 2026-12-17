@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "defaultActionId": "preview",
+  "actions": [
+    {
+      "id": "preview",
+      "name": "CINDERWAKE · Hublot_Cheung",
+      "command": "npm run preview -- --port 4173 --strictPort",
+      "cwd": ".",
+      "background": true,
+      "source": "agent",
+      "readiness": {
+        "outputPatterns": ["Local:"],
+        "timeoutMs": 60000
+      },
+      "open": {
+        "type": "preview",
+        "url": "http://localhost:4173/",
+        "urlFromOutput": true
+      }
+    }
+  ]
+}

@@ -12,7 +12,7 @@ export function combatPanel(c?: CombatHud, seeded = false): string {
   if(!c)return '';
   const active=c.loadout[c.active];
   return `<details class="panel-section combat-equipment" open><summary>${t('combat.title')}</summary>
-    <p>${local('Allocate a scroll below. Matching the dominant school boosts weapon damage; Bulwark also adds maximum HP. Locked weapons are unlocked at the forge and found in caches.', '下方分配卷轴。主流派强化同系武器伤害；壁垒同时提升生命上限。武器需在熔炉解锁后从宝箱获取。', '下方分配卷軸。主流派強化同系武器傷害；壁壘同時提升生命上限。武器需在熔爐解鎖後從寶箱獲取。')}</p>
+    <p>${local('Allocate a scroll below. Matching the dominant school boosts weapon damage; Bulwark also adds maximum HP. Patrol supplies lend new weapons for this run. Permanent forge unlocks enter your starting pack. V switches weapons in combat.', '下方分配卷轴。主流派强化同系武器伤害；壁垒同时提升生命上限。巡逻补给提供本局新武器；营地永久解锁的武器会进入出发背包。V 可在战斗中切换武器。', '下方分配卷軸。主流派強化同系武器傷害；壁壘同時提升生命上限。巡邏補給提供本局新武器；營地永久解鎖的武器會進入出發背包。V 可在戰鬥中切換武器。')}</p>
     <div class="panel-actions">${(['primary','secondary'] as const).map(slot=>`<button class="btn ${slot===c.active?'is-primary':''}" data-action="combatActive" data-slot="${slot}">${t(`combat.${slot}`)}${slot===c.active?` · ${t('combat.active')}`:''}</button>`).join('')}</div>
     ${(['primary','secondary','skill1','skill2'] as Slot[]).map(slot=>`<div class="panel-section-title">${t(`combat.${slot}`)}</div><div class="panel-actions">${WEAPONS.filter(w=>w.slot===slot && (!seeded || state.runState?.inventory.includes(w.id))).map(w=>`<button class="btn equipment-card ${c.loadout[slot]===w.id?'is-primary':''}" data-action="combatEquip" data-slot="${slot}" data-id="${w.id}" aria-pressed="${c.loadout[slot]===w.id}"><canvas width="78" height="66" data-texture="equipment-${w.id}"></canvas><span>${t(w.nameKey)} · ${t(`school.${w.school}`)}<br>${local('Base × school','基础 × 流派','基礎 × 流派')} ${(w.baseDamage*weaponScaling(w,c.scrolls)).toFixed(2)} · ${w.element}<br>${local('Windup / recovery','前摇 / 后摇','前搖 / 後搖')} ${w.windupMs}/${w.recoverMs}ms<br>${local('Range','范围','範圍')} ${w.range}px · ${local('Crit','暴击','暴擊')} ${local(({lowHp:'HP ≤ 50%',afterParry:'after parry',bleeding:'corroded target',never:'none',always:'always'})[w.critRule.type], ({lowHp:'生命 ≤ 50%',afterParry:'招架后',bleeding:'腐蚀目标',never:'无',always:'必定'})[w.critRule.type], ({lowHp:'生命 ≤ 50%',afterParry:'招架後',bleeding:'腐蝕目標',never:'無',always:'必定'})[w.critRule.type])}</span></button>`).join('')}</div>`).join('')}
     <button class="btn" data-action="combatEquip" data-slot="charm" data-id="${c.loadout.charm?'':'lantern'}" aria-pressed="${!!c.loadout.charm}">${t('combat.charm')} · ${t(c.loadout.charm?'common.on':'common.off')}</button>
@@ -37,7 +37,7 @@ function mutationEffect(id: string): string {
 }
 export function combatHud(c?: CombatHud): string {
   if(!c)return '';
-  return `<span>${t(`weapon.${c.loadout[c.active]}`)}</span>
+  return `<button class="btn" data-action="swap" aria-label="${local('Switch weapon', '切换武器', '切換武器')}">V ⇄ ${t(`weapon.${c.loadout[c.active]}`)}</button>
     <span>${SCHOOLS.map(s=>`${t(`school.${s}`)} ${c.scrolls[s]}`).join(' / ')}</span>
     ${c.cooldowns.map((ms,i)=>`<span>${t(`combat.skill${i+1}`)} ${ms>0?`${(ms/1000).toFixed(1)}s`:t('combat.ready')}</span>`).join('')}`;
 }

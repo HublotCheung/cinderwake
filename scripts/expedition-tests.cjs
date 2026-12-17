@@ -125,10 +125,14 @@ fs.mkdirSync('/tmp/cinderwake-v4-qa',{recursive:true});
     await phone.waitForFunction(()=>Math.abs(window.__CINDERWAKE__.game.scene.getScene('Game').player.body.velocity.x)<2);
     console.log('PASS native multi-touch joystick + jump, independent release without stuck input');
     await phone.click('#btn-hud-pause');await phone.click('[data-action="settings"]');
-    await phone.locator('[data-touch="jump"][data-axis="size"]').fill('80');
-    await phone.locator('[data-touch="jump"][data-axis="x"]').fill('82');
-    await phone.locator('[data-touch="jump"][data-axis="y"]').fill('68');
-    assert(await phone.evaluate(()=>{const p=window.__CINDERWAKE__.state.settings.touchLayout.jump;return p.size===80&&p.x===82&&p.y===68;}));
+    await phone.locator('[data-preview=jump]').click();
+    const resize=phone.locator('[data-preview-resize=jump]');
+    await resize.scrollIntoViewIfNeeded();
+    const box=await resize.boundingBox();
+    await phone.mouse.move(box.x+box.width/2,box.y+box.height/2);
+    await phone.mouse.down();await phone.mouse.move(box.x+box.width/2+6,box.y+box.height/2+6,{steps:6});await phone.mouse.up();
+    const savedSize=await phone.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.jump.size);
+    assert(savedSize>44);
     await phone.screenshot({path:'/tmp/cinderwake-v4-qa/mobile-settings.png'});
     await phone.click('.close-btn');await phone.click('[data-action="resume"]');
     for(const viewport of [{width:844,height:390},{width:390,height:844},{width:768,height:1024},{width:667,height:375}]){
@@ -141,7 +145,7 @@ fs.mkdirSync('/tmp/cinderwake-v4-qa',{recursive:true});
       await phone.screenshot({path:`/tmp/cinderwake-v4-qa/mobile-${viewport.width}.png`});
     }
     await phone.reload();await phone.waitForFunction(()=>document.querySelector('#boot')?.style.display==='none');
-    assert.equal(await phone.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.jump.size),80);
+    assert.equal(await phone.evaluate(()=>window.__CINDERWAKE__.state.settings.touchLayout.jump.size),savedSize);
     console.log('PASS independent saved touch placement and 16:9 rendering on four mobile viewports');
     assert.deepEqual(errors,[]);console.log('PASS no browser runtime errors');
   }catch(error){
