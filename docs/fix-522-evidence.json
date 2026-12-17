@@ -1,0 +1,161 @@
+{
+  "owner": "Hublot_Cheung",
+  "version": "5.2.2",
+  "base": "http://localhost:4173/",
+  "checks": [
+    {
+      "check": "mobile title 360x640",
+      "status": "pass",
+      "layout": {
+        "menu": {
+          "top": 231.546875,
+          "bottom": 560.546875,
+          "height": 329
+        },
+        "foot": {
+          "top": 568.546875,
+          "bottom": 597.328125,
+          "height": 28.78125
+        },
+        "eyebrow": {
+          "top": 56,
+          "bottom": 70,
+          "height": 14
+        },
+        "lang": {
+          "top": 12,
+          "bottom": 42,
+          "height": 30
+        },
+        "viewport": 640,
+        "scrollWidth": 360,
+        "width": 360,
+        "scroll": [
+          640,
+          645
+        ]
+      }
+    },
+    {
+      "check": "mobile title 375x667",
+      "status": "pass",
+      "layout": {
+        "menu": {
+          "top": 234.171875,
+          "bottom": 563.171875,
+          "height": 329
+        },
+        "foot": {
+          "top": 571.171875,
+          "bottom": 599.953125,
+          "height": 28.78125
+        },
+        "eyebrow": {
+          "top": 56,
+          "bottom": 70,
+          "height": 14
+        },
+        "lang": {
+          "top": 12,
+          "bottom": 42,
+          "height": 30
+        },
+        "viewport": 667,
+        "scrollWidth": 375,
+        "width": 375,
+        "scroll": [
+          667,
+          667
+        ]
+      }
+    },
+    {
+      "check": "mobile title 390x844",
+      "status": "pass",
+      "layout": {
+        "menu": {
+          "top": 236.78125,
+          "bottom": 565.78125,
+          "height": 329
+        },
+        "foot": {
+          "top": 573.78125,
+          "bottom": 602.5625,
+          "height": 28.78125
+        },
+        "eyebrow": {
+          "top": 56,
+          "bottom": 70,
+          "height": 14
+        },
+        "lang": {
+          "top": 12,
+          "bottom": 42,
+          "height": 30
+        },
+        "viewport": 844,
+        "scrollWidth": 390,
+        "width": 390,
+        "scroll": [
+          844,
+          844
+        ]
+      }
+    },
+    {
+      "check": "mobile title 844x390",
+      "status": "pass",
+      "layout": {
+        "menu": {
+          "top": 52,
+          "bottom": 317,
+          "height": 265
+        },
+        "foot": {
+          "top": 323,
+          "bottom": 348.1875,
+          "height": 25.1875
+        },
+        "eyebrow": {
+          "top": 52,
+          "bottom": 66,
+          "height": 14
+        },
+        "lang": {
+          "top": 12,
+          "bottom": 42,
+          "height": 30
+        },
+        "viewport": 390,
+        "scrollWidth": 844,
+        "width": 844,
+        "scroll": [
+          390,
+          390
+        ]
+      }
+    },
+    {
+      "check": "coin clearance en",
+      "status": "pass",
+      "total": 43
+    },
+    {
+      "check": "coin clearance zh-CN",
+      "status": "pass",
+      "total": 43
+    },
+    {
+      "check": "ground, rising and falling melee damage",
+      "status": "pass",
+      "method": "Controlled single-crawler encounter; native keyboard swings."
+    }
+  ],
+  "captures": [
+    "docs/screenshots/fix-522-title-mobile-zh-CN.png",
+    "docs/screenshots/fix-522-title-mobile-en.png",
+    "docs/screenshots/fix-522-coins-en.png",
+    "docs/screenshots/fix-522-coins-zh-CN.png"
+  ],
+  "runtimeErrors": []
+}

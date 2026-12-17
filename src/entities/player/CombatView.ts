@@ -143,9 +143,18 @@ export class CombatView {
     }
   }
   private inRange(body: Phaser.Physics.Arcade.Body, def: WeaponDef, facing: number): boolean {
-    const p=this.scene.player,dx=body.center.x-p.x;
-    return Math.abs(body.center.y-p.body.center.y)<def.range/2 &&
-      Math.abs(dx)<def.range+body.halfWidth && (def.weaponClass==='skill'||dx*facing>=-body.halfWidth);
+    const p=this.scene.player,dx=body.center.x-p.x,dy=body.center.y-p.body.center.y;
+    // The drawn arc spans the weapon's full range, so an airborne swing should
+    // connect anywhere inside that arc rather than only a thin waist-high band.
+    if(Math.abs(dy)>=def.range || Math.abs(dx)>=def.range+body.halfWidth ||
+      (def.weaponClass!=='skill'&&dx*facing<-body.halfWidth)) return false;
+    // Keep the generous vertical reach from striking through floors or walls.
+    if(def.weaponClass!=='skill') {
+      const steps=Math.max(1,Math.ceil(Math.abs(dx)/AUTO_HIT.rayStep));
+      for(let i=1;i<steps;i++)
+        if(this.ports.solid(p.x+dx*i/steps,p.body.center.y+dy*i/steps)) return false;
+    }
+    return true;
   }
   private assist(def: WeaponDef): void {
     if(!state.settings.autoHit || def.weaponClass==='skill') return;

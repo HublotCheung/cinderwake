@@ -61,6 +61,7 @@ export interface EntitiesContext {
   spikesVisual: GameScene['spikesVisual'];
   squash: GameScene['squash'];
   theme: GameScene['theme'];
+  tileAtPixel: (px: number, py: number) => number;
   time: Phaser.Scene['time'];
   tweens: Phaser.Scene['tweens'];
 }
@@ -271,6 +272,32 @@ export function spawnCapsule(this: EntitiesContext, e: EntitySpawn): void {
   spr.setData('alive', true);
 }
 
+/** Nearest standable tile below a coin, including one-way girders and nearby gap edges. */
+function surfaceBelow(ctx: EntitiesContext, x: number, y: number): number | null {
+  const limit = y + 12 * TILE;
+  const probe = (px: number): number | null => {
+    for (let sy = Math.max(0, Math.floor(y)); sy < limit; sy += 4) {
+      const tile = ctx.tileAtPixel(px, sy);
+      if (tile === 1 || tile === 2) return sy;
+    }
+    return null;
+  };
+  const direct = probe(x);
+  if (direct !== null) return direct;
+  for (const dx of [8, -8, 16, -16, 24, -24, 32, -32, 40, -40, 48, -48, 64, -64]) {
+    const nearby = probe(x + dx);
+    if (nearby !== null) return nearby;
+  }
+  return null;
+}
+
+/** Authored coin arcs can float past jump reach; settle them into a readable hover. */
+function coinHeight(ctx: EntitiesContext, x: number, y: number): number {
+  const reach = 34;
+  const surface = surfaceBelow(ctx, x, y);
+  return surface !== null && surface - y > reach ? surface - reach : y;
+}
+
 export function spawnPickup(
   this: EntitiesContext,
   kind: Pickup['kind'],
@@ -283,7 +310,7 @@ export function spawnPickup(
   if (kind === 'relic' && state.journal.collected.includes(pickupId)) return;
   if (kind === 'fragment' && state.journal.fragments.includes(pickupId)) return;
   const x = tx * TILE + 8;
-  const y = ty * TILE + 8;
+  const y = kind === 'shard' ? coinHeight(this, x, ty * TILE + 8) : ty * TILE + 8;
   const glowColor = kind === 'memory' ? 0x82aca2 : 0xf0a75e;
   const glow = this.add
     .image(x, y, kind === 'shard' ? 'fx-glow-sm' : 'fx-glow')

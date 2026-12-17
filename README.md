@@ -1,17 +1,46 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**5.2.1 — Clean silhouettes · 透明美术修复**
+**5.2.2 — Mobile playability fixes · 移动端体验修复**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 [**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-![English title — © Hublot_Cheung](docs/screenshots/art-521-title-en.png)
+![English mobile title — © Hublot_Cheung](docs/screenshots/fix-522-title-mobile-en.png)
 
 `Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
 
-## New in 5.2.1 — art and interaction fixes
+## New in 5.2.2 — coins, airborne hits and the mobile title
+
+- **Coins return to a reachable height:** authored shard arcs are settled against
+  the nearest floor or girder, so open-air trails hover about two tiles above a
+  standing surface instead of up to six. Vault climbs keep their
+  platform-relative coins, and every chapter was checked.
+- **Jump attacks now connect:** melee uses the full vertical arc that is drawn,
+  so rising and falling swings damage a foe the blade visibly overlaps. A
+  tile-line check keeps the longer reach from striking through floors or walls.
+  Ground swings still connect as before.
+- **Mobile title no longer overlaps:** the language switch, title, menu, legal
+  footer and HUD stay in separate rows at 360×640, 375×667, 390×844 and
+  844×390. A stronger scrim removes the hard-edged gameplay rectangle that used
+  to show through the menu.
+
+| English · mobile title | 简体中文 · 手机首页 |
+| --- | --- |
+| ![Mobile title without overlap — © Hublot_Cheung](docs/screenshots/fix-522-title-mobile-en.png) | ![移动端标题页不再重叠 — © Hublot_Cheung](docs/screenshots/fix-522-title-mobile-zh-CN.png) |
+
+| English · coins at reachable height | 简体中文 · 金币回到可拾取高度 |
+| --- | --- |
+| ![Lower coin trail — © Hublot_Cheung](docs/screenshots/fix-522-coins-en.png) | ![金币贴近地面 — © Hublot_Cheung](docs/screenshots/fix-522-coins-zh-CN.png) |
+
+These captures start from the normal title menus and use native input. The
+airborne-melee check uses a controlled single-crawler encounter so rising and
+falling swings can be compared; it is recorded separately from the native route
+captures. See [fix details and limits](docs/UPGRADE-5.2.2.md) and
+[the recorded evidence](docs/fix-522-evidence.json).
+
+## Retained from 5.2.1 — clean silhouettes
 
 Held weapons now use transparent silhouettes with grip anchors, mirrored bow
 grips and roll visibility. World memories, relics, chapter seals and cursed chests
@@ -377,6 +406,7 @@ npm run test:drop        # both chords, moving/crumble/stacked platforms, ground
 npm run screenshots     # bilingual documentation screenshots
 npm run screenshots:v5  # bilingual seeded/build/performance details
 npm run test:art-silhouettes # native art regression + current EN/CN captures
+npm run test:fix-522     # coin height, airborne melee and mobile title layouts
 npm run watermark      # PNG metadata and ownership manifests
 npm run deploy          # requires authorized GitHub repository credentials
 ```
@@ -399,11 +429,17 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 5.2.1》**：修复手持武器把图标底板贴到角色身上的问题；记忆、遗物、
-章节印记和诅咒宝箱同步使用透明场景素材。背包和图鉴保留完整卡片。
-校准武器握持点与弓的左右镜像，翻滚时隐藏手持物；底部提示为空时隐藏整个背景，
-靠近可交互对象时正常显示。上方展示本版实际拍摄的中英文桌面与手机横屏截图。
-验证方式与范围见 [5.2.1 修复记录](docs/UPGRADE-5.2.1.md)。
+**《烬醒 5.2.2》**：修复移动端试玩发现的三个问题。金币不再悬在跳跃弧线之外，
+开阔区域统一回落到落脚面上方约两格；跳跃中上升与下落阶段的挥击都会按实际
+刀光范围命中，同时用瓦片连线检查避免隔层攻击；手机标题页重排语言、菜单、
+版权与 HUD，并加强背景遮罩，消除菜单背后的硬边画布块。已在 360×640、
+375×667、390×844 和 844×390 验证。5.2.1 的透明武器与空提示修复保留。
+详见 [5.2.2 修复记录](docs/UPGRADE-5.2.2.md)。
+
+| 中文 · 手机首页 | 中文 · 金币高度 |
+| --- | --- |
+| ![移动端标题页不再重叠 — © Hublot_Cheung](docs/screenshots/fix-522-title-mobile-zh-CN.png) | ![金币回到可拾取高度 — © Hublot_Cheung](docs/screenshots/fix-522-coins-zh-CN.png) |
+
 
 送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
 

@@ -174,6 +174,7 @@ export class GameScene extends Phaser.Scene {
       get spikesVisual() { return host.spikesVisual; }, set spikesVisual(value: GameScene['spikesVisual']) { host.spikesVisual = value; },
       squash: host.squash.bind(host),
       get theme() { return host.theme; }, set theme(value: GameScene['theme']) { host.theme = value; },
+      tileAtPixel: host.tileAtPixel.bind(host),
       get time() { return host.time; }, set time(value: Phaser.Scene['time']) { host.time = value; },
       get tweens() { return host.tweens; }, set tweens(value: Phaser.Scene['tweens']) { host.tweens = value; },
     };
