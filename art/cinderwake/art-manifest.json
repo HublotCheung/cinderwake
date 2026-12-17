@@ -12,9 +12,9 @@
   "tile": 16,
   "originNotice": "The origin field is the audited Phaser scene origin for ordinary runtime sprites. UI/canvas drawing, TileSprite backgrounds, the tile atlas and special containers may use different semantics; see docs/ORIGINS_AND_ANIMATION.md.",
   "counts": {
-    "expectedRuntime": 521,
-    "renderedRegistry": 522,
-    "pngFiles": 522
+    "expectedRuntime": 555,
+    "renderedRegistry": 556,
+    "pngFiles": 556
   },
   "runtimeValidation": {
     "missing": [],
@@ -8142,7 +8142,354 @@
       "layer": "title",
       "usage": "runtime replacement; displayed at 496x286",
       "sha256": "ceecd9d829133b5edc6c31b7b2a86d5a9b4451db9c45007fc6191337d44eb7bc"
+    },
+    {
+      "key": "world-artifact-memory-0",
+      "file": "game-art/world/world-artifact-memory-0.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-0",
+      "author": "Hublot_Cheung",
+      "sha256": "35b9e974fa32ee077c52a84e7fa41cef6316a68b05087de19b3f807c3755dd10"
+    },
+    {
+      "key": "world-artifact-memory-1",
+      "file": "game-art/world/world-artifact-memory-1.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-1",
+      "author": "Hublot_Cheung",
+      "sha256": "815505d643c99c008c811f4d287bcc603aa1874b7edc7e10072598e32e07011e"
+    },
+    {
+      "key": "world-artifact-memory-2",
+      "file": "game-art/world/world-artifact-memory-2.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-2",
+      "author": "Hublot_Cheung",
+      "sha256": "ccc1a6ef0b52860c2e4c18b72d4a77228ebe58de5dbd6e2df576c7fc988b06df"
+    },
+    {
+      "key": "world-artifact-memory-3",
+      "file": "game-art/world/world-artifact-memory-3.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-3",
+      "author": "Hublot_Cheung",
+      "sha256": "323d080d2f7dc1cf3432e0d32fc4662d7cfcb0c19f01323939ab41ada5217206"
+    },
+    {
+      "key": "world-artifact-memory-4",
+      "file": "game-art/world/world-artifact-memory-4.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-4",
+      "author": "Hublot_Cheung",
+      "sha256": "b94a87959d1256000be474547484f33bdeaa5e9d04324363e89e71abfe7aded0"
+    },
+    {
+      "key": "world-artifact-memory-5",
+      "file": "game-art/world/world-artifact-memory-5.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-5",
+      "author": "Hublot_Cheung",
+      "sha256": "7d2303d5f9059b86c0b6d28e5484bc32a50fe552e987643837a37fb99ccf5fd1"
+    },
+    {
+      "key": "world-artifact-memory-6",
+      "file": "game-art/world/world-artifact-memory-6.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-6",
+      "author": "Hublot_Cheung",
+      "sha256": "c21ac2b6ceca24a7accede8ddea9c283d9ff93cbc8ad9f5fccb4687e4611106e"
+    },
+    {
+      "key": "world-artifact-memory-7",
+      "file": "game-art/world/world-artifact-memory-7.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-7",
+      "author": "Hublot_Cheung",
+      "sha256": "aef932ab2f1341affc11591bd7acb135d3abcb3a31fdffa139f517fc43949fd0"
+    },
+    {
+      "key": "world-artifact-memory-8",
+      "file": "game-art/world/world-artifact-memory-8.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-8",
+      "author": "Hublot_Cheung",
+      "sha256": "9fc552ce35400785e6474514105632e90a4732e7f82afbb779e7d57b4b705013"
+    },
+    {
+      "key": "world-artifact-memory-9",
+      "file": "game-art/world/world-artifact-memory-9.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-9",
+      "author": "Hublot_Cheung",
+      "sha256": "18ca7324c362657eb5900aae249a6bb19e26e0a0155b987db09725b23e9d4a2a"
+    },
+    {
+      "key": "world-artifact-memory-10",
+      "file": "game-art/world/world-artifact-memory-10.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-10",
+      "author": "Hublot_Cheung",
+      "sha256": "0c5262b659d204fd4346b935bf3750488150b0d1b556b955d810fb70295c7d61"
+    },
+    {
+      "key": "world-artifact-memory-11",
+      "file": "game-art/world/world-artifact-memory-11.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-memory-11",
+      "author": "Hublot_Cheung",
+      "sha256": "455ddd190bb358863d759a124588063c96dd142216f70ce95849e60ece4c5863"
+    },
+    {
+      "key": "world-artifact-relic-0",
+      "file": "game-art/world/world-artifact-relic-0.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-0",
+      "author": "Hublot_Cheung",
+      "sha256": "3166a735a03272615a89321d9255e3b980506aded940e2fddf006bf0a6b14b10"
+    },
+    {
+      "key": "world-artifact-relic-1",
+      "file": "game-art/world/world-artifact-relic-1.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-1",
+      "author": "Hublot_Cheung",
+      "sha256": "2d354d00d090a7fd1e71283b71a5fdd3c0f99ff0f3bd65816cc6e0f161e4e0b0"
+    },
+    {
+      "key": "world-artifact-relic-2",
+      "file": "game-art/world/world-artifact-relic-2.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-2",
+      "author": "Hublot_Cheung",
+      "sha256": "4eddf86741d9493bc680ccd79ca69a345ee8439c80b040abb299aef9d2f344e2"
+    },
+    {
+      "key": "world-artifact-relic-3",
+      "file": "game-art/world/world-artifact-relic-3.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-3",
+      "author": "Hublot_Cheung",
+      "sha256": "30d87dc5bdfb900f71deadd99e56029b4e51adb5d0e328e5128fbba64b80d3e7"
+    },
+    {
+      "key": "world-artifact-relic-4",
+      "file": "game-art/world/world-artifact-relic-4.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-4",
+      "author": "Hublot_Cheung",
+      "sha256": "b3cbc5a8452c2a42c74982172a84cea15aad50136b23e0f1a6f8d335ecbc2837"
+    },
+    {
+      "key": "world-artifact-relic-5",
+      "file": "game-art/world/world-artifact-relic-5.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-5",
+      "author": "Hublot_Cheung",
+      "sha256": "4b876fbab4008d6bbd7924427ca03792cb2e7fdc5643636341b38bdfe97ecad7"
+    },
+    {
+      "key": "world-artifact-relic-6",
+      "file": "game-art/world/world-artifact-relic-6.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-6",
+      "author": "Hublot_Cheung",
+      "sha256": "5baa3701c3b727c3385fe27b219e78e5f4b99125284b45a33a87ea0dfb38dbaa"
+    },
+    {
+      "key": "world-artifact-relic-7",
+      "file": "game-art/world/world-artifact-relic-7.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-relic-7",
+      "author": "Hublot_Cheung",
+      "sha256": "7dd43fbd3ec0a70818a16dfe467e8b66b8df24b51f59115ba85970ae25bfc728"
+    },
+    {
+      "key": "world-artifact-seal-0",
+      "file": "game-art/world/world-artifact-seal-0.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-seal-0",
+      "author": "Hublot_Cheung",
+      "sha256": "a9b5979e28910338df211429cbace840fab5378bd3bd16716e00359da52d1a69"
+    },
+    {
+      "key": "world-artifact-seal-1",
+      "file": "game-art/world/world-artifact-seal-1.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-seal-1",
+      "author": "Hublot_Cheung",
+      "sha256": "09db449e6de3ad694855b82596af86a8d7567a5e3aaf6b12d43bc66755ffe999"
+    },
+    {
+      "key": "world-artifact-seal-2",
+      "file": "game-art/world/world-artifact-seal-2.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-seal-2",
+      "author": "Hublot_Cheung",
+      "sha256": "31129414cb8730949e2007937a3ae10844ef6f04ca8beae327411cef6a312184"
+    },
+    {
+      "key": "world-artifact-seal-3",
+      "file": "game-art/world/world-artifact-seal-3.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:artifact-seal-3",
+      "author": "Hublot_Cheung",
+      "sha256": "badc4ff8472630d50577d10ac0cbb59953e872983bfb0ca34a4906c55fffed9b"
+    },
+    {
+      "key": "held-cinderblade",
+      "file": "game-art/world/held-cinderblade.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-cinderblade",
+      "author": "Hublot_Cheung",
+      "sha256": "e52209a2bc6db7a29b42023617fb6b94b0414083922038642e38f9a7fb04e62c"
+    },
+    {
+      "key": "held-maul",
+      "file": "game-art/world/held-maul.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-maul",
+      "author": "Hublot_Cheung",
+      "sha256": "0bf30bba21da93251f2202416d4fc6ebbe211fca247dac222a8d313e52972a43"
+    },
+    {
+      "key": "held-thorn",
+      "file": "game-art/world/held-thorn.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-thorn",
+      "author": "Hublot_Cheung",
+      "sha256": "ec5b67040d09787f411ea5f66ccb2080407c5a3eae820e1c70560d2bbafa1168"
+    },
+    {
+      "key": "held-emberwand",
+      "file": "game-art/world/held-emberwand.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-emberwand",
+      "author": "Hublot_Cheung",
+      "sha256": "82408c089a107dc8627e12c3a777b85e09b9e94930aaaccabe5d0fdf173851af"
+    },
+    {
+      "key": "held-frostbow",
+      "file": "game-art/world/held-frostbow.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-frostbow",
+      "author": "Hublot_Cheung",
+      "sha256": "9fd0617ed2a51c3f5b164e581b8fa3877e010f6604f064db58a17eb4f2c6a9c2"
+    },
+    {
+      "key": "held-rotorb",
+      "file": "game-art/world/held-rotorb.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-rotorb",
+      "author": "Hublot_Cheung",
+      "sha256": "34b3f29e660e869aba37431247ce712d60667cbfea21df94e11248f05b41a39b"
+    },
+    {
+      "key": "held-flare",
+      "file": "game-art/world/held-flare.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-flare",
+      "author": "Hublot_Cheung",
+      "sha256": "9b4fb5ab8734268b0746d37eb50c68fd38bcdf4b283fc06ae90b3c6418d40098"
+    },
+    {
+      "key": "held-nova",
+      "file": "game-art/world/held-nova.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:equipment-nova",
+      "author": "Hublot_Cheung",
+      "sha256": "553ce88cfa1d6e887c671273b342d3dfa1dc1cc3538b33c2f8b0fe361740f658"
+    },
+    {
+      "key": "world-accord-cache",
+      "file": "game-art/world/world-accord-cache.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:accord-cache",
+      "author": "Hublot_Cheung",
+      "sha256": "a555a7b4ac7f3489755388a12a7eb37ee259b47218eaa0cd899d72c2815f0932"
+    },
+    {
+      "key": "world-accord-curse",
+      "file": "game-art/world/world-accord-curse.png",
+      "width": 32,
+      "height": 32,
+      "category": "world",
+      "source": "derived-from:accord-curse",
+      "author": "Hublot_Cheung",
+      "sha256": "903f456c3d3de2d8bb474c2a9a61ba37f013a4a7dfc181490ec8a675715ba8b7"
     }
   ],
-  "copyright": "© 2026 Hublot_Cheung"
+  "copyright": "© 2026 Hublot_Cheung",
+  "derivatives": {
+    "owner": "Hublot_Cheung",
+    "version": "5.2.1",
+    "count": 34,
+    "recipe": "scripts/derive-world-art.py",
+    "originalAssetsPreserved": 522
+  }
 }
