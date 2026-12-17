@@ -2256,16 +2256,16 @@
       "sha256": "d817b225b666e18ebc8cc63f8be4078f2acdf898ec5c8cafc00b5ec775693b0c",
       "attribution": "Hublot_Cheung"
     },
-    "dist/assets/index-CXm9KH8L.js": {
+    "dist/assets/index-C9aCW44o.css": {
+      "sha256": "13b54c2ef8559755b292accab1e0b5e2b056c6423f4f06ae9f58fefbf9ab076f",
+      "attribution": "Hublot_Cheung"
+    },
+    "dist/assets/index-VXb4co9I.js": {
       "sha256": "a7c083bb46a26ffb64b4057e289c16c00d4ad56e8a6f6010df352b107c31f98c",
       "attribution": "Hublot_Cheung"
     },
-    "dist/assets/index-D7pdmwyc.css": {
-      "sha256": "c296062cf84c4ea81b4e580f3a6302b25460805da25e878c06197575e0fc5706",
-      "attribution": "Hublot_Cheung"
-    },
     "dist/index.html": {
-      "sha256": "6708d8026083f7c72a009c55d215e22a04fb560ad5b36984ff0ce1c79a404d47",
+      "sha256": "5d109af24c963d821d9f324fdc1d0f5ad8dd0dca1a3e44e0564a926b309dffae",
       "attribution": "Hublot_Cheung"
     }
   }
