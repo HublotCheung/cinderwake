@@ -20,7 +20,7 @@ const evidence = { owner: 'Hublot_Cheung', version: '5.2.2', base, checks: [], c
   };
 
   // 1. Mobile title: every item stays inside the viewport, above the footer.
-  for (const [w, h, label] of [[360, 640, '360x640'], [375, 667, '375x667'], [390, 844, '390x844'], [844, 390, '844x390']]) {
+  for (const [w, h, label] of [[320, 568, '320x568'], [360, 640, '360x640'], [375, 667, '375x667'], [390, 844, '390x844'], [844, 390, '844x390']]) {
     const page = await open('zh-CN', { width: w, height: h }, true);
     await page.locator('.screen-title.is-active').waitFor();
     await page.waitForTimeout(300);

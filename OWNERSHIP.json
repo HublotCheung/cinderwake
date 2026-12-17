@@ -30,7 +30,7 @@
       "attribution": "Hublot_Cheung"
     },
     "README.md": {
-      "sha256": "bb57f1ad4b182d5cb41899d68221a9196aee82f325d522c53b9f6e99ecd656d8",
+      "sha256": "91254e58e6d19e79474586623caef103a8c1d5138d7d106dfd5d75a2ac3ec182",
       "attribution": "Hublot_Cheung"
     },
     "balance/README.md": {
@@ -94,7 +94,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/UPGRADE-5.2.2.md": {
-      "sha256": "ad0adee468b040448f1ba359347551cd2972de8b1d859c5c343da87e0281a306",
+      "sha256": "6f370e89679af50384eb3972af4d1729f586cf0223a1730297b865b4110d1e34",
       "attribution": "Hublot_Cheung"
     },
     "docs/UPGRADE-5.2.md": {
@@ -138,7 +138,7 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/fix-522-evidence.json": {
-      "sha256": "764554b983bc80910af522494410c3876d5f309b2005e301b4e897b3c0e5aade",
+      "sha256": "aae980a8597afb93f49cde61241fb05e9b115b4161b08ea39d798f82555c92b6",
       "attribution": "Hublot_Cheung"
     },
     "docs/player-experience-evidence.json": {
@@ -422,19 +422,19 @@
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/fix-522-coins-en.png": {
-      "sha256": "32d79e6593ef5cad5af4f785d7d98e9380fffc795b94e9f213e23e8bda4a8b67",
+      "sha256": "280555e2a289371c407b98490422a825b45ceece8341dbf4467d431e7412e8b8",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/fix-522-coins-zh-CN.png": {
-      "sha256": "39d9eea5ee3e080c5f763dce097c011901bfdc1cf616c8fd8440cbd7f300609a",
+      "sha256": "61ff1e250ad3f9ed298b7c030081c7fb439ade90e427a258d3476b5a3a0b390e",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/fix-522-title-mobile-en.png": {
-      "sha256": "7755a62767fb67a4cea045480901f2a6c3f761270e64e155ae1112dbd8d24e1f",
+      "sha256": "aec94f6a0163167ce4d2a50db043abdbe9bbdb5c7d73decbdd51729eae9b0297",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/fix-522-title-mobile-zh-CN.png": {
-      "sha256": "aa2a90081164e21c32e2e42b1120d9d24bb62b5862068d2aba7ea90bf06edfce",
+      "sha256": "6c1894a60f8e0454c9bc37d676dc190200d2b4a457f480fc3590f7cf261fe27e",
       "attribution": "Hublot_Cheung"
     },
     "docs/screenshots/gameplay-en.png": {
@@ -3122,7 +3122,7 @@
       "attribution": "Hublot_Cheung"
     },
     "scripts/fix-522-tests.cjs": {
-      "sha256": "0dcee45539e40d394d67f7ec41723c4ebe45b953db396462fbc7dcabb0bebbb5",
+      "sha256": "eedfb494dff7d3ca4f1bf914861e45c75552b7822bc447418488a265215d21e6",
       "attribution": "Hublot_Cheung"
     },
     "scripts/fsm-tests.cjs": {
@@ -3474,7 +3474,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/expedition.css": {
-      "sha256": "d005bf321b66ca341cb5ed4357ce57c3b135349fcee6002fc81f001ae765d6fb",
+      "sha256": "ee7139b8d8e0b83707765030d381b9d04d714ded9d190da11dcef2a4c4ed047b",
       "attribution": "Hublot_Cheung"
     },
     "src/game/Boss.ts": {

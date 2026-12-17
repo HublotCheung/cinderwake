@@ -140,3 +140,7 @@ body.touch-editing .touch-layout-trigger { display:none; }
   .menu-item .label { font-size:13px; }
   .title-foot { margin-top:6px;font-size:7px; }
 }
+@media(max-width:860px) and (max-height:620px) and (orientation:portrait) {
+  .title-tagline { display:none; }
+  .title-menu { margin-top:10px; }
+}

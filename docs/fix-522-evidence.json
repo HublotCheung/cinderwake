@@ -4,6 +4,39 @@
   "base": "http://localhost:4173/",
   "checks": [
     {
+      "check": "mobile title 320x568",
+      "status": "pass",
+      "layout": {
+        "menu": {
+          "top": 156,
+          "bottom": 485,
+          "height": 329
+        },
+        "foot": {
+          "top": 493,
+          "bottom": 521.78125,
+          "height": 28.78125
+        },
+        "eyebrow": {
+          "top": 56,
+          "bottom": 70,
+          "height": 14
+        },
+        "lang": {
+          "top": 12,
+          "bottom": 42,
+          "height": 30
+        },
+        "viewport": 568,
+        "scrollWidth": 320,
+        "width": 320,
+        "scroll": [
+          568,
+          570
+        ]
+      }
+    },
+    {
       "check": "mobile title 360x640",
       "status": "pass",
       "layout": {

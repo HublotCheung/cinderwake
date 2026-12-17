@@ -22,9 +22,9 @@ An original pixel-art wasteland platformer by **Hublot_Cheung**.
   tile-line check keeps the longer reach from striking through floors or walls.
   Ground swings still connect as before.
 - **Mobile title no longer overlaps:** the language switch, title, menu, legal
-  footer and HUD stay in separate rows at 360×640, 375×667, 390×844 and
-  844×390. A stronger scrim removes the hard-edged gameplay rectangle that used
-  to show through the menu.
+  footer and HUD stay in separate rows at 320×568, 360×640, 375×667,
+  390×844 and 844×390. A stronger scrim removes the hard-edged gameplay
+  rectangle that used to show through the menu.
 
 | English · mobile title | 简体中文 · 手机首页 |
 | --- | --- |
@@ -432,8 +432,8 @@ Public references informed pacing and interaction principles; their assets and g
 **《烬醒 5.2.2》**：修复移动端试玩发现的三个问题。金币不再悬在跳跃弧线之外，
 开阔区域统一回落到落脚面上方约两格；跳跃中上升与下落阶段的挥击都会按实际
 刀光范围命中，同时用瓦片连线检查避免隔层攻击；手机标题页重排语言、菜单、
-版权与 HUD，并加强背景遮罩，消除菜单背后的硬边画布块。已在 360×640、
-375×667、390×844 和 844×390 验证。5.2.1 的透明武器与空提示修复保留。
+版权与 HUD，并加强背景遮罩，消除菜单背后的硬边画布块。已在 320×568、
+360×640、375×667、390×844 和 844×390 验证。5.2.1 的透明武器与空提示修复保留。
 详见 [5.2.2 修复记录](docs/UPGRADE-5.2.2.md)。
 
 | 中文 · 手机首页 | 中文 · 金币高度 |
