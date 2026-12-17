@@ -1,8 +1,8 @@
 {
   "owner": "Hublot_Cheung",
-  "base": "https://hublotcheung.github.io/cinderwake/",
+  "base": "http://localhost:4173/",
   "problems": [],
-  "loaded": 522,
+  "loaded": 556,
   "skySamples": [
     [
       54,

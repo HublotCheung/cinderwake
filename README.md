@@ -1,17 +1,54 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**5.2 — The Playable Accord · 灯路成环**
+**5.2.1 — Clean silhouettes · 透明美术修复**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 [**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-![English title — © Hublot_Cheung](docs/screenshots/accord-title-en.png)
+![English title — © Hublot_Cheung](docs/screenshots/art-521-title-en.png)
 
 `Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
 
-## New in 5.2 — a connected expedition
+## New in 5.2.1 — art and interaction fixes
+
+Held weapons now use transparent silhouettes with grip anchors, mirrored bow
+grips and roll visibility. World memories, relics, chapter seals and cursed chests
+also use separate silhouettes. Inventory and journal cards retain their original
+frames. The empty interaction prompt no longer leaves a black rectangle at the
+bottom centre; real nearby prompts still appear and disappear as you move.
+
+The 522 supplied PNGs are preserved, with 34 derived transparent variants.
+Native checks cover both languages, six hand weapons facing and attacking in both
+directions, weapon switching, rolling, and entering/leaving interaction range.
+All 556 PNGs load successfully. See [fix details and limits](docs/UPGRADE-5.2.1.md)
+and [recorded native evidence](docs/art-silhouette-evidence-5.2.1.json).
+
+| English · transparent blade and chest | 简体中文 · 透明武器与宝箱 |
+| --- | --- |
+| ![Clean world silhouettes — © Hublot_Cheung](docs/screenshots/art-521-entry-en.png) | ![武器与宝箱没有图标底板 — © Hublot_Cheung](docs/screenshots/art-521-entry-zh-CN.png) |
+
+| English · switched to wand | 简体中文 · 切换灯杖 |
+| --- | --- |
+| ![Transparent held wand — © Hublot_Cheung](docs/screenshots/art-521-wand-en.png) | ![灯杖握持与透明背景 — © Hublot_Cheung](docs/screenshots/art-521-wand-zh-CN.png) |
+
+| English · nearby prompt | 简体中文 · 靠近时显示提示 |
+| --- | --- |
+| ![Nearby passage prompt — © Hublot_Cheung](docs/screenshots/art-521-hint-en.png) | ![离开范围后提示背景隐藏 — © Hublot_Cheung](docs/screenshots/art-521-hint-zh-CN.png) |
+
+| English · inventory cards | 简体中文 · 保留背包图标 |
+| --- | --- |
+| ![Original framed inventory — © Hublot_Cheung](docs/screenshots/art-521-inventory-en.png) | ![背包卡片保持完整 — © Hublot_Cheung](docs/screenshots/art-521-inventory-zh-CN.png) |
+
+| English · touch landscape | 简体中文 · 手机横屏 |
+| --- | --- |
+| ![Touch layout — © Hublot_Cheung](docs/screenshots/art-521-mobile-en.png) | ![横屏无空提示黑块 — © Hublot_Cheung](docs/screenshots/art-521-mobile-zh-CN.png) |
+
+These are fresh 5.2.1 captures through the normal title menus. Screenshots in the
+version sections below remain historical records of their named releases.
+
+## Retained from 5.2 — a connected expedition
 
 **Restore a relay → clear its patrol → choose one supply → invest shards →
 defeat the warden and recover its seal → carry the build into the next chapter.**
@@ -339,6 +376,7 @@ npm run test:traversal   # keyboard staircase climbs and real guardian shots
 npm run test:drop        # both chords, moving/crumble/stacked platforms, ground
 npm run screenshots     # bilingual documentation screenshots
 npm run screenshots:v5  # bilingual seeded/build/performance details
+npm run test:art-silhouettes # native art regression + current EN/CN captures
 npm run watermark      # PNG metadata and ownership manifests
 npm run deploy          # requires authorized GitHub repository credentials
 ```
@@ -361,7 +399,13 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 5.2》**：送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
+**《烬醒 5.2.1》**：修复手持武器把图标底板贴到角色身上的问题；记忆、遗物、
+章节印记和诅咒宝箱同步使用透明场景素材。背包和图鉴保留完整卡片。
+校准武器握持点与弓的左右镜像，翻滚时隐藏手持物；底部提示为空时隐藏整个背景，
+靠近可交互对象时正常显示。上方展示本版实际拍摄的中英文桌面与手机横屏截图。
+验证方式与范围见 [5.2.1 修复记录](docs/UPGRADE-5.2.1.md)。
+
+送火人「余晖」在四个主题章节中重新连接温暖、回声、清水与信任。
 
 本次将远征串成可重复的灯路流程：修复灯网取得碎片，清理巡逻后在绿灯补给箱
 三选一，用新装备或成长迎战下一处敌人，消耗本局碎片锻造或恢复，击败守望者并

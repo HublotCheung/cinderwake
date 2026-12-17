@@ -3,7 +3,7 @@ import type Phaser from 'phaser';
 import { WEAPONS } from '../combat/loadout';
 import { MUTATIONS } from '../combat/modifiers';
 
-/** Original silhouettes, shared by held equipment and inventory portraits. */
+/** Procedural UI fallbacks and authored world props; held PNGs load separately. */
 export function bakeExperience(scene: Phaser.Scene): void {
   const paint = (key: string, draw: (c: CanvasRenderingContext2D) => void, w = 32, h = 32) => {
     if (scene.textures.exists(key)) return;

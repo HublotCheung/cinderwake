@@ -185,7 +185,7 @@ export function updatePickups(this: PickupsContext): void {
             teal: true,
             duration: 4800,
           });
-          this.collectionFx('memory', p.sprite.x, p.sprite.y, collectibleTexture(memory));
+          this.collectionFx('memory', p.sprite.x, p.sprite.y, collectibleTexture(memory, true));
         } else
           bus.emit('toast', { key: 'collect.fragment', vars: { n }, teal: true, duration: 3000 });
         checkAchievements();

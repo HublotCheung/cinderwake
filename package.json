@@ -1,7 +1,7 @@
 {
   "name": "cinderwake",
   "private": true,
-  "version": "5.2.0",
+  "version": "5.2.1",
   "author": "Hublot_Cheung",
   "license": "SEE LICENSE IN LICENSE",
   "copyright": "© 2026 Hublot_Cheung · Non-commercial study and collaborative development only",
@@ -67,6 +67,7 @@
     "test:accord-native": "node scripts/accord-native.cjs",
     "test:accord-full": "FULL_JOURNEY=1 node scripts/accord-native.cjs",
     "test:accord-art": "node scripts/accord-art-audit.cjs",
+    "test:art-silhouettes": "node scripts/art-silhouette-tests.cjs",
     "screenshots": "node scripts/capture.cjs",
     "screenshots:v5": "node scripts/capture-v5.cjs",
     "watermark": "node scripts/watermark.mjs"

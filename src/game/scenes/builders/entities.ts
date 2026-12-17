@@ -292,7 +292,7 @@ export function spawnPickup(
     .setAlpha(kind === 'shard' ? 0.42 : 0.34)
     .setBlendMode(Phaser.BlendModes.ADD)
     .setScale(kind === 'shard' ? 0.75 : 0.6);
-  const unique = collectibleTexture(pickupId);
+  const unique = collectibleTexture(pickupId, true);
   if(kind === 'scroll' && !this.engine.textures.exists('scroll')) {
     const g=this.add.graphics();
     g.fillStyle(0x302336).fillRect(1,1,14,18);

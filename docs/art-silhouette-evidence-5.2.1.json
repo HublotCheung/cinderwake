@@ -1,0 +1,954 @@
+{
+  "owner": "Hublot_Cheung",
+  "version": "5.2.1",
+  "base": "http://localhost:4173/",
+  "method": "Fresh browser contexts; title menus and native keyboard only. Evaluation observes state and texture pixels; no game-state fixtures.",
+  "languages": [
+    {
+      "lang": "en",
+      "entry": {
+        "x": 56,
+        "facing": 1,
+        "dead": false,
+        "held": {
+          "key": "held-cinderblade",
+          "visible": true,
+          "flipX": false,
+          "originX": 0.5,
+          "originY": 0.8
+        },
+        "hint": {
+          "text": "",
+          "visible": false
+        }
+      },
+      "textures": [
+        {
+          "key": "world-artifact-memory-0",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-1",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-2",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-3",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-4",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-5",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-6",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-7",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-8",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-9",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-10",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-11",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-0",
+          "png": true,
+          "opaque": 286,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-1",
+          "png": true,
+          "opaque": 349,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-2",
+          "png": true,
+          "opaque": 311,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-3",
+          "png": true,
+          "opaque": 291,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-4",
+          "png": true,
+          "opaque": 228,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-5",
+          "png": true,
+          "opaque": 266,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-6",
+          "png": true,
+          "opaque": 196,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-7",
+          "png": true,
+          "opaque": 179,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-0",
+          "png": true,
+          "opaque": 262,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-1",
+          "png": true,
+          "opaque": 293,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-2",
+          "png": true,
+          "opaque": 336,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-3",
+          "png": true,
+          "opaque": 232,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-cinderblade",
+          "png": true,
+          "opaque": 158,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-maul",
+          "png": true,
+          "opaque": 309,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-thorn",
+          "png": true,
+          "opaque": 157,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-emberwand",
+          "png": true,
+          "opaque": 163,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-frostbow",
+          "png": true,
+          "opaque": 162,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-rotorb",
+          "png": true,
+          "opaque": 369,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-flare",
+          "png": true,
+          "opaque": 163,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-nova",
+          "png": true,
+          "opaque": 375,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-accord-cache",
+          "png": true,
+          "opaque": 572,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-accord-curse",
+          "png": true,
+          "opaque": 607,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "afterNativeSwapAndRoll": {
+        "x": 315.73333333333,
+        "facing": 1,
+        "dead": false,
+        "held": {
+          "key": "held-emberwand",
+          "visible": true,
+          "flipX": false,
+          "originX": 0.5,
+          "originY": 0.8
+        },
+        "hint": {
+          "text": "",
+          "visible": false
+        }
+      },
+      "errors": []
+    },
+    {
+      "lang": "zh-CN",
+      "entry": {
+        "x": 56,
+        "facing": 1,
+        "dead": false,
+        "held": {
+          "key": "held-cinderblade",
+          "visible": true,
+          "flipX": false,
+          "originX": 0.5,
+          "originY": 0.8
+        },
+        "hint": {
+          "text": "",
+          "visible": false
+        }
+      },
+      "textures": [
+        {
+          "key": "world-artifact-memory-0",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-1",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-2",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-3",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-4",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-5",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-6",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-7",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-8",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-9",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-10",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-memory-11",
+          "png": true,
+          "opaque": 360,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-0",
+          "png": true,
+          "opaque": 286,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-1",
+          "png": true,
+          "opaque": 349,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-2",
+          "png": true,
+          "opaque": 311,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-3",
+          "png": true,
+          "opaque": 291,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-4",
+          "png": true,
+          "opaque": 228,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-5",
+          "png": true,
+          "opaque": 266,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-6",
+          "png": true,
+          "opaque": 196,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-relic-7",
+          "png": true,
+          "opaque": 179,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-0",
+          "png": true,
+          "opaque": 262,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-1",
+          "png": true,
+          "opaque": 293,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-2",
+          "png": true,
+          "opaque": 336,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-artifact-seal-3",
+          "png": true,
+          "opaque": 232,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-cinderblade",
+          "png": true,
+          "opaque": 158,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-maul",
+          "png": true,
+          "opaque": 309,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-thorn",
+          "png": true,
+          "opaque": 157,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-emberwand",
+          "png": true,
+          "opaque": 163,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-frostbow",
+          "png": true,
+          "opaque": 162,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-rotorb",
+          "png": true,
+          "opaque": 369,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-flare",
+          "png": true,
+          "opaque": 163,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "held-nova",
+          "png": true,
+          "opaque": 375,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-accord-cache",
+          "png": true,
+          "opaque": 572,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "key": "world-accord-curse",
+          "png": true,
+          "opaque": 607,
+          "cardCorners": [
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "afterNativeSwapAndRoll": {
+        "x": 315.73333333333045,
+        "facing": 1,
+        "dead": false,
+        "held": {
+          "key": "held-emberwand",
+          "visible": true,
+          "flipX": false,
+          "originX": 0.5,
+          "originY": 0.8
+        },
+        "hint": {
+          "text": "",
+          "visible": false
+        }
+      },
+      "errors": []
+    }
+  ],
+  "campaignWeapons": [
+    {
+      "id": "cinderblade",
+      "direction": "ArrowRight",
+      "key": "held-cinderblade",
+      "flip": false,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": 8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "cinderblade",
+      "direction": "ArrowLeft",
+      "key": "held-cinderblade",
+      "flip": true,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": -8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "maul",
+      "direction": "ArrowRight",
+      "key": "held-maul",
+      "flip": false,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": 8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "maul",
+      "direction": "ArrowLeft",
+      "key": "held-maul",
+      "flip": true,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": -8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "thorn",
+      "direction": "ArrowRight",
+      "key": "held-thorn",
+      "flip": false,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": 8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "thorn",
+      "direction": "ArrowLeft",
+      "key": "held-thorn",
+      "flip": true,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": -8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "emberwand",
+      "direction": "ArrowRight",
+      "key": "held-emberwand",
+      "flip": false,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": 8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "emberwand",
+      "direction": "ArrowLeft",
+      "key": "held-emberwand",
+      "flip": true,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": -8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "frostbow",
+      "direction": "ArrowRight",
+      "key": "held-frostbow",
+      "flip": false,
+      "originX": 0.25,
+      "originY": 0.5,
+      "handOffsetX": 8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "frostbow",
+      "direction": "ArrowLeft",
+      "key": "held-frostbow",
+      "flip": true,
+      "originX": 0.75,
+      "originY": 0.5,
+      "handOffsetX": -8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "rotorb",
+      "direction": "ArrowRight",
+      "key": "held-rotorb",
+      "flip": false,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": 8,
+      "handOffsetY": -13
+    },
+    {
+      "id": "rotorb",
+      "direction": "ArrowLeft",
+      "key": "held-rotorb",
+      "flip": true,
+      "originX": 0.5,
+      "originY": 0.8,
+      "handOffsetX": -8,
+      "handOffsetY": -13
+    }
+  ]
+}

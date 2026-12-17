@@ -34,7 +34,7 @@ export class CombatView {
   private held: Phaser.GameObjects.Image;
   constructor(readonly scene: GameScene, readonly ports: CombatPorts) {
     bakeExperience(scene);
-    this.held = scene.add.image(0,0,'equipment-cinderblade').setOrigin(.5,.85).setDepth(22).setScale(.65);
+    this.held = scene.add.image(0,0,'held-cinderblade').setDepth(22).setScale(.8);
     if(ports.build) scene.player.combat.restoreBuild(ports.build);
     const unbindParry = bus.on('combat:parried', () => {
       const c=scene.player.combat;
@@ -89,9 +89,13 @@ export class CombatView {
   update(input: InputState): void {
     const s=this.scene,p=s.player,c=p.combat,now=p.now;
     const selected = WEAPONS.find(w=>w.id===c.loadout[c.activeSlot]) ?? weapon(DEFAULT_LOADOUT[c.activeSlot]);
-    this.held.setTexture(`equipment-${selected.id}`).setPosition(p.x+p.facing*9,p.y-8)
-      .setFlipX(p.facing<0).setRotation(c.attack.fsm.state==='active'?p.facing*1.2:p.facing*.25)
-      .setVisible(!s.dead);
+    // Mirror the off-centre bow grip as well as its pixels when facing left.
+    const bow = selected.id === 'frostbow';
+    const gripX = bow ? .25 : .5;
+    this.held.setTexture(`held-${selected.id}`).setOrigin(p.facing<0?1-gripX:gripX,bow?.5:.8)
+      .setPosition(p.x+p.facing*8,p.y-13)
+      .setFlipX(p.facing<0).setRotation(selected.weaponClass==='ranged'?0:c.attack.fsm.state==='active'?p.facing*1.2:p.facing*.25)
+      .setVisible(!s.dead && p.active && c.rollAction.phase(now)==='idle');
     if (!p.active || s.frozen) return;
     if (c.rollAction.phase(now)==='idle') {
       const id = input.skill1Pressed ? c.loadout.skill1 : input.skill2Pressed ? c.loadout.skill2 :

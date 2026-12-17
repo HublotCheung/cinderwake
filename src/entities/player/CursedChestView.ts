@@ -23,13 +23,13 @@ export class CursedChestView {
     const chest = scene.level.entities.find(e => e.type === 'cursed');
     const taken = run.scenes[run.sceneId]?.taken ?? [];
     if (chest?.id && !taken.includes(chest.id)) {
-      this.sprite = scene.add.sprite((chest.x + .5) * TILE, (chest.y + 1) * TILE, 'accord-curse')
+      this.sprite = scene.add.sprite((chest.x + .5) * TILE, (chest.y + 1) * TILE, 'world-accord-curse')
         .setOrigin(.5, 1).setDepth(DEPTH.pickup).setData('id', chest.id);
     }
     this.hint = scene.add.text(0,0,'',{fontSize:'9px',color:'#f4d5ff',backgroundColor:'#171529',
-      align:'center',padding:{x:6,y:4}}).setOrigin(.5,1).setDepth(DEPTH.fx);
+      align:'center',padding:{x:6,y:4}}).setOrigin(.5,1).setDepth(DEPTH.fx).setVisible(false);
     this.status = scene.add.text(0,0,'',{fontSize:'10px',color:'#f4d5ff',backgroundColor:'#171529',
-      align:'center',padding:{x:6,y:4}}).setOrigin(.5,1).setDepth(DEPTH.fx);
+      align:'center',padding:{x:6,y:4}}).setOrigin(.5,1).setDepth(DEPTH.fx).setVisible(false);
     const off = bus.on('combat:kill', () => {
       if (!this.challenge || scene.dead || scene.levelComplete) return;
       this.challenge.kill(scene.elapsed);

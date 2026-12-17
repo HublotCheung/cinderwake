@@ -435,7 +435,7 @@ export class GameScene extends Phaser.Scene {
     this.runeView = new RuneView(this, this.expedition?.taken);
     this.passageArt = this.add.graphics().setDepth(FX.artDepth);
     this.clueArt = this.add.graphics().setDepth(FX.artDepth);
-    this.interactionHint = this.add.text(VIEW_W / 2, VIEW_H - FX.hintBottom, '', { fontFamily: 'sans-serif', fontSize: '9px', align: 'center', wordWrap: { width: VIEW_W - FX.hintMargin }, color: '#f3dfb9', backgroundColor: '#101b24e8', padding: { x: FX.hintPaddingX, y: FX.hintPaddingY } }).setOrigin(0.5, 1).setScrollFactor(0).setDepth(FX.hintDepth);
+    this.interactionHint = this.add.text(VIEW_W / 2, VIEW_H - FX.hintBottom, '', { fontFamily: 'sans-serif', fontSize: '9px', align: 'center', wordWrap: { width: VIEW_W - FX.hintMargin }, color: '#f3dfb9', backgroundColor: '#101b24e8', padding: { x: FX.hintPaddingX, y: FX.hintPaddingY } }).setOrigin(0.5, 1).setScrollFactor(0).setDepth(FX.hintDepth).setVisible(false);
     for (const vault of this.level.vaults) vault.switches.forEach((s, ordinal) => {
       const sprite = this.add.image(s.x * TILE + TILE / 2, (s.y + 1) * TILE, 'lantern-off').setOrigin(0.5, 1).setDepth(FX.switchDepth).setScale(FX.switchScale);
       this.switchSprites.push({ id: vault.id, ordinal, sprite });
@@ -864,6 +864,9 @@ export class GameScene extends Phaser.Scene {
       if (!this.combatView.tick(time)) { this.accumulator = 0; break; }
     }
 
+    // Empty Phaser Text still paints its padding/background. Resolve visibility
+    // after every passage, pickup and journey writer has supplied this frame.
+    this.interactionHint.setVisible(!this.dead && !this.levelComplete && this.interactionHint.text.trim().length > 0);
     this.updateParallax();
     for (const prop of this.reactiveDecor) {
       const near = Math.abs(prop.x - this.player.x) < FX.decor.nearX && Math.abs(prop.y - this.player.y) < FX.decor.nearY;

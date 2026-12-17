@@ -2,7 +2,11 @@
 import { px, line, ellipse } from './canvas';
 import { LEVELS } from '../game/levels';
 
-export function collectibleTexture(id: string): string {
+export function collectibleTexture(id: string, world = false): string {
+  if (world) {
+    const key = collectibleTexture(id);
+    return key ? `world-${key}` : '';
+  }
   const target = id.startsWith('fragment:') ? id.slice(9).replace(/:(main|upper|depths)$/, '') : id;
   if (target.startsWith('seal:')) return `artifact-seal-${target.split(':')[1]}`;
   for (const level of LEVELS) for (const kind of ['memory', 'relic']) {
