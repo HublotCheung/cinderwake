@@ -3,6 +3,12 @@ import type { Dict, Lang } from './index';
 
 // Every entry is deliberately authored in English, Simplified and Traditional Chinese.
 const copy: Record<string, [string, string, string]> = {
+  'title.journey': ['Choose your journey', '选择你的旅途', '選擇你的旅途'],
+  'title.information': ['Game information', '游戏信息', '遊戲資訊'],
+  'title.keyboard': ['Keyboard', '键盘', '鍵盤'],
+  'title.touch': ['Touch', '触屏', '觸控'],
+  'title.controller': ['Controller', '手柄', '手把'],
+  'title.touchHint': ['Use the on-screen stick and action buttons. Push down to crouch; down + Jump drops through platforms. Tap ✥ during play to arrange your controls.', '使用屏幕摇杆与动作按钮。摇杆下推可下蹲，下推＋跳跃可下跳平台。游玩中点击 ✥ 可调整按键布局。', '使用螢幕搖桿與動作按鈕。搖桿下推可蹲下，下推＋跳躍可下跳平臺。遊玩中點擊 ✥ 可調整按鍵配置。'],
   'notice.history': ['Recent notices · full details', '最近提示 · 完整说明', '最近提示 · 完整說明'],
   'notice.power.attackFound': ['Ember core · unlimited shots', '焰芯 · 无限焰弹', '焰芯 · 無限焰彈'],
   'notice.power.shieldFound': ['Aegis · invincible 10s', '灯火护佑 · 无敌 10 秒', '燈火護佑 · 無敵 10 秒'],

@@ -1,0 +1,751 @@
+{
+  "owner": "Hublot_Cheung",
+  "version": "5.2.4",
+  "layouts": [
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 320,
+      "height": 568,
+      "buttons": 12,
+      "scrollHeight": 609,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 360,
+      "height": 640,
+      "buttons": 12,
+      "scrollHeight": 641,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 390,
+      "height": 844,
+      "buttons": 12,
+      "scrollHeight": 844,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 568,
+      "height": 320,
+      "buttons": 12,
+      "scrollHeight": 349,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 667,
+      "height": 375,
+      "buttons": 12,
+      "scrollHeight": 375,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 844,
+      "height": 390,
+      "buttons": 12,
+      "scrollHeight": 390,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 852,
+      "height": 393,
+      "buttons": 12,
+      "scrollHeight": 393,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 860,
+      "height": 560,
+      "buttons": 12,
+      "scrollHeight": 560,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 861,
+      "height": 561,
+      "buttons": 12,
+      "scrollHeight": 561,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 1024,
+      "height": 600,
+      "buttons": 12,
+      "scrollHeight": 600,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 1280,
+      "height": 720,
+      "buttons": 12,
+      "scrollHeight": 720,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 1440,
+      "height": 900,
+      "buttons": 12,
+      "scrollHeight": 900,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": false,
+      "width": 1920,
+      "height": 1080,
+      "buttons": 12,
+      "scrollHeight": 1080,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 320,
+      "height": 568,
+      "buttons": 14,
+      "scrollHeight": 713,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 360,
+      "height": 640,
+      "buttons": 14,
+      "scrollHeight": 745,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 390,
+      "height": 844,
+      "buttons": 14,
+      "scrollHeight": 844,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 568,
+      "height": 320,
+      "buttons": 14,
+      "scrollHeight": 445,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 667,
+      "height": 375,
+      "buttons": 14,
+      "scrollHeight": 445,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 844,
+      "height": 390,
+      "buttons": 14,
+      "scrollHeight": 440,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 852,
+      "height": 393,
+      "buttons": 14,
+      "scrollHeight": 440,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 860,
+      "height": 560,
+      "buttons": 14,
+      "scrollHeight": 560,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 861,
+      "height": 561,
+      "buttons": 14,
+      "scrollHeight": 561,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 1024,
+      "height": 600,
+      "buttons": 14,
+      "scrollHeight": 600,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 1280,
+      "height": 720,
+      "buttons": 14,
+      "scrollHeight": 720,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 1440,
+      "height": 900,
+      "buttons": 14,
+      "scrollHeight": 900,
+      "overlaps": []
+    },
+    {
+      "lang": "en",
+      "saved": true,
+      "width": 1920,
+      "height": 1080,
+      "buttons": 14,
+      "scrollHeight": 1080,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 320,
+      "height": 568,
+      "buttons": 12,
+      "scrollHeight": 568,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 360,
+      "height": 640,
+      "buttons": 12,
+      "scrollHeight": 640,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 390,
+      "height": 844,
+      "buttons": 12,
+      "scrollHeight": 844,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 568,
+      "height": 320,
+      "buttons": 12,
+      "scrollHeight": 343,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 667,
+      "height": 375,
+      "buttons": 12,
+      "scrollHeight": 375,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 844,
+      "height": 390,
+      "buttons": 12,
+      "scrollHeight": 390,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 852,
+      "height": 393,
+      "buttons": 12,
+      "scrollHeight": 393,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 860,
+      "height": 560,
+      "buttons": 12,
+      "scrollHeight": 560,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 861,
+      "height": 561,
+      "buttons": 12,
+      "scrollHeight": 561,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 1024,
+      "height": 600,
+      "buttons": 12,
+      "scrollHeight": 600,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 1280,
+      "height": 720,
+      "buttons": 12,
+      "scrollHeight": 720,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 1440,
+      "height": 900,
+      "buttons": 12,
+      "scrollHeight": 900,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": false,
+      "width": 1920,
+      "height": 1080,
+      "buttons": 12,
+      "scrollHeight": 1080,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 320,
+      "height": 568,
+      "buttons": 14,
+      "scrollHeight": 632,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 360,
+      "height": 640,
+      "buttons": 14,
+      "scrollHeight": 664,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 390,
+      "height": 844,
+      "buttons": 14,
+      "scrollHeight": 844,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 568,
+      "height": 320,
+      "buttons": 14,
+      "scrollHeight": 439,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 667,
+      "height": 375,
+      "buttons": 14,
+      "scrollHeight": 439,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 844,
+      "height": 390,
+      "buttons": 14,
+      "scrollHeight": 442,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 852,
+      "height": 393,
+      "buttons": 14,
+      "scrollHeight": 442,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 860,
+      "height": 560,
+      "buttons": 14,
+      "scrollHeight": 560,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 861,
+      "height": 561,
+      "buttons": 14,
+      "scrollHeight": 561,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 1024,
+      "height": 600,
+      "buttons": 14,
+      "scrollHeight": 600,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 1280,
+      "height": 720,
+      "buttons": 14,
+      "scrollHeight": 720,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 1440,
+      "height": 900,
+      "buttons": 14,
+      "scrollHeight": 900,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-CN",
+      "saved": true,
+      "width": 1920,
+      "height": 1080,
+      "buttons": 14,
+      "scrollHeight": 1080,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 320,
+      "height": 568,
+      "buttons": 12,
+      "scrollHeight": 568,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 360,
+      "height": 640,
+      "buttons": 12,
+      "scrollHeight": 640,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 390,
+      "height": 844,
+      "buttons": 12,
+      "scrollHeight": 844,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 568,
+      "height": 320,
+      "buttons": 12,
+      "scrollHeight": 343,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 667,
+      "height": 375,
+      "buttons": 12,
+      "scrollHeight": 375,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 844,
+      "height": 390,
+      "buttons": 12,
+      "scrollHeight": 390,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 852,
+      "height": 393,
+      "buttons": 12,
+      "scrollHeight": 393,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 860,
+      "height": 560,
+      "buttons": 12,
+      "scrollHeight": 560,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 861,
+      "height": 561,
+      "buttons": 12,
+      "scrollHeight": 561,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 1024,
+      "height": 600,
+      "buttons": 12,
+      "scrollHeight": 600,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 1280,
+      "height": 720,
+      "buttons": 12,
+      "scrollHeight": 720,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 1440,
+      "height": 900,
+      "buttons": 12,
+      "scrollHeight": 900,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": false,
+      "width": 1920,
+      "height": 1080,
+      "buttons": 12,
+      "scrollHeight": 1080,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 320,
+      "height": 568,
+      "buttons": 14,
+      "scrollHeight": 632,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 360,
+      "height": 640,
+      "buttons": 14,
+      "scrollHeight": 664,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 390,
+      "height": 844,
+      "buttons": 14,
+      "scrollHeight": 844,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 568,
+      "height": 320,
+      "buttons": 14,
+      "scrollHeight": 439,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 667,
+      "height": 375,
+      "buttons": 14,
+      "scrollHeight": 439,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 844,
+      "height": 390,
+      "buttons": 14,
+      "scrollHeight": 442,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 852,
+      "height": 393,
+      "buttons": 14,
+      "scrollHeight": 442,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 860,
+      "height": 560,
+      "buttons": 14,
+      "scrollHeight": 560,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 861,
+      "height": 561,
+      "buttons": 14,
+      "scrollHeight": 561,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 1024,
+      "height": 600,
+      "buttons": 14,
+      "scrollHeight": 600,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 1280,
+      "height": 720,
+      "buttons": 14,
+      "scrollHeight": 720,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 1440,
+      "height": 900,
+      "buttons": 14,
+      "scrollHeight": 900,
+      "overlaps": []
+    },
+    {
+      "lang": "zh-TW",
+      "saved": true,
+      "width": 1920,
+      "height": 1080,
+      "buttons": 14,
+      "scrollHeight": 1080,
+      "overlaps": []
+    }
+  ],
+  "interactions": [
+    {
+      "lang": "en",
+      "check": "Native expedition → pause → title reveals resume",
+      "result": "pass"
+    },
+    {
+      "lang": "en",
+      "check": "Credits/about/settings/journal/chapters/furnace return; keyboard and controller action disclosure; reduced motion",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-CN",
+      "check": "Native expedition → pause → title reveals resume",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-CN",
+      "check": "Credits/about/settings/journal/chapters/furnace return; keyboard and controller action disclosure; reduced motion",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-TW",
+      "check": "Native expedition → pause → title reveals resume",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-TW",
+      "check": "Credits/about/settings/journal/chapters/furnace return; keyboard and controller action disclosure; reduced motion",
+      "result": "pass"
+    }
+  ],
+  "captures": [
+    "docs/screenshots/title-524-portrait-en.png",
+    "docs/screenshots/title-524-landscape-en.png",
+    "docs/screenshots/title-524-desktop-en.png",
+    "docs/screenshots/title-524-portrait-zh-CN.png",
+    "docs/screenshots/title-524-landscape-zh-CN.png",
+    "docs/screenshots/title-524-desktop-zh-CN.png",
+    "docs/screenshots/title-524-saved-zh-CN.png",
+    "docs/screenshots/title-524-controls-zh-CN.png"
+  ],
+  "runtimeErrors": []
+}

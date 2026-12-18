@@ -366,6 +366,15 @@ export class UI {
 
   private handleAction(action: string, el: HTMLElement): void {
     switch (action) {
+      case 'titleControls': {
+        const panel = this.screens.querySelector<HTMLElement>('#title-controls-panel');
+        if (panel) {
+          panel.hidden = !panel.hidden;
+          el.setAttribute('aria-expanded', String(!panel.hidden));
+          if (!panel.hidden) panel.scrollIntoView({ block: 'nearest' });
+        }
+        break;
+      }
       case 'fieldChoice':
         bus.emit('command:fieldChoice', el.dataset.id);
         break;
@@ -761,7 +770,9 @@ export class UI {
           viewport.scrollTop += p.y + p.height / 2 - v.y - v.height / 2;
         }
       }
-      if (padState.connected) el.querySelector<HTMLElement>('button:not(:disabled)')?.focus();
+      if (padState.connected) el.querySelector<HTMLElement>(
+        name === 'title' ? '.menu-item.is-primary' : 'button:not(:disabled)',
+      )?.focus();
     });
   }
 
@@ -816,11 +827,11 @@ export class UI {
     ).join('')}</div>`;
   }
 
-  private menuItem(action: string, labelKey: string, subKey: string, index: number, disabled = false): string {
-    return `<button class="menu-item ${disabled ? 'is-disabled' : ''}" data-action="${action}">
-      <span class="idx">${String(index).padStart(2, '0')}</span>
+  private menuItem(action: string, labelKey: string, index: number, primary = false): string {
+    return `<button class="menu-item ${primary ? 'is-primary' : ''}" data-action="${action}">
+      <span class="idx" aria-hidden="true">${String(index).padStart(2, '0')}</span>
       <span class="label">${t(labelKey)}</span>
-      <span class="arrow">→</span>
+      <span class="arrow" aria-hidden="true">→</span>
     </button>`;
   }
 
@@ -829,56 +840,52 @@ export class UI {
     const canContinue = cleared > 0 || state.unlocked > 1;
     let idx = 1;
     return `<div class="title-grid">
-      <div class="title-left">
+      <header class="title-top">
+        <div class="title-edition"><span class="sigil" aria-hidden="true"></span><span>${t('accord.title')}<small>v5.2.4</small></span></div>
+        <div class="title-right">${this.langSwitch()}</div>
+      </header>
+      <main class="title-main">
+        <div class="title-left">
         <div class="title-eyebrow">
           <span class="rule"></span>
-          <span class="kicker">${t('title.eyebrow')}</span>
+          <span class="kicker">${t('title.cue')}</span>
         </div>
         <h1 class="title-word">CINDER<span class="thin">WAKE</span></h1>
         <div class="title-cn">${t('title.cn')}</div>
-        <p class="title-tagline">${t('title.tagline').split('\n').join('<br>')}
-          <span class="cue">${t('title.cue')}</span>
-        </p>
-        <div class="title-menu">
-          ${this.menuItem('seeded', 'run.title', 'run.sub', idx++)}
-          ${canContinue ? this.menuItem('continue', 'menu.continue', 'menu.subContinue', idx++) : ''}
-          ${this.menuItem('newGame', 'menu.newGame', 'menu.subNew', idx++)}
-          ${state.runState ? this.menuItem('resumeRun', 'run.resume', 'run.sub', idx++) : ''}
-          ${this.menuItem('furnace', 'furnace.title', 'furnace.hint', idx++)}
-          ${this.menuItem('levels', 'menu.levelSelect', 'menu.subLevels', idx++)}
-          ${this.menuItem('journal', 'journal.title', 'journal.sub', idx++)}
-          ${this.menuItem('settings', 'menu.settings', 'menu.subSettings', idx++)}
-          ${this.menuItem('about', 'menu.about', 'menu.subAbout', idx++)}
-          ${this.menuItem('credits', 'menu.credits', 'menu.subCredits', idx++)}
+        <p class="title-tagline">${t('title.tagline').split('\n').join('<br>')}</p>
+        <div class="title-progress"><span class="title-progress-lights" aria-hidden="true">${[0, 1, 2, 3].map(n => `<i class="${n < cleared ? 'is-lit' : ''}"></i>`).join('')}</span><span>${t('menu.progressValue', { done: cleared, total: 4 })}</span></div>
         </div>
-      </div>
-      <div class="title-right">
-        <div class="top-row">
-          ${this.langSwitch()}
-          <div class="title-rail">
-            <span class="author">Hublot_Cheung</span>
-            <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
-            <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 5.2.3</span>
-            <span data-pad-status>${this.padLabel()}</span>
+        <nav class="title-menu" aria-label="${t('title.journey')}">
+          <div class="title-menu-heading">${t('title.journey')}</div>
+          <div class="title-start">
+            ${state.runState ? this.menuItem('resumeRun', 'run.resume', idx++, true) : ''}
+            ${this.menuItem('seeded', 'run.title', idx++, !state.runState)}
+            ${canContinue ? this.menuItem('continue', 'menu.continue', idx++) : ''}
+            ${this.menuItem('newGame', 'menu.newGame', idx++)}
           </div>
+          <div class="title-library">
+            <button data-action="furnace">${t('furnace.title')}</button>
+            <button data-action="levels">${t('menu.levelSelect')}</button>
+            <button data-action="journal">${t('journal.title')}</button>
+          </div>
+        </nav>
+      </main>
+      <footer class="title-foot">
+        <div class="title-footer-row">
+          <nav class="title-utilities" aria-label="${t('title.information')}">
+            <button data-action="settings">${t('menu.settings')}</button>
+            <button data-action="about">${t('menu.about')}</button>
+            <button data-action="credits">${t('menu.credits')}</button>
+          </nav>
+          <button class="title-controls-toggle" data-action="titleControls" aria-expanded="false" aria-controls="title-controls-panel">${t('controls.title')}<span aria-hidden="true">＋</span></button>
         </div>
-      </div>
-      <div class="title-foot">
-        <div class="keys">
-          <span><span class="key-cap">A</span><span class="key-cap">D</span>${t('controls.move')}</span>
-          <span><span class="key-cap">SPACE</span>${t('controls.jump')}</span>
-          <span><span class="key-cap">SHIFT</span>${t('controls.run')}</span>
-          <span><span class="key-cap">K / L</span>${t('controls.roll')}</span>
-          <span><span class="key-cap">F</span>${t('controls.guard')}</span>
-          <span><span class="key-cap">↓</span>${t('controls.pound')}</span>
-          <span><span class="key-cap">↓ + SPACE</span>${t('controls.drop')}</span>
-          <span><span class="key-cap">ESC</span>${t('controls.pause')}</span>
-          <span><span class="key-cap">J / C</span>${t('controls.attack')}</span>
-        </div>
-        <div class="copyright">${t('title.footNotice')}<br>${t('title.footLegal')}</div>
-      </div>
-      <div class="vertical-mark">© Hublot_Cheung · CINDERWAKE</div>
+        <section id="title-controls-panel" class="title-controls-panel" aria-label="${t('controls.title')}" hidden>
+          <div><h2>${t('title.keyboard')}</h2><p>${t('controls.hint')}</p></div>
+          <div><h2>${t('title.touch')}</h2><p>${t('title.touchHint')}</p></div>
+          <div><h2>${t('title.controller')}</h2><p>${t('controls.gamepad')}</p><p class="title-pad-status" data-pad-status>${this.padLabel()}</p></div>
+        </section>
+        <div class="title-legal"><span>© 2026 Hublot_Cheung</span><span>${t('title.footLegal')}</span></div>
+      </footer>
     </div>`;
   }
 
@@ -1276,7 +1283,12 @@ export class UI {
     if (!controls.length) return;
     const focused = document.activeElement as HTMLElement;
     const index = controls.indexOf(focused);
-    if (action === 'confirm') { (index < 0 ? controls[0] : focused).click(); return; }
+    if (action === 'confirm') {
+      const primary = this.current.name === 'title' ?
+        this.screens.querySelector<HTMLElement>('.menu-item.is-primary') : null;
+      (index < 0 ? primary ?? controls[0] : focused).click();
+      return;
+    }
     if (!['up', 'down', 'left', 'right'].includes(action)) return;
     if (focused instanceof HTMLInputElement && focused.type === 'range' && (action === 'left' || action === 'right')) {
       focused.value = String(Math.max(0, Math.min(100, Number(focused.value) + (action === 'right' ? 5 : -5))));

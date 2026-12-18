@@ -77,5 +77,4 @@
 .chapter-3 .warden-dossier { border-color:#b29acb; }
 .chapter-resolution { color:#b9c9b8; font-size:13px; line-height:1.8; margin:22px 0; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid #efd5a3; outline-offset:3px; }
-.title-rail [data-pad-status] { max-width:260px; line-height:1.8; }
 @media(max-width:650px) { .journal-grid { grid-template-columns:1fr; } .hud-powers { font-size:8px; gap:8px; } .briefing-panel .story-body { font-size:13px; } }

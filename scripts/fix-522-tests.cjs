@@ -19,7 +19,8 @@ const evidence = { owner: 'Hublot_Cheung', version: '5.2.2', base, checks: [], c
     return page;
   };
 
-  // 1. Mobile title: every item stays inside the viewport, above the footer.
+  // 1. Mobile title: content flows above the footer and remains reachable by scrolling.
+  // 5.2.4 deliberately allows scrolling instead of shrinking the title and touch targets.
   for (const [w, h, label] of [[320, 568, '320x568'], [360, 640, '360x640'], [375, 667, '375x667'], [390, 844, '390x844'], [844, 390, '844x390']]) {
     const page = await open('zh-CN', { width: w, height: h }, true);
     await page.locator('.screen-title.is-active').waitFor();
@@ -33,11 +34,15 @@ const evidence = { owner: 'Hublot_Cheung', version: '5.2.2', base, checks: [], c
         scroll: [screen.clientHeight, screen.scrollHeight],
       };
     });
-    assert(layout.menu.bottom <= layout.viewport, `${label}: menu clipped`);
     assert(layout.foot.top >= layout.menu.bottom - 1, `${label}: footer overlaps menu`);
     assert(layout.eyebrow.top >= layout.lang.bottom - 1, `${label}: language row overlaps title`);
     assert(layout.scrollWidth <= layout.width, `${label}: horizontal overflow`);
-    assert(layout.scroll[1] <= layout.scroll[0] + 8, `${label}: hidden title content`);
+    await page.locator('.screen-title [data-action=credits]').scrollIntoViewIfNeeded();
+    assert(await page.locator('.screen-title [data-action=credits]').evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return el.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2));
+    }), `${label}: credits unreachable`);
+    await page.locator('.title-top').scrollIntoViewIfNeeded();
     evidence.checks.push({ check: `mobile title ${label}`, status: 'pass', layout });
     if (label === '390x844') {
       await page.screenshot({ path: 'docs/screenshots/fix-522-title-mobile-zh-CN.png' });

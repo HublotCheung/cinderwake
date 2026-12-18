@@ -1,17 +1,43 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**5.2.3 — Clearer pickup feedback · 拾取提示不再遮挡主视野**
+**5.2.4 — A quieter title screen · 标题页布局重设计**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 [**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-![Mobile pickup feedback — © Hublot_Cheung](docs/screenshots/notification-landscape-en.png)
+![Redesigned title screen — © Hublot_Cheung](docs/screenshots/title-524-desktop-en.png)
 
 `Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
 
-## New in 5.2.3 — pickup notices at the screen edge
+## New in 5.2.4 — a clearer entrance to the journey
+
+- **A restrained title composition:** identity and story on the left, journey
+  choices on the right; portrait phones use a single column. Warm gold accents,
+  fine rules and the existing wasteland scene keep the game's visual identity.
+- **Credits and controls have their own space:** Settings, About and Credits sit
+  in a separate footer. Keyboard, touch and controller instructions expand
+  inline from Controls and push the following content down.
+- **Layout follows its content:** saved journeys add Resume without colliding
+  with the footer. Short viewports scroll naturally, and buttons retain at least
+  a 44px target in both dimensions. Controller confirmation defaults to the
+  highlighted journey when nothing is focused.
+
+| English · mobile portrait | 简体中文 · 手机竖屏 |
+| --- | --- |
+| ![English title — © Hublot_Cheung](docs/screenshots/title-524-portrait-en.png) | ![中文标题页 — © Hublot_Cheung](docs/screenshots/title-524-portrait-zh-CN.png) |
+
+| English · mobile landscape | 简体中文 · 手机横屏 |
+| --- | --- |
+| ![English landscape title — © Hublot_Cheung](docs/screenshots/title-524-landscape-en.png) | ![中文横屏标题页 — © Hublot_Cheung](docs/screenshots/title-524-landscape-zh-CN.png) |
+
+Verified 78 combinations of three languages, 13 viewport sizes and fresh/expanded
+save states, plus actual menu navigation and expandable instructions.
+[Design changes and verification limits](docs/UPGRADE-5.2.4.md) ·
+[layout evidence](docs/title-layout-524-evidence.json).
+
+## Retained from 5.2.3 — pickup notices at the screen edge
 
 - Ember cores, aegis and scroll pickups use a **single 26px-high row at
   the top edge**, with brief item/effect text. The HUD leaves room for this row.
@@ -448,7 +474,19 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 5.2.3》**：武器、护盾、卷轴的拾取提示改为屏幕顶部单行短提示，
+**《烬醒 5.2.4》**：重新设计标题页。桌面和手机横屏采用左右分栏，手机竖屏
+采用上下排布；主要旅途入口、灯炉与收藏入口、底部辅助菜单分层展示。
+「制作名单」与「操作」不再挤在一起；键盘、触屏与手柄说明点击展开，内容
+按顺序向下排列。保留暖金与灰烬的视觉风格，减少首屏文字密度与重复版权标记。
+有存档时显示继续入口，矮窗口允许滚动，按键点击区域保持至少 44×44px。
+
+已检查三种语言、13 种窗口尺寸及两种存档状态，共 78 组布局，并验证制作名单、
+设置、关于、手记、章节、灯炉的打开与返回。详见
+[5.2.4 设计与验证记录](docs/UPGRADE-5.2.4.md)。
+
+![中文桌面标题页 — © Hublot_Cheung](docs/screenshots/title-524-desktop-zh-CN.png)
+
+保留 **5.2.3** 的拾取修复：武器、护盾、卷轴的拾取提示改为屏幕顶部单行短提示，
 高度固定 26px；连续相同提示合并计数，新提示替换旧提示，不再在地图下方堆叠。
 提示最多约 2.6 秒后消失，不拦截触控。暂停菜单的「最近提示」可补看当前会话
 最近 12 条完整说明，返回标题页时清空。支持英文、简体和繁体中文。
