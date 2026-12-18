@@ -1,0 +1,514 @@
+{
+  "owner": "Hublot_Cheung",
+  "version": "5.2.3",
+  "checks": [
+    {
+      "lang": "en",
+      "check": "Native title → seeded run → walk → restore relay",
+      "result": "pass"
+    },
+    {
+      "lang": "en",
+      "check": "Controlled cartridge / aegis / two scroll drops, real keyboard collection",
+      "result": "pass"
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        320,
+        568
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 201.078125,
+          "bottom": 30,
+          "width": 183.078125,
+          "height": 26
+        },
+        "vitals": {
+          "x": 18,
+          "y": 38,
+          "right": 57,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 57,
+          "y": 38,
+          "right": 309,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 320
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        390,
+        844
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 222.734375,
+          "bottom": 30,
+          "width": 204.734375,
+          "height": 26
+        },
+        "vitals": {
+          "x": 18,
+          "y": 38,
+          "right": 57,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 120,
+          "y": 38,
+          "right": 372,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 390
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        844,
+        390
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 222.734375,
+          "bottom": 30,
+          "width": 204.734375,
+          "height": 26
+        },
+        "vitals": {
+          "x": 21.9375,
+          "y": 38,
+          "right": 60.9375,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 570.0625,
+          "y": 38,
+          "right": 822.0625,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 844
+      }
+    },
+    {
+      "lang": "en",
+      "viewport": [
+        1440,
+        900
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 222.734375,
+          "bottom": 30,
+          "width": 204.734375,
+          "height": 26
+        },
+        "vitals": {
+          "x": 37.4375,
+          "y": 38,
+          "right": 76.4375,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 1150.5625,
+          "y": 38,
+          "right": 1402.5625,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 1440
+      }
+    },
+    {
+      "lang": "en",
+      "check": "Replacement timers, expiry, pause history, burst cap, reduced motion and title cleanup",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-CN",
+      "check": "Native title → seeded run → walk → restore relay",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-CN",
+      "check": "Controlled cartridge / aegis / two scroll drops, real keyboard collection",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        320,
+        568
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 178.984375,
+          "bottom": 30,
+          "width": 160.984375,
+          "height": 26
+        },
+        "vitals": {
+          "x": 18,
+          "y": 38,
+          "right": 57,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 57,
+          "y": 38,
+          "right": 309,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 320
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        390,
+        844
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 200.640625,
+          "bottom": 30,
+          "width": 182.640625,
+          "height": 26
+        },
+        "vitals": {
+          "x": 18,
+          "y": 38,
+          "right": 57,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 120,
+          "y": 38,
+          "right": 372,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 390
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        844,
+        390
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 200.640625,
+          "bottom": 30,
+          "width": 182.640625,
+          "height": 26
+        },
+        "vitals": {
+          "x": 21.9375,
+          "y": 38,
+          "right": 60.9375,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 570.0625,
+          "y": 38,
+          "right": 822.0625,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 844
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "viewport": [
+        1440,
+        900
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 200.640625,
+          "bottom": 30,
+          "width": 182.640625,
+          "height": 26
+        },
+        "vitals": {
+          "x": 37.4375,
+          "y": 38,
+          "right": 76.4375,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 1150.5625,
+          "y": 38,
+          "right": 1402.5625,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 1440
+      }
+    },
+    {
+      "lang": "zh-CN",
+      "check": "Replacement timers, expiry, pause history, burst cap, reduced motion and title cleanup",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-TW",
+      "check": "Native title → seeded run → walk → restore relay",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-TW",
+      "check": "Controlled cartridge / aegis / two scroll drops, real keyboard collection",
+      "result": "pass"
+    },
+    {
+      "lang": "zh-TW",
+      "viewport": [
+        320,
+        568
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 178.984375,
+          "bottom": 30,
+          "width": 160.984375,
+          "height": 26
+        },
+        "vitals": {
+          "x": 18,
+          "y": 38,
+          "right": 57,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 57,
+          "y": 38,
+          "right": 309,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 320
+      }
+    },
+    {
+      "lang": "zh-TW",
+      "viewport": [
+        390,
+        844
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 200.640625,
+          "bottom": 30,
+          "width": 182.640625,
+          "height": 26
+        },
+        "vitals": {
+          "x": 18,
+          "y": 38,
+          "right": 57,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 120,
+          "y": 38,
+          "right": 372,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 390
+      }
+    },
+    {
+      "lang": "zh-TW",
+      "viewport": [
+        844,
+        390
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 200.640625,
+          "bottom": 30,
+          "width": 182.640625,
+          "height": 26
+        },
+        "vitals": {
+          "x": 21.9375,
+          "y": 38,
+          "right": 60.9375,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 570.0625,
+          "y": 38,
+          "right": 822.0625,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 844
+      }
+    },
+    {
+      "lang": "zh-TW",
+      "viewport": [
+        1440,
+        900
+      ],
+      "check": "Single edge row, below 28px, outside HUD controls",
+      "geometry": {
+        "toast": {
+          "x": 18,
+          "y": 4,
+          "right": 200.640625,
+          "bottom": 30,
+          "width": 182.640625,
+          "height": 26
+        },
+        "vitals": {
+          "x": 37.4375,
+          "y": 38,
+          "right": 76.4375,
+          "bottom": 72,
+          "width": 39,
+          "height": 34
+        },
+        "actions": {
+          "x": 1150.5625,
+          "y": 38,
+          "right": 1402.5625,
+          "bottom": 82,
+          "width": 252,
+          "height": 44
+        },
+        "pointer": "none",
+        "count": 1,
+        "scroll": 1440
+      }
+    },
+    {
+      "lang": "zh-TW",
+      "check": "Replacement timers, expiry, pause history, burst cap, reduced motion and title cleanup",
+      "result": "pass"
+    }
+  ],
+  "captures": [
+    {
+      "file": "docs/screenshots/notification-portrait-en.png",
+      "method": "Controlled pickup feedback after native entry; viewport resized for layout capture"
+    },
+    {
+      "file": "docs/screenshots/notification-landscape-en.png",
+      "method": "Controlled pickup feedback after native entry; viewport resized for layout capture"
+    },
+    {
+      "file": "docs/screenshots/notification-portrait-zh-CN.png",
+      "method": "Controlled pickup feedback after native entry; viewport resized for layout capture"
+    },
+    {
+      "file": "docs/screenshots/notification-landscape-zh-CN.png",
+      "method": "Controlled pickup feedback after native entry; viewport resized for layout capture"
+    }
+  ],
+  "runtimeErrors": []
+}

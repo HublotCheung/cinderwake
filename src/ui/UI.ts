@@ -85,6 +85,8 @@ export class UI {
   private bossName: HTMLElement;
   private bossMeter: HTMLElement;
   private toastLayer: HTMLElement;
+  private toastTimer: number | null = null;
+  private toastHistory: { text: string; count: number }[] = [];
   private actLayer: HTMLElement;
 
   private current: ScreenState | null = null;
@@ -211,6 +213,7 @@ export class UI {
       this.renderHud();
     });
     bus.on('level:start', () => {
+      this.clearToast();
       this.screens.innerHTML = '';
       this.current = null;
       this.hud.classList.remove('is-visible');
@@ -235,7 +238,9 @@ export class UI {
       this.screens.querySelector('.combat-equipment')?.scrollIntoView({ block: 'start' })));
     bus.on('toast', (payload) => {
       const p = payload as { key: string; vars?: Record<string, string | number>; teal?: boolean; duration?: number };
-      this.toast(t(p.key, p.vars), p.teal, p.duration);
+      const compactKey = `notice.${p.key}`;
+      const compact = t(compactKey, p.vars);
+      this.toast(t(p.key, p.vars), p.teal, p.duration, compact === compactKey ? undefined : compact);
     });
     bus.on('mute:toggle', () => this.toggleMute());
     bus.on('boss:start', (payload) => {
@@ -732,6 +737,8 @@ export class UI {
   // ---------------- screens ----------------
 
   private showScreen(name: ScreenName, data: Record<string, unknown> = {}): void {
+    this.clearToast();
+    if (name === 'title') this.toastHistory = [];
     this.current = { name, data };
     const html = this.renderScreen(name, data);
     const el = document.createElement('div');
@@ -852,7 +859,7 @@ export class UI {
             <span class="author">Hublot_Cheung</span>
             <span>${t('menu.progress')} — ${t('menu.progressValue', { done: cleared, total: 4 })}</span>
             <span>${t('hero.name')} · ${t('accord.title')}</span>
-            <span>${t('common.version')} 5.2.2</span>
+            <span>${t('common.version')} 5.2.3</span>
             <span data-pad-status>${this.padLabel()}</span>
           </div>
         </div>
@@ -1115,6 +1122,7 @@ export class UI {
           <button class="close-btn" data-action="resume">×</button>
         </div>
         ${runLabel(this.run)}
+        ${this.renderToastHistory()}
         ${combatPanel(d?.combat, this.run?.mode === 'seeded')}
         <div class="pause-stats">
           <div class="pause-stat"><div class="k">${t('results.time')}</div><div class="v">${formatTime(
@@ -1375,16 +1383,57 @@ export class UI {
     }, 3400);
   }
 
-  private toast(text: string, teal = false, duration = 2000): void {
+  private clearToast(): void {
+    if (this.toastTimer !== null) window.clearTimeout(this.toastTimer);
+    this.toastTimer = null;
+    this.toastLayer.replaceChildren();
+  }
+
+  private renderToastHistory(): string {
+    if (!this.toastHistory.length) return '';
+    // Build text nodes before serializing: notification content is never HTML.
+    const details = document.createElement('details');
+    details.className = 'panel-section notification-history';
+    const summary = document.createElement('summary');
+    summary.textContent = t('notice.history');
+    const list = document.createElement('ol');
+    for (const item of this.toastHistory) {
+      const li = document.createElement('li');
+      li.textContent = `${item.text}${item.count > 1 ? ` ×${item.count}` : ''}`;
+      list.appendChild(li);
+    }
+    details.append(summary, list);
+    return details.outerHTML;
+  }
+
+  private toast(text: string, teal = false, duration = 2000, compact = text): void {
     if (!text) return;
-    while (this.toastLayer.childElementCount >= 3) this.toastLayer.firstElementChild?.remove();
+    const last = this.toastHistory[0];
+    if (last?.text === text) last.count++;
+    else this.toastHistory.unshift({ text, count: 1 });
+    this.toastHistory.length = Math.min(this.toastHistory.length, 12);
+    this.clearToast();
     const el = document.createElement('div');
     el.className = `toast ${teal ? 'is-teal' : ''}`;
-    el.innerHTML = `<span class="toast-dot"></span><span>${text}</span>`;
+    const dot = document.createElement('span');
+    dot.className = 'toast-dot';
+    dot.setAttribute('aria-hidden', 'true');
+    const label = document.createElement('span');
+    label.className = 'toast-label';
+    label.textContent = compact;
+    el.append(dot, label);
+    const count = this.toastHistory[0].count;
+    if (count > 1) {
+      const badge = document.createElement('span');
+      badge.className = 'toast-count';
+      badge.textContent = `×${count}`;
+      el.appendChild(badge);
+    }
+    el.setAttribute('aria-label', `${text}${count > 1 ? ` ×${count}` : ''}`);
     this.toastLayer.appendChild(el);
-    window.setTimeout(() => {
+    this.toastTimer = window.setTimeout(() => {
       el.classList.add('is-out');
-      window.setTimeout(() => el.remove(), 340);
-    }, duration);
+      this.toastTimer = window.setTimeout(() => this.clearToast(), 180);
+    }, Math.min(duration, 2400));
   }
 }

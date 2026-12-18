@@ -3,6 +3,10 @@ import type { Dict, Lang } from './index';
 
 // Every entry is deliberately authored in English, Simplified and Traditional Chinese.
 const copy: Record<string, [string, string, string]> = {
+  'notice.history': ['Recent notices · full details', '最近提示 · 完整说明', '最近提示 · 完整說明'],
+  'notice.power.attackFound': ['Ember core · unlimited shots', '焰芯 · 无限焰弹', '焰芯 · 無限焰彈'],
+  'notice.power.shieldFound': ['Aegis · invincible 10s', '灯火护佑 · 无敌 10 秒', '燈火護佑 · 無敵 10 秒'],
+  'notice.combat.scroll': ['Scroll +1 · allocate in Equipment', '卷轴 +1 · 装备中分配', '卷軸 +1 · 裝備中分配'],
   'hero.name': ['Auren', '余晖', '餘暉'],
   'accord.title': ['THE LANTERN ACCORD', '灯网协议', '燈網協議'],
   'title.eyebrow': ['AUREN · THE LANTERN ACCORD', '余晖 · 灯网协议', '餘暉 · 燈網協議'],
@@ -16,10 +20,10 @@ const copy: Record<string, [string, string, string]> = {
   'pad.xbox': ['Xbox · A jump / B run / X shoot', 'Xbox · A 跳跃 / B 奔跑 / X 射击', 'Xbox · A 跳躍 / B 奔跑 / X 射擊'],
   'pad.nintendo': ['Nintendo · B jump / A run / Y shoot', '任天堂 · B 跳跃 / A 奔跑 / Y 射击', '任天堂 · B 跳躍 / A 奔跑 / Y 射擊'],
   'pad.playstation': ['PlayStation · × jump / ○ run / □ shoot', 'PlayStation · × 跳跃 / ○ 奔跑 / □ 射击', 'PlayStation · × 跳躍 / ○ 奔跑 / □ 射擊'],
-  'power.ammo': ['EMBER {n}', '焰弹 {n}', '焰彈 {n}'],
+  'power.ammo': ['EMBER ∞', '焰弹 ∞', '焰彈 ∞'],
   'power.empty': ['STOMP TO FIND POWERS', '踩踏击败怪物寻找技能', '踩踏擊敗怪物尋找技能'],
   'power.shield': ['AEGIS {n}s', '无敌 {n}秒', '無敵 {n}秒'],
-  'power.attackFound': ['Ember cartridge · +12 shots · J / C or west face button', '焰芯弹匣 · +12 发 · J / C 或手柄左侧面键射击', '焰芯彈匣 · +12 發 · J / C 或手把左側面鍵射擊'],
+  'power.attackFound': ['Ember core · unlimited shots · J / C or west face button · crouch to aim low', '焰芯 · 无限焰弹 · J / C 或手柄左侧面键射击 · 下蹲低位瞄准', '焰芯 · 無限焰彈 · J / C 或手把左側面鍵射擊 · 下蹲低位瞄準'],
   'power.shieldFound': ['Lantern aegis · invincible for 10 seconds', '灯火护佑 · 无敌持续 10 秒', '燈火護佑 · 無敵持續 10 秒'],
   'journal.title': ['FIELD JOURNAL', '荒原手记', '荒原手記'],
   'journal.sub': ['Keep what the Long Ash tried to erase.', '留住长灰试图抹去的一切。', '留住長灰試圖抹去的一切。'],
@@ -95,7 +99,7 @@ const codex: [string, [string, string, string], [string, string, string]][] = [
   ['memory', ['Memory fragment', '记忆残片', '記憶殘片'], ['Three per chapter. Voices of the people behind the Accord.', '每章三份，记录灯网背后普通人的声音。', '每章三份，記錄燈網背後普通人的聲音。']],
   ['heart', ['Ember heart', '余烬之心', '餘燼之心'], ['Refills health and raises its maximum for this chapter, up to five.', '恢复生命，并提高本章生命上限，最多五格。', '恢復生命，並提高本章生命上限，最多五格。']],
   ['relic', ['Accord relic', '灯网遗物', '燈網遺物'], ['Two hidden relics per chapter, plus one seal from each warden. Collection persists across replays.', '每章两件隐藏遗物，每位看守一枚印记。收藏在重玩后保留。', '每章兩件隱藏遺物，每位看守一枚印記。收藏在重玩後保留。']],
-  ['attack', ['Ember cartridge', '焰芯弹匣', '焰芯彈匣'], ['24% chance after a creature defeat. Grants 12 shots (cap 24). No starting weapon; powers are lost on death.', '击败怪物后有 24% 概率掉落。提供 12 发焰弹，上限 24 发。初始无武器，死亡后技能清空。', '擊敗怪物後有 24% 機率掉落。提供 12 發焰彈，上限 24 發。初始無武器，死亡後技能清空。']],
+  ['attack', ['Ember core', '焰芯', '焰芯'], ['24% chance after a creature defeat. Adds unlimited ember shots to your attacks. Crouch to aim low. This power is lost on death.', '击败怪物后有 24% 概率掉落。攻击附带无限焰弹，下蹲可低位瞄准。死亡后失去此能力。', '擊敗怪物後有 24% 機率掉落。攻擊附帶無限焰彈，下蹲可低位瞄準。死亡後失去此能力。']],
   ['invincible', ['Lantern aegis', '灯火护佑', '燈火護佑'], ['12% chance after a creature defeat. Protects from damage for 10 seconds; another pickup refreshes it. Pauses freeze its timer. Bottomless falls still respawn you.', '击败怪物后有 12% 概率掉落。免伤 10 秒，再次拾取刷新时长，暂停时计时冻结。坠入深渊仍会重生。', '擊敗怪物後有 12% 機率掉落。免傷 10 秒，再次拾取刷新時長，暫停時計時凍結。墜入深淵仍會重生。']],
 ];
 const memories: [string, string, string][] = [

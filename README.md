@@ -1,17 +1,35 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**5.2.2 — Mobile playability fixes · 移动端体验修复**
+**5.2.3 — Clearer pickup feedback · 拾取提示不再遮挡主视野**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 [**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-![English mobile title — © Hublot_Cheung](docs/screenshots/fix-522-title-mobile-en.png)
+![Mobile pickup feedback — © Hublot_Cheung](docs/screenshots/notification-landscape-en.png)
 
 `Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
 
-## New in 5.2.2 — coins, airborne hits and the mobile title
+## New in 5.2.3 — pickup notices at the screen edge
+
+- Ember cores, aegis and scroll pickups use a **single 26px-high row at
+  the top edge**, with brief item/effect text. The HUD leaves room for this row.
+- New notices replace the previous one; consecutive repeats show a count.
+  Nothing stacks across the lower-middle playfield or intercepts touch input.
+- Notices fade within 2.6 seconds. **Pause → Recent notices** retains full
+  instructions for the latest 12 distinct consecutive entries in this session.
+  Returning to the title clears them.
+
+| English · mobile landscape | 简体中文 · 手机横屏 |
+| --- | --- |
+| ![Compact aegis notice — © Hublot_Cheung](docs/screenshots/notification-landscape-en.png) | ![顶部护盾提示 — © Hublot_Cheung](docs/screenshots/notification-landscape-zh-CN.png) |
+
+Captures use controlled pickup feedback after entering through the normal title
+menu. Native relay interaction is verified separately. See
+[verification and limits](docs/UPGRADE-5.2.3.md).
+
+## Retained from 5.2.2 — coins, airborne hits and the mobile title
 
 - **Coins return to a reachable height:** authored shard arcs are settled against
   the nearest floor or girder, so open-air trails hover about two tiles above a
@@ -407,6 +425,7 @@ npm run screenshots     # bilingual documentation screenshots
 npm run screenshots:v5  # bilingual seeded/build/performance details
 npm run test:art-silhouettes # native art regression + current EN/CN captures
 npm run test:fix-522     # coin height, airborne melee and mobile title layouts
+npm run test:notifications # pickup feedback, mobile bounds, timers and pause history
 npm run watermark      # PNG metadata and ownership manifests
 npm run deploy          # requires authorized GitHub repository credentials
 ```
@@ -429,7 +448,17 @@ Public references informed pacing and interaction principles; their assets and g
 
 ## 简体中文
 
-**《烬醒 5.2.2》**：修复移动端试玩发现的三个问题。金币不再悬在跳跃弧线之外，
+**《烬醒 5.2.3》**：武器、护盾、卷轴的拾取提示改为屏幕顶部单行短提示，
+高度固定 26px；连续相同提示合并计数，新提示替换旧提示，不再在地图下方堆叠。
+提示最多约 2.6 秒后消失，不拦截触控。暂停菜单的「最近提示」可补看当前会话
+最近 12 条完整说明，返回标题页时清空。支持英文、简体和繁体中文。
+详见 [5.2.3 修复与验证记录](docs/UPGRADE-5.2.3.md)。
+
+| 中文 · 横屏拾取提示 | 中文 · 竖屏拾取提示 |
+| --- | --- |
+| ![横屏顶部提示 — © Hublot_Cheung](docs/screenshots/notification-landscape-zh-CN.png) | ![竖屏顶部提示 — © Hublot_Cheung](docs/screenshots/notification-portrait-zh-CN.png) |
+
+保留 **5.2.2** 的移动端修复：金币不再悬在跳跃弧线之外，
 开阔区域统一回落到落脚面上方约两格；跳跃中上升与下落阶段的挥击都会按实际
 刀光范围命中，同时用瓦片连线检查避免隔层攻击；手机标题页重排语言、菜单、
 版权与 HUD，并加强背景遮罩，消除菜单背后的硬边画布块。已在 320×568、

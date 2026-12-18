@@ -105,6 +105,13 @@ body.touch-editing .touch-layout-trigger { display:none; }
   .hud-bottom { bottom:5px; }.hud-control-hint { display:none; }
   .act-card { transform:scale(.72); }
 }
+/* Reserve a quiet edge row for pickup notices; never shift HUD when one arrives. */
+.hud-top { padding-top: calc(max(4px, env(safe-area-inset-top)) + 34px); }
+.boss-bar { top: calc(max(4px, env(safe-area-inset-top)) + 106px); }
+body.reduced-motion .toast { animation: none; }
+@media(prefers-reduced-motion:reduce) {
+  .toast { animation:none; }
+}
 @media(max-width:860px), (max-height:560px) {
   .screen-title {
     background:

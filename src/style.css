@@ -1463,36 +1463,42 @@ input[type="range"]::-moz-range-thumb {
 
 .toast-layer {
   position: absolute;
-  bottom: 8vh;
-  left: 50%;
-  transform: translateX(-50%);
+  top: max(4px, env(safe-area-inset-top));
+  left: max(18px, env(safe-area-inset-left));
+  right: max(18px, env(safe-area-inset-right));
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 8px;
+  justify-content: flex-start;
   pointer-events: none;
   z-index: 70;
 }
 
 .toast {
-  padding: 10px 18px;
-  border: 1px solid rgba(232, 225, 212, 0.14);
-  background: rgba(8, 9, 10, 0.82);
-  backdrop-filter: blur(10px);
+  max-width: min(420px, 100%);
+  height: 26px;
+  padding: 4px 9px;
+  border-left: 2px solid var(--ember);
+  background: rgba(8, 9, 10, 0.8);
   font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.18em;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: 0.02em;
   color: var(--text);
-  text-transform: uppercase;
   display: flex;
   align-items: center;
-  gap: 10px;
-  animation: toastIn 260ms var(--ease) both;
+  gap: 8px;
+  animation: toastIn 140ms var(--ease) both;
 }
 
-.toast.is-out { animation: toastOut 320ms var(--ease) both; }
+.toast-label { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.toast-count { flex-shrink: 0; color: var(--teal); }
+.toast.is-teal { border-left-color: var(--teal); }
+.toast.is-out { animation: toastOut 180ms var(--ease) both; }
+.notification-history summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+.notification-history ol { padding-left: 22px; max-height: 180px; overflow-y: auto; }
+.notification-history li { padding: 5px 0; font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
 
 .toast .toast-dot {
+  flex-shrink: 0;
   width: 5px;
   height: 5px;
   transform: rotate(45deg);
@@ -1503,13 +1509,13 @@ input[type="range"]::-moz-range-thumb {
 .toast.is-teal .toast-dot { background: var(--teal); box-shadow: 0 0 8px var(--teal); }
 
 @keyframes toastIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes toastOut {
   from { opacity: 1; }
-  to { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 0; }
 }
 
 /* ---------------- ending ---------------- */
