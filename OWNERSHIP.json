@@ -5,7 +5,7 @@
   "thirdParty": "Dependency copyrights and licenses are unchanged.",
   "files": {
     "dist/.gitignore": {
-      "sha256": "5ca248941c2662a35d97e4e8da81692c08b9328171440b9f8b4c98b276fb2c35",
+      "sha256": "6d72d3a740459ec2b4bee7ca768133ea108390bf7e144b8e8ae5c3fc6f2b4676",
       "attribution": "Hublot_Cheung"
     },
     "dist/.nojekyll": {
@@ -2256,16 +2256,16 @@
       "sha256": "d817b225b666e18ebc8cc63f8be4078f2acdf898ec5c8cafc00b5ec775693b0c",
       "attribution": "Hublot_Cheung"
     },
-    "dist/assets/index-Btrfccjq.js": {
-      "sha256": "c0bbcc703bc5626af7266539e66de12a8831178844303945a4a4308cbfae5e43",
+    "dist/assets/index-BHCYZl3Y.js": {
+      "sha256": "a5ef4b6ac7ecc2bb531aedd2080d28ac0aaf9599f8435b5312cd96129cb3bea9",
       "attribution": "Hublot_Cheung"
     },
-    "dist/assets/index-xWim2kWH.css": {
-      "sha256": "99f8de376fefb24179540618367aed5852d26bf62e4a8d3be40a5103d69bcbd0",
+    "dist/assets/index-C01G17P0.css": {
+      "sha256": "5ef05ded3ae85ec72d3d68f638f48962a036367a64652e0280b7be26540c724e",
       "attribution": "Hublot_Cheung"
     },
     "dist/index.html": {
-      "sha256": "08610abb8566febf03a06843dead173754b8c152400d66ff725b2b43638a1b3e",
+      "sha256": "b471c2d8190ecca2484d2acbc3d9ad97f2bc59930774e71223c44e0def232570",
       "attribution": "Hublot_Cheung"
     }
   }

@@ -6,3 +6,5 @@ dist/
 .vite/
 playwright-report/
 test-results/
+.agile-sofl/agent/
+.agile-sofl/companion/
