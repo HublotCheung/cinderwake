@@ -20,6 +20,42 @@ const PLATFORM_TINT: Record<LevelThemeId, number> = {
   spire: 0xf0c0ac,
 };
 
+/** Scaffold steel per theme: [shaft, lit edge]. Supports are scenery only. */
+const SUPPORT: Record<LevelThemeId, [number, number]> = {
+  rust: [0x3b2a22, 0x9a6440],
+  rail: [0x26373b, 0x7fa3a0],
+  marsh: [0x2a3328, 0x7f9a62],
+  spire: [0x3a282c, 0xa97070],
+};
+const MAX_SCAFFOLD_TILES = 9;
+
+/** Give girders physical mass: a darker underside, poles down to the nearest
+ * surface below each end, or short angled brackets when nothing is below. */
+function drawSupports(ctx: WorldContext, g: Phaser.GameObjects.Graphics, x0: number, x1: number, y: number): void {
+  const [shaft, edge] = SUPPORT[ctx.theme.id];
+  const top = y * TILE + 12;
+  g.fillStyle(shaft, 0.9).fillRect(x0 * TILE, top, (x1 - x0) * TILE, 2);
+  for (const tx of [x0, x1 - 1]) {
+    const px = tx * TILE + 7;
+    let bottom = -1;
+    for (let ty = y + 1; ty < Math.min(ctx.level.height, y + 1 + MAX_SCAFFOLD_TILES); ty++) {
+      if (ctx.level.tiles[ty * ctx.level.width + tx] !== 0) { bottom = ty * TILE; break; }
+    }
+    if (bottom >= 0) {
+      g.fillStyle(shaft, 0.92).fillRect(px, top, 2, bottom - top);
+      g.fillStyle(edge, 0.55).fillRect(px, top, 1, bottom - top);
+      for (let ry = top + 8; ry < bottom - 4; ry += 16) g.fillStyle(edge, 0.6).fillRect(px - 2, ry, 6, 1);
+      g.fillStyle(edge, 0.8).fillRect(px - 2, top, 6, 2);
+    } else {
+      const dir = tx === x0 ? 1 : -1;
+      for (let i = 0; i < 11; i++) {
+        g.fillStyle(shaft, 0.9).fillRect(px + dir * i, top + i, 2, 1);
+        if (i % 4 === 0) g.fillStyle(edge, 0.6).fillRect(px + dir * i, top + i, 1, 1);
+      }
+    }
+  }
+}
+
 /** Explicit live view port; no cached scene snapshots or engine globals. */
 export interface WorldContext {
   add: Phaser.Scene['add'];
@@ -75,14 +111,14 @@ export function buildBackground(this: WorldContext): void {
     .setAlpha(0.7)
     .setBlendMode(Phaser.BlendModes.SCREEN);
   this.bgFore = this.add
-    .tileSprite(0, VIEW_H - 26, VIEW_W, 26, `bg-fore-${id}`)
+    .tileSprite(0, VIEW_H - 34, VIEW_W, 34, `bg-fore-${id}`)
     .setOrigin(0)
     .setScrollFactor(0)
     .setDepth(DEPTH.foreground)
-    .setAlpha(0.16);
-  this.bgFore.tilePositionY = 94;
+    .setAlpha(0.46);
+  this.bgFore.tilePositionY = 86;
 
-  // a shaft of dead light in the distance
+  // a shaft of dead light in the distance, with a fainter answering shaft
   if (this.theme.id !== 'rail') {
     this.add
       .image(VIEW_W * 0.68, 0, `ray-${id}`)
@@ -90,6 +126,15 @@ export function buildBackground(this: WorldContext): void {
       .setScrollFactor(0)
       .setDepth(DEPTH.fog + 1)
       .setAlpha(0.35)
+      .setBlendMode(Phaser.BlendModes.ADD);
+    this.add
+      .image(VIEW_W * 0.2, 0, `ray-${id}`)
+      .setOrigin(0.5, 0)
+      .setFlipX(true)
+      .setScale(0.7, 1.1)
+      .setScrollFactor(0)
+      .setDepth(DEPTH.fog + 1)
+      .setAlpha(0.16)
       .setBlendMode(Phaser.BlendModes.ADD);
   }
   if (this.area !== 'main') {
@@ -220,6 +265,7 @@ export function groundTopAt(this: WorldContext, tx: number): number {
 
 export function buildOneWayAndMoving(this: WorldContext): void {
   this.oneWayObjects = [];
+  const supports = this.add.graphics().setDepth(DEPTH.platform - 1);
   for (let y = 0; y < this.level.height; y++) {
     let runStart = -1;
     for (let x = 0; x <= this.level.width; x++) {
@@ -227,6 +273,7 @@ export function buildOneWayAndMoving(this: WorldContext): void {
       if (kind === 2 && runStart < 0) runStart = x;
       if ((kind !== 2 || x === this.level.width) && runStart >= 0) {
         const w = x - runStart;
+        drawSupports(this, supports, runStart, x, y);
         const ts = this.add
           .tileSprite(runStart * TILE, y * TILE, w * TILE, 12, 'platform-girder')
           .setOrigin(0, 0)

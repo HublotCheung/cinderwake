@@ -17,14 +17,48 @@
 .atlas-tools > div { white-space: nowrap; }
 @media (max-width: 650px) { .atlas-panel { padding: 20px 15px; } .atlas-heading { align-items: start; } .atlas-percent { font-size: 34px; } .atlas-tools { flex-wrap: wrap; } }
 .ownership-mark { position:fixed; right:20px; bottom:10px; z-index:100; pointer-events:none; color:#b6a38b; font:10px var(--font-mono); letter-spacing:.08em; text-shadow:0 1px 3px #000; }
-.hud-powers { display:flex; flex-wrap:wrap; gap:6px 12px; max-width:75vw; font:10px var(--font-mono); letter-spacing:.04em; color:#bdb4a6; align-items:center; }
+.hud-powers { display:flex; flex-wrap:wrap; max-width:min(560px,78vw); font:11px var(--font-mono); letter-spacing:.04em; color:#bdb4a6; align-items:flex-end; }
+/* Loadout dock: icon slots first, status pills second; nothing here is plain running text. */
+.dock { display:flex; flex-direction:column; gap:7px; }
+.dock-slots { display:flex; gap:6px; }
+.dock-slot { position:relative; width:56px; height:62px; display:grid; place-items:center; padding:0; border:1px solid #ffffff1c; border-radius:7px; background:linear-gradient(180deg,#181b1e,#0b0d0f); overflow:hidden; transition:border-color 160ms ease, box-shadow 160ms ease; }
+button.dock-slot { pointer-events:auto; cursor:pointer; }
+.dock-slot canvas { width:46px; height:40px; margin-bottom:8px; image-rendering:pixelated; }
+.dock-slot.is-active { border-color:#d99a52; box-shadow:0 0 0 1px #d99a5233, 0 0 16px #d99a5226; }
+.dock-slot.is-active .dock-key { color:#12100d; background:var(--ember); }
+.dock-slot.is-empty { opacity:.42; }
+.dock-slot.is-skill { cursor:default; }
+.dock-key { position:absolute; top:3px; left:3px; min-width:13px; padding:1px 3px; border-radius:3px; font:8px var(--font-mono); text-align:center; color:#a29b8c; background:#ffffff12; letter-spacing:0; }
+.dock-name { position:absolute; left:0; right:0; bottom:3px; font:8px var(--font-ui); text-align:center; color:#a29b8c; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:0 3px; letter-spacing:.02em; }
+.dock-slot.is-active .dock-name { color:#f0d9b0; }
+.dock-cd { position:absolute; left:0; right:0; bottom:0; height:var(--cd,0%); background:#050607cc; pointer-events:none; transition:height 110ms linear; }
+.dock-cd-text { position:absolute; right:4px; bottom:13px; font:9px var(--font-mono); color:#f4c98c; }
+.dock-slot.is-cooling canvas { filter:grayscale(.7) brightness(.7); }
+.dock-meta { display:flex; flex-wrap:wrap; align-items:center; gap:5px; }
+.dock-pill, .dock-schools { display:inline-flex; align-items:center; gap:6px; height:28px; padding:0 9px; border:1px solid #ffffff16; border-radius:999px; background:#0b0d0fd9; font:11px var(--font-mono); color:#bdb4a6; white-space:nowrap; }
+button.dock-pill { pointer-events:auto; cursor:pointer; }
+.dock-pill kbd, .dock-pill b { font:9px var(--font-mono); }
+.dock-pill kbd { padding:1px 4px; border:1px solid #ffffff2e; border-radius:3px; color:#a29b8c; }
+.dock-pill.is-empty { opacity:.5; }
+.dock-pill.is-alert, .dock-pill.is-alert kbd { border-color:#d99a52; color:#f4c98c; }
+.dock-alert { color:#f4c98c; font-weight:700; }
+.dock-schools { padding:0 7px 0 5px; }
+.dock-schools i { font-style:normal; padding:2px 5px; border-radius:999px; color:#9a948a; }
+.dock-schools i.is-dominant { color:#12100d; background:var(--teal); }
 .combat-equipment summary { cursor:pointer; color:var(--text); font-size:16px; margin-bottom:10px; }
 .combat-equipment .panel-actions { flex-wrap:wrap; gap:6px; margin:8px 0 14px; }
 .combat-equipment .btn { white-space:normal; font-size:11px; padding:8px 10px; min-height:40px; }
 .combat-equipment .btn:disabled { opacity:.4; cursor:not-allowed; }
 .combat-equipment p { font-size:12px; line-height:1.6; }
-.hud-powers .btn { pointer-events:auto; min-height:44px; padding:5px 8px; font-size:10px; }
-.hud-powers { row-gap:8px; }
+/* On touch screens the thumb zones own the bottom corners: lift the dock above them. */
+body.touch-enabled .dock-pill, body.touch-enabled .dock-schools { height:44px; font-size:12px; }
+body.touch-enabled .dock-slot { width:50px; height:56px; }
+body.touch-enabled .hud-powers { position:absolute; left:4px; bottom:calc(100% + 92px); }
+@media (max-height:480px) and (orientation:landscape) {
+  body.touch-enabled .hud-powers { bottom:calc(100% + 122px); }
+  body.touch-enabled .dock-slot { width:44px; height:50px; }
+  body.touch-enabled .dock-slot canvas { width:38px; height:32px; }
+}
 .health-value { font:12px var(--font-mono); white-space:nowrap; color:#f4c98c; }
 .equipment-card { display:flex; text-align:left; align-items:center; gap:6px; }
 .equipment-card canvas { width:48px; height:42px; image-rendering:pixelated; flex-shrink:0; }
@@ -51,6 +85,7 @@
 }
 .power-ready { color:#ffd092; }
 .power-shield { color:#a1ead3; border-bottom:2px solid currentColor; padding:5px; }
+.dock-pill.power-shield { color:#a1ead3; border-bottom:2px solid #a1ead3; }
 .power-shield.is-expiring { color:#ffb489; }
 .journal-panel { width:min(880px,92vw); }
 .journal-tabs { display:flex; gap:8px; flex-wrap:wrap; margin:20px 0; }
@@ -78,3 +113,21 @@
 .chapter-resolution { color:#b9c9b8; font-size:13px; line-height:1.8; margin:22px 0; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline:2px solid #efd5a3; outline-offset:3px; }
 @media(max-width:650px) { .journal-grid { grid-template-columns:1fr; } .hud-powers { font-size:8px; gap:8px; } .briefing-panel .story-body { font-size:13px; } }
+/* Expedition route map: one card per room, three states, branches beneath. */
+.route-map { padding:24px 4px 8px; overflow-x:auto; }
+.route-rooms { display:flex; list-style:none; margin:0; padding:0; min-width:660px; }
+.route-room { position:relative; flex:1 1 0; min-width:82px; display:flex; flex-direction:column; align-items:center; gap:7px; padding:14px 6px 10px; border-top:1px solid #3c515b; color:#8a9b9d; }
+.route-room::before { content:''; position:absolute; top:-5px; left:50%; width:9px; height:9px; transform:translateX(-50%) rotate(45deg); background:#15242c; border:1px solid #3c515b; }
+.route-icon { display:grid; place-items:center; width:46px; height:46px; border:1px solid #3c515b; border-radius:9px; background:#0f1a20; font-size:21px; line-height:1; }
+.route-name { font:11px var(--font-mono); letter-spacing:.06em; text-align:center; color:inherit; }
+.route-state { font:9px var(--font-mono); letter-spacing:.08em; color:#63777a; }
+.route-room.is-visited { color:#dfe6df; }
+.route-room.is-visited .route-icon { border-color:#89bdcf; background:#15242c; }
+.route-room.is-current { color:#f4c98c; }
+.route-room.is-current .route-icon { border-color:#d99a52; background:#2a1d10; box-shadow:0 0 16px #d99a5245; }
+.route-room.is-current::before { background:#d99a52; border-color:#f4c98c; }
+.route-room.is-current .route-state { color:#d99a52; }
+.route-room.is-unknown { opacity:.52; }
+.route-branches { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+.route-branches span { padding:5px 10px; border:1px dashed #3c515b; border-radius:999px; color:#a2bdbc; font:10px var(--font-mono); letter-spacing:.05em; }
+@media (max-width:700px) { .route-room { min-width:72px; } .route-icon { width:40px; height:40px; font-size:18px; } }

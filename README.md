@@ -1,17 +1,55 @@
 <!-- © 2026 Hublot_Cheung · Non-commercial study and collaborative development only. -->
 # CINDERWAKE · 烬醒
 
-**5.2.4 — A quieter title screen · 标题页布局重设计**
+**6.0.0 — Readable interface, rooms with mass, a real route map · 界面、关卡与地图全面升级**
 
 An original pixel-art wasteland platformer by **Hublot_Cheung**.
 
 [**▶ Play in English**](https://hublotcheung.github.io/cinderwake/?lang=en) · [**简体中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-CN) · [**繁體中文**](https://hublotcheung.github.io/cinderwake/?lang=zh-TW)
 
-![Redesigned title screen — © Hublot_Cheung](docs/screenshots/title-524-desktop-en.png)
+![Loadout dock, scaffolded gantries and outlined captions — © Hublot_Cheung](docs/screenshots/overhaul-60-expedition-en.png)
 
 `Phaser 3.90` · strict `TypeScript` · `Vite 7` · keyboard · standard-mapped controllers · mobile multi-touch
 
-## New in 5.2.4 — a clearer entrance to the journey
+## New in 6.0 — readable at a glance, rooms with mass
+
+The work followed a written brief first: [the 6.0 directive](docs/DIRECTIVE-6.0.md)
+records the play-test diagnosis, five design pillars, the layer-by-layer task
+and the execution record.
+
+- **Loadout dock instead of a text wall:** the bottom-left HUD is now four icon
+  slots — melee, ranged and two skills — with key badges, cooldown shading and a
+  highlighted active weapon. Schools, flask, Build, ember core and aegis sit in
+  small pills; unspent scrolls show a `+n` alert on Build.
+- **Rooms with mass:** every girder gains a dark underside and scaffold poles
+  down to the surface below, or angled brackets when nothing is under it. A
+  second light shaft and a stronger foreground silhouette layer add depth.
+- **Captions, not debug boxes:** in-world text lost its black panels and is
+  outlined instead; room names fade in only when you are near them.
+- **Denser rooms by role:** departure lookouts, a three-tier patrol arena with a
+  scroll on its top gantry, lamp-lit market awnings, a lantern shrine in the
+  rest room, corner ledges for the warden's volleys and a lit exit beacon. The
+  ground spine, ports, entity coordinates and save IDs are unchanged.
+- **A route map for expeditions:** the atlas overview now shows the run as a
+  chain of rooms with role icons, reached / current / ahead states and the two
+  optional branches.
+
+| English · expedition room | 简体中文 · 远征战斗房间 |
+| --- | --- |
+| ![Three-tier patrol room with dock — © Hublot_Cheung](docs/screenshots/overhaul-60-expedition-en.png) | ![三层栈桥战斗房间与装备坞 — © Hublot_Cheung](docs/screenshots/overhaul-60-expedition-zh-CN.png) |
+
+| English · expedition route map | 简体中文 · 远征路线图 |
+| --- | --- |
+| ![Route map with reached and current rooms — © Hublot_Cheung](docs/screenshots/overhaul-60-route-en.png) | ![远征路线图 — © Hublot_Cheung](docs/screenshots/overhaul-60-route-zh-CN.png) |
+
+Verified with `npm run test:overhaul-60`: reachability of every appended
+platform in all 32 rooms, dock state changes through real keys, route states
+after walking into the next room, and touch layouts where the dock clears every
+on-screen control. [Evidence](docs/overhaul-60-evidence.json). Camera distance,
+combat numbers and the linear room chain are unchanged; see the directive for
+the full list of limits.
+
+## Retained from 5.2.4 — a clearer entrance to the journey
 
 - **A restrained title composition:** identity and story on the left, journey
   choices on the right; portrait phones use a single column. Warm gold accents,
@@ -451,6 +489,7 @@ npm run screenshots     # bilingual documentation screenshots
 npm run screenshots:v5  # bilingual seeded/build/performance details
 npm run test:art-silhouettes # native art regression + current EN/CN captures
 npm run test:fix-522     # coin height, airborne melee and mobile title layouts
+npm run test:overhaul-60 # loadout dock, scaffolded rooms, captions and the route map
 npm run test:notifications # pickup feedback, mobile bounds, timers and pause history
 npm run watermark      # PNG metadata and ownership manifests
 npm run deploy          # requires authorized GitHub repository credentials
@@ -473,6 +512,26 @@ Public references informed pacing and interaction principles; their assets and g
 - [Playdigious: Dead Cells](https://playdigious.com/games/dead-cells/) — mobile adaptation reference; informed independently adjustable controls.
 
 ## 简体中文
+
+**《烬醒 6.0.0》**：界面、关卡与地图全面升级。本次先写下总体提示词再实施，
+全文见 [6.0 升级提示词与执行记录](docs/DIRECTIVE-6.0.md)。
+
+- **装备坞**：底部文字墙改为四个图标格（近战、远程、两个技能），带按键角标、
+  冷却遮罩与当前武器高亮；流派、药瓶、构筑、焰芯与护佑收进小胶囊。
+- **有体量的房间**：每段栈桥都有深色底边与脚手架立杆，新增第二道光柱和更清晰的
+  前景剪影层。
+- **说明文字不再像调试标签**：场景文字去掉黑底框，改为描边小字；房间名只在
+  靠近时淡入。
+- **按角色丰富房间**：入口瞭望阶梯、三层栈桥战斗房、带灯雨棚的商店、灯火休息室、
+  Boss 房两角高台与出口灯台。地面主线、端口、存档 ID 均未改变。
+- **远征路线图**：地图总览按顺序显示房间、角色图标、已到访 / 当前 / 未到访状态
+  与两条可选支线。
+
+| 中文 · 战斗房间 | 中文 · 路线图 |
+| --- | --- |
+| ![三层栈桥战斗房间与装备坞 — © Hublot_Cheung](docs/screenshots/overhaul-60-expedition-zh-CN.png) | ![远征路线图 — © Hublot_Cheung](docs/screenshots/overhaul-60-route-zh-CN.png) |
+
+相机距离、战斗数值与东西向房间链本次未调整，已知限制同样记录在提示词文档中。
 
 **《烬醒 5.2.4》**：重新设计标题页。桌面和手机横屏采用左右分栏，手机竖屏
 采用上下排布；主要旅途入口、灯炉与收藏入口、底部辅助菜单分层展示。

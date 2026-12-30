@@ -12,11 +12,14 @@ import { touchSettings, changeTouch, defaultLayout, defaultTouchOpacity, enterTo
 import { collectibleTexture } from '../art/collectibles';
 import { type Area } from '../game/submaps';
 import type { GameLocation } from '../game/events';
-import { combatPanel, combatHud, type CombatHud } from './CombatPanel';
+import { combatPanel, combatDock, updateDock, type CombatHud } from './CombatPanel';
 import { runPanel, runLabel, type RunLabel } from './RunPanel';
 import { furnacePanel, settlementPanel } from './FurnacePanel';
 import { fieldOfferPanel } from './FieldOfferPanel';
 import type { FieldOffer } from '../entities/AccordJourney';
+import type { RouteView } from './Atlas';
+import { levelBlueprint } from '../level/provider';
+import { TILE } from '../game/config';
 
 const pauseGame = () => bus.emit('command:pause');
 const resumeGame = () => bus.emit('command:resume');
@@ -85,6 +88,9 @@ export class UI {
   private bossName: HTMLElement;
   private bossMeter: HTMLElement;
   private toastLayer: HTMLElement;
+  private dockSignature = '';
+  private visitedRooms = new Set<number>();
+  private routeSource: { key: string; regions: RouteView['regions']; passages: RouteView['passages'] } | null = null;
   private toastTimer: number | null = null;
   private toastHistory: { text: string; count: number }[] = [];
   private actLayer: HTMLElement;
@@ -207,7 +213,11 @@ export class UI {
         this.showTitleScreen();
       }, 280);
     });
-    bus.on('game:blueprint', payload => { this.run = payload as RunLabel; });
+    bus.on('game:blueprint', payload => {
+      const next = payload as RunLabel;
+      if (next?.seed !== this.run?.seed || next?.chapter !== this.run?.chapter) this.visitedRooms.clear();
+      this.run = next;
+    });
     bus.on('hud', (payload) => {
       this.lastHud = payload as HudData;
       this.renderHud();
@@ -739,11 +749,38 @@ export class UI {
     this.hudLevelCn.textContent = t(`level.${d.index + 1}.cn`);
     this.hudFill.style.width = `${Math.round(d.progress * 100)}%`;
     this.hudMute.classList.toggle('is-muted', this.muted);
-    this.powers.innerHTML = `<button class="btn" data-action="build">B · ${t('combat.title')}${d.combat?.unspentScrolls ? ` +${d.combat.unspentScrolls}` : ''}</button>${d.flasks === undefined ? '' : `<button class="btn" data-action="heal">R · ⚗ ${d.flasks} · +2 HP</button>`}${combatHud(d.combat)}<span class="${d.attackAmmo ? 'power-ready' : ''}">${d.attackAmmo ? t('power.ammo', { n: d.attackAmmo }) : ''}</span>
-      ${d.shieldTime > 0 ? `<span class="power-shield ${d.shieldTime < 3 ? 'is-expiring' : ''}">${t('power.shield', { n: d.shieldTime.toFixed(1) })}</span>` : ''}`;
+    // Rebuild the dock only when the loadout changes; timers update in place every tick.
+    const dock = combatDock(d.combat, d.flasks, d.attackAmmo > 0, d.shieldTime > 0);
+    if (dock.signature !== this.dockSignature) {
+      this.dockSignature = dock.signature;
+      this.powers.innerHTML = dock.html;
+      this.powers.querySelectorAll<HTMLCanvasElement>('canvas[data-texture]').forEach(canvas => {
+        bus.emit('command:portrait', { canvas, key: canvas.dataset.texture! });
+      });
+    }
+    updateDock(this.powers, d.combat, d.shieldTime);
   }
 
   // ---------------- screens ----------------
+
+  /** The seeded route is deterministic, so the map regenerates the room order
+   * from the run seed; rooms actually entered this session are remembered. */
+  private routeView(): RouteView | undefined {
+    const run = this.run;
+    if (!run || run.mode !== 'seeded' || !run.seed) return undefined;
+    const key = `${run.chapter}:${run.seed}:${run.cell ?? 0}`;
+    if (this.routeSource?.key !== key) {
+      const room = levelBlueprint(run.chapter, 'main', { mode: 'seeded', seed: run.seed, cell: run.cell }).room;
+      this.routeSource = { key, regions: room.regions ?? [], passages: room.passages ?? [] };
+      this.visitedRooms.clear();
+    }
+    const { regions, passages } = this.routeSource;
+    const onRoute = this.location.active && this.location.chapter === run.chapter && this.location.area === 'main';
+    const px = this.location.x / TILE;
+    const current = onRoute ? regions.findIndex(r => px >= r.x && px < r.x + r.width) : -1;
+    if (current >= 0) this.visitedRooms.add(current);
+    return { regions, passages, current, visited: [...this.visitedRooms] };
+  }
 
   private showScreen(name: ScreenName, data: Record<string, unknown> = {}): void {
     this.clearToast();
@@ -763,7 +800,7 @@ export class UI {
       el.classList.add('is-active');
       if (name === 'atlas') {
         const viewport = el.querySelector<HTMLElement>('.atlas-scroll');
-        const focus = el.querySelector('[data-map-player]') ?? el.querySelector('[data-map-passage]');
+        const focus = el.querySelector('[data-map-player]') ?? el.querySelector('[data-map-passage]') ?? el.querySelector('.route-room.is-current');
         if (viewport && focus) {
           const v = viewport.getBoundingClientRect(), p = focus.getBoundingClientRect();
           viewport.scrollLeft += p.x + p.width / 2 - v.x - v.width / 2;
@@ -784,7 +821,7 @@ export class UI {
       case 'runSetup':
         return runPanel(String(data.seed ?? ''), Number(data.chapter ?? 0), state.unlocked, Number(data.cell ?? state.metaProgression.difficultyCell));
       case 'atlas':
-        return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1), (data.area ?? 'main') as Area, this.location);
+        return renderAtlas(Number(data.chapter ?? 0), Number(data.zoom ?? 1), (data.area ?? 'main') as Area, this.location, this.routeView());
       case 'journal':
         return this.renderJournal(data);
       case 'briefing':
@@ -841,7 +878,7 @@ export class UI {
     let idx = 1;
     return `<div class="title-grid">
       <header class="title-top">
-        <div class="title-edition"><span class="sigil" aria-hidden="true"></span><span>${t('accord.title')}<small>v5.2.4</small></span></div>
+        <div class="title-edition"><span class="sigil" aria-hidden="true"></span><span>${t('accord.title')}<small>v6.0.0</small></span></div>
         <div class="title-right">${this.langSwitch()}</div>
       </header>
       <main class="title-main">

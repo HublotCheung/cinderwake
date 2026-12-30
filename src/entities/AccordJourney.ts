@@ -24,9 +24,11 @@ export class AccordJourney {
   private objective: Phaser.GameObjects.Text;
   constructor(private scene: GameScene, enemies: EnemyView[]) {
     const y = (scene.level.spawn.y + 1) * TILE;
-    this.objective = scene.add.text(8, 37, '', {
-      fontFamily: 'sans-serif', fontSize: '8px', color: '#eedbb7',
-      backgroundColor: '#101b24dd', padding: { x: 5, y: 3 },
+    // Screen-fixed objective, seated just below the notice row and outlined
+    // instead of boxed so it reads as a caption rather than a debug label.
+    this.objective = scene.add.text(9, 40, '', {
+      fontFamily: 'monospace', fontSize: '8px', color: '#eedbb7',
+      stroke: '#0b1014', strokeThickness: 2, padding: { x: 2, y: 1 },
     }).setScrollFactor(0).setDepth(90);
     if (scene.runView?.active && scene.area === 'main') {
       for (const r of scene.level.regions ?? []) {

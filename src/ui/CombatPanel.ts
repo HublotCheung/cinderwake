@@ -1,6 +1,6 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
 import { t } from '../i18n/runtime';
-import { WEAPONS, type Slot } from '../combat/loadout';
+import { WEAPONS, weapon, type Slot } from '../combat/loadout';
 import { MUTATIONS, canEquipMutation } from '../combat/modifiers';
 import { SCHOOLS, dominantSchool, weaponScaling } from '../combat/scrolls';
 import { local } from '../entities/WorldExperienceView';
@@ -40,4 +40,58 @@ export function combatHud(c?: CombatHud): string {
   return `<button class="btn" data-action="swap" aria-label="${local('Switch weapon', '切换武器', '切換武器')}">V ⇄ ${t(`weapon.${c.loadout[c.active]}`)}</button>
     <span>${SCHOOLS.map(s=>`${t(`school.${s}`)} ${c.scrolls[s]}`).join(' / ')}</span>
     ${c.cooldowns.map((ms,i)=>`<span>${t(`combat.skill${i+1}`)} ${ms>0?`${(ms/1000).toFixed(1)}s`:t('combat.ready')}</span>`).join('')}`;
+}
+
+export interface DockView { html: string; signature: string }
+const DOCK_KEYS: Record<string, string> = { primary: 'J', secondary: 'V', skill1: 'U', skill2: 'I' };
+/** Bottom-left loadout dock: two weapons, two skills, then compact status pills.
+ * Text is built through DOM nodes so localized names are never interpreted as HTML. */
+export function combatDock(c: CombatHud | undefined, flasks?: number, ammo = false, shield = false): DockView {
+  if (!c) return { html: '', signature: '' };
+  const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+  const slot = (name: 'primary' | 'secondary' | 'skill1' | 'skill2', i: number): string => {
+    const id = c.loadout[name], def = id ? weapon(id) : null;
+    const active = c.active === name;
+    const remaining = name.startsWith('skill') ? c.cooldowns[i] : 0;
+    const ratio = def && def.cooldownMs > 0 ? Math.min(1, remaining / def.cooldownMs) : 0;
+    const label = def ? `${t(def.nameKey)} · ${t(`combat.${name}`)}` : t(`combat.${name}`);
+    const classes = `dock-slot ${name.startsWith('skill') ? 'is-skill' : 'is-weapon'} ${active ? 'is-active' : ''} ${def ? '' : 'is-empty'}`;
+    const badge = name.startsWith('skill') ? `<span class="dock-cd" style="--cd:${Math.round(ratio * 100)}%"></span><span class="dock-cd-text">${remaining > 0 ? `${(remaining / 1000).toFixed(1)}s` : ''}</span>` : '';
+    const body = `<canvas width="78" height="66" data-texture="equipment-${def?.id ?? 'cinderblade'}" ${def ? '' : 'hidden'}></canvas><span class="dock-key">${active ? 'J' : DOCK_KEYS[name]}</span><span class="dock-name">${esc(def ? t(def.nameKey) : '—')}</span>${badge}`;
+    const attrs = `class="${classes}" aria-label="${esc(label)}" title="${esc(label)}"`;
+    return name.startsWith('skill')
+      ? `<div ${attrs} data-cooldown="${def?.id ?? ''}">${body}</div>`
+      : `<button type="button" ${attrs} data-action="swap" aria-pressed="${active}">${body}</button>`;
+  };
+  const schools = SCHOOLS.filter(s => c.scrolls[s] > 0 || s === 'ember')
+    .map(s => `<i class="dock-school ${dominantSchool(c.scrolls) === s && c.scrolls[s] > 0 ? 'is-dominant' : ''}">${t(`school.${s}`)} ${c.scrolls[s]}</i>`).join('');
+  const unspent = c.unspentScrolls > 0 ? `<b class="dock-alert">+${c.unspentScrolls}</b>` : '';
+  const flasksHtml = flasks === undefined ? '' :
+    `<button type="button" class="dock-pill ${flasks > 0 ? '' : 'is-empty'}" data-action="heal" aria-label="${esc(`${t('dock.flask')} ${flasks}`)}"><span aria-hidden="true">⚗</span>${flasks}<kbd>R</kbd></button>`;
+  const pills = `${schools ? `<span class="dock-schools">${schools}</span>` : ''}${flasksHtml}` +
+    `<button type="button" class="dock-pill ${unspent ? 'is-alert' : ''}" data-action="build">${t('dock.build')}${unspent}<kbd>B</kbd></button>` +
+    (ammo ? `<span class="dock-pill dock-power power-ready">${t('power.ammo')}</span>` : '') +
+    (shield ? `<span class="dock-pill dock-power power-shield" data-shield></span>` : '');
+  return {
+    html: `<div class="dock" role="group" aria-label="${esc(t('dock.loadout'))}"><div class="dock-slots">${slot('primary', 0)}${slot('secondary', 0)}${slot('skill1', 0)}${slot('skill2', 1)}</div><div class="dock-meta">${pills}</div></div>`,
+    signature: [c.loadout.primary, c.loadout.secondary, c.loadout.skill1, c.loadout.skill2, c.active,
+      SCHOOLS.map(s => c.scrolls[s]).join(','), c.unspentScrolls, flasks ?? '', ammo, shield].join('|'),
+  };
+}
+/** Per-tick updates that never rebuild the dock: skill cooldowns and the shield timer. */
+export function updateDock(root: HTMLElement, c: CombatHud | undefined, shieldTime: number): void {
+  if (!c) return;
+  root.querySelectorAll<HTMLElement>('[data-cooldown]').forEach((el, i) => {
+    const def = c.loadout[i === 0 ? 'skill1' : 'skill2'], remaining = c.cooldowns[i] ?? 0;
+    const ratio = def && weapon(def).cooldownMs > 0 ? Math.min(1, remaining / weapon(def).cooldownMs) : 0;
+    const shade = el.querySelector<HTMLElement>('.dock-cd'), text = el.querySelector<HTMLElement>('.dock-cd-text');
+    if (shade) shade.style.setProperty('--cd', `${Math.round(ratio * 100)}%`);
+    if (text) text.textContent = remaining > 0 ? `${(remaining / 1000).toFixed(1)}s` : '';
+    el.classList.toggle('is-cooling', remaining > 0);
+  });
+  const shield = root.querySelector<HTMLElement>('[data-shield]');
+  if (shield) {
+    shield.textContent = t('power.shield', { n: shieldTime.toFixed(1) });
+    shield.classList.toggle('is-expiring', shieldTime < 3);
+  }
 }

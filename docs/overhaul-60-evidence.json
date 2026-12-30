@@ -1,0 +1,147 @@
+{
+  "owner": "Hublot_Cheung",
+  "version": "6.0.0",
+  "base": "http://127.0.0.1:4174/",
+  "checks": [
+    {
+      "check": "appended platforms are jump-reachable in all four themes",
+      "status": "pass",
+      "chunks": 32
+    },
+    {
+      "check": "loadout dock en",
+      "status": "pass",
+      "icons": [
+        3600,
+        3600,
+        3600,
+        3600
+      ],
+      "text": "JCinderbladeVEmber wandUFlare burstIFrost novaEmber 0BuildB"
+    },
+    {
+      "check": "world dressing en",
+      "status": "pass",
+      "supports": 1,
+      "boxes": 0,
+      "captionStroke": 2,
+      "captionBox": null
+    },
+    {
+      "check": "loadout dock zh-CN",
+      "status": "pass",
+      "icons": [
+        3600,
+        3600,
+        3600,
+        3600
+      ],
+      "text": "J烬刃V灼杖U烈焰迸发I霜环灼 0构筑B"
+    },
+    {
+      "check": "world dressing zh-CN",
+      "status": "pass",
+      "supports": 1,
+      "boxes": 0,
+      "captionStroke": 2,
+      "captionBox": null
+    },
+    {
+      "check": "dock swap and flask en",
+      "status": "pass",
+      "before": "Cinderblade",
+      "after": "Ember wand",
+      "flasks": "⚗1R"
+    },
+    {
+      "check": "route map en",
+      "status": "pass",
+      "first": {
+        "rooms": 10,
+        "current": "0",
+        "visited": 0,
+        "branches": [
+          "depths",
+          "upper"
+        ]
+      },
+      "second": {
+        "current": "1",
+        "visited": 2,
+        "name": "Patrol"
+      }
+    },
+    {
+      "check": "dock swap and flask zh-CN",
+      "status": "pass",
+      "before": "烬刃",
+      "after": "灼杖",
+      "flasks": "⚗1R"
+    },
+    {
+      "check": "route map zh-CN",
+      "status": "pass",
+      "first": {
+        "rooms": 10,
+        "current": "0",
+        "visited": 0,
+        "branches": [
+          "depths",
+          "upper"
+        ]
+      },
+      "second": {
+        "current": "1",
+        "visited": 2,
+        "name": "巡逻"
+      }
+    },
+    {
+      "check": "touch dock landscape",
+      "status": "pass",
+      "dock": {
+        "x": 4,
+        "y": 118.25,
+        "width": 194,
+        "height": 101,
+        "top": 118.25,
+        "right": 198,
+        "bottom": 219.25,
+        "left": 4
+      },
+      "targets": [
+        44,
+        50
+      ]
+    },
+    {
+      "check": "touch dock portrait",
+      "status": "pass",
+      "dock": {
+        "x": 4,
+        "y": 387.5625,
+        "width": 218,
+        "height": 107,
+        "top": 387.5625,
+        "right": 222,
+        "bottom": 494.5625,
+        "left": 4
+      },
+      "targets": [
+        44,
+        56
+      ]
+    }
+  ],
+  "captures": [
+    "docs/screenshots/overhaul-60-campaign-en.png",
+    "docs/screenshots/overhaul-60-campaign-zh-CN.png",
+    "docs/screenshots/overhaul-60-route-en.png",
+    "docs/screenshots/overhaul-60-expedition-en.png",
+    "docs/screenshots/overhaul-60-route-zh-CN.png",
+    "docs/screenshots/overhaul-60-expedition-zh-CN.png",
+    "docs/screenshots/overhaul-60-mobile-landscape-zh-CN.png",
+    "docs/screenshots/overhaul-60-mobile-portrait-zh-CN.png"
+  ],
+  "runtimeErrors": []
+}

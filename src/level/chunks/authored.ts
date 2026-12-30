@@ -1,5 +1,5 @@
 // © 2026 Hublot_Cheung · Non-commercial study and collaborative development only.
-import { LevelBuilder } from '../../game/levels';
+import { LevelBuilder, type EntitySpawn } from '../../game/levels';
 import type { LevelThemeId } from '../../art/palette';
 import type { Chunk, ChunkTag } from '../chunk';
 import type { RuneGate } from '../runes';
@@ -73,6 +73,51 @@ export function authoredTheme(plan: ThemePlan): Chunk[] {
     } else if (tag === 'exit') {
       b.e('goal', 18, ROOM.port).d('banner', 18, 10);
     }
+
+    // 6.0 room dressing. Every climb is a three-tile rise or less from an
+    // existing surface; the ground spine, both ports and the entities above
+    // keep their coordinates and ordinals. New pickups are appended last so
+    // previously consumed IDs still match.
+    const extras: EntitySpawn[] = [];
+    const shard = (x: number, y: number) => extras.push({ type: 'shard', x, y });
+    if (tag === 'entry') {
+      // A stepped lookout on each side of the departure plaza.
+      b.platform(1, 13, 3).platform(3, 10, 4).platform(23, 13, 4).platform(21, 10, 5).platform(19, 7, 5);
+      [[2, 12], [5, 9], [24, 12], [22, 9], [20, 6], [22, 6]].forEach(([x, y]) => shard(x, y));
+      b.d('banner', 4, 10).d('banner', 23, 10).d('barrel', 8, ROOM.floor).d('barrel', 19, ROOM.floor);
+    } else if (tag === 'combat') {
+      // Three tiers with flanking towers; the top gantry hides a scroll.
+      b.platform(3, 10, 5).platform(21, 10, 6).platform(9, 7, 5).platform(17, 7, 6);
+      [[4, 9], [6, 9], [23, 9], [25, 9], [10, 6], [12, 6], [19, 6], [21, 6]].forEach(([x, y]) => shard(x, y));
+      extras.push({ type: 'scroll', x: 11, y: 6 });
+      b.d('banner', 11, 7).d('banner', 19, 7).d('barrel', 6, ROOM.floor).d('barrel', 15, ROOM.floor).d('fence', 24, ROOM.floor);
+    } else if (tag === 'platforming') {
+      b.platform(22, 10, 5).platform(21, 7, 4);
+      [[23, 9], [25, 9], [22, 6], [24, 6]].forEach(([x, y]) => shard(x, y));
+      b.d(plan.decor, 26, ROOM.floor);
+    } else if (tag === 'reward') {
+      b.d('chain', 10, 8).d('chain', 22, 8).d('rubble', 5, ROOM.floor, 1).d('rubble', 26, ROOM.floor, 1);
+    } else if (tag === 'shop') {
+      // Market awnings: one over the keeper's forge, one over the stock.
+      b.platform(4, 13, 6).platform(20, 13, 5);
+      [[5, 12], [7, 12], [22, 12]].forEach(([x, y]) => shard(x, y));
+      b.d('lamp', 5, 13).d('lamp', 8, 13).d('lamp', 22, 13).d('barrel', 9, ROOM.floor).d('barrel', 23, ROOM.floor);
+    } else if (tag === 'rest') {
+      // Lantern shrine: raised side shelves frame the checkpoint.
+      b.platform(4, 13, 5).platform(19, 13, 5);
+      [[5, 12], [7, 12], [21, 12], [23, 12]].forEach(([x, y]) => shard(x, y));
+      b.d('lamp', 5, 13).d('lamp', 22, 13).d('banner', 6, 13).d('banner', 21, 13);
+      b.d('rubble', 2, ROOM.floor).d('rubble', 25, ROOM.floor, 1);
+    } else if (tag === 'boss') {
+      // Corner ledges give the volley a readable high ground.
+      b.platform(1, 13, 4).platform(23, 13, 4);
+      b.d('banner', 2, 13).d('banner', 25, 13).d('pipe', 6, ROOM.floor).d('pipe', 21, ROOM.floor);
+    } else if (tag === 'exit') {
+      b.platform(3, 13, 5).platform(20, 13, 5);
+      [[4, 12], [6, 12], [22, 12], [24, 12]].forEach(([x, y]) => shard(x, y));
+      b.d('lamp', 4, 13).d('lamp', 24, 13).d('banner', 5, 13).d('banner', 23, 13);
+      b.d('rubble', 9, ROOM.floor).d('rubble', 18, ROOM.floor, 1);
+    }
     const chunkId = `${plan.theme}-${tag}`;
     return {
       index: plan.chapter,
@@ -80,7 +125,7 @@ export function authoredTheme(plan: ThemePlan): Chunk[] {
       width: b.width,
       height: b.height,
       tiles: b.tiles,
-      entities: b.entities.map((e, i) => ({ ...e, id: `${chunkId}:${i}` })),
+      entities: [...b.entities, ...extras].map((e, i) => ({ ...e, id: `${chunkId}:${i}` })),
       decor: b.decor,
       spawn: b.spawn,
       vaults: [],

@@ -10,7 +10,7 @@
       "watermark": "Recorded in OWNERSHIP.json; existing workflow content preserved"
     },
     ".gitignore": {
-      "sha256": "5ca248941c2662a35d97e4e8da81692c08b9328171440b9f8b4c98b276fb2c35",
+      "sha256": "6d72d3a740459ec2b4bee7ca768133ea108390bf7e144b8e8ae5c3fc6f2b4676",
       "attribution": "Hublot_Cheung"
     },
     ".prettierignore": {
@@ -30,7 +30,7 @@
       "attribution": "Hublot_Cheung"
     },
     "README.md": {
-      "sha256": "d26d534ac94beaae7f30d7662def6568e6462514d71b07e4070d51e6a4f2072e",
+      "sha256": "71571eaf1af59cf293b5b4bfdc3078ece29e10a6325cf857774946ddad21f8f9",
       "attribution": "Hublot_Cheung"
     },
     "balance/README.md": {
@@ -51,6 +51,10 @@
     },
     "docs/DESIGN-5.2.md": {
       "sha256": "7872e0cdfe3b3440756415a43287cc1cec42f4f162c52156ebc58d91b13e2155",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/DIRECTIVE-6.0.md": {
+      "sha256": "c0c318fd71b4ad4c3bb62c6c259a0d94e9b7b2e0586ec6bc6b3fabd1a56c40f8",
       "attribution": "Hublot_Cheung"
     },
     "docs/NATIVE-PACKAGING-ASSESSMENT.md": {
@@ -151,6 +155,10 @@
     },
     "docs/notification-evidence.json": {
       "sha256": "9556a438e1681858ed6aca1f0c1318eb616d39c4d5c9abc4db4f4e682f4c873e",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/overhaul-60-evidence.json": {
+      "sha256": "d74259cea2ba5bb6ba3a71faba7312a03514e0bc9bd8b272c17a36435f9940ff",
       "attribution": "Hublot_Cheung"
     },
     "docs/player-experience-evidence.json": {
@@ -521,6 +529,38 @@
       "sha256": "6961ede05ed8d61796d37f39fffd28f8de580a8b882076f91927c2afc602d867",
       "attribution": "Hublot_Cheung"
     },
+    "docs/screenshots/overhaul-60-campaign-en.png": {
+      "sha256": "8d512f5ead387960c7e9ef99f9ab577ad5eea18d68f60888d2b6efe35a43c5b3",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/screenshots/overhaul-60-campaign-zh-CN.png": {
+      "sha256": "c363fe8fd3f8b9c647a2cd485f492caeb22b9d5f6415fe16ad9adc035280cee1",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/screenshots/overhaul-60-expedition-en.png": {
+      "sha256": "3c7fe0cf287ad909ebaabcdfce973262b23a0387e45579518ea5a9e9f1cfd40e",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/screenshots/overhaul-60-expedition-zh-CN.png": {
+      "sha256": "f7ab5ac8a0b9509b4fd607b2e91f04ea31f7fe3717c34a57f3fc333b841de00f",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/screenshots/overhaul-60-mobile-landscape-zh-CN.png": {
+      "sha256": "c2e236b3bc236db614c6f84cc1ea2d4377199fef9c0bccad13b45d19af1d712a",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/screenshots/overhaul-60-mobile-portrait-zh-CN.png": {
+      "sha256": "1b601fa0b3cec16623a9723ddeab8510e96d803bad7ec545f2a637adba70fe91",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/screenshots/overhaul-60-route-en.png": {
+      "sha256": "e4b99426bd114816b7b2b223702a8953ee2d5f9fc9f1a2951e20df65e0de1c37",
+      "attribution": "Hublot_Cheung"
+    },
+    "docs/screenshots/overhaul-60-route-zh-CN.png": {
+      "sha256": "5a590a76d96b11a03cb294639166dec39cb3f012c630e047e41e0546fe1a51da",
+      "attribution": "Hublot_Cheung"
+    },
     "docs/screenshots/settings-en.png": {
       "sha256": "b3126c339d7b0ac9a1a975079ace348e8cbe5dd437f88ad3342d1f206ed16d1d",
       "attribution": "Hublot_Cheung"
@@ -822,11 +862,11 @@
       "attribution": "Hublot_Cheung"
     },
     "package-lock.json": {
-      "sha256": "4f0407c26442c40373fc5c544d016176e9bf13b1cac5b6e7d6ca663b8f689c15",
+      "sha256": "a31539ebef318e1181849e8e5b26c5008428977333604eb28e00b55356275591",
       "attribution": "Hublot_Cheung"
     },
     "package.json": {
-      "sha256": "f0a59f3654fdb5ef0bdb167fd49dfa3ce587e09e7ac49e7fe8e82db7d7d01e54",
+      "sha256": "df9f8b9dec082d2b952eca0e11cb0aef197fd069479e96eef7d753cc8e8d1b3a",
       "attribution": "Hublot_Cheung"
     },
     "public/LICENSE.txt": {
@@ -3221,6 +3261,10 @@
       "sha256": "20ea4a5249bf29f630a5556f71fb426da69207ca625c31adb0798953af64ba8b",
       "attribution": "Hublot_Cheung"
     },
+    "scripts/overhaul-60-tests.cjs": {
+      "sha256": "68fd524a22a5fe3e95da5c12df45dd8ac621a38a713fd4be337e8f77928c9136",
+      "attribution": "Hublot_Cheung"
+    },
     "scripts/parry-tests.cjs": {
       "sha256": "48d6ae347865e5fc2822e3119305c3a45c36dd7202affdb63de08ea4c14c8a95",
       "attribution": "Hublot_Cheung"
@@ -3326,7 +3370,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/accord.css": {
-      "sha256": "31ea93a90a3bcedb98ae58ef65e9e6462d83a9d002784b07a1fb4622556633a1",
+      "sha256": "188fc2c5a5072af670713e4b2a933f39e755d61774e9218563e7729e7610e558",
       "attribution": "Hublot_Cheung"
     },
     "src/art/backgrounds.ts": {
@@ -3470,7 +3514,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/entities/AccordJourney.ts": {
-      "sha256": "575724d8dbed661abf514a462d0bd259e992c07baeeb796b4788e64e16c93f25",
+      "sha256": "680a97997fe02c08cd2373fb573891c93eb4c369ddf2972677e340673697372f",
       "attribution": "Hublot_Cheung"
     },
     "src/entities/FrameLimiter.ts": {
@@ -3486,7 +3530,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/entities/WorldExperienceView.ts": {
-      "sha256": "b5b7ea84d44ceda4ea492c889c3c8379c27a08abd125eaf8859d2833d7420ac0",
+      "sha256": "530abf6858a3fcbc2ee4db1c812470a06f19137eada226d74ba7f9834aaefddc",
       "attribution": "Hublot_Cheung"
     },
     "src/entities/boss/BossView.ts": {
@@ -3626,7 +3670,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/builders/world.ts": {
-      "sha256": "95bb551594190141e1a025bdec090a9e0bd5cf223a3e76248c5ff704e3c66cea",
+      "sha256": "dbf028e2e8ae216fb59d5e7a87cdb63d76b9463b44f9a1c03b9d0674d0ec1513",
       "attribution": "Hublot_Cheung"
     },
     "src/game/scenes/types.ts": {
@@ -3650,7 +3694,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/i18n/accord.ts": {
-      "sha256": "b739ed3a5a67599a3336bc5b0875cb16d03276551b7552a4940c5e64896371b8",
+      "sha256": "95ee34300dd703076e577d91184d9f1f2e6d970cc51ed5337affc958de67f265",
       "attribution": "Hublot_Cheung"
     },
     "src/i18n/combat.ts": {
@@ -3714,7 +3758,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/level/chunks/authored.ts": {
-      "sha256": "5258325b98d558dbcf600b76d426b409a4f57d232404ef305bc41808f1c9bf5b",
+      "sha256": "56486b55232119be62a0f10786ea943df1a898554a3a8e5e097da1bffbdffb61",
       "attribution": "Hublot_Cheung"
     },
     "src/level/chunks/library.ts": {
@@ -3790,11 +3834,11 @@
       "attribution": "Hublot_Cheung"
     },
     "src/ui/Atlas.ts": {
-      "sha256": "b2615afb1eb5fcf57c9612f3233046ee23b5d14c5035788e41672407648bdf75",
+      "sha256": "65a273fb93cfd7bdd6a2bbb09d02872b8a7940a243b954e3ba1aac363c31318b",
       "attribution": "Hublot_Cheung"
     },
     "src/ui/CombatPanel.ts": {
-      "sha256": "7fa16f8869009b407c846e064cd43a9bff8117317198d5859c666c6a9b37a455",
+      "sha256": "18976ac4aef49b197081969c34eadb2cdc1b2bd62eed749fd281dc9e62eb8705",
       "attribution": "Hublot_Cheung"
     },
     "src/ui/FieldOfferPanel.ts": {
@@ -3814,7 +3858,7 @@
       "attribution": "Hublot_Cheung"
     },
     "src/ui/UI.ts": {
-      "sha256": "d65971a60bb4806f926c6a69e4b98e0f857b3fc5dc37afb7de650ed664144b9b",
+      "sha256": "d30ff98eb92f955211e649d2869fd87095e8b848d005ef0da2b8aaec7ca88a1b",
       "attribution": "Hublot_Cheung"
     },
     "tsconfig.json": {

@@ -42,12 +42,15 @@ export class WorldExperienceView {
     scene.add.image(this.forgeX, y, 'forge-keeper').setOrigin(0.5, 1).setDepth(6);
     const refresh = () => {
       this.labels.forEach(l => l.destroy()); this.labels = [];
-      const text = (x: number, yy: number, value: string, size = '8px') =>
-        this.labels.push(scene.add.text(x, yy, value, { fontFamily: 'monospace', fontSize: size, color: '#e4dabf',
-          backgroundColor: '#15202add', padding: { x: 4, y: 3 } }).setOrigin(0.5, 1).setDepth(7));
+      // World captions carry no panel: a soft outline keeps them legible over
+      // scenery, and distance fades them so far rooms stay uncluttered.
+      const text = (x: number, yy: number, value: string, landmark = false) =>
+        this.labels.push(scene.add.text(x, yy, value, { fontFamily: 'monospace', fontSize: '8px', color: landmark ? '#f0dcb2' : '#cfc6b2',
+          stroke: '#0b1014', strokeThickness: 2, padding: { x: 2, y: 1 } })
+          .setOrigin(0.5, 1).setDepth(7).setData({ lx: x, ly: yy, landmark }).setAlpha(0));
       const promise = promises[scene.levelIndex];
-      text(12 * TILE, y - 53, local(...promise as [string, string, string]));
-      text(this.forgeX, y - 53, local('E · Forge keeper', 'E · 守炉人', 'E · 守爐人'));
+      text(12 * TILE, y - 53, local(...promise as [string, string, string]), true);
+      text(this.forgeX, y - 53, local('E · Forge keeper', 'E · 守炉人', 'E · 守爐人'), true);
       for (const r of scene.level.regions ?? []) {
         const names: Record<string, [string,string,string]> = {
           entry: ['DEPARTURE', '启程', '啟程'], combat: ['PATROL · gantry above / supplies ahead', '巡逻区 · 栈桥在上 / 补给在前', '巡邏區 · 棧橋在上 / 補給在前'],
@@ -63,6 +66,12 @@ export class WorldExperienceView {
   interact(pressed: boolean): void {
     const s = this.scene;
     if (s.dead || s.frozen) return;
+    for (const l of this.labels) {
+      const distance = Math.hypot(l.getData('lx') - s.player.x, l.getData('ly') - s.player.y);
+      // Landmarks stay faintly visible as beacons; room names appear only nearby.
+      const range = l.getData('landmark') ? 170 : 150;
+      l.setAlpha(Math.max(l.getData('landmark') ? 0.42 : 0, Math.min(1, 1.35 - distance / range)));
+    }
     const near = (x: number) => Math.abs(s.player.x - x) < 27 &&
       Math.abs(s.player.y - (s.level.spawn.y + 1) * TILE) < 35;
     if (near(this.relay.x)) {

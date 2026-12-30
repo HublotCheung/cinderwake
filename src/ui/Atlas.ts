@@ -6,14 +6,43 @@ import { regionKey, explored, totalExplored, ROOM_REGIONS, CELL_W, CELL_H } from
 import type { GameLocation } from '../game/events';
 import { t } from '../i18n/runtime';
 
-export function renderAtlas(chapter: number, zoom: number, area: Area = 'main', game?: GameLocation): string {
+/** Seeded expeditions are a room chain; the overview draws them as a route. */
+export interface RouteView {
+  regions: { x: number; width: number; role: string }[];
+  current: number;
+  visited: readonly number[];
+  passages: { id: string; to: string }[];
+}
+const ROUTE_ICON: Record<string, string> = {
+  entry: '◇', combat: '⚔', platforming: '↕', reward: '✦', shop: '⚒', rest: '♥', boss: '☠', exit: '→',
+};
+const escapeText = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+export function renderRoute(route: RouteView): string {
+  const rooms = route.regions.map((r, i) => {
+    const current = i === route.current, seen = route.visited.includes(i);
+    const state = current ? 'is-current' : seen ? 'is-visited' : 'is-unknown';
+    const role = ROUTE_ICON[r.role] ? r.role : 'reward';
+    const label = t(`route.${role}`);
+    return `<li class="route-room ${state}" data-route-index="${i}" data-route-role="${role}">` +
+      `<span class="route-icon" aria-hidden="true">${ROUTE_ICON[role]}</span><span class="route-name">${escapeText(label)}</span>` +
+      `<span class="route-state">${escapeText(current ? t('route.current') : seen ? t('route.visited') : t('route.ahead'))}</span></li>`;
+  }).join('');
+  const branches = route.passages.map(p =>
+    `<span data-route-branch="${escapeText(p.to)}">${p.to === 'upper' ? '▲' : '▼'} ${escapeText(t(p.to === 'upper' ? 'route.branchUpper' : 'route.branchDepths'))}</span>`).join('');
+  return `<div class="route-map" role="group" aria-label="${escapeText(t('route.title'))}"><ol class="route-rooms">${rooms}</ol>` +
+    (branches ? `<div class="route-branches">${branches}</div>` : '') + '</div>';
+}
+
+export function renderAtlas(chapter: number, zoom: number, area: Area = 'main', game?: GameLocation, route?: RouteView): string {
   const level = CHAPTER_MAPS[chapter][area];
   const seen = new Set(state.exploration);
   const has = (x: number, y: number) => seen.has(regionKey(chapter, x, y, area));
   const name = (a: Area) => t(a === 'main' ? 'area.main' : `area.${chapter}.${a}`);
   const colors = ['#dcaa76', '#89bdcf', '#a9c495', '#d5b6b3'];
   let terrain = '', fog = '', markers = '', map = '';
-  if (zoom === 1) {
+  if (zoom === 1 && route) {
+    map = renderRoute(route);
+  } else if (zoom === 1) {
     // Spatial topology is a separate representation, rather than tiny terrain.
     const positions = [{x:310,y:160},{x:160,y:45},{x:460,y:275}];
     map = `<path d="M310 160L160 45L460 275Z" fill="none" stroke="#698b91" stroke-width="2" stroke-dasharray="6 5"/>`;
@@ -58,7 +87,7 @@ export function renderAtlas(chapter: number, zoom: number, area: Area = 'main', 
     <div class="panel-head"><div><div class="kicker">${t('map.kicker')} · Hublot_Cheung</div><h2>${t('map.title')}</h2></div><button class="close-btn" data-action="back" aria-label="${t('common.back')}">×</button></div>
     <nav class="atlas-chapters">${LEVELS.map((l,i)=>`<button class="btn ${chapter===i?'is-primary':''}" data-action="atlasChapter" data-index="${i}" ${i>=state.unlocked&&i!==game?.chapter?'disabled':''}>0${i+1} · ${t(`level.${i+1}.name`)} <span>${explored(i)}%</span></button>`).join('')}</nav>
     <nav class="atlas-areas">${AREAS.map(a=>`<button class="btn ${a===area?'is-primary':''}" data-action="atlasArea" data-area="${a}">${name(a)}</button>`).join('')}</nav>
-    <div class="atlas-heading"><div><span class="kicker">${t(zoom===1?'map.overview':zoom<2?'map.detail':'map.survey')}</span><p>${t('map.hint')}</p></div><div class="atlas-percent">${explored(chapter)}<small>%</small><span>${t('map.explored')}</span></div></div>
+    <div class="atlas-heading"><div><span class="kicker">${t(zoom===1&&route?'route.title':zoom===1?'map.overview':zoom<2?'map.detail':'map.survey')}</span><p>${t(zoom===1&&route?'route.hint':'map.hint')}</p></div><div class="atlas-percent">${zoom===1&&route?`${route.visited.length}<small> / ${route.regions.length}</small><span>${t('route.visited')}</span>`:`${explored(chapter)}<small>%</small><span>${t('map.explored')}</span>`}</div></div>
     <div class="atlas-scroll" tabindex="0" role="region" aria-label="${t('map.pan')}">${map}</div>
     <div class="atlas-tools"><span>✧ ${t('map.memory')} &nbsp; ⬡ ${t('journal.relic')} &nbsp; ⚑ ${t('map.checkpoint')} &nbsp; ● ${t('hero.name')}</span><div><button class="btn" data-action="atlasZoom" data-zoom="${Math.max(1,zoom-.5)}" aria-label="${t('map.zoomOut')}">−</button> ${Math.round(zoom*100)}% <button class="btn" data-action="atlasZoom" data-zoom="${Math.min(3,zoom+.5)}" aria-label="${t('map.zoomIn')}">+</button></div></div>
     <div class="journal-footer">${t('map.total',{n:totalExplored()})} · ${t('map.saved')}<br>© 2026 Hublot_Cheung · ${t('footer.notice')}</div>
